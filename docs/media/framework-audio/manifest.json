@@ -4,6 +4,31 @@
   "instructions": "Warm, confident, conversational narrator for a product explainer aimed at scientists. Speak at a brisk, lively pace, noticeably quicker than a typical documentary narrator, with natural short pauses at commas and full stops. Clear articulation; friendly, never salesy.",
   "clips": [
     {
+      "text": "This is RESUM FLEX: from simulation events to the next run. Rare outcomes need many expensive simulations. RESUM FLEX learns from the outcomes you have already simulated. It estimates rates with uncertainty, and suggests where to simulate next. We'll go in three parts. First, the toolkit pipeline, on a small problem where the answer is known. Second, a real liquid-argon pilot, step by step. Third, how you drive each step through your coding agent, and check what it saved.",
+      "file": "4eb504af7fcd8d3eaaf90e9c060fff60d7aad59f930fafcb758287d7cafd84b4.mp3",
+      "sha256": "3760b1c2fe435bf668d1b5f55b918deb060baebde11dea345b48e97c3d426062"
+    },
+    {
+      "text": "Start with a toy where the truth is known. Each simulation trial has a design setting, theta. Each event inside it has its own condition, phi. Both run from minus one to one. The chance that an event succeeds is a smooth bump. It peaks at forty percent, near theta 0.2 and phi minus 0.2. Each event's outcome is a coin flip with that probability: one or zero. Two quantities matter here. The event probability depends on theta and phi. The rate of a design averages over uniformly sampled event conditions, so it depends on theta alone. That rate is what a design decision needs.",
+      "file": "c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+      "sha256": "4cc783fe07131fdd59995f5765f591a03a263198bce711a77801e8c5899ffc49"
+    },
+    {
+      "text": "The first model is a conditional neural process, or C N P. For one trial, it sees a context set: some events with their theta, phi and outcome. It encodes each one, and averages them into a summary of that trial. Then, for a new target event, it combines that summary with the event's phi and predicts its probability. Theta enters through the context summary; every event in a trial shares that theta. Training runs five hundred steps, sixteen trials at a time, a hundred and twenty-eight events each, with thirty-two to ninety-six of them as context. It learns from the zero and one outcomes. Training does not use the true probability. Note one difference from the real liquid-argon network later. Here, context outcomes are inputs. Because the truth is known, we can check the result. Across the grid, the average error is about 0.0105.",
+      "file": "11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+      "sha256": "ee28285e1e40280a13eb45b9c3a993ab49f6c05094256c3af81539eae7369cef"
+    },
+    {
+      "text": "Next, a multi-fidelity Gaussian process, or M F G P, turns those predictions into a rate curve, with uncertainty. It gets three levels of evidence. First, the network's averaged prediction at eighty cheap settings of theta, using sixty-four events each, half of them as context. Second, its averaged prediction at eight richer settings, with a hundred and twenty-eight events each. Third, the raw fraction of target events that succeeded, at those same eight settings. These are three views of one simulator, not three different simulators. The Gaussian process learns how the levels relate, and interpolates the mean rate across theta. In the plot, you see the known rate, the model's mean and its band, and the raw fractions. The one-sigma band describes new noisy high-fidelity fractions, including fitted observation noise. It is not just uncertainty in the mean rate. The network's own uncertainty is not passed in.",
+      "file": "ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+      "sha256": "3431c8b6253b1b371ecfc3ed25325cc2d0b9096be421a0e09f31f19109e76a79"
+    },
+    {
+      "text": "Where should the next simulation go? For each candidate theta, integrated variance reduction asks one question. If we simulated here, how much would the uncertainty across all of theta shrink? It picks the largest expected reduction. Then it simulates a hundred and twenty-eight new events there. It adds the network's prediction and the raw fraction, refits the Gaussian process, and repeats. The network itself is not retrained. Three picks: theta minus one, then 0.29, then minus 0.65. The first pick lies at the boundary. It was chosen for its expected uncertainty reduction, not because the true curve was known to be wrong. The saved predictive integrated variance fell from 0.0029 to 0.0022, about twenty-four percent. That's less uncertainty, not a proven gain in accuracy. The toolkit is general, and liquid argon is one application. In the real pilot that follows, only the data, event-model and validation parts run. There's no Gaussian process or active learning there yet.",
+      "file": "68cd06549794389da76f2489e4d1d66a5f05d793618ccb015bc48f78d9e4cf77.mp3",
+      "sha256": "95097008539439304e6f7b82481684155718c499bea113a190a1c0e4399d5cd0"
+    },
+    {
       "text": "RESUM FLEX helps build models from expensive simulations. Here we use it for a liquid-argon optical map. The question is simple. A photon starts somewhere in the argon. What's the chance any sensor sees it? In the simulation, each emitted photon is one event. Its outcome is one if at least one channel detected it, and zero if none did. A photon can leave several hit records. It still counts once. For one voxel, the observed rate is just k detected photons out of N simulated. That number carries Monte Carlo uncertainty. With few detections, it's noisy.",
       "file": "65bdee59f0bcf5d1d4cf5a72a2047bc4f1b9d9183fdbc11d27127553094b3e82.mp3",
       "sha256": "5e215ffb0b76c56b63d6f8e560a985f4315c85b0320422caeb7db03529074211"
@@ -12,11 +37,6 @@
       "text": "Here's how the model works. Each photon goes in with three things: the voxel centre, where the photon starts relative to that centre, and its momentum components. A small neural network, a multilayer perceptron, maps those inputs to one number: the probability that this photon is detected. It learns from zeros and ones. Detected or not. Average that probability over a voxel's photons, and you get the voxel's predicted rate. Then compare it with counts. The scorer compares the observed count with a binomial count model at that averaged rate. Input scaling is fitted on the training voxels only. Validation and test photons do not contribute to that scaling.",
       "file": "52e6050a4effdf97e7c22243bca17e3809ca4b98f00cae95202500034d97c726.mp3",
       "sha256": "892aeafa4f01347e12568e7eee984e20c6795a0847abebacca609156158b872c"
-    },
-    {
-      "text": "First, a warm-up that needs no detector. It's an analytical toy where the true probability is known. You ask your coding agent, Codex or Claude Code, to run it. It runs one command and saves a notebook. The network recovers the known probability, with an average error of about 0.01. In this toy, a Gaussian process then turns those estimates into a rate with uncertainty, and picks where three new simulations would reduce that uncertainty most. The first lands at the edge of the range. Keep that in mind. The Gaussian process runs here, in the toy. It doesn't run in the liquid-argon pilot that follows.",
-      "file": "eb3db455a021fc4f575a3f13c5d2899bf861cf43da9074bfc5edb711f501f4d2.mp3",
-      "sha256": "3e36f2d9585748244fbd9d2b93290c0defd86ff1b10a678f1ed13bef2ce570c4"
     },
     {
       "text": "Now the real data. This is the actual request, translated into English: assign an agent to test performance on the real data. The first job is the split. The agent reconstructs the declared split from the application's manifests, using the declared algorithm and seed. The original saved split receipt isn't available, so this is a reconstruction. Positions assigned to the test set are excluded. Their files are never downloaded. From what's left, it picked a fixed, small development set. Sixty-four voxels for training, at fifteen hundred photons each. Ninety-six thousand photons, and a hundred twenty-three were detected. Sixteen more voxels decide which training checkpoint to keep. Eight voxels get predictions without labels, just to show the model's output. And thirty-two high-fidelity voxels, with five thousand photons each in this cohort, form a held-out development check, separate from checkpoint selection.",

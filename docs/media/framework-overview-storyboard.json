@@ -8,7 +8,7 @@
     "instructions": "Warm, confident, conversational narrator for a product explainer aimed at scientists. Speak at a brisk, lively pace, noticeably quicker than a typical documentary narrator, with natural short pauses at commas and full stops. Clear articulation; friendly, never salesy.",
     "disclosure": "AI-generated voice (OpenAI gpt-4o-mini-tts-2025-03-20, voice sage)",
     "audio_cache": "docs/media/framework-audio/manifest.json",
-    "audio_cache_sha256": "6e06a479456bdc5754add3db73963b4494ec9d39bc095732dbf34de9a7b51f3c",
+    "audio_cache_sha256": "74d44dc055b9c48db9378b26524b4c49d3ce7a8cdcf7fb6d30b339c749e4ed58",
     "timing": "measured scene clips; character-proportional beat/caption timing inside scenes; no tempo change or trimming"
   },
   "resolution": [
@@ -16,7 +16,20 @@
     1080
   ],
   "fps": 24,
-  "duration": 501.852,
+  "captions": {
+    "burned_into_video": true,
+    "language": "English",
+    "font_size": 40,
+    "band": [
+      90,
+      902,
+      1830,
+      1034
+    ],
+    "max_lines": 2,
+    "sidecar_default": false
+  },
+  "duration": 741.628,
   "probe": {
     "streams": [
       {
@@ -31,18 +44,922 @@
       }
     ],
     "format": {
-      "duration": "501.852000"
+      "duration": "741.628000"
     }
   },
-  "mp4_sha256": "03d73a119a795d4d407ee2b0a6a295d7ab9318d57c0d85c0145873ebcf90dc1c",
+  "mp4_sha256": "c8cee0e9af0ef4420eaf574a22922fd811d6d0fdb428fdd7702cc53af3a407b5",
   "revision": "release-video revision: Claude Opus 5.5 (claude-opus-5-5), session 664798d2-3aab-4b9a-9e63-7300e1ea89a5",
   "archives": [
     "docs/media/archive/phase03b",
     "docs/media/archive/phase04c",
-    "docs/media/archive/generic-natural-draft"
+    "docs/media/archive/generic-natural-draft",
+    "docs/media/archive/domain-draft"
   ],
   "regenerate": "FRAMEWORK_FFMPEG_DIR=<ffmpeg bin> <python with Pillow> scripts/render_framework_overview.py --audio-cache <manifest.json>",
   "scenes": [
+    {
+      "id": "00-cover",
+      "chapter": "Overview",
+      "title": "",
+      "narration": "This is RESUM FLEX: from simulation events to the next run. Rare outcomes need many expensive simulations. RESUM FLEX learns from the outcomes you have already simulated. It estimates rates with uncertainty, and suggests where to simulate next. We'll go in three parts. First, the toolkit pipeline, on a small problem where the answer is known. Second, a real liquid-argon pilot, step by step. Third, how you drive each step through your coding agent, and check what it saved.",
+      "audio": "docs/media/framework-audio/4eb504af7fcd8d3eaaf90e9c060fff60d7aad59f930fafcb758287d7cafd84b4.mp3",
+      "speech_duration": 35.856,
+      "start": 0.0,
+      "end": 37.156,
+      "beats": [
+        {
+          "caption": "This is RESUM_FLEX: from simulation events to the next run.",
+          "narration": "This is RESUM FLEX: from simulation events to the next run.",
+          "audio": "docs/media/framework-audio/4eb504af7fcd8d3eaaf90e9c060fff60d7aad59f930fafcb758287d7cafd84b4.mp3",
+          "audio_offset_start": 0.0,
+          "audio_offset_end": 4.492,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 0.5,
+          "end": 4.992
+        },
+        {
+          "caption": "Rare outcomes need many expensive simulations. RESUM_FLEX learns from the outcomes you have already simulated. It estimates rates with uncertainty, and suggests where to simulate next.",
+          "narration": "Rare outcomes need many expensive simulations. RESUM FLEX learns from the outcomes you have already simulated. It estimates rates with uncertainty, and suggests where to simulate next.",
+          "audio": "docs/media/framework-audio/4eb504af7fcd8d3eaaf90e9c060fff60d7aad59f930fafcb758287d7cafd84b4.mp3",
+          "audio_offset_start": 4.492,
+          "audio_offset_end": 18.499,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 4.992,
+          "end": 18.999
+        },
+        {
+          "caption": "We'll go in three parts.",
+          "narration": "We'll go in three parts.",
+          "audio": "docs/media/framework-audio/4eb504af7fcd8d3eaaf90e9c060fff60d7aad59f930fafcb758287d7cafd84b4.mp3",
+          "audio_offset_start": 18.499,
+          "audio_offset_end": 20.326,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 18.999,
+          "end": 20.826
+        },
+        {
+          "caption": "First, the toolkit pipeline, on a small problem where the answer is known.",
+          "narration": "First, the toolkit pipeline, on a small problem where the answer is known.",
+          "audio": "docs/media/framework-audio/4eb504af7fcd8d3eaaf90e9c060fff60d7aad59f930fafcb758287d7cafd84b4.mp3",
+          "audio_offset_start": 20.326,
+          "audio_offset_end": 25.959,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 20.826,
+          "end": 26.459
+        },
+        {
+          "caption": "Second, a real liquid-argon pilot, step by step.",
+          "narration": "Second, a real liquid-argon pilot, step by step.",
+          "audio": "docs/media/framework-audio/4eb504af7fcd8d3eaaf90e9c060fff60d7aad59f930fafcb758287d7cafd84b4.mp3",
+          "audio_offset_start": 25.959,
+          "audio_offset_end": 29.614,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 26.459,
+          "end": 30.114
+        },
+        {
+          "caption": "Third, how you drive each step through your coding agent, and check what it saved.",
+          "narration": "Third, how you drive each step through your coding agent, and check what it saved.",
+          "audio": "docs/media/framework-audio/4eb504af7fcd8d3eaaf90e9c060fff60d7aad59f930fafcb758287d7cafd84b4.mp3",
+          "audio_offset_start": 29.614,
+          "audio_offset_end": 35.856,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 30.114,
+          "end": 36.356
+        }
+      ],
+      "commands": [],
+      "evidence": [
+        "notebooks/minimal_example.ipynb (pipeline order)",
+        "existing LAr and agent scenes (reused unchanged)"
+      ],
+      "visuals": [
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Arrow",
+          "step": 1
+        },
+        {
+          "type": "Arrow",
+          "step": 1
+        },
+        {
+          "type": "Text",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Text",
+          "step": 3
+        },
+        {
+          "type": "Text",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 4
+        },
+        {
+          "type": "Text",
+          "step": 4
+        },
+        {
+          "type": "Text",
+          "step": 4
+        },
+        {
+          "type": "Node",
+          "step": 4
+        },
+        {
+          "type": "Node",
+          "step": 4
+        },
+        {
+          "type": "Node",
+          "step": 4
+        },
+        {
+          "type": "Arrow",
+          "step": 4
+        },
+        {
+          "type": "Arrow",
+          "step": 4
+        },
+        {
+          "type": "Node",
+          "step": 5
+        },
+        {
+          "type": "Text",
+          "step": 5
+        },
+        {
+          "type": "Text",
+          "step": 5
+        },
+        {
+          "type": "Node",
+          "step": 5
+        },
+        {
+          "type": "Node",
+          "step": 5
+        },
+        {
+          "type": "Node",
+          "step": 5
+        },
+        {
+          "type": "Arrow",
+          "step": 5
+        },
+        {
+          "type": "Arrow",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "s1-question",
+      "chapter": "Toolkit pipeline · S1 toy",
+      "title": "A known problem: events and rates",
+      "narration": "Start with a toy where the truth is known. Each simulation trial has a design setting, theta. Each event inside it has its own condition, phi. Both run from minus one to one. The chance that an event succeeds is a smooth bump. It peaks at forty percent, near theta 0.2 and phi minus 0.2. Each event's outcome is a coin flip with that probability: one or zero. Two quantities matter here. The event probability depends on theta and phi. The rate of a design averages over uniformly sampled event conditions, so it depends on theta alone. That rate is what a design decision needs.",
+      "audio": "docs/media/framework-audio/c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+      "speech_duration": 44.16,
+      "start": 37.156,
+      "end": 82.616,
+      "beats": [
+        {
+          "caption": "Start with a toy where the truth is known.",
+          "narration": "Start with a toy where the truth is known.",
+          "audio": "docs/media/framework-audio/c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+          "audio_offset_start": 0.0,
+          "audio_offset_end": 3.237,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 37.656,
+          "end": 40.893
+        },
+        {
+          "caption": "Each simulation trial has a design setting, theta. Each event inside it has its own condition, phi. Both run from minus one to one.",
+          "narration": "Each simulation trial has a design setting, theta. Each event inside it has its own condition, phi. Both run from minus one to one.",
+          "audio": "docs/media/framework-audio/c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+          "audio_offset_start": 3.237,
+          "audio_offset_end": 13.333,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 40.893,
+          "end": 50.989
+        },
+        {
+          "caption": "The chance that an event succeeds is a smooth bump. It peaks at forty percent, near theta 0.2 and phi minus 0.2.",
+          "narration": "The chance that an event succeeds is a smooth bump. It peaks at forty percent, near theta 0.2 and phi minus 0.2.",
+          "audio": "docs/media/framework-audio/c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+          "audio_offset_start": 13.333,
+          "audio_offset_end": 21.964,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 50.989,
+          "end": 59.62
+        },
+        {
+          "caption": "Each event's outcome is a coin flip with that probability: one or zero.",
+          "narration": "Each event's outcome is a coin flip with that probability: one or zero.",
+          "audio": "docs/media/framework-audio/c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+          "audio_offset_start": 21.964,
+          "audio_offset_end": 27.436,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 59.62,
+          "end": 65.092
+        },
+        {
+          "caption": "Two quantities matter here. The event probability depends on theta and phi.",
+          "narration": "Two quantities matter here. The event probability depends on theta and phi.",
+          "audio": "docs/media/framework-audio/c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+          "audio_offset_start": 27.436,
+          "audio_offset_end": 33.216,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 65.092,
+          "end": 70.872
+        },
+        {
+          "caption": "The rate of a design averages over uniformly sampled event conditions, so it depends on theta alone.",
+          "narration": "The rate of a design averages over uniformly sampled event conditions, so it depends on theta alone.",
+          "audio": "docs/media/framework-audio/c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+          "audio_offset_start": 33.216,
+          "audio_offset_end": 40.923,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 70.872,
+          "end": 78.579
+        },
+        {
+          "caption": "That rate is what a design decision needs.",
+          "narration": "That rate is what a design decision needs.",
+          "audio": "docs/media/framework-audio/c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+          "audio_offset_start": 40.923,
+          "audio_offset_end": 44.16,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 78.579,
+          "end": 81.816
+        }
+      ],
+      "commands": [],
+      "evidence": [
+        "docs/media/framework-assets/s1-truth-and-rate.png: redrawn from data/pseudo_generator.py for_scenario('S1') analytical truth, no model run (provenance alongside the asset)",
+        "data/pseudo_generator.py: S1 θ, φ ∈ [−1, 1]; Gaussian bump, peak (0.2, −0.2), maximum 0.4; X ~ Bernoulli(p)",
+        "notebooks/minimal_example.ipynb: event surface vs uniform-φ rate"
+      ],
+      "visuals": [
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Text",
+          "step": 1
+        },
+        {
+          "type": "Picture",
+          "step": 2,
+          "asset": "docs/media/framework-assets/s1-truth-and-rate.png",
+          "source": ""
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 4
+        },
+        {
+          "type": "Node",
+          "step": 5
+        },
+        {
+          "type": "Node",
+          "step": 6
+        }
+      ]
+    },
+    {
+      "id": "s1-cnp",
+      "chapter": "Toolkit pipeline · S1 toy",
+      "title": "Learning event probabilities: the CNP",
+      "narration": "The first model is a conditional neural process, or C N P. For one trial, it sees a context set: some events with their theta, phi and outcome. It encodes each one, and averages them into a summary of that trial. Then, for a new target event, it combines that summary with the event's phi and predicts its probability. Theta enters through the context summary; every event in a trial shares that theta. Training runs five hundred steps, sixteen trials at a time, a hundred and twenty-eight events each, with thirty-two to ninety-six of them as context. It learns from the zero and one outcomes. Training does not use the true probability. Note one difference from the real liquid-argon network later. Here, context outcomes are inputs. Because the truth is known, we can check the result. Across the grid, the average error is about 0.0105.",
+      "audio": "docs/media/framework-audio/11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+      "speech_duration": 61.152,
+      "start": 82.616,
+      "end": 145.068,
+      "beats": [
+        {
+          "caption": "The first model is a conditional neural process, or C N P.",
+          "narration": "The first model is a conditional neural process, or C N P.",
+          "audio": "docs/media/framework-audio/11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+          "audio_offset_start": 0.0,
+          "audio_offset_end": 4.258,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 83.116,
+          "end": 87.374
+        },
+        {
+          "caption": "For one trial, it sees a context set: some events with their theta, phi and outcome.",
+          "narration": "For one trial, it sees a context set: some events with their theta, phi and outcome.",
+          "audio": "docs/media/framework-audio/11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+          "audio_offset_start": 4.258,
+          "audio_offset_end": 10.424,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 87.374,
+          "end": 93.54
+        },
+        {
+          "caption": "It encodes each one, and averages them into a summary of that trial.",
+          "narration": "It encodes each one, and averages them into a summary of that trial.",
+          "audio": "docs/media/framework-audio/11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+          "audio_offset_start": 10.424,
+          "audio_offset_end": 15.416,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 93.54,
+          "end": 98.532
+        },
+        {
+          "caption": "Then, for a new target event, it combines that summary with the event's phi and predicts its probability. Theta enters through the context summary; every event in a trial shares that theta.",
+          "narration": "Then, for a new target event, it combines that summary with the event's phi and predicts its probability. Theta enters through the context summary; every event in a trial shares that theta.",
+          "audio": "docs/media/framework-audio/11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+          "audio_offset_start": 15.416,
+          "audio_offset_end": 29.291,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 98.532,
+          "end": 112.407
+        },
+        {
+          "caption": "Training runs five hundred steps, sixteen trials at a time, a hundred and twenty-eight events each, with thirty-two to ninety-six of them as context.",
+          "narration": "Training runs five hundred steps, sixteen trials at a time, a hundred and twenty-eight events each, with thirty-two to ninety-six of them as context.",
+          "audio": "docs/media/framework-audio/11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+          "audio_offset_start": 29.291,
+          "audio_offset_end": 40.23,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 112.407,
+          "end": 123.346
+        },
+        {
+          "caption": "It learns from the zero and one outcomes. Training does not use the true probability.",
+          "narration": "It learns from the zero and one outcomes. Training does not use the true probability.",
+          "audio": "docs/media/framework-audio/11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+          "audio_offset_start": 40.23,
+          "audio_offset_end": 46.47,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 123.346,
+          "end": 129.586
+        },
+        {
+          "caption": "Note one difference from the real liquid-argon network later. Here, context outcomes are inputs.",
+          "narration": "Note one difference from the real liquid-argon network later. Here, context outcomes are inputs.",
+          "audio": "docs/media/framework-audio/11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+          "audio_offset_start": 46.47,
+          "audio_offset_end": 53.517,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 129.586,
+          "end": 136.633
+        },
+        {
+          "caption": "Because the truth is known, we can check the result. Across the grid, the average error is about 0.0105.",
+          "narration": "Because the truth is known, we can check the result. Across the grid, the average error is about 0.0105.",
+          "audio": "docs/media/framework-audio/11e1908f71903e5130fbccbdba62aa0759f6e7aabb00a9deae7f85f8b3e22db9.mp3",
+          "audio_offset_start": 53.517,
+          "audio_offset_end": 61.152,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 136.633,
+          "end": 144.268
+        }
+      ],
+      "commands": [
+        "pixi run demo"
+      ],
+      "evidence": [
+        "core/surrogate_cnp.py: context encoding, mean pooling over events, target decoding",
+        "core/training.py, notebooks/config_minimal.yaml: n_steps 500, batch_size 16, n_events_per_trial 128, n_context 32–96; objective named theory-truth but trained on binary target labels",
+        "docs/images/s1-reconstruction.png: known probability, CNP estimate (predict_beta = sigmoid(mu_logit)), residual",
+        "docs/evidence/phase04a/s1-result.json: grid_mae 0.010492767600452532 (this readout only; the MFGP aggregates with resum_binary_moments)"
+      ],
+      "visuals": [
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Arrow",
+          "step": 2
+        },
+        {
+          "type": "Arrow",
+          "step": 2
+        },
+        {
+          "type": "Arrow",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Text",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 4
+        },
+        {
+          "type": "Node",
+          "step": 5
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Picture",
+          "step": 7,
+          "asset": "docs/images/s1-reconstruction.png",
+          "source": ""
+        },
+        {
+          "type": "Stat",
+          "step": 7
+        }
+      ]
+    },
+    {
+      "id": "s1-mfgp",
+      "chapter": "Toolkit pipeline · S1 toy",
+      "title": "Three levels, one rate curve: MFGP",
+      "narration": "Next, a multi-fidelity Gaussian process, or M F G P, turns those predictions into a rate curve, with uncertainty. It gets three levels of evidence. First, the network's averaged prediction at eighty cheap settings of theta, using sixty-four events each, half of them as context. Second, its averaged prediction at eight richer settings, with a hundred and twenty-eight events each. Third, the raw fraction of target events that succeeded, at those same eight settings. These are three views of one simulator, not three different simulators. The Gaussian process learns how the levels relate, and interpolates the mean rate across theta. In the plot, you see the known rate, the model's mean and its band, and the raw fractions. The one-sigma band describes new noisy high-fidelity fractions, including fitted observation noise. It is not just uncertainty in the mean rate. The network's own uncertainty is not passed in.",
+      "audio": "docs/media/framework-audio/ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+      "speech_duration": 66.216,
+      "start": 145.068,
+      "end": 212.584,
+      "beats": [
+        {
+          "caption": "Next, a multi-fidelity Gaussian process, or M F G P, turns those predictions into a rate curve, with uncertainty.",
+          "narration": "Next, a multi-fidelity Gaussian process, or M F G P, turns those predictions into a rate curve, with uncertainty.",
+          "audio": "docs/media/framework-audio/ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+          "audio_offset_start": 0.0,
+          "audio_offset_end": 8.195,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 145.568,
+          "end": 153.763
+        },
+        {
+          "caption": "It gets three levels of evidence.",
+          "narration": "It gets three levels of evidence.",
+          "audio": "docs/media/framework-audio/ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+          "audio_offset_start": 8.195,
+          "audio_offset_end": 10.589,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 153.763,
+          "end": 156.157
+        },
+        {
+          "caption": "First, the network's averaged prediction at eighty cheap settings of theta, using sixty-four events each, half of them as context.",
+          "narration": "First, the network's averaged prediction at eighty cheap settings of theta, using sixty-four events each, half of them as context.",
+          "audio": "docs/media/framework-audio/ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+          "audio_offset_start": 10.589,
+          "audio_offset_end": 20.017,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 156.157,
+          "end": 165.585
+        },
+        {
+          "caption": "Second, its averaged prediction at eight richer settings, with a hundred and twenty-eight events each.",
+          "narration": "Second, its averaged prediction at eight richer settings, with a hundred and twenty-eight events each.",
+          "audio": "docs/media/framework-audio/ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+          "audio_offset_start": 20.017,
+          "audio_offset_end": 27.415,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 165.585,
+          "end": 172.983
+        },
+        {
+          "caption": "Third, the raw fraction of target events that succeeded, at those same eight settings.",
+          "narration": "Third, the raw fraction of target events that succeeded, at those same eight settings.",
+          "audio": "docs/media/framework-audio/ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+          "audio_offset_start": 27.415,
+          "audio_offset_end": 33.652,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 172.983,
+          "end": 179.22
+        },
+        {
+          "caption": "These are three views of one simulator, not three different simulators. The Gaussian process learns how the levels relate, and interpolates the mean rate across theta.",
+          "narration": "These are three views of one simulator, not three different simulators. The Gaussian process learns how the levels relate, and interpolates the mean rate across theta.",
+          "audio": "docs/media/framework-audio/ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+          "audio_offset_start": 33.652,
+          "audio_offset_end": 45.764,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 179.22,
+          "end": 191.332
+        },
+        {
+          "caption": "In the plot, you see the known rate, the model's mean and its band, and the raw fractions.",
+          "narration": "In the plot, you see the known rate, the model's mean and its band, and the raw fractions.",
+          "audio": "docs/media/framework-audio/ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+          "audio_offset_start": 45.764,
+          "audio_offset_end": 52.291,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 191.332,
+          "end": 197.859
+        },
+        {
+          "caption": "The one-sigma band describes new noisy high-fidelity fractions, including fitted observation noise. It is not just uncertainty in the mean rate. The network's own uncertainty is not passed in.",
+          "narration": "The one-sigma band describes new noisy high-fidelity fractions, including fitted observation noise. It is not just uncertainty in the mean rate. The network's own uncertainty is not passed in.",
+          "audio": "docs/media/framework-audio/ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+          "audio_offset_start": 52.291,
+          "audio_offset_end": 66.216,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 197.859,
+          "end": 211.784
+        }
+      ],
+      "commands": [],
+      "evidence": [
+        "core/mfgp_pipeline.py: 80 LF × 64 events (32 context / 32 target); 8 HF × 128 (64 / 64); levels = LF CNP mean at 80 θ, HF CNP mean at 8 θ, raw m/64 at the same 8 θ; X, Y arrays passed, not CNP uncertainty",
+        "core/surrogate_mfgp.py: multi-fidelity Gaussian process",
+        "docs/images/s1-initial-gp.png: known rate, initial MFGP mean and band, HF fractions (optional: θ ≈ 0.0101 mean 0.1826, variance 0.00144)"
+      ],
+      "visuals": [
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 4
+        },
+        {
+          "type": "Arrow",
+          "step": 2
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 4
+        },
+        {
+          "type": "Node",
+          "step": 5
+        },
+        {
+          "type": "Picture",
+          "step": 6,
+          "asset": "docs/images/s1-initial-gp.png",
+          "source": ""
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 7
+        }
+      ]
+    },
+    {
+      "id": "s1-ivr",
+      "chapter": "Toolkit pipeline · S1 toy",
+      "title": "Choosing the next simulation: IVR",
+      "narration": "Where should the next simulation go? For each candidate theta, integrated variance reduction asks one question. If we simulated here, how much would the uncertainty across all of theta shrink? It picks the largest expected reduction. Then it simulates a hundred and twenty-eight new events there. It adds the network's prediction and the raw fraction, refits the Gaussian process, and repeats. The network itself is not retrained. Three picks: theta minus one, then 0.29, then minus 0.65. The first pick lies at the boundary. It was chosen for its expected uncertainty reduction, not because the true curve was known to be wrong. The saved predictive integrated variance fell from 0.0029 to 0.0022, about twenty-four percent. That's less uncertainty, not a proven gain in accuracy. The toolkit is general, and liquid argon is one application. In the real pilot that follows, only the data, event-model and validation parts run. There's no Gaussian process or active learning there yet.",
+      "audio": "docs/media/framework-audio/68cd06549794389da76f2489e4d1d66a5f05d793618ccb015bc48f78d9e4cf77.mp3",
+      "speech_duration": 70.008,
+      "start": 212.584,
+      "end": 283.892,
+      "beats": [
+        {
+          "caption": "Where should the next simulation go?",
+          "narration": "Where should the next simulation go?",
+          "audio": "docs/media/framework-audio/68cd06549794389da76f2489e4d1d66a5f05d793618ccb015bc48f78d9e4cf77.mp3",
+          "audio_offset_start": 0.0,
+          "audio_offset_end": 2.574,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 213.084,
+          "end": 215.658
+        },
+        {
+          "caption": "For each candidate theta, integrated variance reduction asks one question. If we simulated here, how much would the uncertainty across all of theta shrink? It picks the largest expected reduction.",
+          "narration": "For each candidate theta, integrated variance reduction asks one question. If we simulated here, how much would the uncertainty across all of theta shrink? It picks the largest expected reduction.",
+          "audio": "docs/media/framework-audio/68cd06549794389da76f2489e4d1d66a5f05d793618ccb015bc48f78d9e4cf77.mp3",
+          "audio_offset_start": 2.574,
+          "audio_offset_end": 16.59,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 215.658,
+          "end": 229.674
+        },
+        {
+          "caption": "Then it simulates a hundred and twenty-eight new events there. It adds the network's prediction and the raw fraction, refits the Gaussian process, and repeats. The network itself is not retrained.",
+          "narration": "Then it simulates a hundred and twenty-eight new events there. It adds the network's prediction and the raw fraction, refits the Gaussian process, and repeats. The network itself is not retrained.",
+          "audio": "docs/media/framework-audio/68cd06549794389da76f2489e4d1d66a5f05d793618ccb015bc48f78d9e4cf77.mp3",
+          "audio_offset_start": 16.59,
+          "audio_offset_end": 30.606,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 229.674,
+          "end": 243.69
+        },
+        {
+          "caption": "Three picks: theta minus one, then 0.29, then minus 0.65.",
+          "narration": "Three picks: theta minus one, then 0.29, then minus 0.65.",
+          "audio": "docs/media/framework-audio/68cd06549794389da76f2489e4d1d66a5f05d793618ccb015bc48f78d9e4cf77.mp3",
+          "audio_offset_start": 30.606,
+          "audio_offset_end": 34.682,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 243.69,
+          "end": 247.766
+        },
+        {
+          "caption": "The first pick lies at the boundary. It was chosen for its expected uncertainty reduction, not because the true curve was known to be wrong.",
+          "narration": "The first pick lies at the boundary. It was chosen for its expected uncertainty reduction, not because the true curve was known to be wrong.",
+          "audio": "docs/media/framework-audio/68cd06549794389da76f2489e4d1d66a5f05d793618ccb015bc48f78d9e4cf77.mp3",
+          "audio_offset_start": 34.682,
+          "audio_offset_end": 44.694,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 247.766,
+          "end": 257.778
+        },
+        {
+          "caption": "The saved predictive integrated variance fell from 0.0029 to 0.0022, about twenty-four percent. That's less uncertainty, not a proven gain in accuracy.",
+          "narration": "The saved predictive integrated variance fell from 0.0029 to 0.0022, about twenty-four percent. That's less uncertainty, not a proven gain in accuracy.",
+          "audio": "docs/media/framework-audio/68cd06549794389da76f2489e4d1d66a5f05d793618ccb015bc48f78d9e4cf77.mp3",
+          "audio_offset_start": 44.694,
+          "audio_offset_end": 55.492,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 257.778,
+          "end": 268.576
+        },
+        {
+          "caption": "The toolkit is general, and liquid argon is one application. In the real pilot that follows, only the data, event-model and validation parts run. There's no Gaussian process or active learning there yet.",
+          "narration": "The toolkit is general, and liquid argon is one application. In the real pilot that follows, only the data, event-model and validation parts run. There's no Gaussian process or active learning there yet.",
+          "audio": "docs/media/framework-audio/68cd06549794389da76f2489e4d1d66a5f05d793618ccb015bc48f78d9e4cf77.mp3",
+          "audio_offset_start": 55.492,
+          "audio_offset_end": 70.008,
+          "timing": "estimated within measured scene clip, proportional to narration characters",
+          "start": 268.576,
+          "end": 283.092
+        }
+      ],
+      "commands": [],
+      "evidence": [
+        "core/optimizer.py: candidate criterion = expected integrated latent variance reduction; loop: select θ → 128 events (64 context / 64 target) → append HF CNP mean + raw fraction → refit, ×3, CNP weights fixed",
+        "docs/images/s1-ivr.png: final GP, three picks, uncertainty before/after",
+        "picks −1, 0.291139, −0.645570; saved predictive integrated variance 0.00288925777 → 0.00219927960 (≈ 23.9%, includes fitted observation noise and refitted parameters; not an accuracy gain)",
+        "real LAr pilot: data, event model, validation only; no MFGP/IVR (docs/lar-real-pilot.md)"
+      ],
+      "visuals": [
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Arrow",
+          "step": 1
+        },
+        {
+          "type": "Arrow",
+          "step": 2
+        },
+        {
+          "type": "Arrow",
+          "step": 2
+        },
+        {
+          "type": "Arrow",
+          "step": 2
+        },
+        {
+          "type": "Arrow",
+          "step": 2
+        },
+        {
+          "type": "Text",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Picture",
+          "step": 3,
+          "asset": "docs/images/s1-ivr.png",
+          "source": ""
+        },
+        {
+          "type": "Stat",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 4
+        },
+        {
+          "type": "Stat",
+          "step": 5
+        },
+        {
+          "type": "Text",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Arrow",
+          "step": 6
+        },
+        {
+          "type": "Arrow",
+          "step": 6
+        },
+        {
+          "type": "Arrow",
+          "step": 6
+        },
+        {
+          "type": "Text",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        },
+        {
+          "type": "Arrow",
+          "step": 6
+        },
+        {
+          "type": "Arrow",
+          "step": 6
+        },
+        {
+          "type": "Node",
+          "step": 6
+        }
+      ]
+    },
     {
       "id": "01-question",
       "chapter": "The question",
@@ -50,8 +967,8 @@
       "narration": "RESUM FLEX helps build models from expensive simulations. Here we use it for a liquid-argon optical map. The question is simple. A photon starts somewhere in the argon. What's the chance any sensor sees it? In the simulation, each emitted photon is one event. Its outcome is one if at least one channel detected it, and zero if none did. A photon can leave several hit records. It still counts once. For one voxel, the observed rate is just k detected photons out of N simulated. That number carries Monte Carlo uncertainty. With few detections, it's noisy.",
       "audio": "docs/media/framework-audio/65bdee59f0bcf5d1d4cf5a72a2047bc4f1b9d9183fdbc11d27127553094b3e82.mp3",
       "speech_duration": 43.8,
-      "start": 0.0,
-      "end": 45.1,
+      "start": 283.892,
+      "end": 328.992,
       "beats": [
         {
           "caption": "RESUM_FLEX helps build models from expensive simulations. Here we use it for a liquid-argon optical map.",
@@ -60,8 +977,8 @@
           "audio_offset_start": 0.0,
           "audio_offset_end": 8.252,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 0.5,
-          "end": 8.752
+          "start": 284.392,
+          "end": 292.644
         },
         {
           "caption": "The question is simple. A photon starts somewhere in the argon. What's the chance any sensor sees it?",
@@ -70,8 +987,8 @@
           "audio_offset_start": 8.252,
           "audio_offset_end": 16.266,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 8.752,
-          "end": 16.766
+          "start": 292.644,
+          "end": 300.658
         },
         {
           "caption": "In the simulation, each emitted photon is one event. Its outcome is one if at least one channel detected it, and zero if none did.",
@@ -80,8 +997,8 @@
           "audio_offset_start": 16.266,
           "audio_offset_end": 26.582,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 16.766,
-          "end": 27.082
+          "start": 300.658,
+          "end": 310.974
         },
         {
           "caption": "A photon can leave several hit records. It still counts once.",
@@ -90,8 +1007,8 @@
           "audio_offset_start": 26.582,
           "audio_offset_end": 31.422,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 27.082,
-          "end": 31.922
+          "start": 310.974,
+          "end": 315.814
         },
         {
           "caption": "For one voxel, the observed rate is just k detected photons out of N simulated.",
@@ -100,8 +1017,8 @@
           "audio_offset_start": 31.422,
           "audio_offset_end": 37.69,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 31.922,
-          "end": 38.19
+          "start": 315.814,
+          "end": 322.082
         },
         {
           "caption": "That number carries Monte Carlo uncertainty. With few detections, it's noisy.",
@@ -110,8 +1027,8 @@
           "audio_offset_start": 37.69,
           "audio_offset_end": 43.8,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 38.19,
-          "end": 44.3
+          "start": 322.082,
+          "end": 328.192
         }
       ],
       "commands": [],
@@ -217,8 +1134,8 @@
       "narration": "Here's how the model works. Each photon goes in with three things: the voxel centre, where the photon starts relative to that centre, and its momentum components. A small neural network, a multilayer perceptron, maps those inputs to one number: the probability that this photon is detected. It learns from zeros and ones. Detected or not. Average that probability over a voxel's photons, and you get the voxel's predicted rate. Then compare it with counts. The scorer compares the observed count with a binomial count model at that averaged rate. Input scaling is fitted on the training voxels only. Validation and test photons do not contribute to that scaling.",
       "audio": "docs/media/framework-audio/52e6050a4effdf97e7c22243bca17e3809ca4b98f00cae95202500034d97c726.mp3",
       "speech_duration": 44.112,
-      "start": 45.1,
-      "end": 90.512,
+      "start": 328.992,
+      "end": 374.404,
       "beats": [
         {
           "caption": "Here's how the model works. Each photon goes in with three things: the voxel centre, where the photon starts relative to that centre, and its momentum components.",
@@ -227,8 +1144,8 @@
           "audio_offset_start": 0.0,
           "audio_offset_end": 10.86,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 45.6,
-          "end": 56.46
+          "start": 329.492,
+          "end": 340.352
         },
         {
           "caption": "A small neural network, a multilayer perceptron, maps those inputs to one number: the probability that this photon is detected. It learns from zeros and ones. Detected or not.",
@@ -237,8 +1154,8 @@
           "audio_offset_start": 10.86,
           "audio_offset_end": 22.592,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 56.46,
-          "end": 68.192
+          "start": 340.352,
+          "end": 352.084
         },
         {
           "caption": "Average that probability over a voxel's photons, and you get the voxel's predicted rate.",
@@ -247,8 +1164,8 @@
           "audio_offset_start": 22.592,
           "audio_offset_end": 28.492,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 68.192,
-          "end": 74.092
+          "start": 352.084,
+          "end": 357.984
         },
         {
           "caption": "Then compare it with counts. The scorer compares the observed count with a binomial count model at that averaged rate.",
@@ -257,8 +1174,8 @@
           "audio_offset_start": 28.492,
           "audio_offset_end": 36.402,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 74.092,
-          "end": 82.002
+          "start": 357.984,
+          "end": 365.894
         },
         {
           "caption": "Input scaling is fitted on the training voxels only. Validation and test photons do not contribute to that scaling.",
@@ -267,8 +1184,8 @@
           "audio_offset_start": 36.402,
           "audio_offset_end": 44.112,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 82.002,
-          "end": 89.712
+          "start": 365.894,
+          "end": 373.604
         }
       ],
       "commands": [],
@@ -357,141 +1274,14 @@
       ]
     },
     {
-      "id": "03-toy",
-      "chapter": "General toy · no detector",
-      "title": "A quick warm-up without a detector",
-      "narration": "First, a warm-up that needs no detector. It's an analytical toy where the true probability is known. You ask your coding agent, Codex or Claude Code, to run it. It runs one command and saves a notebook. The network recovers the known probability, with an average error of about 0.01. In this toy, a Gaussian process then turns those estimates into a rate with uncertainty, and picks where three new simulations would reduce that uncertainty most. The first lands at the edge of the range. Keep that in mind. The Gaussian process runs here, in the toy. It doesn't run in the liquid-argon pilot that follows.",
-      "audio": "docs/media/framework-audio/eb3db455a021fc4f575a3f13c5d2899bf861cf43da9074bfc5edb711f501f4d2.mp3",
-      "speech_duration": 42.816,
-      "start": 90.512,
-      "end": 134.628,
-      "beats": [
-        {
-          "caption": "First, a warm-up that needs no detector. It's an analytical toy where the true probability is known.",
-          "narration": "First, a warm-up that needs no detector. It's an analytical toy where the true probability is known.",
-          "audio": "docs/media/framework-audio/eb3db455a021fc4f575a3f13c5d2899bf861cf43da9074bfc5edb711f501f4d2.mp3",
-          "audio_offset_start": 0.0,
-          "audio_offset_end": 7.112,
-          "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 91.012,
-          "end": 98.124
-        },
-        {
-          "caption": "You ask your coding agent, Codex or Claude Code, to run it. It runs one command and saves a notebook.",
-          "narration": "You ask your coding agent, Codex or Claude Code, to run it. It runs one command and saves a notebook.",
-          "audio": "docs/media/framework-audio/eb3db455a021fc4f575a3f13c5d2899bf861cf43da9074bfc5edb711f501f4d2.mp3",
-          "audio_offset_start": 7.112,
-          "audio_offset_end": 14.296,
-          "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 98.124,
-          "end": 105.308
-        },
-        {
-          "caption": "The network recovers the known probability, with an average error of about 0.01.",
-          "narration": "The network recovers the known probability, with an average error of about 0.01.",
-          "audio": "docs/media/framework-audio/eb3db455a021fc4f575a3f13c5d2899bf861cf43da9074bfc5edb711f501f4d2.mp3",
-          "audio_offset_start": 14.296,
-          "audio_offset_end": 19.986,
-          "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 105.308,
-          "end": 110.998
-        },
-        {
-          "caption": "In this toy, a Gaussian process then turns those estimates into a rate with uncertainty, and picks where three new simulations would reduce that uncertainty most. The first lands at the edge of the range.",
-          "narration": "In this toy, a Gaussian process then turns those estimates into a rate with uncertainty, and picks where three new simulations would reduce that uncertainty most. The first lands at the edge of the range.",
-          "audio": "docs/media/framework-audio/eb3db455a021fc4f575a3f13c5d2899bf861cf43da9074bfc5edb711f501f4d2.mp3",
-          "audio_offset_start": 19.986,
-          "audio_offset_end": 34.495,
-          "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 110.998,
-          "end": 125.507
-        },
-        {
-          "caption": "Keep that in mind. The Gaussian process runs here, in the toy. It doesn't run in the LAr pilot that follows.",
-          "narration": "Keep that in mind. The Gaussian process runs here, in the toy. It doesn't run in the liquid-argon pilot that follows.",
-          "audio": "docs/media/framework-audio/eb3db455a021fc4f575a3f13c5d2899bf861cf43da9074bfc5edb711f501f4d2.mp3",
-          "audio_offset_start": 34.495,
-          "audio_offset_end": 42.816,
-          "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 125.507,
-          "end": 133.828
-        }
-      ],
-      "commands": [
-        "pixi run demo"
-      ],
-      "evidence": [
-        "outputs/s1/delivery-baseline/study-result.json: grid_mae 0.0105, first_acquisition, ivr_trace",
-        "docs/general-minimal-example.md (example prompt simplified)"
-      ],
-      "visuals": [
-        {
-          "type": "Node",
-          "step": 0
-        },
-        {
-          "type": "Node",
-          "step": 1
-        },
-        {
-          "type": "Text",
-          "step": 1
-        },
-        {
-          "type": "Text",
-          "step": 1
-        },
-        {
-          "type": "Node",
-          "step": 1
-        },
-        {
-          "type": "Node",
-          "step": 1
-        },
-        {
-          "type": "Node",
-          "step": 1
-        },
-        {
-          "type": "Arrow",
-          "step": 1
-        },
-        {
-          "type": "Arrow",
-          "step": 1
-        },
-        {
-          "type": "Picture",
-          "step": 2,
-          "asset": "docs/images/s1-reconstruction.png",
-          "source": "docs/images/s1-reconstruction.png (grid_mae 0.0105)"
-        },
-        {
-          "type": "Picture",
-          "step": 3,
-          "asset": "docs/images/s1-ivr.png",
-          "source": "docs/images/s1-ivr.png (first pick θ = −1)"
-        },
-        {
-          "type": "Node",
-          "step": 4
-        },
-        {
-          "type": "Node",
-          "step": 4
-        }
-      ]
-    },
-    {
       "id": "04-split",
       "chapter": "Real LAr pilot · data",
       "title": "Real LAr data: training and validation",
       "narration": "Now the real data. This is the actual request, translated into English: assign an agent to test performance on the real data. The first job is the split. The agent reconstructs the declared split from the application's manifests, using the declared algorithm and seed. The original saved split receipt isn't available, so this is a reconstruction. Positions assigned to the test set are excluded. Their files are never downloaded. From what's left, it picked a fixed, small development set. Sixty-four voxels for training, at fifteen hundred photons each. Ninety-six thousand photons, and a hundred twenty-three were detected. Sixteen more voxels decide which training checkpoint to keep. Eight voxels get predictions without labels, just to show the model's output. And thirty-two high-fidelity voxels, with five thousand photons each in this cohort, form a held-out development check, separate from checkpoint selection.",
       "audio": "docs/media/framework-audio/9a833a66b32cfef1abe48134b530614f6b606a5710f4f82ed607963b2778a91b.mp3",
       "speech_duration": 58.416,
-      "start": 134.628,
-      "end": 194.344,
+      "start": 374.404,
+      "end": 434.12,
       "beats": [
         {
           "caption": "Now the real data. This is the actual request, translated into English: assign an agent to test performance on the real data.",
@@ -500,8 +1290,8 @@
           "audio_offset_start": 0.0,
           "audio_offset_end": 7.98,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 135.128,
-          "end": 143.108
+          "start": 374.904,
+          "end": 382.884
         },
         {
           "caption": "The first job is the split. The agent reconstructs the declared split from the application's manifests, using the declared algorithm and seed. The original saved split receipt isn't available, so this is a reconstruction.",
@@ -510,8 +1300,8 @@
           "audio_offset_start": 7.98,
           "audio_offset_end": 22.09,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 143.108,
-          "end": 157.218
+          "start": 382.884,
+          "end": 396.994
         },
         {
           "caption": "Positions assigned to the test set are excluded. Their files are never downloaded.",
@@ -520,8 +1310,8 @@
           "audio_offset_start": 22.09,
           "audio_offset_end": 27.325,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 157.218,
-          "end": 162.453
+          "start": 396.994,
+          "end": 402.229
         },
         {
           "caption": "From what's left, it picked a fixed, small development set.",
@@ -530,8 +1320,8 @@
           "audio_offset_start": 27.325,
           "audio_offset_end": 31.091,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 162.453,
-          "end": 166.219
+          "start": 402.229,
+          "end": 405.995
         },
         {
           "caption": "Sixty-four voxels for training, at fifteen hundred photons each. Ninety-six thousand photons, and a hundred twenty-three were detected.",
@@ -540,8 +1330,8 @@
           "audio_offset_start": 31.091,
           "audio_offset_end": 39.71,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 166.219,
-          "end": 174.838
+          "start": 405.995,
+          "end": 414.614
         },
         {
           "caption": "Sixteen more voxels decide which training checkpoint to keep.",
@@ -550,8 +1340,8 @@
           "audio_offset_start": 39.71,
           "audio_offset_end": 43.605,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 174.838,
-          "end": 178.732
+          "start": 414.614,
+          "end": 418.509
         },
         {
           "caption": "Eight voxels get predictions without labels, just to show the model's output.",
@@ -560,8 +1350,8 @@
           "audio_offset_start": 43.605,
           "audio_offset_end": 48.52,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 178.732,
-          "end": 183.648
+          "start": 418.509,
+          "end": 423.424
         },
         {
           "caption": "And thirty-two high-fidelity voxels, with five thousand photons each in this cohort, form a held-out development check, separate from checkpoint selection.",
@@ -570,8 +1360,8 @@
           "audio_offset_start": 48.52,
           "audio_offset_end": 58.416,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 183.648,
-          "end": 193.544
+          "start": 423.424,
+          "end": 433.32
         }
       ],
       "commands": [
@@ -685,8 +1475,8 @@
       "narration": "There are three different checks here, and it's worth keeping them apart. Training runs its full thousand steps. Every hundred steps, the sixteen checkpoint voxels are scored, and the best stored step is kept. That's model selection, not an independent test. The thirty-two high-fidelity voxels provide the development score. The final test isn't opened at all. At prediction time, detection labels are never inputs. The trained model sees only photon features; the validation labels are used afterwards, for scoring. The eight input-only voxels are simply predicted from their own photons. The thirty-two scored voxels follow the application’s declared donor-scoring protocol. We follow that protocol here; we are not claiming it is superior to using own-photon inputs. Each target keeps its own voxel centre, but borrows the photon offsets and momenta from another scored voxel. That reuse only makes sense if photons are sampled the same way in every voxel. It's an assumption, and we state it.",
       "audio": "docs/media/framework-audio/d08a06e27e4af87c108d978bd2f6f369911d1cb8f96aa23e4a33592bed304826.mp3",
       "speech_duration": 68.16,
-      "start": 194.344,
-      "end": 263.804,
+      "start": 434.12,
+      "end": 503.58,
       "beats": [
         {
           "caption": "There are three different checks here, and it's worth keeping them apart.",
@@ -695,8 +1485,8 @@
           "audio_offset_start": 0.0,
           "audio_offset_end": 5.031,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 194.844,
-          "end": 199.875
+          "start": 434.62,
+          "end": 439.651
         },
         {
           "caption": "Training runs its full thousand steps. Every hundred steps, the sixteen checkpoint voxels are scored, and the best stored step is kept. That's model selection, not an independent test.",
@@ -705,8 +1495,8 @@
           "audio_offset_start": 5.031,
           "audio_offset_end": 17.712,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 199.875,
-          "end": 212.556
+          "start": 439.651,
+          "end": 452.332
         },
         {
           "caption": "The thirty-two high-fidelity voxels provide the development score.",
@@ -715,8 +1505,8 @@
           "audio_offset_start": 17.712,
           "audio_offset_end": 22.261,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 212.556,
-          "end": 217.105
+          "start": 452.332,
+          "end": 456.881
         },
         {
           "caption": "The final test isn't opened at all.",
@@ -725,8 +1515,8 @@
           "audio_offset_start": 22.261,
           "audio_offset_end": 24.673,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 217.105,
-          "end": 219.517
+          "start": 456.881,
+          "end": 459.293
         },
         {
           "caption": "At prediction time, detection labels are never inputs. The trained model sees only photon features; the validation labels are used afterwards, for scoring.",
@@ -735,8 +1525,8 @@
           "audio_offset_start": 24.673,
           "audio_offset_end": 35.355,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 219.517,
-          "end": 230.199
+          "start": 459.293,
+          "end": 469.975
         },
         {
           "caption": "The eight input-only voxels are simply predicted from their own photons.",
@@ -745,8 +1535,8 @@
           "audio_offset_start": 35.355,
           "audio_offset_end": 40.317,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 230.199,
-          "end": 235.161
+          "start": 469.975,
+          "end": 474.937
         },
         {
           "caption": "The thirty-two scored voxels follow the application’s declared donor-scoring protocol. We follow that protocol here; we are not claiming it is superior to using own-photon inputs.",
@@ -755,8 +1545,8 @@
           "audio_offset_start": 40.317,
           "audio_offset_end": 52.653,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 235.161,
-          "end": 247.497
+          "start": 474.937,
+          "end": 487.273
         },
         {
           "caption": "Each target keeps its own voxel centre, but borrows the photon offsets and momenta from another scored voxel.",
@@ -765,8 +1555,8 @@
           "audio_offset_start": 52.653,
           "audio_offset_end": 60.166,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 247.497,
-          "end": 255.01
+          "start": 487.273,
+          "end": 494.786
         },
         {
           "caption": "That reuse only makes sense if photons are sampled the same way in every voxel. It's an assumption, and we state it.",
@@ -775,8 +1565,8 @@
           "audio_offset_start": 60.166,
           "audio_offset_end": 68.16,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 255.01,
-          "end": 263.004
+          "start": 494.786,
+          "end": 502.78
         }
       ],
       "commands": [],
@@ -875,8 +1665,8 @@
       "narration": "Here's the plot. Teal points are what the simulation observed in each validation voxel. On average, about 1.19 photons were detected per thousand. Purple bars show the model's 95-percent predictive range for an observed fraction, with a dot at its predictive mean. The grey dashed line is the simplest possible model: one constant rate, taken from the training data. The question is whether the network beats that line. It doesn't. The average error per voxel is 0.70 per thousand for the network, and 0.51 for the constant. The negative log probability of the observed counts is also lower for the constant. Lower is better, but its score leaves out uncertainty in the fitted constant rate. On the right, a good model would put points along the diagonal. These scatter. The correlation is close to zero. Keep the statistics in mind. There are only about six detected photons per voxel on average, so finite Monte Carlo statistics matter when you read each point. The network also predicted about twenty-six percent too high on average.",
       "audio": "docs/media/framework-audio/c6434bd53fbfd1f3445cbc76c3d9e7a5354710c170a71e6a7d731db6dfc38ac4.mp3",
       "speech_duration": 76.656,
-      "start": 263.804,
-      "end": 341.76,
+      "start": 503.58,
+      "end": 581.536,
       "beats": [
         {
           "caption": "Here's the plot. Teal points are what the simulation observed in each validation voxel. On average, about 1.19 photons were detected per thousand.",
@@ -885,8 +1675,8 @@
           "audio_offset_start": 0.0,
           "audio_offset_end": 10.866,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 264.304,
-          "end": 275.17
+          "start": 504.08,
+          "end": 514.946
         },
         {
           "caption": "Purple bars show the model's 95-percent predictive range for an observed fraction, with a dot at its predictive mean. The grey dashed line is the simplest possible model: one constant rate, taken from the training data.",
@@ -895,8 +1685,8 @@
           "audio_offset_start": 10.866,
           "audio_offset_end": 27.165,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 275.17,
-          "end": 291.468
+          "start": 514.946,
+          "end": 531.245
         },
         {
           "caption": "The question is whether the network beats that line. It doesn't. The average error per voxel is 0.70 per thousand for the network, and 0.51 for the constant.",
@@ -905,8 +1695,8 @@
           "audio_offset_start": 27.165,
           "audio_offset_end": 38.849,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 291.469,
-          "end": 303.153
+          "start": 531.245,
+          "end": 542.929
         },
         {
           "caption": "The negative log probability of the observed counts is also lower for the constant. Lower is better, but its score leaves out uncertainty in the fitted constant rate.",
@@ -915,8 +1705,8 @@
           "audio_offset_start": 38.849,
           "audio_offset_end": 51.203,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 303.153,
-          "end": 315.507
+          "start": 542.929,
+          "end": 555.283
         },
         {
           "caption": "On the right, a good model would put points along the diagonal. These scatter. The correlation is close to zero.",
@@ -925,8 +1715,8 @@
           "audio_offset_start": 51.203,
           "audio_offset_end": 59.539,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 315.507,
-          "end": 323.843
+          "start": 555.283,
+          "end": 563.619
         },
         {
           "caption": "Keep the statistics in mind. There are only about six detected photons per voxel on average, so finite Monte Carlo statistics matter when you read each point.",
@@ -935,8 +1725,8 @@
           "audio_offset_start": 59.539,
           "audio_offset_end": 71.298,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 323.843,
-          "end": 335.602
+          "start": 563.619,
+          "end": 575.378
         },
         {
           "caption": "The network also predicted about twenty-six percent too high on average.",
@@ -945,8 +1735,8 @@
           "audio_offset_start": 71.298,
           "audio_offset_end": 76.656,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 335.602,
-          "end": 340.96
+          "start": 575.378,
+          "end": 580.736
         }
       ],
       "commands": [],
@@ -991,8 +1781,8 @@
       "narration": "The network's uncertainty comes from a Bayesian last layer. Only the final layer is treated as uncertain; the earlier layers stay fixed. A Gaussian approximation is centred on the trained final weights. Its width reflects how sharply the training photon labels constrain those weights, plus a fixed prior strength. Sampling these weights gives a spread of possible rates. Each possible rate then predicts a spread of counts, from binomial noise. Together, those make the plotted predictive intervals. They cover 27 of the 32 observed voxels. At ninety-five percent you'd expect about thirty. They leave out uncertainty in the earlier layers and the finite donor sample. They do not provide a full account of model mismatch, or sensitivity to the fixed prior. So read them as conditional intervals, not a full error budget.",
       "audio": "docs/media/framework-audio/cb0cff409e39cde9c996706acdfc1c06d676729a5e4639143cbc5388065455b3.mp3",
       "speech_duration": 53.712,
-      "start": 341.76,
-      "end": 396.772,
+      "start": 581.536,
+      "end": 636.548,
       "beats": [
         {
           "caption": "The network's uncertainty comes from a Bayesian last layer.",
@@ -1001,8 +1791,8 @@
           "audio_offset_start": 0.0,
           "audio_offset_end": 3.888,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 342.26,
-          "end": 346.148
+          "start": 582.036,
+          "end": 585.924
         },
         {
           "caption": "Only the final layer is treated as uncertain; the earlier layers stay fixed. A Gaussian approximation is centred on the trained final weights. Its width reflects how sharply the training photon labels constrain those weights, plus a fixed prior strength.",
@@ -1011,8 +1801,8 @@
           "audio_offset_start": 3.888,
           "audio_offset_end": 20.628,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 346.148,
-          "end": 362.888
+          "start": 585.924,
+          "end": 602.664
         },
         {
           "caption": "Sampling these weights gives a spread of possible rates.",
@@ -1021,8 +1811,8 @@
           "audio_offset_start": 20.628,
           "audio_offset_end": 24.319,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 362.888,
-          "end": 366.579
+          "start": 602.664,
+          "end": 606.355
         },
         {
           "caption": "Each possible rate then predicts a spread of counts, from binomial noise.",
@@ -1031,8 +1821,8 @@
           "audio_offset_start": 24.319,
           "audio_offset_end": 29.13,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 366.579,
-          "end": 371.39
+          "start": 606.355,
+          "end": 611.166
         },
         {
           "caption": "Together, those make the plotted predictive intervals.",
@@ -1041,8 +1831,8 @@
           "audio_offset_start": 29.13,
           "audio_offset_end": 32.689,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 371.39,
-          "end": 374.949
+          "start": 611.166,
+          "end": 614.725
         },
         {
           "caption": "They cover 27 of the 32 observed voxels. At ninety-five percent you'd expect about thirty.",
@@ -1051,8 +1841,8 @@
           "audio_offset_start": 32.689,
           "audio_offset_end": 38.62,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 374.949,
-          "end": 380.88
+          "start": 614.725,
+          "end": 620.656
         },
         {
           "caption": "They leave out uncertainty in the earlier layers and the finite donor sample. They do not provide a full account of model mismatch, or sensitivity to the fixed prior.",
@@ -1061,8 +1851,8 @@
           "audio_offset_start": 38.62,
           "audio_offset_end": 49.56,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 380.88,
-          "end": 391.82
+          "start": 620.656,
+          "end": 631.596
         },
         {
           "caption": "So read them as conditional intervals, not a full error budget.",
@@ -1071,8 +1861,8 @@
           "audio_offset_start": 49.56,
           "audio_offset_end": 53.712,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 391.82,
-          "end": 395.972
+          "start": 631.596,
+          "end": 635.748
         }
       ],
       "commands": [],
@@ -1155,8 +1945,8 @@
       "narration": "Before trusting any of this, the agent checks it. It recounted all hundred and twelve labeled files from the raw records. It recomputed the likelihood independently. Then it reran training and scoring from scratch, and every array matched exactly, on the same machine. What would you try next? Look at the residuals against position, and form one hypothesis. The real pilot doesn't do that loop yet. It's a fixed run. But you can see the loop on synthetic data. There, you ask the agent to propose one change, saved with its rationale. Here it's a network that sees smooth sine and cosine features of the voxel centre. You can ask for the proposal alone, or authorize the agent to run the next trial too. The trial runs in a new folder, and is checked on the same validation voxels. The average error moved from 0.311 to 0.290. Both still over-predicted everywhere. So there's no winner. And that doesn't say anything about the real data.",
       "audio": "docs/media/framework-audio/ca5a9ec992cfc997b5859fc308790503b304a0fc646b343e7e0293246bb08a86.mp3",
       "speech_duration": 66.72,
-      "start": 396.772,
-      "end": 464.792,
+      "start": 636.548,
+      "end": 704.568,
       "beats": [
         {
           "caption": "Before trusting any of this, the agent checks it.",
@@ -1165,8 +1955,8 @@
           "audio_offset_start": 0.0,
           "audio_offset_end": 3.519,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 397.272,
-          "end": 400.791
+          "start": 637.048,
+          "end": 640.567
         },
         {
           "caption": "It recounted all hundred and twelve labeled files from the raw records. It recomputed the likelihood independently. Then it reran training and scoring from scratch, and every array matched exactly, on the same machine.",
@@ -1175,8 +1965,8 @@
           "audio_offset_start": 3.519,
           "audio_offset_end": 19.176,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 400.791,
-          "end": 416.448
+          "start": 640.567,
+          "end": 656.224
         },
         {
           "caption": "What would you try next? Look at the residuals against position, and form one hypothesis.",
@@ -1185,8 +1975,8 @@
           "audio_offset_start": 19.176,
           "audio_offset_end": 25.568,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 416.448,
-          "end": 422.84
+          "start": 656.224,
+          "end": 662.616
         },
         {
           "caption": "The real pilot doesn't do that loop yet. It's a fixed run.",
@@ -1195,8 +1985,8 @@
           "audio_offset_start": 25.568,
           "audio_offset_end": 29.733,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 422.84,
-          "end": 427.005
+          "start": 662.616,
+          "end": 666.781
         },
         {
           "caption": "But you can see the loop on synthetic data.",
@@ -1205,8 +1995,8 @@
           "audio_offset_start": 29.733,
           "audio_offset_end": 32.821,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 427.005,
-          "end": 430.093
+          "start": 666.781,
+          "end": 669.869
         },
         {
           "caption": "There, you ask the agent to propose one change, saved with its rationale. Here it's a network that sees smooth sine and cosine features of the voxel centre.",
@@ -1215,8 +2005,8 @@
           "audio_offset_start": 32.821,
           "audio_offset_end": 44.025,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 430.093,
-          "end": 441.297
+          "start": 669.869,
+          "end": 681.073
         },
         {
           "caption": "You can ask for the proposal alone, or authorize the agent to run the next trial too.",
@@ -1225,8 +2015,8 @@
           "audio_offset_start": 44.025,
           "audio_offset_end": 50.13,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 441.297,
-          "end": 447.402
+          "start": 681.073,
+          "end": 687.178
         },
         {
           "caption": "The trial runs in a new folder, and is checked on the same validation voxels.",
@@ -1235,8 +2025,8 @@
           "audio_offset_start": 50.13,
           "audio_offset_end": 55.66,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 447.402,
-          "end": 452.932
+          "start": 687.178,
+          "end": 692.708
         },
         {
           "caption": "The average error moved from 0.311 to 0.290. Both still over-predicted everywhere. So there's no winner.",
@@ -1245,8 +2035,8 @@
           "audio_offset_start": 55.66,
           "audio_offset_end": 63.129,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 452.932,
-          "end": 460.401
+          "start": 692.708,
+          "end": 700.177
         },
         {
           "caption": "And that doesn't say anything about the real data.",
@@ -1255,8 +2045,8 @@
           "audio_offset_start": 63.129,
           "audio_offset_end": 66.72,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 460.401,
-          "end": 463.992
+          "start": 700.177,
+          "end": 703.768
         }
       ],
       "commands": [
@@ -1404,8 +2194,8 @@
       "narration": "To start, open the project in Codex or Claude Code. Run the toy example first. Then the synthetic liquid-argon examples. They need no data access. On the synthetic study you can propose a change, run it, and compare. If you have NERSC access to the real simulation, you can run the same real pilot yourself. It downloads only the development files, and every run goes into a new folder. Ask for the step you need, or a complete supported workflow. Check the counts and plots. Then decide what to try next.",
       "audio": "docs/media/framework-audio/db6987df392e4d1ded9274312585ff86f917c355d46825e16753bd2d34226d03.mp3",
       "speech_duration": 35.76,
-      "start": 464.792,
-      "end": 501.852,
+      "start": 704.568,
+      "end": 741.628,
       "beats": [
         {
           "caption": "To start, open the project in Codex or Claude Code.",
@@ -1414,8 +2204,8 @@
           "audio_offset_start": 0.0,
           "audio_offset_end": 3.64,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 465.292,
-          "end": 468.932
+          "start": 705.068,
+          "end": 708.708
         },
         {
           "caption": "Run the toy example first. Then the synthetic liquid-argon examples. They need no data access.",
@@ -1424,8 +2214,8 @@
           "audio_offset_start": 3.64,
           "audio_offset_end": 10.35,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 468.932,
-          "end": 475.642
+          "start": 708.708,
+          "end": 715.418
         },
         {
           "caption": "On the synthetic study you can propose a change, run it, and compare.",
@@ -1434,8 +2224,8 @@
           "audio_offset_start": 10.35,
           "audio_offset_end": 15.275,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 475.642,
-          "end": 480.567
+          "start": 715.418,
+          "end": 720.343
         },
         {
           "caption": "If you have NERSC access to the real simulation, you can run the same real pilot yourself. It downloads only the development files, and every run goes into a new folder.",
@@ -1444,8 +2234,8 @@
           "audio_offset_start": 15.275,
           "audio_offset_end": 27.337,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 480.567,
-          "end": 492.63
+          "start": 720.343,
+          "end": 732.406
         },
         {
           "caption": "Ask for the step you need, or a complete supported workflow. Check the counts and plots. Then decide what to try next.",
@@ -1454,8 +2244,8 @@
           "audio_offset_start": 27.337,
           "audio_offset_end": 35.76,
           "timing": "estimated within measured scene clip, proportional to narration characters",
-          "start": 492.63,
-          "end": 501.052
+          "start": 732.405,
+          "end": 740.828
         }
       ],
       "commands": [
