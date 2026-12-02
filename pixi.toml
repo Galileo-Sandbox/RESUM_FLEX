@@ -25,3 +25,6 @@ numpy2-check = { cmd = "uv run --no-active --frozen --group numpy2 ruff check . 
 # Optional application: isolated pinned runtime, no LAr dependency in the core environment.
 [tasks.lar-demo]
 cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap.py"
+
+[tasks.lar-train]
+cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap.py --stage training"

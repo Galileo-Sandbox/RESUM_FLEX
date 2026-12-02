@@ -50,10 +50,15 @@ def checkout(parent: Path, name: str, source: dict) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--preset", default="lar")
+    parser.add_argument("--stage", choices=("preparation", "training"), default="preparation")
+    parser.add_argument("--prepared-run", type=Path)
+    parser.add_argument("--preset")
     args = parser.parse_args()
-    if args.preset != "lar":
-        parser.error("This task prepares preset 'lar'; use pixi run demo for 's1'")
+    expected_preset = "lar" if args.stage == "preparation" else "lar-training"
+    if args.preset is not None and args.preset != expected_preset:
+        parser.error(f"This task runs preset {expected_preset!r}")
+    if args.prepared_run is not None and args.stage != "training":
+        parser.error("--prepared-run applies only to lar-train")
     if args.output_dir is not None and args.output_dir.resolve().exists():
         parser.error(f"Output directory already exists: {args.output_dir}")
     config = tomllib.loads((HERE / "config.toml").read_text())
@@ -110,7 +115,9 @@ def main() -> None:
         env=env,
     )
     if args.output_dir is None:
-        runs = ROOT / config["output_root"]
+        runs = ROOT / (
+            config["output_root"] if args.stage == "preparation" else "outputs/lar-training"
+        )
         runs.mkdir(parents=True, exist_ok=True)
         output = Path(mkdtemp(prefix=datetime.now(UTC).strftime("%Y%m%d-%H%M%SZ-"), dir=runs))
     else:
@@ -128,6 +135,8 @@ def main() -> None:
         *sorted(HERE.glob("*.py")),
         HERE / "config.toml",
         ROOT / "notebooks/lar_synthetic_preparation.ipynb",
+        *sorted(HERE.glob("*.yaml")),
+        *sorted((ROOT / "notebooks").glob("lar_synthetic_training.ipynb")),
     ]
     identity["example"] = {
         "commit": git(ROOT, "rev-parse", "HEAD"),
@@ -141,16 +150,34 @@ def main() -> None:
         subprocess.run(
             ["uv", "pip", "freeze", "--python", str(python)], stdout=stream, check=True, env=env
         )
+    if args.stage == "training":
+        (output / "request.json").write_text(
+            json.dumps(
+                {"prepared_run": str(args.prepared_run.resolve()) if args.prepared_run else None}
+            )
+            + "\n"
+        )
     # This workspace core/schemas must not shadow the pinned fork; use the fresh output cwd.
     try:
-        run([str(python), str(HERE / "run_notebook.py"), str(output)], cwd=output, env=env)
+        run(
+            [str(python), str(HERE / "run_notebook.py"), str(output), args.stage],
+            cwd=output,
+            env=env,
+        )
     except subprocess.CalledProcessError as error:
         raise RuntimeError(
-            f"Notebook failed; inspect {output / 'lar_synthetic_preparation.failed.ipynb'}"
+            f"Notebook failed; inspect {output / f'lar_synthetic_{args.stage}.failed.ipynb'}"
         ) from error
     for name, spec in config["sources"].items():
         checkout(cache, name, spec)  # Detect source changes made during execution too.
-    report_path = output / "report.json"
+    if git(ROOT, "rev-parse", "HEAD") != identity["example"]["commit"]:
+        raise ValueError("Example revision changed during execution")
+    for name, expected in identity["example"]["files_sha256"].items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Example source changed during execution: {name}")
+    report_path = output / (
+        "report.json" if args.stage == "preparation" else "training-report.json"
+    )
     report = json.loads(report_path.read_text())
     report["status"] = "complete"
     report["source_integrity_after_run"] = "no tracked or non-ignored source changes"
@@ -162,5 +189,5 @@ if __name__ == "__main__":
         main()
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         raise SystemExit(
-            f"LAr preparation stopped: {error}. Review the preceding stage error and named path."
+            f"LAr run stopped: {error}. Review the preceding stage error and named path."
         ) from error
