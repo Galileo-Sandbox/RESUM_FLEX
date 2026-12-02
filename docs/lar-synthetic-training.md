@@ -89,7 +89,9 @@ calibrated. No score improvement is required.
 This is a **support-model baseline**, trained on `evt_train/lf` only. Ann's
 benchmark protocol gives rate models LF2 plus HF training data. Their scores are
 not a fair model comparison with this demonstration. The unlabeled LF predictions
-are saved for inspection; no Gaussian process or follow-up trial is implemented here.
+are saved for inspection; no Gaussian process runs here. For explicit
+follow-ups and compatible saved comparisons, use the separate
+[research workflow](lar-study-comparison.md).
 
 ## Photons, features and donor scoring
 
@@ -168,4 +170,6 @@ The [3:51 preparation overview](media/lar-preparation-overview.md) is an interme
 phase 02a video. It explains preparation only, not this training workflow. Its
 editable renderer and captions remain available. The broader overview will be
 updated after the phase 03 trial workflow, as authorized; it is not a demonstration
-of unimplemented comparison, final test evaluation or map export.
+of the current comparison workflow, final test evaluation or map export.
+The historical video remains preparation-only; the final full-framework video
+belongs to the later lifecycle release.

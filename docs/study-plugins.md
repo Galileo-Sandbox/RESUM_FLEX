@@ -23,7 +23,8 @@ flowchart LR
 
 The LAr example is a concrete integration, not a universal plugin API.
 `study-presets.toml` declares `lar` for preparation and `lar-training` for
-training through HF validation, each pointing to its specialized skill.
+training through HF validation; `lar-research` selects a separate comparison
+fixture. All point to the specialized training skill.
 `examples/lar_synthetic/config.toml` owns source pins, seed, geometry, roles and
 feature settings. Its bootstrap uses ignored checkouts and the external package's
 dependency ownership. Core code and schemas import no optical application modules.
@@ -33,6 +34,8 @@ inputs and result artifacts. Add a preset with `command`, `output_root` and
 `completed_notebook`; use `skill` only when a specialized workflow is needed.
 The optical example also declares `completion_record`: its JSON must have
 `status: complete` before latest-result selection can return the notebook.
+Optional `completion_fields` matches recorded top-level fields; `lar-research`
+requires `profile: research`, so latest research selection skips demo runs.
 These fields describe checkout examples with executed-notebook completion; they
 are not a general artifact registry. Keep domain instructions in the specialized
 skill and defaults in application configuration. Reuse the shared-host link.
@@ -46,3 +49,23 @@ Do not add domain imports to `core/`, `schemas/` or generic skills. Do not add a
 application dependency to the general runtime just to make discovery work. The
 LAr example demonstrates why boundaries matter: its provider automatically reports
 outcomes, so its specialized workflow excludes reserved test manifests entirely.
+
+## Independent operations and evidence
+
+Each row is an entry point. The host can use it alone or combine it with others;
+this table is not an execution graph.
+
+| Request | Shared capability | Evidence or output | Side effects |
+|---|---|---|---|
+| Explain a saved result | inspect-study-run | Explicit report/notebook and field references | Read-only |
+| Investigate errors or residuals | diagnose-study | Logs, residuals, region counts, uncertainty limits | Read-only |
+| Compare saved runs | compare-study-runs | Compatibility reasons and descriptive differences | Read-only |
+| Suggest a model/setting/seed trial | propose-study-trial | Separate proposal with rationale, hashes and config diff | Writes requested proposal outside runs |
+| Run this proposal | execute-study-trial | New run, inherited config, proposal lineage | Explicitly authorized training only |
+
+The [LAr example](lar-study-comparison.md) owns counts, donors, region definitions,
+score precision and allowed overrides. The [S1 example](general-study-comparison.md)
+owns its analytical grid and sampling-seed repeat. Other studies can expose their
+existing commands and artifacts without adopting either scientific definition,
+a fixed node sequence or a new agent runtime. A proposal is data, not executable
+code. Missing evidence produces an explained limitation, never implicit training.

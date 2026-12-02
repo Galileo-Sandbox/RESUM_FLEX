@@ -29,4 +29,5 @@ command = ["pixi", "run", "lar-research"]
 output_root = "outputs/lar-training"
 completed_notebook = "lar_synthetic_training.executed.ipynb"
 completion_record = "training-report.json"
+completion_fields = { profile = "research" }
 skill = ".agents/skills/train-lar-study/SKILL.md"

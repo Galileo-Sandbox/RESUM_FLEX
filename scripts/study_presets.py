@@ -21,12 +21,16 @@ def resolve_preset(name: str | None = None, *, root: Path = ROOT) -> dict:
     return {"name": name, **config["presets"][name]}
 
 
-def is_completed(path: Path, *, completion_record: str | None = None) -> bool:
+def is_completed(
+    path: Path, *, completion_record: str | None = None, completion_fields: dict | None = None
+) -> bool:
     """A successful filename alone cannot establish a fully executed notebook."""
     try:
         if completion_record is not None:
             record = json.loads((path.parent / completion_record).read_text())
-            if record.get("status") != "complete":
+            if record.get("status") != "complete" or any(
+                record.get(k) != v for k, v in (completion_fields or {}).items()
+            ):
                 return False
         notebook = json.loads(path.read_text())
         cells = [cell for cell in notebook["cells"] if cell["cell_type"] == "code"]
@@ -52,7 +56,11 @@ def select_result(
     candidates = [
         path
         for path in (root / config["output_root"]).glob(f"*/{config['completed_notebook']}")
-        if is_completed(path, completion_record=config.get("completion_record"))
+        if is_completed(
+            path,
+            completion_record=config.get("completion_record"),
+            completion_fields=config.get("completion_fields"),
+        )
     ]
     if not candidates:
         raise ValueError("No completed study result found; supply an explicit artifact path")

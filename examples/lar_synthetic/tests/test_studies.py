@@ -170,3 +170,146 @@ def test_historical_record_inspection_is_supported(saved_record):
 
     run, _, _, _ = saved_record
     assert "evidence_gap" in diagnose(run)["diagnostics"]
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("model.last_layer.draws", 2048),
+        ("unblind_test", True),
+        ("training.n_steps", 301),
+        ("training.seed", True),
+        ("training.learning_rate", 0.1),
+        ("model.architecture.hidden_dims", [65]),
+    ],
+)
+def test_trial_override_boundary(key, value):
+    from trials import apply_diff
+
+    config = {
+        "training": {"seed": 0, "n_steps": 30, "eval_every": 10, "learning_rate": 0.001},
+        "model": {"architecture": {"hidden_dims": [16, 16]}, "last_layer": {"draws": 1024}},
+        "unblind_test": False,
+    }
+    from trials import value_at
+
+    before = value_at(config, key)
+    with pytest.raises(ValueError):
+        apply_diff(config, {key: {"before": before, "after": value}})
+    actual = apply_diff(config, {"training.seed": {"before": 0, "after": 1}})
+    assert actual["training"]["seed"] == 1
+    assert config["training"]["seed"] == 0
+
+
+def test_fingerprint_prunes_reserved_before_traversal(tmp_path, monkeypatch):
+    import studies
+
+    (tmp_path / "reserved").mkdir()
+    (tmp_path / "reserved/test").write_text("must not open")
+    (tmp_path / "development").mkdir()
+    (tmp_path / "development/input").write_text("allowed")
+    original = studies.sha
+
+    def guarded(path):
+        assert "reserved" not in path.parts
+        return original(path)
+
+    monkeypatch.setattr(studies, "sha", guarded)
+    result = studies.fingerprint(tmp_path)
+    assert set(result["nonreserved_sha256"]) == {"development/input"}
+
+
+@pytest.mark.parametrize(
+    "mutation,reason",
+    [
+        ("volume", "volume_and_generation"),
+        ("split", "split_and_preparation"),
+        ("donor", "donor_protocol"),
+        ("draw", "draw_protocol"),
+        ("unknown", "Unknown scoring protocol"),
+    ],
+)
+def test_real_compatibility_field_mapping(tmp_path, monkeypatch, mutation, reason):
+    import json
+
+    import studies
+
+    records = {}
+    for label in ("a", "b"):
+        run = tmp_path / label
+        source = run / "preparation"
+        source.mkdir(parents=True)
+        (run / "score").mkdir()
+        (run / "scoring-view").mkdir()
+        (run / "installed-requirements.txt").write_text("same")
+        (source / "generation-config.json").write_text(json.dumps({"volume": {"x_extent": 0.1}}))
+        native = {
+            "resolved_config": {"sets": ["rate_validation/hf"], "seed": 0},
+            "rows": [
+                {
+                    "partition": "rate_validation",
+                    "fidelity": "hf",
+                    "predictive_distribution": "binomial counts mixed over draws of p",
+                    "uncertainty": {"method": "Laplace last layer", "draws": 1024, "seed": 0},
+                    "event_inputs": {"seed": 0, "donor_index": [1, 0]},
+                    "nll_measure": "count probability mass",
+                    "weighting": "equal per voxel",
+                }
+            ],
+        }
+        (run / "score/score.json").write_text(json.dumps(native))
+        (run / "scoring-view/view.json").write_text(
+            json.dumps({"normalization": {"training_only": True}})
+        )
+        records[str(run)] = {
+            "diagnostics": {
+                "version": 1,
+                "draw_diagnostics": {"unstable": [False] * 24},
+                "regions": {},
+            },
+            "prepared_source": str(source),
+            "resolved_training": {
+                "training": {"seed": 0, "n_steps": 30, "learning_rate": 0.001},
+                "model": {"architecture": {"hidden_dims": [16]}},
+            },
+            "runtime_provenance": {"cpu": True},
+            "preparation_report_sha256": "same",
+            "prepared_fingerprint": {"split": "same"},
+            "development_sha256": {"a": "same"},
+            "scoring_selection": {"view_sha256": {"view": "same"}},
+            "raw_hf_counts": [{"file": "id", "positive_events": 1, "photons": 512}],
+            "training_pool": "lf",
+            "selection_pool": "lf-validation",
+            "scoring_pool": "hf-validation",
+            "identity": {
+                "sources": {
+                    "framework": {"observed_commit": "pin"},
+                    "application": {"observed_commit": "pin"},
+                    "example": {"files_sha256": {"source": "same"}},
+                }
+            },
+            "per_voxel": [None] * 24,
+            "verification": {
+                k: 0.0 for k in ("predictive_nll", "plugin_count_nll", "count_nll", "mae", "rmse")
+            },
+        }
+    # Integrity parsing is separately tested; exercise the actual compatibility mapping here.
+    monkeypatch.setattr(studies, "load_run", lambda p: records[str(p)])
+    a, b = tmp_path / "a", tmp_path / "b"
+    assert studies.compare(a, b)["compatible"]
+    if mutation == "volume":
+        (b / "preparation/generation-config.json").write_text('{"volume":{"x_extent":0.2}}')
+    elif mutation == "split":
+        records[str(b)]["prepared_fingerprint"]["split"] = "changed"
+    else:
+        path = b / "score/score.json"
+        data = json.loads(path.read_text())
+        if mutation == "donor":
+            data["rows"][0]["event_inputs"]["seed"] = 1
+        elif mutation == "draw":
+            data["rows"][0]["uncertainty"]["seed"] = 1
+        else:
+            data["rows"][0]["predictive_distribution"] = "unknown density"
+        path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match=reason):
+        studies.compare(a, b)

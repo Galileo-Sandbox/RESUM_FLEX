@@ -6,6 +6,7 @@ import argparse
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 
 
@@ -24,6 +25,7 @@ def require(condition, message):
 
 def check_hashes(root, hashes):
     root = root.resolve()
+    require("reserved" not in root.parts, "Reserved artifact root")
     require(bool(hashes), "Missing integrity evidence")
     for name, expected in hashes.items():
         path = (root / name).resolve()
@@ -78,7 +80,16 @@ def compatibility(run, report):
     )
     source = Path(report["prepared_source"])
     native = read(Path(run) / "score/score.json")
+    require(len(native["rows"]) == 1, "Unknown scoring protocol: expected one HF validation set")
     row = native["rows"][0]
+    require(
+        row["partition"] == "rate_validation"
+        and row["fidelity"] == "hf"
+        and row["predictive_distribution"] == "binomial counts mixed over draws of p"
+        and row["uncertainty"]["method"] == "Laplace last layer",
+        "Unknown scoring protocol; no scientific comparison",
+    )
+    require(report.get("runtime_provenance") is not None, "Missing runtime provenance")
     generation = read(source / "generation-config.json")
     view = read(Path(run) / "scoring-view/view.json")
     protocol = copy.deepcopy(report["resolved_training"])
@@ -115,6 +126,7 @@ def compatibility(run, report):
         },
         "implementation": report["identity"]["sources"]["example"]["files_sha256"],
         "runtime": report.get("runtime_provenance"),
+        "environment": sha(Path(run) / "installed-requirements.txt"),
     }
 
 
@@ -139,6 +151,22 @@ def diagnose(run):
 
 def compare(left, right):
     a, b = load_run(left), load_run(right)
+    for run, report in ((left, a), (right, b)):
+        if report.get("proposal"):
+            from trials import apply_diff, validate_proposal
+
+            proposal_path = Path(run) / "proposal.json"
+            require(
+                sha(proposal_path) == report["proposal"]["sha256"], "Trial proposal copy changed"
+            )
+            proposal = validate_proposal(proposal_path, check_source=False)
+            parent = load_run(proposal["baseline"])
+            expected = apply_diff(parent["resolved_training"], proposal["config_diff"])
+            expected["output_directory"] = report["resolved_training"]["output_directory"]
+            require(
+                expected == report["resolved_training"],
+                "Actual trial settings differ from proposal",
+            )
     ca, cb = compatibility(left, a), compatibility(right, b)
     mismatch = [key for key in ca if ca[key] != cb[key]]
     require(not mismatch, "Cannot compare: incompatible " + ", ".join(mismatch))
@@ -170,17 +198,34 @@ def compare(left, right):
     }
 
 
+def fingerprint(run):
+    """Exclude reserved directories before traversal, not after opening their files."""
+    root = Path(run).resolve()
+    require("reserved" not in root.parts, "Reserved artifact root")
+    result = {}
+    for directory, dirs, files in os.walk(root, followlinks=False):
+        dirs[:] = [d for d in dirs if d != "reserved" and not (Path(directory) / d).is_symlink()]
+        for name in files:
+            path = Path(directory) / name
+            require(not path.is_symlink(), "Do not fingerprint symlinked run files")
+            result[str(path.relative_to(root))] = sha(path)
+    return {"run": str(root), "nonreserved_sha256": result}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("diagnose", "compare"))
+    p.add_argument("action", choices=("diagnose", "compare", "fingerprint"))
     p.add_argument("runs", nargs="+", type=Path)
     args = p.parse_args()
     try:
         require(
-            len(args.runs) == (1 if args.action == "diagnose" else 2),
+            len(args.runs) == (2 if args.action == "compare" else 1),
             "diagnose needs one run; compare needs two",
         )
-        result = diagnose(args.runs[0]) if args.action == "diagnose" else compare(*args.runs)
+        if args.action == "compare":
+            result = compare(*args.runs)
+        else:
+            result = (diagnose if args.action == "diagnose" else fingerprint)(args.runs[0])
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError) as error:
         p.exit(2, f"Study evidence unavailable: {error}\n")

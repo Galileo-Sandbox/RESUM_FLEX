@@ -59,3 +59,15 @@ and name the missing quantity and the smallest additional evidence needed.
 If evidence conflicts, describe the conflict and withhold the affected conclusion.
 An honest partial answer or evidence gap is a valid result. Do not silently
 repair, rerun, or rank scientifically incomparable results.
+
+For residual/error diagnosis, use the independent `diagnose-study` skill;
+for two saved runs use `compare-study-runs`. Neither capability launches work.
+The general S1 result also has `study-result.json`; LAr has `training-report.json`.
+
+Integrity checks must respect reserved data too: hashing opens file contents.
+Do not recursively list or hash a whole run/input tree that may contain reserved
+test files. Use the application's development-only integrity helper or an
+explicit allow-list of recorded development artifacts. Do not use blanket
+`find`, `rglob`, or checksum commands across reserved directories. For bundled
+LAr, `studies.py fingerprint RUN` excludes reserved directories before traversal;
+`diagnose` and `compare` already verify development evidence without test access.

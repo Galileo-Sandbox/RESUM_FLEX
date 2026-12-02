@@ -216,6 +216,35 @@ def prepare_training(output):
             )
         ],
     )
+    if request.get("proposal"):
+        from trials import apply_diff, validate_proposal
+
+        proposal = validate_proposal(output / "proposal.json")
+        parent = Path(proposal["baseline"])
+        config = apply_diff(
+            yaml.safe_load((parent / "train.yaml").read_text()), proposal["config_diff"]
+        )
+        config.update(
+            data_directory=str(source / "prepared/views/absolute"),
+            output_directory=str(output / "model"),
+        )
+        score = yaml.safe_load((parent / "score.yaml").read_text())
+        score.update(
+            run=str(output / "model"),
+            data_directory=str(output / "scoring-view"),
+            output_directory=str(output / "score"),
+        )
+        benchmark = yaml.safe_load((parent / "benchmark.yaml").read_text())
+        benchmark["output_directory"] = str(output / "benchmark")
+        benchmark["models"][0].update(run=str(output / "model"), score=str(output / "score"))
+        report["proposal"] = {
+            "path": request["proposal"],
+            "sha256": digest(output / "proposal.json"),
+            "baseline": proposal["baseline"],
+            "baseline_sha256": proposal["baseline_sha256"],
+            "config_diff": proposal["config_diff"],
+            "validation_use": proposal["validation_use"],
+        }
     for name, value in (("train", config), ("score", score), ("benchmark", benchmark)):
         path = output / f"{name}.yaml"
         path.write_text(yaml.safe_dump(value, sort_keys=False))

@@ -74,6 +74,13 @@ def test_stale_outputs_cannot_survive_failed_execution(tmp_path):
         (ROOT / "scripts/study_presets.py").read_bytes()
     )
     (checkout / "study-presets.toml").write_bytes((ROOT / "study-presets.toml").read_bytes())
+    for relative in (
+        "scripts/s1_studies.py",
+        "notebooks/config_minimal.yaml",
+        "pyproject.toml",
+        "uv.lock",
+    ):
+        (checkout / relative).write_bytes((ROOT / relative).read_bytes())
     notebook = json.loads(SOURCE.read_text())
     code_cells = [c for c in notebook["cells"] if c["cell_type"] == "code"]
     for cell in code_cells:

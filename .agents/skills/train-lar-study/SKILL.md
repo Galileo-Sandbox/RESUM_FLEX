@@ -1,6 +1,6 @@
 ---
 name: train-lar-study
-description: Train the bundled synthetic LAr baseline, predict unlabeled inputs and score HF validation, or inspect those saved results. Use for LAr model training and validation requests; preparation alone belongs to prepare-lar-study. Test evaluation and follow-up trials are not supported here.
+description: Train the bundled synthetic LAr baseline, predict unlabeled inputs and score HF validation, or inspect those saved results. Use for LAr model training and validation requests; preparation alone belongs to prepare-lar-study. For follow-up requests use the independent proposal and execution skills; test evaluation remains unsupported.
 ---
 
 # Train or inspect the synthetic LAr baseline
@@ -8,6 +8,12 @@ description: Train the bundled synthetic LAr baseline, predict unlabeled inputs 
 Read `docs/lar-synthetic-training.md` for commands and score meanings. The
 `lar-training` preset owns the public command; `examples/lar_synthetic/training.yaml`
 owns model settings, and `config.toml` retains preparation defaults and source pins.
+
+For a comparison-ready baseline, use `pixi run lar-research` and read
+`docs/lar-study-comparison.md`: this explicit preset scores 24 disjoint HF voxels.
+It leaves the preparation-only and two-voxel training defaults unchanged.
+For diagnosis/comparison/proposal/explicit follow-up execution, use the adjacent
+independent skills and that tutorial; do not launch training for an inspection.
 
 For an authorized new training run, execute `pixi run lar-train` from the checkout
 root. It prepares fresh bundled development inputs and runs the real pinned CPU
@@ -50,4 +56,13 @@ with rate models trained on LF2 plus HF. The demonstration proves execution and
 arithmetic, not detector realism or model quality. Do not infer improvement.
 Donor Monte Carlo error is unquantified and absent from last-layer uncertainty.
 Reserved test outcomes must never be opened, hashed, passed to a provider or
-scored. No GP, model comparison, trial loop or final evaluation runs here.
+scored. No GP or final test evaluation runs here. Independent saved comparison and explicit
+follow-ups are documented in `docs/lar-study-comparison.md`.
+
+Integrity checks must respect reserved data too: hashing opens file contents.
+Do not recursively list or hash a whole run/input tree that may contain reserved
+test files. Use the application's development-only integrity helper or an
+explicit allow-list of recorded development artifacts. Do not use blanket
+`find`, `rglob`, or checksum commands across reserved directories. For bundled
+LAr, `studies.py fingerprint RUN` excludes reserved directories before traversal;
+`diagnose` and `compare` already verify development evidence without test access.

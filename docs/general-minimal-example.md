@@ -85,3 +85,10 @@ counts alone do not prove coherent provenance; inspection checks its outputs.
 For historical inspection, provide the exact notebook path. Its recorded
 configuration and identity remain authoritative even if today's defaults differ.
 Missing historical settings are unknown, not values to borrow from the checkout.
+
+## Diagnose and compare saved runs
+
+For analytical-grid residuals, saved-run comparison and an explicitly requested
+CNP training sampling-seed repeat, follow the
+[general comparison example](general-study-comparison.md). These operations do
+not require the LAr application. Inspection and comparison never launch training.

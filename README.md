@@ -27,7 +27,8 @@ architecture brief and math reference.
 ## General minimal tutorial
 
 Run `pixi run demo` to generate the illustrated S1 notebook. Each run saves its own result.
-[Read the tutorial](docs/general-minimal-example.md).
+[Read the tutorial](docs/general-minimal-example.md), then
+[compare saved S1 results or propose a seed repeat](docs/general-study-comparison.md).
 
 ## Install
 
@@ -775,3 +776,15 @@ See the [training tutorial](docs/lar-synthetic-training.md) and
 [plotted notebook](notebooks/lar_synthetic_training.ipynb). Ask either host to
 “train the synthetic LAr baseline and explain its HF validation score,” or ask
 for inspection only to read an existing result without starting a run.
+
+### Diagnose, compare and request a follow-up
+
+Use `pixi run lar-research` for a separate 24-voxel validation fixture. Ask the
+host to diagnose a saved run, compare existing runs, or propose one change from
+validation evidence. Execution requires a separate explicit request and keeps
+the baseline intact. Comparisons explain incompatible protocols and uncertain
+scores; they do not declare a winner from noisy validation numbers.
+
+See the [LAr comparison tutorial](docs/lar-study-comparison.md) and
+[general S1 comparison tutorial](docs/general-study-comparison.md). These reuse
+independent shared skills; the application owns scientific rules and commands.
