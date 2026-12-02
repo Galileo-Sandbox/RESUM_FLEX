@@ -183,7 +183,7 @@ def plot_diagnostics(output, report):
         title="Conditional predictive uncertainty",
     )
     for ax in axes:
-        ax.legend(fontsize=8)
+        ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.18))
         ax.grid(alpha=0.2)
     fig.savefig(output / "diagnostics.png", dpi=150)
     plt.close(fig)

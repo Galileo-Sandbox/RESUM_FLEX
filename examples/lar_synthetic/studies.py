@@ -204,7 +204,11 @@ def fingerprint(run):
     require("reserved" not in root.parts, "Reserved artifact root")
     result = {}
     for directory, dirs, files in os.walk(root, followlinks=False):
-        dirs[:] = [d for d in dirs if d != "reserved" and not (Path(directory) / d).is_symlink()]
+        dirs[:] = [
+            d
+            for d in dirs
+            if d not in {"reserved", "finalization"} and not (Path(directory) / d).is_symlink()
+        ]
         for name in files:
             path = Path(directory) / name
             require(not path.is_symlink(), "Do not fingerprint symlinked run files")

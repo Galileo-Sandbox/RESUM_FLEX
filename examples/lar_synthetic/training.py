@@ -156,6 +156,10 @@ def prepare_training(output):
         prep["status"] = "prepared-for-training"
         prep["paths"].pop("notebook", None)
         write_json(source / "report.json", prep)
+    require(
+        not (source / "selection.json").exists(),
+        "This preparation has a frozen selection; further training requires a new study",
+    )
     prep, rows = validate_prepared(source, internal=internal)
     before = prepared_fingerprint(source)
     selection = scoring_view(source, output, rows)
@@ -290,6 +294,10 @@ def run_stage(output, stage):
         verify(output, previous[-1]["artifacts"])
         print(f"{stage}: reusing verified completed stage (no execution)")
         return
+    require(
+        stage != "train" or not (source / "selection.json").exists(),
+        "Study selection is frozen; no unfinished training may start",
+    )
     require(
         all(
             any(r["stage"] == prior and r["status"] == "finished" for r in report["commands"])
@@ -560,9 +568,10 @@ def plot_training(output, report):
         color="#D66A32",
     )
     ax.set(
-        xticks=x,
+        xticks=x[:: max(1, len(rows) // 8)],
         xticklabels=[
-            f"Voxel {j + 1}\n{r['positive_events']} / {r['photons']}" for j, r in enumerate(rows)
+            f"Voxel {j + 1}\n{rows[j]['positive_events']} / {rows[j]['photons']}"
+            for j in range(0, len(rows), max(1, len(rows) // 8))
         ],
         ylabel="Detection fraction",
         ylim=(0, 1),
@@ -571,7 +580,7 @@ def plot_training(output, report):
             "Pipeline demonstration, not model qualification"
         ),
     )
-    ax.legend(loc="upper right", fontsize=10)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), fontsize=9, ncol=2)
     ax.grid(axis="y", alpha=0.2)
     fig.savefig(output / "validation.png", dpi=150)
     plt.close(fig)

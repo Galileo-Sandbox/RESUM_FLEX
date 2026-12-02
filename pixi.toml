@@ -31,3 +31,12 @@ cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap
 
 [tasks.lar-research]
 cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap.py --stage training --profile research"
+
+[tasks.lar-select]
+cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/finalization.py select"
+
+[tasks.lar-finalize]
+cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/finalization.py finalize"
+
+[tasks.study-export]
+cmd = "uv run --no-project --python 3.11 python scripts/export_study.py"

@@ -23,7 +23,8 @@ pixi run lar-train --resume outputs/lar-training/recovery
 The first command intentionally stops with a nonzero exit and a failed notebook;
 its successful training receipt remains. The second command keeps the same run
 and model, and saves a completed notebook. Failed prediction/scoring outputs are
-preserved in `attempts/` before an explicit recovery retries that stage.
+preserved in `attempts/` before an explicit recovery retries that stage. A stage permits at most three
+archived retries; further failures stop for diagnosis.
 
 This is **stage recovery**, not partial optimizer resume. The pinned checkpoints
 contain model weights and posterior state, but no optimizer or RNG state. If
