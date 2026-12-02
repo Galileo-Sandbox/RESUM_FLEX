@@ -10,6 +10,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory, mkdtemp
 
+from study_presets import resolve_preset
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "notebooks/minimal_example.ipynb"
 
@@ -21,7 +23,12 @@ def main() -> None:
         type=Path,
         help="Use a specific new directory instead of an automatic run folder",
     )
+    parser.add_argument("--preset", help="Study preset from study-presets.toml")
     args = parser.parse_args()
+    try:
+        preset = resolve_preset(args.preset, root=ROOT)
+    except ValueError as error:
+        parser.error(str(error))
     try:
         import GPy  # noqa: F401
         import nbformat
@@ -31,7 +38,7 @@ def main() -> None:
     except ImportError as error:
         parser.error(f"{error}. Run pixi run demo from the repository root")
     if args.output_dir is None:
-        runs = ROOT / "outputs" / "s1"
+        runs = ROOT / preset["output_root"]
         runs.mkdir(parents=True, exist_ok=True)
         prefix = datetime.now(UTC).strftime("%Y%m%d-%H%M%SZ-")
         output = Path(mkdtemp(prefix=prefix, dir=runs))

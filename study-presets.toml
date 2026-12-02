@@ -1,0 +1,8 @@
+# Checkout defaults for study skills; scientific settings remain in the notebook YAML.
+default = "s1"
+
+[presets.s1]
+description = "Bundled synthetic S1 minimal example"
+command = ["pixi", "run", "demo"]
+output_root = "outputs/s1"
+completed_notebook = "minimal_example.executed.ipynb"
