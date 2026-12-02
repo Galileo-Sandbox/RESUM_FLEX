@@ -24,3 +24,15 @@ Numbers on screen come from these saved records (not re-computed by the renderer
 - `outputs/lar-delivery/final-report.json`: `selection.reason` (paired baseline/trial validation metrics),
   `selection.best_step`, `selection.test_protocol`, `verification.mae`, `scope`, `uncertainty`
 - `outputs/lar-delivery/test-predictions.csv`: per-voxel hits, predictions and 95% intervals
+
+## Phase 04c additions (new files; older assets unchanged)
+
+| Asset | Copied from | SHA-256 |
+| --- | --- | --- |
+| `lar-04c-mlp-diagnostics.png` | `outputs/lar-training/phase04c-baseline/diagnostics.png` | `12d09c08f7c212a68b07db8dc890d476e54b7a820a4da31f491c1ea4b9f9e557` |
+| `lar-04c-field-diagnostics.png` | `outputs/lar-training/phase04c-field/diagnostics.png` | `ba7d884c4d4d469cf3a7f2f16a68035a303e97ac80a229e43c78a6d74c04fcdc` |
+
+04c numbers come from both runs' `training-report.json` (`diagnostics.regions`,
+`residual_y_correlation`, `verification.mae`, `best_step`), `docs/evidence/phase04c/comparison.json`
+(`winner: null`, 24/24 unstable mixed NLL) and `independent-oracle.json`. Scenes 10–11 keep the
+historical 03b map/test numbers above, labeled as a separate archived example.

@@ -31,18 +31,27 @@ or claiming that historical measurements came from the integrated framework.
 
 ## Supported study choices
 
-The bundled LAr study trains an MLP with a Bayesian last layer on `evt_train/lf`.
-Its supported follow-ups change training seed, steps, learning rate or hidden widths.
-Selection freezes one completed candidate using development evidence; explicit final
-evaluation retains the declared equal-count HF cohort and nonself donor protocol.
+The bundled LAr study supports two native context-free event models: raw-input MLP
+and a Fourier-theta neural field, each with a Bayesian last layer (BLL). The field
+adds sin/cos features of voxel position at 0.25, 0.5, 1 and 2 cycles per normalized
+unit; it retains raw theta and all photon inputs. This changes the representation,
+not the observed information or training pool. It is not an encoded photon-position
+field or a claim of physical optimality.
 
-The generic toolkit additionally provides CNP, legacy CNP, field, transformer and BDT
-event models, MFGP and binomial count GP. Those are library/CLI capabilities, **not
-additional selectable models in this LAr study**. Its current scorer requires a
-last-layer event checkpoint. A follow-up must define model-specific selection,
-training-pool comparability, scoring, uncertainty and finalization before exposing
-other families. No all-model autonomous selection or real-detector qualification is
-claimed by integration.
+Both train on `evt_train/lf`, select checkpoints on `evt_validation/lf`, and score
+the same 24 HF validation voxels with identical nonself donor assignments and count
+measures. `trials.py --model field` saves the full canonical before/after model spec,
+evidence and rationale; execution uses the recorded baseline config. Seed, steps,
+learning rate and hidden widths remain bounded options. Model and hyperparameter changes
+cannot share one proposal. Selection/finalization validate the supported family,
+recorded model and fitted BLL before reserved-data preparation.
+
+Direct binomial GP and MFGP use different fitting/evaluation artifacts; the current
+support-model scorer cannot load them as BLL checkpoints. HF-trained rate models
+would also have different training exposure. CNP requires labeled context; BDT lacks
+BLL. Transformer is context-free but has not been admitted to this bounded study
+budget/protocol. These remain library capabilities, not advertised LAr trial options.
+No new algorithms, scheduler support or real-detector qualification are claimed.
 
 ## Compatibility contracts
 

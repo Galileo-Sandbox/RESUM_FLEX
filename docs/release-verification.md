@@ -7,6 +7,50 @@ was used. The external LAr application remains pinned; framework source can now 
 selected explicitly with `--framework-source integrated`. Existing no-flag commands
 retain the historical pinned route. See [integration contracts](framework-integration.md).
 
+## Phase 04c model-choice evidence
+
+The original model-and-hyperparameter requirement is now exercised by two native
+support-model choices: MLP/BLL and Fourier-theta field/BLL. Algorithms, Pixi defaults,
+LF exposure, LF checkpoint selection, HF donor scoring and reserved-test boundaries
+are unchanged. Direct GP rate models remain outside this application protocol;
+[the family boundary](framework-integration.md#supported-study-choices) explains why.
+The 146 preexisting optimizer-config failures and 04b real-data blockers remain open.
+
+Clean executable commit `4d8eef3ea8cc5c482cb8d4facd005b3d7bae4392` produced both
+actual runs through the integrated framework and pinned application `31ee07f`:
+
+| Claim | Executed command / operation | Actual evidence |
+|---|---|---|
+| Clean MLP baseline | `pixi run lar-research --framework-source integrated --output-dir outputs/lar-training/phase04c-baseline` | [Baseline](evidence/phase04c/baseline.json), clean source, 30 steps, 24 HF validation voxels, 8 unlabeled predictions |
+| Host chooses a model from evidence | `trials.py BASELINE --model field --field diagnostics.residual_y_correlation --rationale … --output outputs/proposals/phase04c-model.json` | [Proposal](evidence/phase04c/proposal.json), [actual host commands/reasoning](evidence/phase04c/host-result.md) |
+| Fresh native execution | `pixi run lar-train --proposal outputs/proposals/phase04c-model.json --output-dir outputs/lar-training/phase04c-field` | [Field report](evidence/phase04c/field.json), full canonical diff exactly equals resolved model; actual BernoulliField checkpoint |
+| Paired validation and independent arithmetic | Same 24 IDs, 512 photons each, identical donors; independent raw event recount and scalar log-binomial sum | [Oracle](evidence/phase04c/independent-oracle.json), [verification source](evidence/phase04c/recompute.py), saved native arrays under both evidence directories |
+| Read-only comparison/inspection | `studies.py compare BASELINE TRIAL` and `studies.py diagnose RUN` | [Comparison](evidence/phase04c/comparison.json), [independent inspection](evidence/phase04c/inspect.md); before/after development fingerprints identical |
+| Family dispatch before unblinding | Actual report/experiment/checkpoint/BLL preflight on both candidates; negative worker sentinel | [Preflight](evidence/phase04c/final-preflight.json); neither 04c candidate selected or finalized |
+
+Both runs use 30 steps, learning rate 0.001, hidden widths [16,16], seed 0 and 1024 BLL draws. MAE is
+0.31112361 (MLP) and 0.29000060 (field). Both overpredict every voxel, cover 0/24,
+and flag 24/24 mixed-NLL estimates. These are descriptive software checks, not a
+quality winner, convergence evidence or detector qualification. The field adds
+sinusoidal features of voxel position theta; it retains raw theta and all photon
+inputs. Research training theta ranges are 3.63, 3.24, 3.58 normalized units; no
+physical-resolution claim follows from the configured frequency.
+
+[Exact Opus design](evidence/phase04c/opus-design-network.md) and
+[source/UX review](evidence/phase04c/opus-usable.md) guided the fixes. The actual
+host proposed/executed the trial in 149.425 s, then a separate 47.218 s inspection used
+saved artifacts only. Native schema validation uses the recorded installed runtime;
+missing caches fail before fetching, package changes fail, and model/HP changes
+are separate proposals. Historical records need no new metadata: inspection still
+works; execution/finalization still require their original source identity.
+
+Targeted validation: 84 adapter cases (7.70 s in the final run), 13 native field/scorer
+cases, required generic CLI smoke 10.1 s, Ruff and three shared skill validators.
+No full core matrix was repeated because native algorithms were unchanged.
+The revised video is independently Opus-authored; render/playback evidence and the
+current scene mapping follow below. Exact publication checks are recorded in the PR
+and canonical execution ledger, not inferred from these local tests.
+
 ## Phase 04a integration evidence
 
 The ancestry-preserving integration commit `f1f93cb743325acecb3448a0208074e98eb5cf69`
@@ -34,8 +78,8 @@ none is unique to integration. The observed causes are unsupported `lr_schedule`
 / `weight_decay` fields. [Failure-set evidence](evidence/phase04a/application-comparison.json)
 preserves both runs. The bundled supported lifecycle and its 67 adapter tests
 pass in the installed integrated runtime. Broad application configuration support
-and GP-family model selection remain explicit followups; the current trial knobs
-are seed, steps, learning rate and MLP hidden widths.
+and GP-family model selection remain explicit followups. At04a the trial knobs
+were seed, steps, learning rate and MLP hidden widths;04c adds the bounded model pair.
 
 Independent [design](evidence/phase04a/opus-design-network.md) and
 [usable](evidence/phase04a/opus-usable.md) reviews used exact Opus 5.5 through the
@@ -132,9 +176,43 @@ at the top of this page. Phase 04b covers external
 permissions and a real reference baseline; this release grants no Ann remote
 write authority or real-data qualification.
 
-## Scene / claim → command → actual evidence checklist
+## Current 04c video scene → claim → executed evidence
 
-The [independently authored storyboard](media/framework-overview-storyboard.md)
+The revised overview runs 290.091 s, generated from the independent exact
+[Opus author's source and handoff](evidence/phase04c/video-author.md). The primary
+agent rendered that source; it supplied no replacement narration. The original
+[277-second overview](media/archive/phase03b/framework-overview.html) and its
+editorial artifacts remain preserved, as do all original plot assets.
+
+| Scene | Claim / command | Executed or preserved actual evidence |
+|---|---|---|
+| 01 Framework overview | General pipeline and independent operations | S1 evidence 03b/04a; current 04c host model-choice execution |
+| 02 Architecture | Core/application separation | No core/schema/Pixi/bootstrap changes in 04c; pinned external provider/module paths in both runtime records |
+| 03 Independent capabilities | Shared propose, execute, inspect, compare, select, finalize, export | Current host/inspect transcripts; historical 03b lifecycle records |
+| 04 General S1 | `pixi run demo` | Historical 03b S1 plots, plus 04a same-framework S1 result; unchanged command |
+| 05 S1 seed trial | Saved proposal, explicit trial and comparison | Preserved 03b S1 proposal/trial/grid evidence; no new measurement claimed |
+| 06 LAr sampling | `pixi run lar-demo` preparation concepts | Preserved actual sampling/preparation plots; 04c baseline also executed actual preparation |
+| 07 Current MLP/BLL | `lar-research --framework-source integrated --output-dir outputs/lar-training/phase04c-baseline` | Current baseline report/diagnostic plot; 24 HF validation voxels, 8 unlabeled predictions, clean 4d8eef3 |
+| 08 Current model choice | `trials.py BASELINE --model field …`; `lar-train --proposal …`; `studies.py compare …` | Actual host proposal, field trial, paired comparison and independent per-voxel oracle; model-only change, no winner |
+| 09 Recovery | `lar-train --resume RUN` | Historical 03b receipt/crash/recovery gates; current deterministic lifecycle regression; no new crash test claimed |
+| 10 Freeze/finalize | `lar-select …`, explicit `lar-finalize …` | Explicitly labeled historical 03b final result; 04c preflight only, neither candidate selected/finalized, tests reserved |
+| 11 Export | `study-export lar …` | Explicitly labeled historical 03b HTML/map/final evidence; no 04c final score or detector qualification implied |
+| 12 Recap | Current guides and independent operations | Docs, current exact host evidence, preserved historical lifecycle evidence |
+
+The renderer generates MP4, VTT, transcript and storyboard from the same measured
+segments. Full-file decode, actual extracted frames and actual Firefox start/mid/end
+playback are verified separately; see [media verification](evidence/phase04c/video/verification.json),
+[Firefox playback](evidence/phase04c/video/firefox.json) and
+[actual frames](evidence/phase04c/video/contact-sheet.png). All 82 cues loaded;
+playback advanced at 3, 35, 140, 145, 193, 218, 245, 269 and 285 s.
+The same exact author corrected caption overlaps found during playback;
+[authorship handoff](evidence/phase04c/video-author-caption2.md). Caption
+"95%" retains the documented rounding of two-sigma nominal 95.45%. NLL remains
+draw-sensitive; repeated synthetic evidence is not independent scientific confirmation.
+
+## Historical phase03b scene / claim → command → evidence checklist
+
+The [independently authored storyboard](media/archive/phase03b/framework-overview-storyboard.md)
 contains scene times, visuals and original paths. Shortened on-screen paths are
 examples, not renamed historical evidence. All rows below were checked against
 saved artifacts and current public commands; no missing measurement was invented.
@@ -154,10 +232,10 @@ saved artifacts and current public commands; no missing measurement was invented
 | 11 Map/report/limits | `pixi run study-export lar … --output-dir …` | [HTML](evidence/phase03b/clean-delivery/report.html), [CSV](evidence/phase03b/clean-delivery/map.csv), 8 sampled positions, configurations/revisions/paths |
 | 12 Reproducible independent calls | Both English tutorials | Clean host records above; no real-data qualification claim |
 
-Scenes 06–11 retain the no-flag pinned framework route and historical phase03b
+In the archived phase03b overview, scenes06–11 retain the no-flag pinned route and historical phase03b
 artifacts deliberately. New runs should use the explicit integrated-source option
 in [the current guide](framework-integration.md); that additional route does not
-change the video commands or relabel their historical results.
+relabel those historical results. The04c revised overview uses its own scene mapping.
 
 The video rounds two-sigma nominal 95.45% intervals to 95%; current CSV names are
 precise. NLL remains draw-sensitive. The 3-voxel final cohort provides no sparse

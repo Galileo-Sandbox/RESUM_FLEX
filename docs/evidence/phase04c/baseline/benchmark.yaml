@@ -1,0 +1,13 @@
+title: Synthetic support-model demonstration
+partition: rate_validation
+fidelity: hf
+unblind_test: false
+rate_unit: 1.0
+output_directory: /tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/benchmark
+models:
+- label: Small LF support mlp / BLL
+  kind: event_model
+  run: /tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/model
+  score: /tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/score
+  event_inputs: donors
+  note: Small synthetic demonstration; not detector qualification.

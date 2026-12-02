@@ -1,0 +1,49 @@
+{
+  "scientific_executable": "4d8eef3ea8cc5c482cb8d4facd005b3d7bae4392",
+  "base": "d71a70bc66beac89ed9753506de9663fdbcd6520",
+  "application": "31ee07fbc516222dea0e49050a208daa115321de",
+  "clean_baseline_and_trial": true,
+  "models": [
+    "mlp",
+    "field"
+  ],
+  "validation_voxels": 24,
+  "photons_each": 512,
+  "same_data_donors_and_training_exposure": true,
+  "independent_per_voxel_count_and_score_recomputation": "PASS",
+  "read_only_comparison_fingerprints": "identical before/after",
+  "actual_historical_phase03b_comparison": "PASS without new metadata",
+  "selected": false,
+  "finalized": false,
+  "test_outcomes": "reserved; not opened",
+  "validation": {
+    "adapter_composite_cases": 84,
+    "native_field_score_cases": 13,
+    "generic_cli_smoke_seconds": 10.1,
+    "ruff": "PASS",
+    "skill_validators": 3,
+    "full_core_matrix": "NOT RUN; no native algorithm changes",
+    "adapter_final_seconds": 7.7
+  },
+  "video": {
+    "status": "PASS: render/decode/caption/Firefox and independent final review",
+    "duration_seconds": 290.091,
+    "authorship": "exact Opus5.5 separate session, including caption layout fixes",
+    "verification": "video/verification.json",
+    "playback": "video/firefox.json",
+    "archived_original": "video/archive-hashes.json"
+  },
+  "remote_ci": {
+    "evidence_location": "PR and canonical execution ledger, checked against exact published head before merge",
+    "local_checks_are_remote_ci": false
+  },
+  "limits": [
+    "both models poor biased fits",
+    "24/24 mixed-NLL instability in both",
+    "no scientific winner",
+    "direct rate-model GP families unsupported by LAr contract",
+    "146 preexisting broader application optimizer failures remain",
+    "04b NERSC read permissions and Ann baseline identity blocked"
+  ],
+  "final_review": "opus-final.md: accepted, no blockers; dispositions in review-disposition.md"
+}

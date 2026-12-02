@@ -1,0 +1,55 @@
+{
+  "application": "lar-synthetic",
+  "baseline": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline",
+  "baseline_sha256": "6bdb519318e0ea2f52e69abd7ab90bc5c3fe4c947d5ee4c268c88a2aa21bc817",
+  "rationale": "Baseline MLP/BLL (hidden [16,16], 30 steps, lr 1e-3, seed 0) overpredicts all 24 HF validation voxels (diagnostics.regions dense bias 0.309 over 16 voxels, sparse bias 0.315 over 8; covered_95 0/16 and 0/8) and its residuals track voxel y almost linearly (diagnostics.residual_y_correlation = -0.973). Question: does the Fourier-theta neural field, which adds fixed sin/cos features of voxel position while keeping raw theta and all photon inputs, change this position-aligned residual pattern under the identical LF exposure, LF checkpoint selection, HF donor assignment and scoring protocol? Hyperparameters are retained deliberately: the interface requires a model switch to keep widths, dropout and BLL settings, and changing steps or learning rate at the same time would confound the model effect. Known limitation from the same evidence: best_step 30 is the last evaluated step and LF validation bernoulli_log_loss was still falling (0.719, 0.704, 0.689 at steps 10/20/30), so both models may be undertrained and the shared uniform overprediction may not depend on representation; a step-count change belongs in a separate proposal. Validation guided this proposal, so its result on the same fixture is exploratory, not confirmation; no improvement is expected or claimed.",
+  "evidence": {
+    "path": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/training-report.json",
+    "sha256": "6bdb519318e0ea2f52e69abd7ab90bc5c3fe4c947d5ee4c268c88a2aa21bc817",
+    "field": "diagnostics.residual_y_correlation",
+    "value": -0.9732230145157084
+  },
+  "config_diff": {
+    "model": {
+      "before": {
+        "kind": "mlp",
+        "architecture": {
+          "hidden_dims": [
+            16,
+            16
+          ],
+          "dropout": 0.0
+        },
+        "last_layer": {
+          "prior_precision": 1.0,
+          "draws": 1024,
+          "seed": 0
+        }
+      },
+      "after": {
+        "architecture": {
+          "hidden_dims": [
+            16,
+            16
+          ],
+          "dropout": 0.0
+        },
+        "last_layer": {
+          "prior_precision": 1.0,
+          "draws": 1024,
+          "seed": 0
+        },
+        "kind": "field",
+        "encoding": {
+          "kind": "fourier",
+          "columns": "theta",
+          "n_frequencies": 4,
+          "max_frequency": 2.0
+        },
+        "direction": null
+      }
+    }
+  },
+  "validation_use": "Exploratory: validation guided this proposal; child validation is not independent confirmation",
+  "execution": "Not executed. Requires explicit request; fresh output and fixed data/scoring protocol."
+}

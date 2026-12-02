@@ -157,9 +157,13 @@ The application is external and pinned in both modes. Trials inherit recorded
 source; recovery/finalization must verify it rather than use today's defaults.
 Never import domain code into core/schemas or rewrite historical run identities.
 
-The bundled LAr study exposes only MLP/Bayesian-last-layer selection with bounded
-seed/steps/learning-rate/hidden-width trials. Generic binomial/MFGP/event-model
-families require a separate application selection/scoring contract before exposure.
+The bundled LAr study exposes MLP/BLL and native Fourier-theta field/BLL choices via
+trials.py --model mlp|field, plus bounded seed/steps/learning-rate/hidden-width trials.
+model_options.py owns the application boundary, canonical model diffs and pre-unblinding
+checks; core algorithms are unchanged. Both models use LF-only training and the same
+HF donor scoring. Direct binomial/MFGP and other event families remain unsupported
+by this application trial contract. Preserve historical inspection; old execution
+still requires its recorded source, not a newly substituted runtime.
 Inspection/diagnosis/comparison do not train or read reserved outcomes. Selection
 freezes development; only explicit finalization opens the declared final HF cohort,
 at most once. Partial optimizer resume is unsupported. Tutorials, actual artifacts

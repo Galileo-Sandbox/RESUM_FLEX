@@ -1,0 +1,463 @@
+{
+  "baseline": {
+    "scores": {
+      "predictive_nll": 61.102075395034404,
+      "plugin_count_nll": 118.35395090367466,
+      "count_nll": 118.49206090238954,
+      "mae": 0.3111236095428467,
+      "rmse": 0.31863800844092144
+    },
+    "rows": [
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0000_x-0.062901_y-0.049030_z-0.036346.stp.lh5",
+        "photons": 512,
+        "hits": 71,
+        "donor_index": 20,
+        "mixture_nll": 57.17147943955254
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0001_x-0.026796_y+0.024194_z-0.013377.stp.lh5",
+        "photons": 512,
+        "hits": 120,
+        "donor_index": 15,
+        "mixture_nll": 43.182445647761014
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0002_x-0.090896_y-0.000927_z+0.022754.stp.lh5",
+        "photons": 512,
+        "hits": 102,
+        "donor_index": 12,
+        "mixture_nll": 56.6539526344449
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0003_x-0.086795_y-0.009602_z+0.012884.stp.lh5",
+        "photons": 512,
+        "hits": 96,
+        "donor_index": 7,
+        "mixture_nll": 62.91711128699244
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0004_x-0.081177_y+0.049878_z-0.000193.stp.lh5",
+        "photons": 512,
+        "hits": 142,
+        "donor_index": 8,
+        "mixture_nll": 28.242606445267818
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0005_x-0.021165_y+0.050941_z+0.024149.stp.lh5",
+        "photons": 512,
+        "hits": 156,
+        "donor_index": 0,
+        "mixture_nll": 20.444506059669436
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0006_x-0.076110_y+0.018861_z-0.007189.stp.lh5",
+        "photons": 512,
+        "hits": 110,
+        "donor_index": 1,
+        "mixture_nll": 55.66971108703715
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0007_x-0.072192_y-0.036164_z-0.033591.stp.lh5",
+        "photons": 512,
+        "hits": 81,
+        "donor_index": 0,
+        "mixture_nll": 53.51568394689271
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0008_x-0.051847_y-0.045255_z+0.003319.stp.lh5",
+        "photons": 512,
+        "hits": 70,
+        "donor_index": 4,
+        "mixture_nll": 102.54158543568062
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0009_x-0.061431_y-0.014871_z+0.000754.stp.lh5",
+        "photons": 512,
+        "hits": 97,
+        "donor_index": 19,
+        "mixture_nll": 71.9447848243692
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0010_x-0.056409_y-0.045301_z-0.031293.stp.lh5",
+        "photons": 512,
+        "hits": 61,
+        "donor_index": 15,
+        "mixture_nll": 77.98756621680158
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0011_x-0.018128_y+0.012557_z+0.001880.stp.lh5",
+        "photons": 512,
+        "hits": 109,
+        "donor_index": 21,
+        "mixture_nll": 57.45784310471891
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0012_x-0.029032_y-0.053938_z-0.033879.stp.lh5",
+        "photons": 512,
+        "hits": 57,
+        "donor_index": 11,
+        "mixture_nll": 84.12294370479222
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0013_x-0.088938_y-0.058954_z+0.026969.stp.lh5",
+        "photons": 512,
+        "hits": 51,
+        "donor_index": 14,
+        "mixture_nll": 105.50591878246134
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0014_x-0.017881_y-0.070396_z-0.028617.stp.lh5",
+        "photons": 512,
+        "hits": 50,
+        "donor_index": 23,
+        "mixture_nll": 87.05975380186774
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0015_x-0.027324_y-0.015930_z+0.024774.stp.lh5",
+        "photons": 512,
+        "hits": 80,
+        "donor_index": 17,
+        "mixture_nll": 98.23043570334666
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0016_x+0.022564_y+0.064502_z-0.027475.stp.lh5",
+        "photons": 512,
+        "hits": 153,
+        "donor_index": 14,
+        "mixture_nll": 7.8640035085714635
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0017_x+0.031842_y+0.010002_z-0.040464.stp.lh5",
+        "photons": 512,
+        "hits": 114,
+        "donor_index": 12,
+        "mixture_nll": 18.045213906131757
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0018_x+0.025420_y-0.061915_z+0.020061.stp.lh5",
+        "photons": 512,
+        "hits": 44,
+        "donor_index": 12,
+        "mixture_nll": 133.2362826296274
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0019_x+0.019301_y+0.008594_z+0.032139.stp.lh5",
+        "photons": 512,
+        "hits": 93,
+        "donor_index": 22,
+        "mixture_nll": 69.17216459658299
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0020_x+0.074633_y-0.050595_z-0.044072.stp.lh5",
+        "photons": 512,
+        "hits": 66,
+        "donor_index": 6,
+        "mixture_nll": 47.72986763251067
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0021_x+0.071930_y-0.020074_z+0.036723.stp.lh5",
+        "photons": 512,
+        "hits": 82,
+        "donor_index": 18,
+        "mixture_nll": 35.88531650871412
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0022_x+0.025747_y+0.059023_z+0.017176.stp.lh5",
+        "photons": 512,
+        "hits": 142,
+        "donor_index": 15,
+        "mixture_nll": 13.526511872067472
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0023_x+0.038791_y-0.057080_z-0.026463.stp.lh5",
+        "photons": 512,
+        "hits": 66,
+        "donor_index": 0,
+        "mixture_nll": 78.34212070496355
+      }
+    ],
+    "model": {
+      "kind": "mlp",
+      "architecture": {
+        "hidden_dims": [
+          16,
+          16
+        ],
+        "dropout": 0.0
+      },
+      "last_layer": {
+        "prior_precision": 1.0,
+        "draws": 1024,
+        "seed": 0
+      }
+    },
+    "native_class": "BernoulliMLP",
+    "theta_train_ranges": [
+      3.631619070734576,
+      3.242909633106377,
+      3.584647766521579
+    ],
+    "benchmark_label": "Small LF support mlp / BLL",
+    "example": {
+      "root": "/tmp/resum-flex-04c",
+      "commit": "4d8eef3ea8cc5c482cb8d4facd005b3d7bae4392",
+      "dirty": false,
+      "files_sha256": {
+        "examples/lar_synthetic/bootstrap.py": "ff20f708eaba0e8dd7bee40b3c11d2900a9a871c83284e5b4e8feefb7e7e8dcd",
+        "examples/lar_synthetic/diagnostics.py": "86fbe92de1d7cfd783498ac4f92b5dd9e55d61b6940cd22c879581925c093f20",
+        "examples/lar_synthetic/final_evaluation.py": "8aee1824e6c286bc3544035d55b97689da84d110f44aac926dffebbf1948437c",
+        "examples/lar_synthetic/finalization.py": "cfeae7045c71d1ab4568af1655208a39fc24e576c6ee1c808497c2cc41f687e2",
+        "examples/lar_synthetic/lifecycle.py": "fb6df0841b4aea378049c5aeb0bff319d099044de7c00c7dfea111cefd5d2d8d",
+        "examples/lar_synthetic/model_options.py": "1407e3d72deed38103932788aba927d516173ac754c02a5e38c6bf349495959b",
+        "examples/lar_synthetic/render_overview.py": "21c8dfbbb8370d39d452e65c374bd0cc12c00e8a610a7e82e5c3a4261a1f566c",
+        "examples/lar_synthetic/run_notebook.py": "e2484313e416315ad34835b831f64b40db341fed14d80cf9ca7722d310a958d4",
+        "examples/lar_synthetic/studies.py": "8648fd50784e17e01aac137a78d8d07e19c7e52a0f527fc668c1a4c898361c96",
+        "examples/lar_synthetic/synthetic.py": "dc2a7c3fe4e6973b42f819a8e3a00bd8d840be581cf63e797f87e1d83acb0b0f",
+        "examples/lar_synthetic/training.py": "97c8d8473a5cd5b468b07364c26ad99f3cd5500ffc2888d4c149c3005b708cd7",
+        "examples/lar_synthetic/trials.py": "fd6cd9ed1e21f2f1f466e075760348228d7b3ef9965642808343905cd4c2c978",
+        "examples/lar_synthetic/workflow.py": "6f05244062752594eff0b6138d7a30a6da2ccb5670fa433fab04791542835667",
+        "examples/lar_synthetic/config.toml": "8987fe8b2654572d6661dbc44973a01237086b8674355747a9e62e3f581c1ebe",
+        "examples/lar_synthetic/research.toml": "9e30fce49079a1e85d0e2fa7db102b5bc526c841e057db90241e25461d03234b",
+        "notebooks/lar_synthetic_preparation.ipynb": "bddeaace49e8a1a887271b93722e0c0215089565abd288c2d8f869466480bd0c",
+        "examples/lar_synthetic/training.yaml": "6a058cf137db7ff2643fbfd940b32d51af04ec40a25654612133a6563875a220",
+        "notebooks/lar_synthetic_training.ipynb": "c36d7547083195d787e7ad696b7c3fbf2429a9576765e6516583c1a9ca1220f9"
+      }
+    },
+    "test_data": "Not loaded"
+  },
+  "field": {
+    "scores": {
+      "predictive_nll": 48.50896304449655,
+      "plugin_count_nll": 104.30027239356075,
+      "count_nll": 104.33955881418547,
+      "mae": 0.29000059763590497,
+      "rmse": 0.2962025284913094
+    },
+    "rows": [
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0000_x-0.062901_y-0.049030_z-0.036346.stp.lh5",
+        "photons": 512,
+        "hits": 71,
+        "donor_index": 20,
+        "mixture_nll": 73.64233033949259
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0001_x-0.026796_y+0.024194_z-0.013377.stp.lh5",
+        "photons": 512,
+        "hits": 120,
+        "donor_index": 15,
+        "mixture_nll": 33.549714833230055
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0002_x-0.090896_y-0.000927_z+0.022754.stp.lh5",
+        "photons": 512,
+        "hits": 102,
+        "donor_index": 12,
+        "mixture_nll": 53.382984343334456
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0003_x-0.086795_y-0.009602_z+0.012884.stp.lh5",
+        "photons": 512,
+        "hits": 96,
+        "donor_index": 7,
+        "mixture_nll": 55.98636727140338
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0004_x-0.081177_y+0.049878_z-0.000193.stp.lh5",
+        "photons": 512,
+        "hits": 142,
+        "donor_index": 8,
+        "mixture_nll": 10.00657336817305
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0005_x-0.021165_y+0.050941_z+0.024149.stp.lh5",
+        "photons": 512,
+        "hits": 156,
+        "donor_index": 0,
+        "mixture_nll": 15.725435689662728
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0006_x-0.076110_y+0.018861_z-0.007189.stp.lh5",
+        "photons": 512,
+        "hits": 110,
+        "donor_index": 1,
+        "mixture_nll": 44.12604167244594
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0007_x-0.072192_y-0.036164_z-0.033591.stp.lh5",
+        "photons": 512,
+        "hits": 81,
+        "donor_index": 0,
+        "mixture_nll": 53.580292470076
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0008_x-0.051847_y-0.045255_z+0.003319.stp.lh5",
+        "photons": 512,
+        "hits": 70,
+        "donor_index": 4,
+        "mixture_nll": 77.94997863113194
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0009_x-0.061431_y-0.014871_z+0.000754.stp.lh5",
+        "photons": 512,
+        "hits": 97,
+        "donor_index": 19,
+        "mixture_nll": 47.34140582653249
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0010_x-0.056409_y-0.045301_z-0.031293.stp.lh5",
+        "photons": 512,
+        "hits": 61,
+        "donor_index": 15,
+        "mixture_nll": 66.76975756219176
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0011_x-0.018128_y+0.012557_z+0.001880.stp.lh5",
+        "photons": 512,
+        "hits": 109,
+        "donor_index": 21,
+        "mixture_nll": 31.889974663459412
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0012_x-0.029032_y-0.053938_z-0.033879.stp.lh5",
+        "photons": 512,
+        "hits": 57,
+        "donor_index": 11,
+        "mixture_nll": 74.93190233800229
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0013_x-0.088938_y-0.058954_z+0.026969.stp.lh5",
+        "photons": 512,
+        "hits": 51,
+        "donor_index": 14,
+        "mixture_nll": 114.68355766213178
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0014_x-0.017881_y-0.070396_z-0.028617.stp.lh5",
+        "photons": 512,
+        "hits": 50,
+        "donor_index": 23,
+        "mixture_nll": 78.7636567438638
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0015_x-0.027324_y-0.015930_z+0.024774.stp.lh5",
+        "photons": 512,
+        "hits": 80,
+        "donor_index": 17,
+        "mixture_nll": 62.7210453814318
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0016_x+0.022564_y+0.064502_z-0.027475.stp.lh5",
+        "photons": 512,
+        "hits": 153,
+        "donor_index": 14,
+        "mixture_nll": 11.128923889553324
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0017_x+0.031842_y+0.010002_z-0.040464.stp.lh5",
+        "photons": 512,
+        "hits": 114,
+        "donor_index": 12,
+        "mixture_nll": 20.416121009047536
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0018_x+0.025420_y-0.061915_z+0.020061.stp.lh5",
+        "photons": 512,
+        "hits": 44,
+        "donor_index": 12,
+        "mixture_nll": 53.25036335455775
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0019_x+0.019301_y+0.008594_z+0.032139.stp.lh5",
+        "photons": 512,
+        "hits": 93,
+        "donor_index": 22,
+        "mixture_nll": 28.02444617654726
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0020_x+0.074633_y-0.050595_z-0.044072.stp.lh5",
+        "photons": 512,
+        "hits": 66,
+        "donor_index": 6,
+        "mixture_nll": 34.06847180535631
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0021_x+0.071930_y-0.020074_z+0.036723.stp.lh5",
+        "photons": 512,
+        "hits": 82,
+        "donor_index": 18,
+        "mixture_nll": 48.3147953360945
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0022_x+0.025747_y+0.059023_z+0.017176.stp.lh5",
+        "photons": 512,
+        "hits": 142,
+        "donor_index": 15,
+        "mixture_nll": 10.771829037629969
+      },
+      {
+        "id": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/inputs/development/rate_validation/run0023_x+0.038791_y-0.057080_z-0.026463.stp.lh5",
+        "photons": 512,
+        "hits": 66,
+        "donor_index": 0,
+        "mixture_nll": 63.18914366256695
+      }
+    ],
+    "model": {
+      "kind": "field",
+      "architecture": {
+        "hidden_dims": [
+          16,
+          16
+        ],
+        "dropout": 0.0
+      },
+      "direction": null,
+      "encoding": {
+        "kind": "fourier",
+        "columns": "theta",
+        "n_frequencies": 4,
+        "max_frequency": 2.0
+      },
+      "last_layer": {
+        "prior_precision": 1.0,
+        "draws": 1024,
+        "seed": 0
+      }
+    },
+    "native_class": "BernoulliField",
+    "theta_train_ranges": [
+      3.631619070734576,
+      3.242909633106377,
+      3.584647766521579
+    ],
+    "benchmark_label": "Small LF support field / BLL",
+    "example": {
+      "root": "/tmp/resum-flex-04c",
+      "commit": "4d8eef3ea8cc5c482cb8d4facd005b3d7bae4392",
+      "dirty": false,
+      "files_sha256": {
+        "examples/lar_synthetic/bootstrap.py": "ff20f708eaba0e8dd7bee40b3c11d2900a9a871c83284e5b4e8feefb7e7e8dcd",
+        "examples/lar_synthetic/diagnostics.py": "86fbe92de1d7cfd783498ac4f92b5dd9e55d61b6940cd22c879581925c093f20",
+        "examples/lar_synthetic/final_evaluation.py": "8aee1824e6c286bc3544035d55b97689da84d110f44aac926dffebbf1948437c",
+        "examples/lar_synthetic/finalization.py": "cfeae7045c71d1ab4568af1655208a39fc24e576c6ee1c808497c2cc41f687e2",
+        "examples/lar_synthetic/lifecycle.py": "fb6df0841b4aea378049c5aeb0bff319d099044de7c00c7dfea111cefd5d2d8d",
+        "examples/lar_synthetic/model_options.py": "1407e3d72deed38103932788aba927d516173ac754c02a5e38c6bf349495959b",
+        "examples/lar_synthetic/render_overview.py": "21c8dfbbb8370d39d452e65c374bd0cc12c00e8a610a7e82e5c3a4261a1f566c",
+        "examples/lar_synthetic/run_notebook.py": "e2484313e416315ad34835b831f64b40db341fed14d80cf9ca7722d310a958d4",
+        "examples/lar_synthetic/studies.py": "8648fd50784e17e01aac137a78d8d07e19c7e52a0f527fc668c1a4c898361c96",
+        "examples/lar_synthetic/synthetic.py": "dc2a7c3fe4e6973b42f819a8e3a00bd8d840be581cf63e797f87e1d83acb0b0f",
+        "examples/lar_synthetic/training.py": "97c8d8473a5cd5b468b07364c26ad99f3cd5500ffc2888d4c149c3005b708cd7",
+        "examples/lar_synthetic/trials.py": "fd6cd9ed1e21f2f1f466e075760348228d7b3ef9965642808343905cd4c2c978",
+        "examples/lar_synthetic/workflow.py": "6f05244062752594eff0b6138d7a30a6da2ccb5670fa433fab04791542835667",
+        "examples/lar_synthetic/config.toml": "8987fe8b2654572d6661dbc44973a01237086b8674355747a9e62e3f581c1ebe",
+        "examples/lar_synthetic/research.toml": "9e30fce49079a1e85d0e2fa7db102b5bc526c841e057db90241e25461d03234b",
+        "notebooks/lar_synthetic_preparation.ipynb": "bddeaace49e8a1a887271b93722e0c0215089565abd288c2d8f869466480bd0c",
+        "examples/lar_synthetic/training.yaml": "6a058cf137db7ff2643fbfd940b32d51af04ec40a25654612133a6563875a220",
+        "notebooks/lar_synthetic_training.ipynb": "c36d7547083195d787e7ad696b7c3fbf2429a9576765e6516583c1a9ca1220f9"
+      }
+    },
+    "test_data": "Not loaded"
+  }
+}

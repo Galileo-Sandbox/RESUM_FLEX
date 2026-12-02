@@ -1,0 +1,77 @@
+model:
+  architecture:
+    hidden_dims:
+    - 16
+    - 16
+    dropout: 0.0
+  last_layer:
+    prior_precision: 1.0
+    draws: 1024
+    seed: 0
+  kind: field
+  encoding:
+    kind: fourier
+    columns: theta
+    n_frequencies: 4
+    max_frequency: 2.0
+  direction: null
+training:
+  backend: neural
+  n_steps: 30
+  n_passes: null
+  eval_every: 10
+  learning_rate: 0.001
+  batch_size: 4
+  n_events: 16
+  targets: disjoint
+  context:
+    size: random
+    n_min: 16
+    max_fraction: 0.5
+    n_max: null
+  seed: 0
+  device: cpu
+  grad_clip: 1.0
+  loss: bernoulli
+  focal_gamma: 0.0
+  objective:
+    strategy: single
+  sampling:
+    strategy: natural
+    positive_fraction: null
+    mixup: null
+  weighting:
+    strategy: none
+    positive: 1.0
+    negative: 1.0
+  fine_tuning: null
+selection: bernoulli_log_loss
+lf_validation: true
+hf_validation: false
+selection_fidelity: lf
+test_fidelities: []
+unblind_test: false
+stages: null
+initial_checkpoint: null
+mfgp_checkpoint: best
+mfgp: null
+data_directory: /tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/preparation/prepared/views/absolute
+data_provider: legend_optical_map_ml.provider:OpticalDataset
+partitions:
+  train: evt_train
+  validation: evt_validation
+  test: rate_test
+train_sets:
+- partition: evt_train
+  fidelity: lf
+data_config: null
+output_directory: /tmp/resum-flex-04c/outputs/lar-training/phase04c-field/model
+validation_context_events: 64
+validation_context_sweep: []
+validation_seed: 12345
+selection_max_design_points: null
+evaluation_threads: 1
+within_point_null_draws: 100
+feature_calibration:
+  bins: 10
+residual_test: null

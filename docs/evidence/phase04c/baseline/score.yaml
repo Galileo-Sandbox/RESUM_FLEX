@@ -1,0 +1,11 @@
+run: /tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/model
+checkpoints:
+- best
+sets:
+- rate_validation/hf
+donors: scored
+seed: 0
+threads: 1
+unblind_test: false
+data_directory: /tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/scoring-view
+output_directory: /tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/score

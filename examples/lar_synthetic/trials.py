@@ -11,6 +11,7 @@ from studies import compatibility, load_run, read, require, sha
 
 ROOT = Path(__file__).resolve().parents[2]
 ALLOWED = {
+    "model",
     "training.seed",
     "training.n_steps",
     "training.learning_rate",
@@ -27,12 +28,21 @@ def value_at(config, key):
 def apply_diff(config, diff):
     result = copy.deepcopy(config)
     require(bool(diff) and set(diff) <= ALLOWED, "Allowed changes: " + ", ".join(sorted(ALLOWED)))
+    require(
+        not ("model" in diff and len(diff) != 1),
+        "Choose model or hyperparameters in one proposal, not both",
+    )
     for key, item in diff.items():
         require(set(item) == {"before", "after"}, "Diff requires before and after")
         require(value_at(config, key) == item["before"], f"Baseline value changed: {key}")
         require(item["before"] != item["after"], f"No change requested: {key}")
         v = item["after"]
-        if key == "training.seed":
+        if key == "model":
+            from model_options import validate_switch
+
+            validate_switch(item["before"], v)
+            ok = True
+        elif key == "training.seed":
             ok = type(v) is int and 0 <= v < 2**31
         elif key == "training.n_steps":
             ok = type(v) is int and 10 <= v <= 300 and v % config["training"]["eval_every"] == 0
@@ -82,6 +92,10 @@ def propose(run, changes, rationale, field, output):
         for key, value in changes.items()
     }
     apply_diff(r["resolved_training"], diff)
+    if "model" in diff:
+        from model_options import native_model_check
+
+        native_model_check(r, [diff["model"]["before"], diff["model"]["after"]])
     proposal = {
         "application": "lar-synthetic",
         "baseline": str(run),
@@ -143,6 +157,11 @@ def validate_proposal(path, *, check_source=True, content=None):
         "Evidence or rationale invalid",
     )
     apply_diff(r["resolved_training"], p["config_diff"])
+    if check_source and "model" in p["config_diff"]:
+        from model_options import native_model_check
+
+        item = p["config_diff"]["model"]
+        native_model_check(r, [item["before"], item["after"]])
     if check_source:
         require(
             not (Path(r["prepared_source"]) / "selection.json").exists(),
@@ -160,11 +179,17 @@ def main():
     parser.add_argument(
         "--change",
         action="append",
-        required=True,
+        default=[],
         help="Dotted path=JSON value, e.g. training.seed=1",
     )
+    parser.add_argument("--model", choices=("mlp", "field"), help="Choose a native support model")
     parser.add_argument("--rationale", required=True)
-    parser.add_argument("--field", required=True, help="Dotted baseline-report validation field")
+    parser.add_argument(
+        "--field",
+        required=True,
+        metavar="EVIDENCE_PATH",
+        help="Dotted baseline-report validation evidence path",
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
@@ -173,6 +198,13 @@ def main():
             key, separator, value = item.partition("=")
             require(separator and key not in changes, "Use unique key=JSON-value changes")
             changes[key] = json.loads(value)
+        if args.model:
+            from model_options import switch_model
+
+            require("model" not in changes, "Do not combine --model with a model object override")
+            changes["model"] = switch_model(
+                baseline(args.baseline)["resolved_training"]["model"], args.model
+            )
         result = propose(args.baseline, changes, args.rationale, args.field, args.output)
         print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError) as error:
