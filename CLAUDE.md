@@ -168,9 +168,13 @@ Inspection/diagnosis/comparison do not train or read reserved outcomes. Selectio
 freezes development; only explicit finalization opens the declared final HF cohort,
 at most once. Partial optimizer resume is unsupported. Tutorials, actual artifacts
 and the independent Opus-authored overview are mapped in docs/release-verification.md.
-Real-detector/NERSC qualification remains separate and externally blocked.
+NERSC data access and the bounded real-data pilot are verified separately;
+Ann's completed benchmark reference remains unavailable, so full benchmark
+reproduction and detector qualification are not established.
 
-`pixi run lar-real-pilot` runs the bounded external-provider real-data example in
+The `lar-real` preset routes to shared `run-lar-real-pilot`; its command does not
+accept `--preset` or produce a notebook. `pixi run lar-real-pilot` runs the bounded
+external-provider real-data example in
 `examples/lar_real`, documented in `docs/lar-real-pilot.md`. It downloads only a
 fixed development subset after reconstructing the original application split,
 excludes reserved positions, trains an LF-only MLP/BLL and verifies a fresh seeded

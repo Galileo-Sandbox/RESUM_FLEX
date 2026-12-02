@@ -12,8 +12,9 @@ study defaults; scientific settings remain in the existing notebook and YAML.
 Choose the preset by the requested operation as well as the application;
 preparation and training may have separate commands.
 If the preset declares `skill`, read that checkout-relative skill and follow its
-application workflow. That skill owns its scientific boundaries and artifacts;
-do not apply the S1 notebook assumptions below to it.
+application workflow, then stop this generic workflow. The delegated skill owns
+its flags, scientific boundaries and artifacts; do not append `--preset` or apply
+the S1 notebook assumptions below unless that skill explicitly supports them.
 
 From the checkout root, execute the preset's public command (`pixi run demo`
 for S1). Use `--preset NAME` for an explicitly selected preset. For an explicit

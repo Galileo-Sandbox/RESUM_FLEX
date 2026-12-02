@@ -31,3 +31,9 @@ completed_notebook = "lar_synthetic_training.executed.ipynb"
 completion_record = "training-report.json"
 completion_fields = { profile = "research" }
 skill = ".agents/skills/train-lar-study/SKILL.md"
+
+[presets.lar-real]
+description = "Fixed real LAr development pilot with raw-count checks and exact same-environment replay; requires NERSC data access"
+command = ["pixi", "run", "lar-real-pilot"]
+output_root = "outputs/lar-real"
+skill = ".agents/skills/run-lar-real-pilot/SKILL.md"

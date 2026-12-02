@@ -53,6 +53,10 @@ A suggested prompt is:
 > Run the real LAr development pilot, explain its results against the constant
 > baseline, and verify the counts and metrics, then replay it identically. Keep the final test data reserved.
 
+The shared `run-lar-real-pilot` skill handles this request in Codex or Claude Code.
+The generic `run-study` skill routes the `lar-real` preset to it; this is a skill
+selection name, not a `--preset` flag for the command.
+
 The agent runs `pixi run lar-real-pilot`, reads `verification.json`,
 `score/score.json` and `replay-verification.json`, and explains
 `real-data-pilot.png`. It should report a poor model honestly and avoid using HF
