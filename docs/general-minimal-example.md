@@ -47,3 +47,34 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 The checked-in source may contain outputs saved by an earlier author. They are
 not evidence for your new run; the runner discards them before executing.
+
+## Ask Codex to inspect the saved run
+
+Open this checkout in Codex so it can discover
+[inspect-study-run](../.agents/skills/inspect-study-run/SKILL.md), then ask:
+
+> Use $inspect-study-run to inspect outputs/s1-first/minimal_example.executed.ipynb.
+> What did the GP predict at the recorded query point before IVR, and which point
+> did IVR select first? Cite the artifact and output cell or field. Do not rerun it.
+
+The answer should cite **Saved inspection result**, `initial_posterior.theta`,
+`mean`, `variance`, and `first_acquisition.theta`, and distinguish the initial
+posterior from the final trajectory plot. The first record's `step` is zero-based.
+Use the values actually saved in your run; results can vary between environments.
+
+Try a missing-evidence question:
+
+> What held-out ROC AUC did this run achieve?
+
+This notebook does not record ROC AUC. Coverage, CNP MAE and training loss are
+not substitutes. A useful answer identifies the gap and asks for a recorded AUC
+with its evaluation protocol, or matched held-out labels and prediction scores
+plus the split/protocol needed to compute it. Inspection does not produce that
+measurement. On an unexecuted or failed notebook, the skill should instead
+identify which requested results are unsupported; narrative expectations are
+not measured results. It may return supported results and evidence gaps together.
+
+The shared skill accepts a user-supplied artifact, cites precise evidence,
+reports unavailable provenance as unknown, and reads without changing the run.
+It requires neither this example's JSON layout nor an application plugin.
+Host packaging and application discovery beyond this Codex checkout are later work.
