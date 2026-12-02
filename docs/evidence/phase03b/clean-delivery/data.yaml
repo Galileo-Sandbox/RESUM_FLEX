@@ -1,0 +1,38 @@
+theta:
+  coordinates: cartesian
+  center_source: filename
+phi:
+  vertex:
+    representation: offset
+  momentum:
+    representation: components
+target:
+  kind: any_channel
+normalization:
+  method: standard
+  fit_on: training
+views:
+  absolute:
+    phi:
+      vertex:
+        representation: absolute
+source:
+  manifests:
+  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv
+    role: evt_train
+  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_validation.csv
+    role: evt_validation
+  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv
+    role: rate_unlabeled
+  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_train.csv
+    role: rate_train
+  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv
+    role: rate_validation
+  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/selected-test.csv
+    role: rate_test
+  exclude_files: []
+output_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/prepared
+cache_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/event-cache
+split:
+  seed: 20261203
+  manifest: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/split.json

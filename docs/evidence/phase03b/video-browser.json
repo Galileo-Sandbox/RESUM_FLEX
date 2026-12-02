@@ -1,0 +1,60 @@
+{
+  "url": "http://127.0.0.1:8880/docs/media/framework-overview.html",
+  "hasVideo": true,
+  "records": [
+    {
+      "before": 3,
+      "after": 4.125741,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 67,
+          "active": 1
+        }
+      ],
+      "requested": 3,
+      "duration": 277.041666
+    },
+    {
+      "before": 138,
+      "after": 139.166547,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 67,
+          "active": 1
+        }
+      ],
+      "requested": 138,
+      "duration": 277.041666
+    },
+    {
+      "before": 272,
+      "after": 273.163889,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 67,
+          "active": 1
+        }
+      ],
+      "requested": 272,
+      "duration": 277.041666
+    }
+  ]
+}

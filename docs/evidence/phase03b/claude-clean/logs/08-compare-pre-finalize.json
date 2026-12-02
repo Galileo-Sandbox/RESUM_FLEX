@@ -1,0 +1,62 @@
+{
+  "left": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline",
+  "right": "/tmp/resum-03b-clean-claude/outputs/lar-training/trial",
+  "compatible": true,
+  "validation_voxels": 24,
+  "difference_right_minus_left": {
+    "predictive_nll": -56.433118996047995,
+    "plugin_count_nll": -110.00282622025152,
+    "count_nll": -110.88029700852509,
+    "mae": -0.27155717213948566,
+    "rmse": -0.27092260423587455
+  },
+  "unstable_nll_voxels": [
+    24,
+    0
+  ],
+  "predictive_nll_conclusion": "withheld: Monte Carlo instability in one or both runs",
+  "winner": null,
+  "interpretation": "All voxels retained. Paired on this validation fixture and donor assignment only. No significance or generalization claim; validation used for proposal is not independent confirmation.",
+  "regions": {
+    "left": {
+      "dense": {
+        "voxels": 16,
+        "bias": 0.30912768840789795,
+        "mae": 0.30912768840789795,
+        "rmse": 0.3157114749290771,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.0374924142342034,
+        "unstable_nll_voxels": 16
+      },
+      "sparse": {
+        "voxels": 8,
+        "bias": 0.3151271343231201,
+        "mae": 0.3151271343231201,
+        "rmse": 0.3244080838609375,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.05821194908919207,
+        "unstable_nll_voxels": 8
+      }
+    },
+    "right": {
+      "dense": {
+        "voxels": 16,
+        "bias": -0.01507568359375,
+        "mae": 0.03050088882446289,
+        "rmse": 0.03426007800415818,
+        "covered_95": 14,
+        "mean_predictive_sd": 0.02568697954850732,
+        "unstable_nll_voxels": 0
+      },
+      "sparse": {
+        "voxels": 8,
+        "bias": -0.049512386322021484,
+        "mae": 0.0577092170715332,
+        "rmse": 0.06695076020855108,
+        "covered_95": 7,
+        "mean_predictive_sd": 0.034831152285003227,
+        "unstable_nll_voxels": 0
+      }
+    }
+  }
+}

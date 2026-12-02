@@ -1,0 +1,63 @@
+{
+  "captured": "after deliberate --stop-after train, before resume",
+  "training_report_sha256": "fc8f85e5e4590c36953e2157a2165bab8bc6387fab40ca19b4f838e9d0c903c1",
+  "runtime_json_sha256": "d75e26cbde0f3e2789f601d6bd1272d586d47ca627543f467406b4c412146ac6",
+  "recovery_json_sha256": "74f70940de3383f03978a36b3ee699f56eb3aae771fc414d11e9c1990cce6af7",
+  "request_json_sha256": "2248c64a42f270d7134098443e8168e9ff8fecfd6b0d54bf9b112ff93f1b348b",
+  "recovery_json": {
+    "version": 1,
+    "run": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline",
+    "stage": "training",
+    "request_sha256": {
+      "runtime.json": "d75e26cbde0f3e2789f601d6bd1272d586d47ca627543f467406b4c412146ac6",
+      "request.json": "2248c64a42f270d7134098443e8168e9ff8fecfd6b0d54bf9b112ff93f1b348b",
+      "installed-requirements.txt": "44aee94879e21ead5ab4cc4784089e311f0c25748dfd5bfdfe2a591d312fd016"
+    }
+  },
+  "train_receipt": [
+    {
+      "stage": "train",
+      "command": [
+        "/tmp/resum-03b-clean-claude/outputs/lar-runtime/environment/bin/python",
+        "-m",
+        "core.surrogates",
+        "train",
+        "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/train.yaml"
+      ],
+      "status": "finished",
+      "returncode": 0,
+      "wall_seconds": 5.0204841130034765,
+      "artifacts": {
+        "model/checkpoints/best/last_layer.npz": "be5964fddbe5c13c31f3649dc31ee8a86bf0cd9d13d31548e3efe0c3a068ff83",
+        "model/checkpoints/best/model.json": "ad8fec9ccf6beb17d6bef60c9a16cdb4efcbf1c78d5ca1020e3ddd8749330eee",
+        "model/checkpoints/best/weights.pt": "ae95052bd10da77211ae71a43a984adadb0c19fb554cd8a1418c62d30832cf88",
+        "model/checkpoints/final/last_layer.npz": "be5964fddbe5c13c31f3649dc31ee8a86bf0cd9d13d31548e3efe0c3a068ff83",
+        "model/checkpoints/final/model.json": "ad8fec9ccf6beb17d6bef60c9a16cdb4efcbf1c78d5ca1020e3ddd8749330eee",
+        "model/checkpoints/final/weights.pt": "ae95052bd10da77211ae71a43a984adadb0c19fb554cd8a1418c62d30832cf88",
+        "model/compute.json": "a2bce76308a10108c8bfdb22da902574661977a87a4154589449f40856923094",
+        "model/experiment.json": "9e483ed2d88011b42df0220c149dde93855cb2b125f649873ff9305335689e2b",
+        "model/hf_precision_recall_log.png": "ca76cd7df313c1dde9022bd766bb7a903c68da6057bdb11a309fd5662c71643d",
+        "model/history.json": "d5394d859df80855c61aeed9278a6e44a7dca1a15d1a568b131a624c42f8710a",
+        "model/lf_calibration.png": "a5870c9bc3b28c9b373223c37723cc2e1fef6c687127abb7d5b559f0e088c2c4",
+        "model/lf_precision_recall_log.png": "2f94092e2824236918253d46013f8bc5fca579b115ee0fdebc9172fc944ac2ff",
+        "model/lf_train_best.npz": "ca1d4057162d65717cb8208ddea65644ce906423e34186f3221cfdc3e5db54a2",
+        "model/lf_train_final.npz": "ca1d4057162d65717cb8208ddea65644ce906423e34186f3221cfdc3e5db54a2",
+        "model/lf_validation_best.npz": "3267a964c7c84fa62e384818c14df6e7c703e23a1ec15d56fc845c3ee4215ba6",
+        "model/lf_validation_best_predictive.npz": "9cb7b182b0c76687fc4fdc771b2744087bae5ce9ff8b8db32301a2d57aed2d1f",
+        "model/lf_validation_best_predictive_coverage.png": "4185a452b7d5f2f193bdd4f77de36b2dee61f897e9eb5adaed6851f258b20973",
+        "model/lf_validation_feature_calibration.png": "3481b567d3e5aae0499d6dcac061cf094b135029c4866180834baa60f542c140",
+        "model/lf_validation_final.npz": "3267a964c7c84fa62e384818c14df6e7c703e23a1ec15d56fc845c3ee4215ba6",
+        "model/lf_validation_final_predictive.npz": "9cb7b182b0c76687fc4fdc771b2744087bae5ce9ff8b8db32301a2d57aed2d1f",
+        "model/lf_validation_final_predictive_coverage.png": "a4ba1d9e441ef4f732ae5a4bddc750be558cc4004d1e80f19f0ee6b2d9c071f6",
+        "model/lf_validation_within_point_gain.png": "a8be4d1963cef7ce496b7ed88e56e9f43a5e38e0027b91467d8b80dd46272694",
+        "model/lf_validation_zscore.png": "acf4527ff3ae8131298a38d237471db4b1ef1695dd161776a5c471b0222d2607",
+        "model/metrics.json": "00004989ed116dbf2dda71fcc769db63f5c7310e8cf3d6308ae18399eacae892",
+        "model/sampling_audit.json": "6cb1ed17b29cef54960c76e293872fdda67a5c8a7f47e4fb91d912cf55818c2e",
+        "model/train.yaml": "d9a2d749e199f89fc7187a6d68741f139174b277003e14441fffcb2cf2b13cc2",
+        "model/validation_history.png": "a9160752f598444462cc8e36a07a5ac0e215dbd3c3db960aadc8557dea7dfdf2"
+      }
+    }
+  ],
+  "train_receipt_sha256": "29f9bf8a10d83ca39de011a1f785835b2d2d21a298ae0d88b644a1eddc3fb5ed",
+  "status": "train finished; verification pending"
+}

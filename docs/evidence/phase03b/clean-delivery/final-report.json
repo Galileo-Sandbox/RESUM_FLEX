@@ -1,0 +1,295 @@
+{
+  "status": "verified; completion authority is attempt.json",
+  "selection": {
+    "version": 1,
+    "run": "/tmp/resum-03b-clean-claude/outputs/lar-training/trial",
+    "study": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation",
+    "reason": "Validation/development evidence only (no test outcomes): on the same 24 HF rate_validation voxels, donor assignment and draws as its 30-step parent, the 300-step trial selected best_step 270 at an interior LF evt_validation log-loss minimum (0.5031), whereas the parent best was its final step (0.6894, still decreasing); its regional HF validation residuals are smaller (dense bias -0.015, MAE 0.031, 14/16 within 95% intervals; sparse bias -0.050, MAE 0.058, 7/8) with no unstable mixed-NLL voxels versus 24 in the parent. compare reports winner null; validation guided the proposal, so this is exploratory selection of a synthetic workflow demonstration, not independent confirmation or detector qualification.",
+    "decision_evidence": "HF validation/development only; never test outcomes",
+    "report_sha256": "2f21d5f695120b0e64cd8b66f615246cdc51dd374e3ec21f4f4c5d8ecd581dab",
+    "checkpoint": "best",
+    "best_step": 270,
+    "checkpoint_sha256": {
+      "model/checkpoints/best/last_layer.npz": "cbd6460157a6f4b7ee852cbb3e98afefab7128dbe214ce81b49ae3906d7ca464",
+      "model/checkpoints/best/model.json": "f34ba8779822aa39838f6637247d13752c3a8a3a173393ef5575175ac7f5ff37",
+      "model/checkpoints/best/weights.pt": "9b8fb0843eeb26b788850ad6083fc8a19c8b1ac0477fe8d2dce7d513b8331ad4"
+    },
+    "test_protocol": {
+      "partition": "rate_test",
+      "fidelity": "hf",
+      "donors": "scored",
+      "seed": 0,
+      "rule": "largest group with equal declared photon counts; tie: larger photon count",
+      "selected": [
+        {
+          "file": "reserved/rate_test/run0000_x-0.069095_y+0.014411_z-0.009686.stp.lh5",
+          "role": "rate_test",
+          "fidelity": "hf",
+          "center_m": [
+            -0.069095,
+            0.014411,
+            -0.009686
+          ],
+          "region": "dense",
+          "photons": 512,
+          "reserved": true
+        },
+        {
+          "file": "reserved/rate_test/run0001_x-0.038885_y+0.062297_z-0.036505.stp.lh5",
+          "role": "rate_test",
+          "fidelity": "hf",
+          "center_m": [
+            -0.038885,
+            0.062297,
+            -0.036505
+          ],
+          "region": "dense",
+          "photons": 512,
+          "reserved": true
+        },
+        {
+          "file": "reserved/rate_test/run0002_x-0.069097_y+0.033909_z+0.004888.stp.lh5",
+          "role": "rate_test",
+          "fidelity": "hf",
+          "center_m": [
+            -0.069097,
+            0.033909,
+            0.004888
+          ],
+          "region": "dense",
+          "photons": 512,
+          "reserved": true
+        }
+      ],
+      "excluded": [
+        {
+          "file": "reserved/rate_test/run0003_x+0.060520_y-0.036696_z+0.041429.stp.lh5",
+          "role": "rate_test",
+          "fidelity": "hf",
+          "center_m": [
+            0.06052,
+            -0.036696,
+            0.041429
+          ],
+          "region": "sparse",
+          "photons": 128,
+          "reserved": true
+        },
+        {
+          "file": "reserved/rate_test/run0004_x+0.028979_y+0.039951_z+0.014342.stp.lh5",
+          "role": "rate_test",
+          "fidelity": "hf",
+          "center_m": [
+            0.028979,
+            0.039951,
+            0.014342
+          ],
+          "region": "sparse",
+          "photons": 128,
+          "reserved": true
+        },
+        {
+          "file": "reserved/rate_test/run0005_x+0.047850_y-0.006955_z+0.021110.stp.lh5",
+          "role": "rate_test",
+          "fidelity": "hf",
+          "center_m": [
+            0.04785,
+            -0.006955,
+            0.02111
+          ],
+          "region": "sparse",
+          "photons": 128,
+          "reserved": true
+        }
+      ],
+      "photons_per_voxel": 512,
+      "evt_test": "reserved, unused",
+      "weighting": "equal per selected voxel; count probability mass NLL in nats",
+      "limitation": "Excluded count groups are unmeasured. No sparse-region test claim."
+    },
+    "test_access": "not authorized by selection; explicit finalize required",
+    "post_test": "No further exploration of this study. Document a new study and new independent confirmation data before using test-informed decisions."
+  },
+  "sources": {
+    "sources": {
+      "framework": {
+        "url": "https://github.com/annkasch/RESUM_FLEX.git",
+        "commit": "b185b97dceb8158513a74b1c1b17fe7821f3cfed",
+        "observed_commit": "b185b97dceb8158513a74b1c1b17fe7821f3cfed",
+        "path": "/tmp/resum-03b-clean-claude/outputs/lar-runtime/framework-b185b97dceb8158513a74b1c1b17fe7821f3cfed"
+      },
+      "application": {
+        "url": "https://github.com/annkasch/legend-optical-map-ml.git",
+        "commit": "31ee07fbc516222dea0e49050a208daa115321de",
+        "observed_commit": "31ee07fbc516222dea0e49050a208daa115321de",
+        "path": "/tmp/resum-03b-clean-claude/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de"
+      },
+      "example": {
+        "root": "/tmp/resum-03b-clean-claude",
+        "commit": "b7a88c4cee26cef7b457a48a0c4bf067c9bc7fb2",
+        "dirty": false,
+        "files_sha256": {
+          "examples/lar_synthetic/bootstrap.py": "8796afc2399d02d039eef4407b05272f3aa41a719ca99c8cead1b3cdad0b438f",
+          "examples/lar_synthetic/diagnostics.py": "86fbe92de1d7cfd783498ac4f92b5dd9e55d61b6940cd22c879581925c093f20",
+          "examples/lar_synthetic/final_evaluation.py": "66a294b564701c5fe847516801e39e71194e3efbfa7b4445dccb28782f38cc64",
+          "examples/lar_synthetic/finalization.py": "f657dfd5f5cbe3b43faad7978da912e13433a1c397a632013b73c870a453cc33",
+          "examples/lar_synthetic/lifecycle.py": "fb6df0841b4aea378049c5aeb0bff319d099044de7c00c7dfea111cefd5d2d8d",
+          "examples/lar_synthetic/render_overview.py": "21c8dfbbb8370d39d452e65c374bd0cc12c00e8a610a7e82e5c3a4261a1f566c",
+          "examples/lar_synthetic/run_notebook.py": "e2484313e416315ad34835b831f64b40db341fed14d80cf9ca7722d310a958d4",
+          "examples/lar_synthetic/studies.py": "6df9a2537f4c1187885379b55a5ded91ab5deef88f225b675b82d058c2c9fa31",
+          "examples/lar_synthetic/synthetic.py": "dc2a7c3fe4e6973b42f819a8e3a00bd8d840be581cf63e797f87e1d83acb0b0f",
+          "examples/lar_synthetic/training.py": "6ffa16266221dc9c11cdaebdc3f83b90444494df04e812d1ed32f449518c61fb",
+          "examples/lar_synthetic/trials.py": "1554f78d2ec9de6448bdcf4225a53a8edb17b06f094738da51c71dd5bc2e9079",
+          "examples/lar_synthetic/workflow.py": "1ad5c414aa3448691cf49ec487e5267aa0865fa096b1c00f3d304edaea5d4dcb",
+          "examples/lar_synthetic/config.toml": "8987fe8b2654572d6661dbc44973a01237086b8674355747a9e62e3f581c1ebe",
+          "examples/lar_synthetic/research.toml": "9e30fce49079a1e85d0e2fa7db102b5bc526c841e057db90241e25461d03234b",
+          "notebooks/lar_synthetic_preparation.ipynb": "bddeaace49e8a1a887271b93722e0c0215089565abd288c2d8f869466480bd0c",
+          "examples/lar_synthetic/training.yaml": "6a058cf137db7ff2643fbfd940b32d51af04ec40a25654612133a6563875a220",
+          "notebooks/lar_synthetic_training.ipynb": "c36d7547083195d787e7ad696b7c3fbf2429a9576765e6516583c1a9ca1220f9"
+        }
+      }
+    },
+    "module_paths": {
+      "application": "/tmp/resum-03b-clean-claude/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de/legend_optical_map_ml/__init__.py",
+      "framework": "/tmp/resum-03b-clean-claude/outputs/lar-runtime/framework-b185b97dceb8158513a74b1c1b17fe7821f3cfed/schemas/data_models.py"
+    },
+    "python": "/tmp/resum-03b-clean-claude/outputs/lar-runtime/environment/bin/python",
+    "packages": {
+      "resum-flex": "0.0.1",
+      "legend-optical-map-ml": "0.1.0",
+      "numpy": "2.4.6",
+      "h5py": "3.16.0",
+      "matplotlib": "3.11.1"
+    }
+  },
+  "configs": {
+    "data": "theta:\n  coordinates: cartesian\n  center_source: filename\nphi:\n  vertex:\n    representation: offset\n  momentum:\n    representation: components\ntarget:\n  kind: any_channel\nnormalization:\n  method: standard\n  fit_on: training\nviews:\n  absolute:\n    phi:\n      vertex:\n        representation: absolute\nsource:\n  manifests:\n  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv\n    role: evt_train\n  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_validation.csv\n    role: evt_validation\n  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv\n    role: rate_unlabeled\n  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_train.csv\n    role: rate_train\n  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv\n    role: rate_validation\n  - path: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/selected-test.csv\n    role: rate_test\n  exclude_files: []\noutput_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/prepared\ncache_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/event-cache\nsplit:\n  seed: 20261203\n  manifest: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/split.json\n",
+    "score": "run: /tmp/resum-03b-clean-claude/outputs/lar-training/trial/model\ncheckpoints:\n- best\nsets:\n- rate_test/hf\ndonors: scored\nseed: 0\nthreads: 1\nunblind_test: true\ndata_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/prepared/views/absolute\noutput_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/score\n",
+    "benchmark": "title: 'Selected synthetic model: final held-out HF test'\npartition: rate_test\nfidelity: hf\nunblind_test: true\nrate_unit: 1.0\noutput_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/benchmark\nmodels:\n- label: Small LF support MLP\n  kind: event_model\n  run: /tmp/resum-03b-clean-claude/outputs/lar-training/trial/model\n  score: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/score\n  event_inputs: donors\n  note: Excluded count groups are unmeasured. No sparse-region test claim.\n"
+  },
+  "training_config": "model:\n  kind: mlp\n  architecture:\n    hidden_dims:\n    - 16\n    - 16\n    dropout: 0.0\n  last_layer:\n    prior_precision: 1.0\n    draws: 1024\n    seed: 0\ntraining:\n  backend: neural\n  loss: bernoulli\n  n_steps: 300\n  eval_every: 10\n  learning_rate: 0.001\n  batch_size: 4\n  n_events: 16\n  seed: 0\n  device: cpu\nselection: bernoulli_log_loss\nselection_fidelity: lf\nlf_validation: true\nhf_validation: false\ntest_fidelities: []\nunblind_test: false\ntrain_sets:\n- partition: evt_train\n  fidelity: lf\npartitions:\n  train: evt_train\n  validation: evt_validation\n  test: rate_test\ndata_provider: legend_optical_map_ml.provider:OpticalDataset\nevaluation_threads: 1\nwithin_point_null_draws: 100\ndata_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/prepared/views/absolute\noutput_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/trial/model\n",
+  "commands": [
+    [
+      "/tmp/resum-03b-clean-claude/outputs/lar-runtime/environment/bin/python",
+      "-m",
+      "core.surrogates",
+      "score",
+      "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/score.yaml"
+    ],
+    [
+      "/tmp/resum-03b-clean-claude/outputs/lar-runtime/environment/bin/python",
+      "-m",
+      "legend_optical_map_ml.benchmark",
+      "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/benchmark.yaml"
+    ]
+  ],
+  "verification": {
+    "predictive_nll": 4.249927287847604,
+    "plugin_count_nll": 4.871279367197943,
+    "count_nll": 4.844550242112807,
+    "mae": 0.03331565856933594,
+    "rmse": 0.0347743201193969,
+    "per_voxel_mixture_nll": [
+      4.046754697889145,
+      4.762354271750606,
+      3.940672893903061
+    ]
+  },
+  "draw_diagnostics": {
+    "draws": 1024,
+    "nll": [
+      4.046754697889145,
+      4.762354271750606,
+      3.940672893903061
+    ],
+    "mass_effective_draws": [
+      608.1752654007933,
+      355.0289352847477,
+      685.5915145764988
+    ],
+    "largest_mass_share": [
+      0.002464130026729571,
+      0.004432928763151096,
+      0.0020720677834823362
+    ],
+    "half_nll": [
+      [
+        4.058471098279508,
+        4.722027078999945,
+        3.9666738884618575
+      ],
+      [
+        4.035173983321655,
+        4.804376335702302,
+        3.9153308537736753
+      ]
+    ],
+    "half_gap_nats": [
+      0.02329711495785336,
+      0.08234925670235693,
+      0.05134303468818224
+    ],
+    "prefix_nll": {
+      "256": [
+        3.9754049992506104,
+        4.673385360178035,
+        3.949032961944622
+      ],
+      "512": [
+        4.058471098279508,
+        4.722027078999945,
+        3.9666738884618575
+      ],
+      "1024": [
+        4.046754697889145,
+        4.762354271750606,
+        3.940672893903061
+      ]
+    },
+    "unstable": [
+      false,
+      false,
+      false
+    ],
+    "rule": "Flag if mass effective draws < 10 OR largest share > 0.5 OR half NLL gap > 0.5 nats; diagnostic only, not proof of convergence"
+  },
+  "test_rows": [
+    {
+      "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/reserved/rate_test/run0000_x-0.069095_y+0.014411_z-0.009686.stp.lh5",
+      "donor": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/reserved/rate_test/run0002_x-0.069097_y+0.033909_z+0.004888.stp.lh5",
+      "photons": 512,
+      "hits": 102,
+      "prediction": 0.22679901123046875,
+      "lower_2sigma": 0.177734375,
+      "upper_2sigma": 0.28266916995510294
+    },
+    {
+      "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/reserved/rate_test/run0001_x-0.038885_y+0.062297_z-0.036505.stp.lh5",
+      "donor": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/reserved/rate_test/run0002_x-0.069097_y+0.033909_z+0.004888.stp.lh5",
+      "photons": 512,
+      "hits": 149,
+      "prediction": 0.243682861328125,
+      "lower_2sigma": 0.18022145504489712,
+      "upper_2sigma": 0.30859375
+    },
+    {
+      "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/reserved/rate_test/run0002_x-0.069097_y+0.033909_z+0.004888.stp.lh5",
+      "donor": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/reserved/rate_test/run0001_x-0.038885_y+0.062297_z-0.036505.stp.lh5",
+      "photons": 512,
+      "hits": 123,
+      "prediction": 0.26526832580566406,
+      "lower_2sigma": 0.212890625,
+      "upper_2sigma": 0.322265625
+    }
+  ],
+  "test_sha256": {
+    "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/reserved/rate_test/run0000_x-0.069095_y+0.014411_z-0.009686.stp.lh5": "4338f64301a41d8bb501c152ed8cabb24bfeb3bc1f387791e53d17b284fdecd1",
+    "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/reserved/rate_test/run0001_x-0.038885_y+0.062297_z-0.036505.stp.lh5": "3bd8eaee3e68ec16339c2f82d7c3e419e0b383df6324f0bf0b03e2a760bc94b5",
+    "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/reserved/rate_test/run0002_x-0.069097_y+0.033909_z+0.004888.stp.lh5": "12d5877a55da21d9ab8946aef6656a18e9a95133514b105b2b1c524b4cffad9e"
+  },
+  "map_rows": 8,
+  "map_source": "/tmp/resum-03b-clean-claude/outputs/lar-training/trial/model/inference/best/rate_unlabeled_lf.npz",
+  "map_source_sha256": "5fca9e6aca70c240d973e77b7164dbda8dde1b2e38c69edc3a3145eecbd179b0",
+  "scope": "Synthetic LF support model; not a detector qualification or fair comparison to LF2+HF rate models. Test results never guide this study's exploration.",
+  "uncertainty": "Conditional last-layer plus binomial noise; excludes donor Monte Carlo error, non-final weights, training variability and misspecification."
+}

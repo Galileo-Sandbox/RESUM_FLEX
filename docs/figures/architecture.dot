@@ -5,7 +5,7 @@ digraph architecture {
   host [label="Codex or Claude Code\nUser request + existing authorization"];
   skills [label="Shared checkout skills\n.agents/skills ← .claude/skills symlink\nChoose independent operations; cite recorded evidence"];
   presets [label="study-presets.toml + public Pixi tasks\nApplication routing, not a new agent runtime"];
-  general [label="General S1 example\nLocked upstream environment\nCNP → MFGP → IVR\nNo LAr installation"];
+  general [label="General S1 example\nLocked core environment\nCNP → MFGP → IVR\nNo LAr installation"];
   lar [label="Bundled synthetic LAr adapter\nSeparate pinned Ann runtime\nReal provider / train / score / benchmark\nApplication owns roles and donor protocol"];
   {rank=same; general; lar;}
   results [label="Recorded evidence\nConfigs · revisions · source paths · IDs · hashes\nNotebooks · predictions · diagnostics · readable reports"];

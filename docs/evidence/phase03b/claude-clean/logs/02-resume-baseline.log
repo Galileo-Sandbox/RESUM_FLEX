@@ -1,0 +1,6 @@
+✨ Pixi task (lar-train): uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap.py --stage training --resume outputs/lar-training/baseline
+Using Python 3.11.15 environment at: outputs/lar-runtime/environment
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Completed training notebook. Open: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/lar_synthetic_training.executed.ipynb
+Machine-readable evidence: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/training-report.json
+Recovered same run: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/training-report.json

@@ -1,0 +1,674 @@
+{
+  "run": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline",
+  "report_sha256": "09ee19b24676c8d3842729e5dae5d0861f6e21bd047ed4b59ca7a6005e428362",
+  "status": "complete",
+  "validation_voxels": 24,
+  "verification": {
+    "predictive_nll": 61.102075395034404,
+    "plugin_count_nll": 118.35395090367463,
+    "count_nll": 118.49121442239955,
+    "mae": 0.311127503712972,
+    "rmse": 0.318636718787039,
+    "per_voxel_mixture_nll": [
+      57.17147943955254,
+      43.182445647761014,
+      56.6539526344449,
+      62.91711128699244,
+      28.242606445267818,
+      20.444506059669436,
+      55.66971108703716,
+      53.51568394689271,
+      102.54158543568062,
+      71.9447848243692,
+      77.98756621680158,
+      57.45784310471891,
+      84.12294370479222,
+      105.50591878246134,
+      87.05975380186774,
+      98.23043570334666,
+      7.8640035085714635,
+      18.045213906131757,
+      133.2362826296274,
+      69.17216459658299,
+      47.72986763251067,
+      35.88531650871412,
+      13.526511872067474,
+      78.34212070496355
+    ]
+  },
+  "diagnostics": {
+    "version": 1,
+    "draw_diagnostics": {
+      "draws": 1024,
+      "nll": [
+        57.17147943955254,
+        43.182445647761014,
+        56.65395263444491,
+        62.91711128699244,
+        28.24260644526782,
+        20.444506059669436,
+        55.66971108703716,
+        53.51568394689271,
+        102.54158543568062,
+        71.9447848243692,
+        77.98756621680158,
+        57.45784310471891,
+        84.12294370479222,
+        105.50591878246134,
+        87.05975380186774,
+        98.23043570334666,
+        7.8640035085714635,
+        18.045213906131757,
+        133.2362826296274,
+        69.17216459658304,
+        47.72986763251067,
+        35.88531650871415,
+        13.526511872067474,
+        78.34212070496355
+      ],
+      "mass_effective_draws": [
+        1.0057333433935347,
+        1.0109433095988047,
+        2.07290364307366,
+        1.021146578728629,
+        3.4219673716526757,
+        2.268366696070023,
+        1.292846357937008,
+        1.0035247333583117,
+        1.3689028866000803,
+        1.145864895274443,
+        1.0009785982363382,
+        1.0149853839048666,
+        1.0000128876709093,
+        1.0113963412205762,
+        1.000054844871127,
+        2.6651570424978033,
+        16.952976763053865,
+        1.2906384484873434,
+        1.3563545625659195,
+        1.0922544945611385,
+        1.0001031288577862,
+        1.0000187645741816,
+        5.827912268998471,
+        1.0000091470847834
+      ],
+      "largest_mass_share": [
+        0.9971434821219766,
+        0.9945691728780517,
+        0.6346295568996938,
+        0.9895728367031515,
+        0.4532135265749634,
+        0.6518240100401744,
+        0.8707914230329425,
+        0.9982412160910568,
+        0.8515448695803799,
+        0.9326522236611995,
+        0.9995109427755637,
+        0.9925823620972317,
+        0.9999935562061133,
+        0.9943373665835079,
+        0.9999725783183263,
+        0.4807190722593826,
+        0.09754711453544558,
+        0.8750221248421972,
+        0.8448574103863784,
+        0.9566171097759032,
+        0.999948438362998,
+        0.9999906178058783,
+        0.2761073761359842,
+        0.9999954264826615
+      ],
+      "half_nll": [
+        [
+          56.48020612301224,
+          48.574927425859684,
+          57.22534888045509,
+          69.54129532837895,
+          30.124743358958703,
+          21.667575160223222,
+          62.272495867512646,
+          52.82256049882149,
+          101.95320175730919,
+          77.20864533526458,
+          77.29490260481462,
+          62.81266623646594,
+          83.42980296101291,
+          117.68602583510021,
+          86.36663397239764,
+          98.17114711673138,
+          7.4984841731063,
+          19.506549109333935,
+          139.62269211896813,
+          71.69898787185883,
+          56.910042079033765,
+          51.83008128307061,
+          13.23063925851736,
+          89.96867715329401
+        ],
+        [
+          62.7590217040517,
+          42.49157639248785,
+          56.29260409273466,
+          62.22462825866814,
+          27.628645546144686,
+          19.91054540539809,
+          54.9772424291122,
+          63.47121424901427,
+          104.15641256937147,
+          71.2542286409716,
+          84.9289782376831,
+          56.767061372216645,
+          95.3832817867537,
+          104.81277416766876,
+          96.87337447886573,
+          98.29346220597664,
+          8.446078677582932,
+          17.475323313275794,
+          132.54397795028643,
+          68.5197938269124,
+          47.036771984554846,
+          35.192169387617184,
+          13.94856210688636,
+          77.64897798734994
+        ]
+      ],
+      "half_gap_nats": [
+        6.27881558103946,
+        6.083351033371834,
+        0.9327447877204236,
+        7.31666706971081,
+        2.4960978128140177,
+        1.7570297548251332,
+        7.295253438400444,
+        10.648653750192778,
+        2.203210812062281,
+        5.9544166942929735,
+        7.634075632868473,
+        6.045604864249292,
+        11.953478825740788,
+        12.873251667431447,
+        10.506740506468091,
+        0.12231508924526224,
+        0.9475945044766316,
+        2.0312257960581412,
+        7.0787141686816994,
+        3.1791940449464278,
+        9.873270094478919,
+        16.637911895453428,
+        0.7179228483689997,
+        12.319699165944073
+      ],
+      "prefix_nll": {
+        "256": [
+          55.78721441626252,
+          47.88358382285313,
+          61.63838194063188,
+          70.42473210940535,
+          32.231969511579855,
+          22.002833770521246,
+          62.024774397940405,
+          52.129726156256574,
+          101.26612683774648,
+          78.72677235816329,
+          76.60175571717616,
+          62.155497182511866,
+          82.73665578052385,
+          117.66062418698137,
+          85.67348679185022,
+          102.87230335799138,
+          7.24735335626695,
+          18.915645135306164,
+          138.93850152236416,
+          71.39474930438068,
+          59.17222063566158,
+          51.136938106728124,
+          13.009664924011084,
+          89.51259872255119
+        ],
+        "512": [
+          56.48020612301224,
+          48.574927425859684,
+          57.22534888045509,
+          69.54129532837895,
+          30.124743358958703,
+          21.667575160223222,
+          62.272495867512646,
+          52.82256049882149,
+          101.95320175730919,
+          77.20864533526458,
+          77.29490260481462,
+          62.81266623646594,
+          83.42980296101291,
+          117.68602583510021,
+          86.36663397239764,
+          98.17114711673138,
+          7.4984841731063,
+          19.506549109333935,
+          139.62269211896813,
+          71.69898787185883,
+          56.910042079033765,
+          51.83008128307061,
+          13.23063925851736,
+          89.96867715329401
+        ],
+        "1024": [
+          57.17147943955254,
+          43.182445647761014,
+          56.65395263444491,
+          62.91711128699244,
+          28.24260644526782,
+          20.444506059669436,
+          55.66971108703716,
+          53.51568394689271,
+          102.54158543568062,
+          71.9447848243692,
+          77.98756621680158,
+          57.45784310471891,
+          84.12294370479222,
+          105.50591878246134,
+          87.05975380186774,
+          98.23043570334666,
+          7.8640035085714635,
+          18.045213906131757,
+          133.2362826296274,
+          69.17216459658304,
+          47.72986763251067,
+          35.88531650871415,
+          13.526511872067474,
+          78.34212070496355
+        ]
+      },
+      "unstable": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "rule": "Flag if mass effective draws < 10 OR largest share > 0.5 OR half NLL gap > 0.5 nats; diagnostic only, not proof of convergence"
+    },
+    "regions": {
+      "dense": {
+        "voxels": 16,
+        "bias": 0.30912768840789795,
+        "mae": 0.30912768840789795,
+        "rmse": 0.3157114749290771,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.0374924142342034,
+        "unstable_nll_voxels": 16
+      },
+      "sparse": {
+        "voxels": 8,
+        "bias": 0.3151271343231201,
+        "mae": 0.3151271343231201,
+        "rmse": 0.3244080838609375,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.05821194908919207,
+        "unstable_nll_voxels": 8
+      }
+    },
+    "rows": [
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0000_x-0.062901_y-0.049030_z-0.036346.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.062901,
+          -0.04903,
+          -0.036346
+        ],
+        "donor_region": "sparse",
+        "residual": 0.3571643829345703,
+        "lower_95": 0.390625,
+        "upper_95": 0.599609375
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0001_x-0.026796_y+0.024194_z-0.013377.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.026796,
+          0.024194,
+          -0.013377
+        ],
+        "donor_region": "dense",
+        "residual": 0.2589130401611328,
+        "lower_95": 0.4243620800448971,
+        "upper_95": 0.564453125
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0002_x-0.090896_y-0.000927_z+0.022754.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.090896,
+          -0.000927,
+          0.022754
+        ],
+        "donor_region": "dense",
+        "residual": 0.2736968994140625,
+        "lower_95": 0.404296875,
+        "upper_95": 0.54296875
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0003_x-0.086795_y-0.009602_z+0.012884.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.086795,
+          -0.009602,
+          0.012884
+        ],
+        "donor_region": "dense",
+        "residual": 0.2876319885253906,
+        "lower_95": 0.412109375,
+        "upper_95": 0.537109375
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0004_x-0.081177_y+0.049878_z-0.000193.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.081177,
+          0.049878,
+          -0.000193
+        ],
+        "donor_region": "dense",
+        "residual": 0.20250892639160156,
+        "lower_95": 0.4126433300448971,
+        "upper_95": 0.546875
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0005_x-0.021165_y+0.050941_z+0.024149.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.021165,
+          0.050941,
+          0.024149
+        ],
+        "donor_region": "dense",
+        "residual": 0.17554473876953125,
+        "lower_95": 0.416015625,
+        "upper_95": 0.548828125
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0006_x-0.076110_y+0.018861_z-0.007189.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.07611,
+          0.018861,
+          -0.007189
+        ],
+        "donor_region": "dense",
+        "residual": 0.2684001922607422,
+        "lower_95": 0.423828125,
+        "upper_95": 0.541015625
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0007_x-0.072192_y-0.036164_z-0.033591.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.072192,
+          -0.036164,
+          -0.033591
+        ],
+        "donor_region": "dense",
+        "residual": 0.33391571044921875,
+        "lower_95": 0.396484375,
+        "upper_95": 0.587890625
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0008_x-0.051847_y-0.045255_z+0.003319.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.051847,
+          -0.045255,
+          0.003319
+        ],
+        "donor_region": "dense",
+        "residual": 0.3440876007080078,
+        "lower_95": 0.41796875,
+        "upper_95": 0.546875
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0009_x-0.061431_y-0.014871_z+0.000754.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.061431,
+          -0.014871,
+          0.000754
+        ],
+        "donor_region": "sparse",
+        "residual": 0.2926979064941406,
+        "lower_95": 0.42578125,
+        "upper_95": 0.537109375
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0010_x-0.056409_y-0.045301_z-0.031293.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.056409,
+          -0.045301,
+          -0.031293
+        ],
+        "donor_region": "dense",
+        "residual": 0.374908447265625,
+        "lower_95": 0.4028777050448971,
+        "upper_95": 0.5887758399102059
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0011_x-0.018128_y+0.012557_z+0.001880.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.018128,
+          0.012557,
+          0.00188
+        ],
+        "donor_region": "sparse",
+        "residual": 0.27727699279785156,
+        "lower_95": 0.427734375,
+        "upper_95": 0.5522004199551029
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0012_x-0.029032_y-0.053938_z-0.033879.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.029032,
+          -0.053938,
+          -0.033879
+        ],
+        "donor_region": "dense",
+        "residual": 0.39165687561035156,
+        "lower_95": 0.412109375,
+        "upper_95": 0.59375
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0013_x-0.088938_y-0.058954_z+0.026969.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.088938,
+          -0.058954,
+          0.026969
+        ],
+        "donor_region": "dense",
+        "residual": 0.37421417236328125,
+        "lower_95": 0.400390625,
+        "upper_95": 0.560546875
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0014_x-0.017881_y-0.070396_z-0.028617.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.017881,
+          -0.070396,
+          -0.028617
+        ],
+        "donor_region": "sparse",
+        "residual": 0.40718650817871094,
+        "lower_95": 0.4028777050448971,
+        "upper_95": 0.60546875
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0015_x-0.027324_y-0.015930_z+0.024774.stp.lh5",
+        "region": "dense",
+        "center_m": [
+          -0.027324,
+          -0.01593,
+          0.024774
+        ],
+        "donor_region": "sparse",
+        "residual": 0.32623863220214844,
+        "lower_95": 0.4296875,
+        "upper_95": 0.5390625
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0016_x+0.022564_y+0.064502_z-0.027475.stp.lh5",
+        "region": "sparse",
+        "center_m": [
+          0.022564,
+          0.064502,
+          -0.027475
+        ],
+        "donor_region": "dense",
+        "residual": 0.19622802734375,
+        "lower_95": 0.33984375,
+        "upper_95": 0.6400910449551029
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0017_x+0.031842_y+0.010002_z-0.040464.stp.lh5",
+        "region": "sparse",
+        "center_m": [
+          0.031842,
+          0.010002,
+          -0.040464
+        ],
+        "donor_region": "dense",
+        "residual": 0.2855262756347656,
+        "lower_95": 0.36630228508979423,
+        "upper_95": 0.63671875
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0018_x+0.025420_y-0.061915_z+0.020061.stp.lh5",
+        "region": "sparse",
+        "center_m": [
+          0.02542,
+          -0.061915,
+          0.020061
+        ],
+        "donor_region": "dense",
+        "residual": 0.4065361022949219,
+        "lower_95": 0.4145964550448971,
+        "upper_95": 0.5703125
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0019_x+0.019301_y+0.008594_z+0.032139.stp.lh5",
+        "region": "sparse",
+        "center_m": [
+          0.019301,
+          0.008594,
+          0.032139
+        ],
+        "donor_region": "sparse",
+        "residual": 0.3045520782470703,
+        "lower_95": 0.4140625,
+        "upper_95": 0.55859375
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0020_x+0.074633_y-0.050595_z-0.044072.stp.lh5",
+        "region": "sparse",
+        "center_m": [
+          0.074633,
+          -0.050595,
+          -0.044072
+        ],
+        "donor_region": "dense",
+        "residual": 0.3979969024658203,
+        "lower_95": 0.36434916008979423,
+        "upper_95": 0.68359375
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0021_x+0.071930_y-0.020074_z+0.036723.stp.lh5",
+        "region": "sparse",
+        "center_m": [
+          0.07193,
+          -0.020074,
+          0.036723
+        ],
+        "donor_region": "sparse",
+        "residual": 0.33502960205078125,
+        "lower_95": 0.3735808300448971,
+        "upper_95": 0.6186066699551029
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0022_x+0.025747_y+0.059023_z+0.017176.stp.lh5",
+        "region": "sparse",
+        "center_m": [
+          0.025747,
+          0.059023,
+          0.017176
+        ],
+        "donor_region": "dense",
+        "residual": 0.20778656005859375,
+        "lower_95": 0.369140625,
+        "upper_95": 0.6029816699551029
+      },
+      {
+        "id": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/development/rate_validation/run0023_x+0.038791_y-0.057080_z-0.026463.stp.lh5",
+        "region": "sparse",
+        "center_m": [
+          0.038791,
+          -0.05708,
+          -0.026463
+        ],
+        "donor_region": "dense",
+        "residual": 0.3873615264892578,
+        "lower_95": 0.41708353508979423,
+        "upper_95": 0.60546875
+      }
+    ],
+    "donor_reuse": {
+      "20": 1,
+      "15": 3,
+      "12": 3,
+      "7": 1,
+      "8": 1,
+      "0": 3,
+      "1": 1,
+      "4": 1,
+      "19": 1,
+      "21": 1,
+      "11": 1,
+      "14": 2,
+      "23": 1,
+      "17": 1,
+      "22": 1,
+      "6": 1,
+      "18": 1
+    },
+    "residual_y_correlation": -0.9732646965058379,
+    "fit_warning": "Positive residuals mean overprediction. Poor fit and narrow conditional uncertainty can make count likelihood depend on rare tail draws; more draws alone do not repair model bias.",
+    "interpretation": "Conditional last-layer plus binomial predictive uncertainty; excludes donor Monte Carlo error, non-final weight uncertainty, training seed variability and misspecification. Coverage is descriptive on this finite validation fixture; never a detector qualification.",
+    "nll_interpretation": "All voxels retained; unstable mixed NLL is descriptive only. Trained- weight count NLL is a separate fixed-probability measure. Benchmark count NLL uses the sampled predictive fraction mean and also carries Monte Carlo noise."
+  },
+  "rng": {
+    "training": 0,
+    "posterior_and_count": 0,
+    "donor": 0
+  },
+  "trial_lineage": null,
+  "scope": "Synthetic validation only; no test outcomes. No model-quality winner is established."
+}

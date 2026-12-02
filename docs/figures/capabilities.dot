@@ -12,11 +12,13 @@ digraph operations {
   {rank=same; run; propose; execute;}
   recover [label="Recover completed stages\n\nLAr: same run + verified receipts\nNo partial optimizer resume"];
   select [label="Freeze a model selection\n\nLAr: development rationale\nOutput: immutable selection"];
-  finalize [label="Finalize and export\n\nLAr: explicit final test request\nOutput: sampled map + report"];
+  finalize [label="Finalize held-out evaluation\n\nLAr: explicit final test request\nOutput: sampled map + report"];
   {rank=same; recover; select; finalize;}
   inspect -> diagnose; diagnose -> compare;
   run -> inspect [constraint=false]; inspect -> run [style=invis]; compare -> propose; propose -> execute [label="only when requested"];
   execute -> compare [constraint=false]; run -> recover; execute -> finalize [style=invis]; select -> finalize [label="separate explicit request"];
+  export [label="Export saved evidence\n\nInput: completed S1 or LAr result\nOutput: new readable delivery"];
+  finalize -> export [label="optional copy"];
   note [shape=plaintext, label="Inspection and comparison never launch training.\nS1 export reads saved notebook results; LAr finalization alone opens its selected HF test cohort.", fontsize=15];
-  recover -> note [style=invis]; select -> note [style=invis]; finalize -> note [style=invis];
+  recover -> note [style=invis]; select -> note [style=invis]; export -> note [style=invis];
 }

@@ -63,6 +63,26 @@ voxel/count identities, donors, normalization, scoring draws, source and runtime
 compatibility. It reports descriptive differences, never a quality winner.
 Validation used to choose a follow-up is exploratory, not independent confirmation.
 
+### The actual development trial shown in the overview
+
+The recorded baseline was still improving on LF validation at its30-step budget.
+The demonstrated proposal tested a longer training budget; it did not use final
+test results. Instead of the seed-repeat proposal above, that question can be
+recorded explicitly as:
+
+```bash
+python3 examples/lar_synthetic/trials.py outputs/lar-training/baseline \
+  --change training.n_steps=300 --field diagnostics.regions \
+  --rationale 'Test whether the regional validation residuals reflect the short training budget; validation-guided follow-up is exploratory.' \
+  --output outputs/proposals/lar-steps300.json
+pixi run lar-train --proposal outputs/proposals/lar-steps300.json --output-dir outputs/lar-training/trial
+```
+
+Choose one proposal for the fresh `trial` path. The video shows the actual
+30→300-step development run; its result is not a promise for other studies.
+The [saved proposal and source evidence](evidence/phase03b/lar-proposal.json)
+retain the original `delivery-baseline` and `delivery-trial` names.
+
 ## 3. Recover completed work if interrupted
 
 ```bash
@@ -71,8 +91,9 @@ pixi run lar-train --resume outputs/lar-training/trial
 
 Recovery verifies receipts and skips finished training. It does not restore a
 partial optimizer or RNG state. Ambiguous interrupted training fails explicitly;
-prediction/validation/reporting retries preserve partial output, with at most
-three archived retries per stage. See [the recovery guide](study-recovery.md)
+interrupted prediction, score and benchmark subprocess outputs are archived,
+with at most three retries per subprocess stage. Notebook/report verification
+can be repeated after all scientific stages finish. See [the recovery guide](study-recovery.md)
 for a deliberate interruption exercise and precise failure boundaries.
 
 ## 4. Freeze, explicitly finalize, and open the report

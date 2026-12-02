@@ -1,0 +1,39 @@
+{
+  "application": "lar-synthetic",
+  "baseline": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline",
+  "baseline_sha256": "09ee19b24676c8d3842729e5dae5d0861f6e21bd047ed4b59ca7a6005e428362",
+  "rationale": "Development evidence only: HF rate_validation diagnostics.regions shows systematic overprediction in both regions (dense 16 voxels bias +0.309, sparse 8 voxels bias +0.315; 0/16 and 0/8 inside 95% intervals). LF evt_validation history (model/history.json, recorded in this report) shows bernoulli_log_loss still decreasing at every evaluation (0.7189, 0.7040, 0.6894 at steps 10/20/30) with best_step=30, the final step, so the 30-step optimisation appears unconverged. Question: does a 10x longer training budget (n_steps 30->300, all other settings, data roles, donors and scoring fixed) change the regional residual pattern? No improvement is promised; this validation fixture guided the proposal, so the child result is exploratory, not independent confirmation, and one run cannot separate budget from seed variability.",
+  "evidence": {
+    "path": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/training-report.json",
+    "sha256": "09ee19b24676c8d3842729e5dae5d0861f6e21bd047ed4b59ca7a6005e428362",
+    "field": "diagnostics.regions",
+    "value": {
+      "dense": {
+        "voxels": 16,
+        "bias": 0.30912768840789795,
+        "mae": 0.30912768840789795,
+        "rmse": 0.3157114749290771,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.0374924142342034,
+        "unstable_nll_voxels": 16
+      },
+      "sparse": {
+        "voxels": 8,
+        "bias": 0.3151271343231201,
+        "mae": 0.3151271343231201,
+        "rmse": 0.3244080838609375,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.05821194908919207,
+        "unstable_nll_voxels": 8
+      }
+    }
+  },
+  "config_diff": {
+    "training.n_steps": {
+      "before": 30,
+      "after": 300
+    }
+  },
+  "validation_use": "Exploratory: validation guided this proposal; child validation is not independent confirmation",
+  "execution": "Not executed. Requires explicit request; fresh output and fixed data/scoring protocol."
+}

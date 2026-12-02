@@ -1,0 +1,273 @@
+{
+  "kind": "clean-checkout SOFTWARE acceptance of seeded synthetic LAr protocol; not independent scientific confirmation of earlier test outcomes",
+  "host": {
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "delegation": "none",
+    "gpu_nersc_api": "none used"
+  },
+  "checkout": {
+    "path": "/tmp/resum-03b-clean-claude",
+    "branch": "feat/study-finalization-and-guide",
+    "head": "b7a88c4cee26cef7b457a48a0c4bf067c9bc7fb2",
+    "git_status_porcelain_before": "",
+    "git_status_porcelain_after": "",
+    "skills_link": ".claude/skills -> ../.agents/skills (resolved /tmp/resum-03b-clean-claude/.agents/skills)",
+    "recorded_example_dirty": false,
+    "authored_source_files_changed": []
+  },
+  "skills_loaded_via_harness": [
+    "/tmp/resum-03b-clean-claude/.claude/skills/run-study",
+    "/tmp/resum-03b-clean-claude/.claude/skills/train-lar-study",
+    "/tmp/resum-03b-clean-claude/.claude/skills/recover-study-run",
+    "/tmp/resum-03b-clean-claude/.claude/skills/diagnose-study",
+    "/tmp/resum-03b-clean-claude/.claude/skills/propose-study-trial",
+    "/tmp/resum-03b-clean-claude/.claude/skills/execute-study-trial",
+    "/tmp/resum-03b-clean-claude/.claude/skills/compare-study-runs",
+    "/tmp/resum-03b-clean-claude/.claude/skills/select-study-model",
+    "/tmp/resum-03b-clean-claude/.claude/skills/finalize-study",
+    "/tmp/resum-03b-clean-claude/.claude/skills/export-study"
+  ],
+  "skills_read_as_files": [
+    "inspect-study-run",
+    "prepare-lar-study (all 12 SKILL.md under .agents/skills read)"
+  ],
+  "docs_read": [
+    "docs/lar-complete-example.md",
+    "docs/study-recovery.md",
+    "docs/study-finalization.md",
+    "docs/lar-study-comparison.md",
+    "docs/lar-synthetic-training.md",
+    "docs/release-verification.md",
+    "docs/general-minimal-example.md",
+    "docs/general-study-comparison.md",
+    "docs/study-plugins.md",
+    "study-presets.toml"
+  ],
+  "s1_discovery_inspection_only_not_executed": {
+    "preset": "s1 (default)",
+    "commands": [
+      "pixi run demo --output-dir outputs/s1/baseline",
+      "python3 scripts/s1_studies.py diagnose outputs/s1/baseline",
+      "python3 scripts/s1_studies.py propose outputs/s1/baseline --seed 1 --rationale ... --output outputs/proposals/s1-seed1.json",
+      "pixi run demo --proposal outputs/proposals/s1-seed1.json --output-dir outputs/s1/trial",
+      "python3 scripts/s1_studies.py compare outputs/s1/baseline outputs/s1/trial",
+      "pixi run study-export s1 outputs/s1/trial --output-dir outputs/s1-delivery"
+    ],
+    "outputs": [
+      "minimal_example.executed.ipynb",
+      "study-result.json",
+      "config.yaml",
+      "report.html (export)"
+    ],
+    "limits": "no recoverable stages; no LAr-style frozen HF final test",
+    "latest_helper_here": "no completed S1 result in this checkout (rc=2), as expected"
+  },
+  "public_commands": [
+    {
+      "id": "01",
+      "command": "pixi run lar-research --output-dir outputs/lar-training/baseline --stop-after train",
+      "returncode": 1,
+      "wall_seconds": 18.361,
+      "expectation": "expected deliberate nonzero (stopped after durable train receipt)",
+      "log": "outputs/acceptance/logs/01-*.log"
+    },
+    {
+      "id": "02",
+      "command": "pixi run lar-train --resume outputs/lar-training/baseline",
+      "returncode": 0,
+      "wall_seconds": 7.819,
+      "expectation": "train skipped; predict/score/benchmark ran; same run",
+      "log": "outputs/acceptance/logs/02-*.log"
+    },
+    {
+      "id": "06",
+      "command": "pixi run lar-train --proposal outputs/proposals/lar-steps300.json --output-dir outputs/lar-training/trial",
+      "returncode": 0,
+      "wall_seconds": 12.836,
+      "expectation": "explicit trial execution",
+      "log": "outputs/acceptance/logs/06-*.log"
+    },
+    {
+      "id": "09",
+      "command": "pixi run lar-select outputs/lar-training/trial --reason '<validation-only rationale>'",
+      "returncode": 0,
+      "wall_seconds": 0.285,
+      "expectation": "frozen selection",
+      "log": "outputs/acceptance/logs/09-*.log"
+    },
+    {
+      "id": "10",
+      "command": "pixi run lar-finalize outputs/lar-training/trial",
+      "returncode": 0,
+      "wall_seconds": 6.349,
+      "expectation": "single final attempt; complete",
+      "log": "outputs/acceptance/logs/10-*.log"
+    },
+    {
+      "id": "13",
+      "command": "pixi run lar-finalize outputs/lar-training/trial",
+      "returncode": 0,
+      "wall_seconds": 0.254,
+      "expectation": "duplicate: validated and returned same report; no rescore",
+      "log": "outputs/acceptance/logs/13-*.log"
+    },
+    {
+      "id": "14",
+      "command": "pixi run study-export lar outputs/lar-training/trial --output-dir outputs/lar-delivery",
+      "returncode": 0,
+      "wall_seconds": 0.229,
+      "expectation": "export",
+      "log": "outputs/acceptance/logs/14-*.log"
+    }
+  ],
+  "readonly_helper_commands": [
+    "python3 scripts/study_presets.py resolve --preset {s1,lar,lar-training,lar-research,nope}",
+    "python3 examples/lar_synthetic/studies.py fingerprint outputs/lar-training/baseline (x2)",
+    "python3 examples/lar_synthetic/studies.py diagnose outputs/lar-training/baseline",
+    "python3 examples/lar_synthetic/trials.py outputs/lar-training/baseline --change training.n_steps=300 --field diagnostics.regions --rationale ... --output outputs/proposals/lar-steps300.json",
+    "python3 examples/lar_synthetic/studies.py compare outputs/lar-training/baseline outputs/lar-training/trial (pre and post finalize)",
+    "python3 scripts/study_presets.py latest --preset {lar-research,s1}"
+  ],
+  "public_command_wall_seconds_total": 46.133,
+  "session_elapsed_seconds_first_to_last_command": 327,
+  "checks": {
+    "recovery": {
+      "train_receipts_after_resume": 1,
+      "train_receipt_identical_to_preserved": true,
+      "train_receipt_sha256": "29f9bf8a10d83ca39de011a1f785835b2d2d21a298ae0d88b644a1eddc3fb5ed",
+      "checkpoint_mtimes_unchanged": true,
+      "runtime_recovery_request_json_unchanged": true,
+      "notebook_line": "train: reusing verified completed stage (no execution)",
+      "attempts_archived": 0,
+      "status": "complete"
+    },
+    "proposal": {
+      "path": "outputs/proposals/lar-steps300.json",
+      "sha256": "1f567dc363ce353f86de4aebac72d0b3a3844f90d9325428746236dabba15bad",
+      "diff": {
+        "training.n_steps": [
+          30,
+          300
+        ]
+      },
+      "evidence_field": "diagnostics.regions",
+      "trial_proposal_copy_identical": true
+    },
+    "trial_pairing": {
+      "validation_voxels": 24,
+      "same_ordered_ids": true,
+      "same_raw_hf_counts": true,
+      "same_donor_index": true,
+      "same_scoring_selection": true,
+      "same_preparation": true,
+      "resolved_training_diff": [
+        "training.n_steps 30->300",
+        "output_directory"
+      ],
+      "baseline_fingerprint_unchanged_by_trial": true,
+      "best_step": {
+        "baseline": 30,
+        "trial": 270
+      }
+    },
+    "compare": {
+      "compatible": true,
+      "winner": null,
+      "predictive_nll_conclusion": "withheld: Monte Carlo instability in one or both runs",
+      "unstable_nll_voxels": [
+        24,
+        0
+      ],
+      "difference_right_minus_left": {
+        "predictive_nll": -56.433118996047995,
+        "plugin_count_nll": -110.00282622025152,
+        "count_nll": -110.88029700852509,
+        "mae": -0.27155717213948566,
+        "rmse": -0.27092260423587455
+      },
+      "post_finalize_byte_identical": true,
+      "mentions_test_or_finalization": false
+    },
+    "selection": {
+      "path": "outputs/lar-training/baseline/preparation/selection.json",
+      "run": "/tmp/resum-03b-clean-claude/outputs/lar-training/trial",
+      "best_step": 270,
+      "report_sha256": "2f21d5f695120b0e64cd8b66f615246cdc51dd374e3ec21f4f4c5d8ecd581dab",
+      "selected_test_meta": "3 x 512-photon dense negative-x rate_test",
+      "excluded_test_meta": "3 x 128-photon sparse positive-x",
+      "evt_test": "reserved, unused"
+    },
+    "finalization": {
+      "attempt_status": "complete",
+      "attempts": 1,
+      "artifacts": 25,
+      "artifact_hashes_match_journal": true,
+      "test_ids_equal_frozen_selection": true,
+      "donors_nonself_within_cohort": true,
+      "donors": [
+        "run0002_x-0.069097_y+0.033909_z+0.004888.stp.lh5",
+        "run0002_x-0.069097_y+0.033909_z+0.004888.stp.lh5",
+        "run0001_x-0.038885_y+0.062297_z-0.036505.stp.lh5"
+      ],
+      "photons": [
+        512,
+        512,
+        512
+      ],
+      "hits": [
+        102,
+        149,
+        123
+      ],
+      "mae_report": 0.03331565856933594,
+      "mae_independent_from_csv": 0.03331565856933594,
+      "rmse_report": 0.0347743201193969,
+      "rmse_independent_from_csv": 0.0347743201193969,
+      "draw_unstable_flags": [
+        false,
+        false,
+        false
+      ],
+      "map_rows": 8,
+      "test_prediction_rows": 3
+    },
+    "duplicate_finalize": {
+      "returncode": 0,
+      "same_report_path": true,
+      "attempt_json_sha_unchanged": true,
+      "mtimes_unchanged_incl_score_benchmark_logs": true,
+      "artifact_hashes_unchanged": true
+    },
+    "export": {
+      "path": "outputs/lar-delivery",
+      "files": 26,
+      "hashes_match_journal": true,
+      "attempt_json_identical": true,
+      "extra_files": [],
+      "report_html_embeds_png": true,
+      "map_csv_rows": 8,
+      "test_predictions_csv_rows": 3
+    }
+  },
+  "caveats": [
+    "Seeded synthetic fixture regenerated in a new checkout; final hits 102/149/123 and MAE 0.03331566 equal the earlier recorded development values, which is expected determinism, not independent confirmation.",
+    "Validation guided the proposal and selection; trial validation is exploratory.",
+    "Final test scores only 3 voxels; no sparse-region test evidence; conditional intervals exclude donor MC error, non-final weights, training variability, misspecification.",
+    "LF support model only; not comparable to LF2+HF rate models; not detector qualification; map is 8 sampled positions, not a continuous field.",
+    "Each pixi launch re-runs uv sync on the shared runtime (briefly removes/reinstalls h5py and legend-optical-map-ml); the installed-requirements equality check passed.",
+    "Jupyter kernel warned it runs over TCP without encryption (local loopback).",
+    "uv fell back from hardlinks to full copies (cache on a different filesystem).",
+    "Two of my own ad-hoc inspection scripts raised Python errors (wrong assumption about field types); these were host inspection-script errors, not application failures; reran corrected read-only scripts."
+  ],
+  "unsupported": [
+    "partial optimizer/RNG resume",
+    "retrying a final test attempt",
+    "further trials on this frozen preparation",
+    "Windows recovery",
+    "S1 stage recovery and LAr-style final test",
+    "trial chaining",
+    "non-MLP model families in the LAr adapter"
+  ],
+  "reserved_access": "Host never opened, listed or hashed inputs/reserved, finalization/event-cache or finalization/prepared; only lar-finalize accessed reserved test inputs. Host read finalization outputs only (attempt.json, final-report.json, CSVs, journal-listed artifacts)."
+}

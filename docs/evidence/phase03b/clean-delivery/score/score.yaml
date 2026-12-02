@@ -1,0 +1,11 @@
+run: /tmp/resum-03b-clean-claude/outputs/lar-training/trial/model
+checkpoints:
+- best
+sets:
+- rate_test/hf
+donors: scored
+seed: 0
+threads: 1
+unblind_test: true
+data_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/prepared/views/absolute
+output_directory: /tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/score

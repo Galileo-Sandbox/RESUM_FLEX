@@ -1,0 +1,19 @@
+✨ Pixi task (lar-train): uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap.py --stage training --proposal outputs/proposals/lar-steps300.json --output-dir outputs/lar-training/trial
+Uninstalled 2 packages in 5ms
+ - h5py==3.16.0
+ - legend-optical-map-ml==0.1.0 (from file:///tmp/resum-03b-clean-claude/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de)
+Using Python 3.11.15 environment at: environment
+Resolved 30 packages in 151ms
+   Building legend-optical-map-ml @ file:///tmp/resum-03b-clean-claude/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de
+      Built legend-optical-map-ml @ file:///tmp/resum-03b-clean-claude/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de
+Prepared 1 package in 326ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 2 packages in 17ms
+ + h5py==3.16.0
+ + legend-optical-map-ml==0.1.0 (from file:///tmp/resum-03b-clean-claude/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de)
+Using Python 3.11.15 environment at: outputs/lar-runtime/environment
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Completed training notebook. Open: /tmp/resum-03b-clean-claude/outputs/lar-training/trial/lar_synthetic_training.executed.ipynb
+Machine-readable evidence: /tmp/resum-03b-clean-claude/outputs/lar-training/trial/training-report.json
