@@ -318,9 +318,11 @@ def test_mixup_shared_training_and_checkpoint(kind, mix_context, tmp_path, monke
         assert set(calls) == {0} and set(counts) == {2 * 12}  # every drawn event a target
     assert np.isfinite([r["training_loss"] for r in report.history]).all()
     audit = report.sampling_audit
-    assert audit["label_mass"] == sum(sums)
+    # Python 3.12 sum uses compensated summation; the audit accumulates online.
+    # Bound roundoff, while keeping integer event totals and restored audit exact.
+    assert audit["label_mass"] == pytest.approx(sum(sums), rel=1e-14, abs=0)
     assert audit["events"] == sum(counts)
-    assert audit["mean_target_label"] == sum(sums) / sum(counts)
+    assert audit["mean_target_label"] == pytest.approx(sum(sums) / sum(counts), rel=1e-14, abs=0)
     assert audit["soft_label_events"] > 0
     assert "positives" not in audit
     np.testing.assert_array_equal(batch.labels, original)

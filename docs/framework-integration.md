@@ -79,8 +79,9 @@ objects; dataclass introspection (`fields`, `asdict`, `replace`) uses the new
 `model_mean` / `observed_fraction` names.
 
 The pinned application's full test suite has pre-existing configuration gaps:
-`lr_schedule` and `weight_decay` are absent from the fixed framework schema. All
-146 application failures against this integration also fail against fixed Ann
-b185b97. The bundled MLP/BLL lifecycle uses neither option. Supporting the broader
+`lr_schedule` and `weight_decay` are absent from the pinned framework schema. All
+146 failing application node IDs against the pre-commit integration also fail
+against Ann b185b97 (relevant schema/model source unchanged in f1f93cb). The observed
+causes are unsupported scheduler/weight-decay fields. The bundled MLP/BLL lifecycle uses neither option. Supporting the broader
 application configurations requires a separate scheduler/optimizer contract audit;
 this integration does not claim universal application compatibility.

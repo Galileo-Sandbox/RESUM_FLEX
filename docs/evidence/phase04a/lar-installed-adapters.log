@@ -1,0 +1,11 @@
+...................................................................      [100%]
+=============================== warnings summary ===============================
+examples/lar_synthetic/tests/test_training.py::test_real_reuse_and_scoring_subset_never_need_reserved_outcomes
+  /tmp/resum-flex-04a/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de/legend_optical_map_ml/view.py:248: ScaleImbalanceWarning: theta has feature ranges that differ by 320.7× (per-dim ranges = [0.25376406456753386, 0.0014719292354217206, 0.47209668650839287]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+    return StandardBatch(
+
+examples/lar_synthetic/tests/test_training.py::test_real_reuse_and_scoring_subset_never_need_reserved_outcomes
+  /tmp/resum-flex-04a/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de/legend_optical_map_ml/view.py:248: ScaleImbalanceWarning: phi has feature ranges that differ by 34.5× (per-dim ranges = [0.5117109417915344, 0.10237884521484375, 0.6496573686599731, 3.4112236499786377, 3.432703971862793, 3.530829429626465]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+    return StandardBatch(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

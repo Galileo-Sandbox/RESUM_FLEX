@@ -1,0 +1,519 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 31%]
+........................................................................ [ 41%]
+.............FF......................................................... [ 52%]
+........................................................................ [ 62%]
+........................................................................ [ 73%]
+........................................................................ [ 83%]
+............................FFFF........................................ [ 94%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+_________________________ test_minimal_example_journey _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-58/test_minimal_example_journey0')
+
+    def test_minimal_example_journey(tmp_path):
+        pytest.importorskip("nbclient", reason="Use the tutorial's notebook environment")
+        pytest.importorskip("GPy", reason="Use the tutorial's GP environment")
+        before = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+        output = tmp_path / "fresh"
+        command = [sys.executable, "scripts/run_minimal_example.py", "--output-dir", str(output)]
+>       subprocess.run(command, cwd=ROOT, check=True, timeout=600)
+
+tests/test_minimal_example_journey.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = 600, check = True
+popenargs = (['/tmp/resum-flex-04a/.venv-numpy2/bin/python', 'scripts/run_minimal_example.py', '--output-dir', '/tmp/pytest-of-yuema137/pytest-58/test_minimal_example_journey0/fresh'],)
+kwargs = {'cwd': PosixPath('/tmp/resum-flex-04a')}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/tmp/resum-flex-04a/.venv-numpy2/bin/python', 'scripts/run_minimal_example.py', '--output-dir', '/tmp/pytest-of-yuema137/pytest-58/test_minimal_example_journey0/fresh']' returned non-zero exit status 1.
+
+/home/yuema137/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/subprocess.py:571: CalledProcessError
+----------------------------- Captured stdout call -----------------------------
+Running S1 in /tmp/pytest-of-yuema137/pytest-58/test_minimal_example_journey0/fresh
+----------------------------- Captured stderr call -----------------------------
+ /tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/jupyter_client/localinterfaces.py:58: UserWarning:Unexpected error discovering local network interfaces: [Errno 1] Operation not permitted
+Traceback (most recent call last):
+  File "/tmp/resum-flex-04a/scripts/run_minimal_example.py", line 156, in <module>
+    main()
+  File "/tmp/resum-flex-04a/scripts/run_minimal_example.py", line 121, in main
+    client.execute(cwd=str(ROOT), cleanup_kc=True)
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yuema137/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/nbclient/client.py", line 693, in async_execute
+    async with self.async_setup_kernel(**kwargs):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/yuema137/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/nbclient/client.py", line 648, in async_setup_kernel
+    await self.async_start_new_kernel(**kwargs)
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/jupyter_client/manager.py", line 116, in wrapper
+    raise e
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/jupyter_client/manager.py", line 107, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/jupyter_client/manager.py", line 528, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/jupyter_client/manager.py", line 493, in _async_pre_start_kernel
+    kw = await self.provisioner.pre_launch(**kw)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/jupyter_client/provisioning/local_provisioner.py", line 216, in pre_launch
+    km.shell_port = lpc.find_available_port(km.ip)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/jupyter_client/connect.py", line 753, in find_available_port
+    tmp_sock = socket.socket()
+               ^^^^^^^^^^^^^^^
+  File "/home/yuema137/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+______________ test_stale_outputs_cannot_survive_failed_execution ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-58/test_stale_outputs_cannot_surv0')
+
+    def test_stale_outputs_cannot_survive_failed_execution(tmp_path):
+        pytest.importorskip("nbclient")
+        pytest.importorskip("GPy")
+        checkout = tmp_path / "checkout"
+        (checkout / "scripts").mkdir(parents=True)
+        (checkout / "notebooks").mkdir()
+        runner = checkout / "scripts/run_minimal_example.py"
+        runner.write_bytes((ROOT / "scripts/run_minimal_example.py").read_bytes())
+        (checkout / "scripts/study_presets.py").write_bytes(
+            (ROOT / "scripts/study_presets.py").read_bytes()
+        )
+        (checkout / "study-presets.toml").write_bytes((ROOT / "study-presets.toml").read_bytes())
+        for relative in (
+            "scripts/s1_studies.py",
+            "notebooks/config_minimal.yaml",
+            "pyproject.toml",
+            "uv.lock",
+        ):
+            (checkout / relative).write_bytes((ROOT / relative).read_bytes())
+        notebook = json.loads(SOURCE.read_text())
+        code_cells = [c for c in notebook["cells"] if c["cell_type"] == "code"]
+        for cell in code_cells:
+            cell["execution_count"] = 99
+            cell["outputs"] = [
+                {"output_type": "stream", "name": "stdout", "text": ["STALE_SUCCESS_SENTINEL"]}
+            ]
+        code_cells[0]["source"] = ['raise RuntimeError("intentional incomplete-run probe")']
+        (checkout / "notebooks/minimal_example.ipynb").write_text(json.dumps(notebook))
+        output = tmp_path / "incomplete"
+        run = subprocess.run(
+            [sys.executable, str(runner), "--output-dir", str(output)],
+            cwd=checkout,
+            capture_output=True,
+            timeout=60,
+        )
+        assert run.returncode != 0
+        assert not (output / "minimal_example.executed.ipynb").exists()
+        failed = json.loads((output / "minimal_example.failed.ipynb").read_text())
+        outputs = [o for c in failed["cells"] for o in c.get("outputs", [])]
+        assert "STALE_SUCCESS_SENTINEL" not in json.dumps(outputs)
+>       assert any(o["output_type"] == "error" for o in outputs)
+E       assert False
+E        +  where False = any(<generator object test_stale_outputs_cannot_survive_failed_execution.<locals>.<genexpr> at 0x76dd2e1a8790>)
+
+tests/test_minimal_example_journey.py:105: AssertionError
+_____________ test_mixup_shared_training_and_checkpoint[cnp-False] _____________
+
+kind = 'cnp', mix_context = False
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-58/test_mixup_shared_training_and0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76dd32347ec0>
+
+    @pytest.mark.parametrize("kind,mix_context", MIXUP_CASES)
+    def test_mixup_shared_training_and_checkpoint(kind, mix_context, tmp_path, monkeypatch):
+        from core.mixup import ClassAwareMixupSource
+    
+        source = for_scenario("S1", seed=0)
+        batch = source.generate(n_trials=4, n_events=24)
+        batch.labels[:, :12] = 0
+        batch.labels[:, 12:] = 1
+        original = batch.labels.copy()
+        context, target = split_context_target(batch, 4, seed=3)
+        calls, sums, counts = [], [], []
+        original_next = ClassAwareMixupSource.next
+    
+        def capture(self, **kwargs):
+            ctx, tgt = original_next(self, **kwargs)
+            calls.append(0 if ctx is None else ctx.n_events)
+            sums.append(float(tgt.labels.sum()))
+            counts.append(tgt.labels.size)
+            if ctx is not None and not mix_context:
+                assert np.isin(ctx.labels, [0, 1]).all()
+            return ctx, tgt
+    
+        monkeypatch.setattr(ClassAwareMixupSource, "next", capture)
+        settings = NeuralTraining(
+            n_steps=6,
+            eval_every=3,
+            batch_size=2,
+            n_events=12,
+            **({"n_context_min": 2, "n_context_max": 5} if uses_context(kind) else {}),
+            sampling={
+                "strategy": "class_aware_mixup",
+                "mixup": {"alpha": 0.2, "mix_context": mix_context},
+            },
+        )
+        model = build_surrogate(spec(kind), source.dim_theta, source.dim_phi)
+        report = model.fit(
+            batch, settings, validation=Episode(context, target), checkpoints=tmp_path / "run"
+        )
+        if uses_context(kind):
+            assert len(set(calls)) > 1
+            assert all(2 <= n <= 5 for n in calls)
+        else:
+            assert set(calls) == {0} and set(counts) == {2 * 12}  # every drawn event a target
+        assert np.isfinite([r["training_loss"] for r in report.history]).all()
+        audit = report.sampling_audit
+>       assert audit["label_mass"] == sum(sums)
+E       assert 47.37249568155878 == 47.37249568155879
+E        +  where 47.37249568155879 = sum([3.027948991049077, 11.385843717684725, 8.778574743269731, 9.835181654339308, 9.046832910608599, 5.298113664607345])
+
+tests/test_surrogates.py:321: AssertionError
+_____________ test_mixup_shared_training_and_checkpoint[cnp-True] ______________
+
+kind = 'cnp', mix_context = True
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-58/test_mixup_shared_training_and1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76dd2d590b90>
+
+    @pytest.mark.parametrize("kind,mix_context", MIXUP_CASES)
+    def test_mixup_shared_training_and_checkpoint(kind, mix_context, tmp_path, monkeypatch):
+        from core.mixup import ClassAwareMixupSource
+    
+        source = for_scenario("S1", seed=0)
+        batch = source.generate(n_trials=4, n_events=24)
+        batch.labels[:, :12] = 0
+        batch.labels[:, 12:] = 1
+        original = batch.labels.copy()
+        context, target = split_context_target(batch, 4, seed=3)
+        calls, sums, counts = [], [], []
+        original_next = ClassAwareMixupSource.next
+    
+        def capture(self, **kwargs):
+            ctx, tgt = original_next(self, **kwargs)
+            calls.append(0 if ctx is None else ctx.n_events)
+            sums.append(float(tgt.labels.sum()))
+            counts.append(tgt.labels.size)
+            if ctx is not None and not mix_context:
+                assert np.isin(ctx.labels, [0, 1]).all()
+            return ctx, tgt
+    
+        monkeypatch.setattr(ClassAwareMixupSource, "next", capture)
+        settings = NeuralTraining(
+            n_steps=6,
+            eval_every=3,
+            batch_size=2,
+            n_events=12,
+            **({"n_context_min": 2, "n_context_max": 5} if uses_context(kind) else {}),
+            sampling={
+                "strategy": "class_aware_mixup",
+                "mixup": {"alpha": 0.2, "mix_context": mix_context},
+            },
+        )
+        model = build_surrogate(spec(kind), source.dim_theta, source.dim_phi)
+        report = model.fit(
+            batch, settings, validation=Episode(context, target), checkpoints=tmp_path / "run"
+        )
+        if uses_context(kind):
+            assert len(set(calls)) > 1
+            assert all(2 <= n <= 5 for n in calls)
+        else:
+            assert set(calls) == {0} and set(counts) == {2 * 12}  # every drawn event a target
+        assert np.isfinite([r["training_loss"] for r in report.history]).all()
+        audit = report.sampling_audit
+>       assert audit["label_mass"] == sum(sums)
+E       assert 47.37249568155878 == 47.37249568155879
+E        +  where 47.37249568155879 = sum([3.027948991049077, 11.385843717684725, 8.778574743269731, 9.835181654339308, 9.046832910608599, 5.298113664607345])
+
+tests/test_surrogates.py:321: AssertionError
+_____________ test_mixup_shared_training_and_checkpoint[mlp-False] _____________
+
+kind = 'mlp', mix_context = False
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-58/test_mixup_shared_training_and2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76dd2d0c9430>
+
+    @pytest.mark.parametrize("kind,mix_context", MIXUP_CASES)
+    def test_mixup_shared_training_and_checkpoint(kind, mix_context, tmp_path, monkeypatch):
+        from core.mixup import ClassAwareMixupSource
+    
+        source = for_scenario("S1", seed=0)
+        batch = source.generate(n_trials=4, n_events=24)
+        batch.labels[:, :12] = 0
+        batch.labels[:, 12:] = 1
+        original = batch.labels.copy()
+        context, target = split_context_target(batch, 4, seed=3)
+        calls, sums, counts = [], [], []
+        original_next = ClassAwareMixupSource.next
+    
+        def capture(self, **kwargs):
+            ctx, tgt = original_next(self, **kwargs)
+            calls.append(0 if ctx is None else ctx.n_events)
+            sums.append(float(tgt.labels.sum()))
+            counts.append(tgt.labels.size)
+            if ctx is not None and not mix_context:
+                assert np.isin(ctx.labels, [0, 1]).all()
+            return ctx, tgt
+    
+        monkeypatch.setattr(ClassAwareMixupSource, "next", capture)
+        settings = NeuralTraining(
+            n_steps=6,
+            eval_every=3,
+            batch_size=2,
+            n_events=12,
+            **({"n_context_min": 2, "n_context_max": 5} if uses_context(kind) else {}),
+            sampling={
+                "strategy": "class_aware_mixup",
+                "mixup": {"alpha": 0.2, "mix_context": mix_context},
+            },
+        )
+        model = build_surrogate(spec(kind), source.dim_theta, source.dim_phi)
+        report = model.fit(
+            batch, settings, validation=Episode(context, target), checkpoints=tmp_path / "run"
+        )
+        if uses_context(kind):
+            assert len(set(calls)) > 1
+            assert all(2 <= n <= 5 for n in calls)
+        else:
+            assert set(calls) == {0} and set(counts) == {2 * 12}  # every drawn event a target
+        assert np.isfinite([r["training_loss"] for r in report.history]).all()
+        audit = report.sampling_audit
+>       assert audit["label_mass"] == sum(sums)
+E       assert 73.41329945041208 == 73.41329945041207
+E        +  where 73.41329945041207 = sum([10.272938861936579, 12.218129419853959, 12.761552117585087, 13.496780654448095, 12.312160474550192, 12.351737922038163])
+
+tests/test_surrogates.py:321: AssertionError
+_________ test_mixup_shared_training_and_checkpoint[transformer-False] _________
+
+kind = 'transformer', mix_context = False
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-58/test_mixup_shared_training_and3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76dd2cd360f0>
+
+    @pytest.mark.parametrize("kind,mix_context", MIXUP_CASES)
+    def test_mixup_shared_training_and_checkpoint(kind, mix_context, tmp_path, monkeypatch):
+        from core.mixup import ClassAwareMixupSource
+    
+        source = for_scenario("S1", seed=0)
+        batch = source.generate(n_trials=4, n_events=24)
+        batch.labels[:, :12] = 0
+        batch.labels[:, 12:] = 1
+        original = batch.labels.copy()
+        context, target = split_context_target(batch, 4, seed=3)
+        calls, sums, counts = [], [], []
+        original_next = ClassAwareMixupSource.next
+    
+        def capture(self, **kwargs):
+            ctx, tgt = original_next(self, **kwargs)
+            calls.append(0 if ctx is None else ctx.n_events)
+            sums.append(float(tgt.labels.sum()))
+            counts.append(tgt.labels.size)
+            if ctx is not None and not mix_context:
+                assert np.isin(ctx.labels, [0, 1]).all()
+            return ctx, tgt
+    
+        monkeypatch.setattr(ClassAwareMixupSource, "next", capture)
+        settings = NeuralTraining(
+            n_steps=6,
+            eval_every=3,
+            batch_size=2,
+            n_events=12,
+            **({"n_context_min": 2, "n_context_max": 5} if uses_context(kind) else {}),
+            sampling={
+                "strategy": "class_aware_mixup",
+                "mixup": {"alpha": 0.2, "mix_context": mix_context},
+            },
+        )
+        model = build_surrogate(spec(kind), source.dim_theta, source.dim_phi)
+        report = model.fit(
+            batch, settings, validation=Episode(context, target), checkpoints=tmp_path / "run"
+        )
+        if uses_context(kind):
+            assert len(set(calls)) > 1
+            assert all(2 <= n <= 5 for n in calls)
+        else:
+            assert set(calls) == {0} and set(counts) == {2 * 12}  # every drawn event a target
+        assert np.isfinite([r["training_loss"] for r in report.history]).all()
+        audit = report.sampling_audit
+>       assert audit["label_mass"] == sum(sums)
+E       assert 73.41329945041208 == 73.41329945041207
+E        +  where 73.41329945041207 = sum([10.272938861936579, 12.218129419853959, 12.761552117585087, 13.496780654448095, 12.312160474550192, 12.351737922038163])
+
+tests/test_surrogates.py:321: AssertionError
+=============================== warnings summary ===============================
+tests/test_bernoulli_field.py::test_phi_columns_are_taken_as_given_and_theta_is_unused
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:phi has feature ranges that differ by 17.1× (per-dim ranges = [1.4244176149368286, 0.9332578182220459, 0.20532011985778809, 3.4005866050720215, 3.5093019008636475, 3.3218183517456055]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_phi_columns_are_taken_as_given_and_theta_is_unused
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:phi has feature ranges that differ by 17.6× (per-dim ranges = [1.4068012237548828, 0.9058984518051147, 0.1990508884191513, 3.4005866050720215, 3.5093019008636475, 3.3218183517456055]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_field_runs_through_the_pipeline
+   /tmp/resum-flex-04a/core/target_sampling.py:103: ScaleImbalanceWarning:phi has feature ranges that differ by 10.8× (per-dim ranges = [1.0751873254776, 2.4232940673828125, 0.31259942054748535, 2.735541343688965, 3.3677592277526855, 3.3745102882385254]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_field_runs_through_the_pipeline
+   /tmp/resum-flex-04a/core/target_sampling.py:103: ScaleImbalanceWarning:phi has feature ranges that differ by 52.2× (per-dim ranges = [0.07292914390563965, 0.09207713603973389, 0.06374362111091614, 3.3291168212890625, 3.0064425468444824, 3.2319369316101074]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_field_runs_through_the_pipeline
+   /tmp/resum-flex-04a/core/target_sampling.py:103: ScaleImbalanceWarning:theta has feature ranges that differ by 22.4× (per-dim ranges = [0.13027815015220123, 2.924378084627257, 0.3223171875741821]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_field_runs_through_the_pipeline
+   /tmp/resum-flex-04a/core/target_sampling.py:103: ScaleImbalanceWarning:phi has feature ranges that differ by 17.2× (per-dim ranges = [0.18978369235992432, 2.8986451625823975, 0.3748651146888733, 3.2570719718933105, 2.742642641067505, 3.1974377632141113]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_inference_donors.py::test_donors_need_the_provider_transfer_rule
+   /tmp/resum-flex-04a/tests/test_inference_donors.py:15: ScaleImbalanceWarning:theta has feature ranges that differ by 13.8× (per-dim ranges = [0.11593749618062416, 1.597289728259887, 0.876933625357321]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_inference_donors.py::test_donors_need_the_provider_transfer_rule
+   /tmp/resum-flex-04a/tests/test_inference_donors.py:150: ScaleImbalanceWarning:theta has feature ranges that differ by 13.8× (per-dim ranges = [0.11593749618062416, 1.597289728259887, 0.876933625357321]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_mfgp_pipeline.py::test_fit_any_number_of_levels[2]
+tests/test_ragged_batches.py::test_mfgp_stage_uses_per_design_point_target_counts[log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log-binomial]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log-binomial]
+   /tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/GPy/kern/src/stationary.py:144: RuntimeWarning:overflow encountered in square
+
+tests/test_mfgp_pipeline.py::test_fit_any_number_of_levels[2]
+tests/test_ragged_batches.py::test_mfgp_stage_uses_per_design_point_target_counts[log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log-binomial]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log-binomial]
+   /tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/GPy/kern/src/stationary.py:145: RuntimeWarning:overflow encountered in square
+
+tests/test_mfgp_pipeline.py::test_fit_any_number_of_levels[2]
+tests/test_ragged_batches.py::test_mfgp_stage_uses_per_design_point_target_counts[log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log-binomial]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log-binomial]
+   /tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/GPy/kern/src/stationary.py:146: RuntimeWarning:overflow encountered in dot
+
+tests/test_mfgp_pipeline.py::test_fit_any_number_of_levels[2]
+tests/test_ragged_batches.py::test_mfgp_stage_uses_per_design_point_target_counts[log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log-binomial]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log-binomial]
+   /tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/GPy/kern/src/stationary.py:146: RuntimeWarning:invalid value encountered in add
+
+tests/test_mfgp_pipeline.py::test_fit_any_number_of_levels[2]
+   /tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/GPy/kern/src/stationary.py:586: RuntimeWarning:invalid value encountered in multiply
+
+tests/test_mfgp_pipeline.py::test_fit_any_number_of_levels[2]
+   /tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/GPy/kern/src/stationary.py:589: RuntimeWarning:invalid value encountered in subtract
+
+tests/test_ragged_batches.py::test_mfgp_stage_uses_per_design_point_target_counts[log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log-binomial]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[False-log-binomial]
+   /tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/GPy/kern/src/rbf.py:178: RuntimeWarning:invalid value encountered in multiply
+
+tests/test_stream_field.py::test_stream_trained_field_gives_the_same_logits_on_design_point_inputs[field]
+tests/test_stream_field.py::test_stream_trained_field_gives_the_same_logits_on_design_point_inputs[mlp]
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:phi has feature ranges that differ by 18.3× (per-dim ranges = [1.4244176149368286, 0.9332578182220459, 0.20532011985778809, 3.5448102951049805, 3.7542519569396973, 3.4429092407226562]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_stream_field.py::test_stream_records_of_the_wrong_width_fail
+   /tmp/resum-flex-04a/.venv-numpy2/lib/python3.12/site-packages/pydantic/main.py:475: UserWarning:Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `FieldModel` - serialized value may not be as expected [field_name='model', input_value={'kind': 'field', 'archit..., 'max_frequency': 4.0}}, input_type=dict])
+
+tests/test_stream_models.py::test_stream_records_are_the_physical_phi_columns
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:theta has feature ranges that differ by 16.6× (per-dim ranges = [1.3739511863909557, 0.08373772317195938, 0.08281249727187323]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_stream_models.py::test_stream_records_are_the_physical_phi_columns
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:phi has feature ranges that differ by 22.9× (per-dim ranges = [1.396575927734375, 0.13731974363327026, 0.1293603926897049, 2.3198060989379883, 2.4971413612365723, 2.959963798522949]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_train_sets.py::test_concatenate_pads_and_counts
+   /tmp/resum-flex-04a/tests/test_train_sets.py:17: ScaleImbalanceWarning:theta has feature ranges that differ by 16.2× (per-dim ranges = [0.0804607732696404, 1.306747450393296]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_train_sets.py::test_concatenate_pads_and_counts
+   /tmp/resum-flex-04a/schemas/data_models.py:386: ScaleImbalanceWarning:theta has feature ranges that differ by 16.2× (per-dim ranges = [0.0804607732696404, 1.306747450393296]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_minimal_example_journey.py::test_minimal_example_journey - ...
+FAILED tests/test_minimal_example_journey.py::test_stale_outputs_cannot_survive_failed_execution
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[cnp-False]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[cnp-True]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[mlp-False]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[transformer-False]

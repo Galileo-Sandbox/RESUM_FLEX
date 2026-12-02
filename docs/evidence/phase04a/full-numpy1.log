@@ -1,0 +1,186 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+.....................................F.................................. [ 31%]
+........................................................................ [ 41%]
+................ss...................................................... [ 52%]
+........................................................................ [ 62%]
+........................................................................ [ 73%]
+........................................................................ [ 83%]
+...............................FFFF..................................... [ 94%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+__ test_transformer_features_are_joined_over_inference_chunks[transformer_ft] __
+
+kind = 'transformer_ft'
+
+    @pytest.mark.parametrize("kind", ["transformer", "transformer_ft"])
+    def test_transformer_features_are_joined_over_inference_chunks(kind):
+        """Chunked evaluation gives the same final-layer features and fit as one chunk."""
+        batch = _batch()  # 4 design points x 40 events per pass, chunks of 7 events
+        model = build_surrogate(_spec(kind, prior_precision=1.0), 1, 1, seed=3)
+        whole = build_surrogate(_spec(kind, prior_precision=1.0), 1, 1, seed=3)
+        whole.module.config = whole.module.config.model_copy(update={"inference_chunk_size": 10**6})
+        # One generator at a time: interleaved ones would nest their no_grad contexts out of order.
+        chunked_features = list(feature_chunks(model, batch))
+        single_features = list(feature_chunks(whole, batch))
+        for chunked, single in zip(chunked_features, single_features, strict=True):
+            np.testing.assert_allclose(chunked[2], single[2], rtol=1e-5, atol=1e-6)
+        # The features reproduce the logits, so they are in the events' order.
+        features = np.concatenate([f for *_, f, _ in feature_chunks(model, batch)])
+        logits = features @ last_layer_weights(model)  # [B, N]
+        np.testing.assert_allclose(logits, model.predict(batch).logits, rtol=1e-4, atol=1e-5)
+>       np.testing.assert_allclose(
+            fit_last_layer(model, batch).covariance, fit_last_layer(whole, batch).covariance, rtol=1e-4
+        )
+
+tests/test_last_layer.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<function assert_allclose.<locals>.compare at 0x7c2719f13ce0>, array([[ 1.00000000e+00,  0.00000000e+00,  0.00000000e...       -2.81988098e-01,  1.34705492e-16, -1.58847662e-28,
+        -1.63203600e-01,  0.00000000e+00,  8.18722169e-01]]))
+kwds = {'err_msg': '', 'verbose': True, 'header': 'Not equal to tolerance rtol=0.0001, atol=0', 'equal_nan': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 
+E           Not equal to tolerance rtol=0.0001, atol=0
+E           
+E           Mismatched elements: 30 / 81 (37%)
+E           Max absolute difference: 1.72394488e-08
+E           Max relative difference: 1071.04887726
+E            x: array([[ 1.000000e+00,  0.000000e+00,  0.000000e+00,  0.000000e+00,
+E                    0.000000e+00,  0.000000e+00,  0.000000e+00,  0.000000e+00,
+E                    0.000000e+00],...
+E            y: array([[ 1.000000e+00,  0.000000e+00,  0.000000e+00,  0.000000e+00,
+E                    0.000000e+00,  0.000000e+00,  0.000000e+00,  0.000000e+00,
+E                    0.000000e+00],...
+
+/home/yuema137/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py:81: AssertionError
+_____________ test_mixup_shared_training_and_checkpoint[cnp-False] _____________
+
+kind = 'cnp', mix_context = False
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-61/test_mixup_shared_training_and0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c270673df70>
+
+>   ???
+E   assert 47.37249568155878 == 47.37249568155879
+E    +  where 47.37249568155879 = sum([3.027948991049077, 11.385843717684725, 8.778574743269731, 9.835181654339308, 9.046832910608599, 5.298113664607345])
+
+tests/test_surrogates.py:321: AssertionError
+_____________ test_mixup_shared_training_and_checkpoint[cnp-True] ______________
+
+kind = 'cnp', mix_context = True
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-61/test_mixup_shared_training_and1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c2719376f90>
+
+>   ???
+E   assert 47.37249568155878 == 47.37249568155879
+E    +  where 47.37249568155879 = sum([3.027948991049077, 11.385843717684725, 8.778574743269731, 9.835181654339308, 9.046832910608599, 5.298113664607345])
+
+tests/test_surrogates.py:321: AssertionError
+_____________ test_mixup_shared_training_and_checkpoint[mlp-False] _____________
+
+kind = 'mlp', mix_context = False
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-61/test_mixup_shared_training_and2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c2713fc6720>
+
+>   ???
+E   assert 73.41329945041208 == 73.41329945041207
+E    +  where 73.41329945041207 = sum([10.272938861936579, 12.218129419853959, 12.761552117585087, 13.496780654448095, 12.312160474550192, 12.351737922038163])
+
+tests/test_surrogates.py:321: AssertionError
+_________ test_mixup_shared_training_and_checkpoint[transformer-False] _________
+
+kind = 'transformer', mix_context = False
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-61/test_mixup_shared_training_and3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c27196c29c0>
+
+>   ???
+E   assert 73.41329945041208 == 73.41329945041207
+E    +  where 73.41329945041207 = sum([10.272938861936579, 12.218129419853959, 12.761552117585087, 13.496780654448095, 12.312160474550192, 12.351737922038163])
+
+tests/test_surrogates.py:321: AssertionError
+=============================== warnings summary ===============================
+tests/test_bernoulli_field.py::test_phi_columns_are_taken_as_given_and_theta_is_unused
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:phi has feature ranges that differ by 17.1× (per-dim ranges = [1.4244176149368286, 0.9332578182220459, 0.20532011985778809, 3.4005866050720215, 3.5093019008636475, 3.3218183517456055]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_phi_columns_are_taken_as_given_and_theta_is_unused
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:phi has feature ranges that differ by 17.6× (per-dim ranges = [1.4068012237548828, 0.9058984518051147, 0.1990508884191513, 3.4005866050720215, 3.5093019008636475, 3.3218183517456055]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_field_runs_through_the_pipeline
+   /tmp/resum-flex-04a/core/target_sampling.py:103: ScaleImbalanceWarning:phi has feature ranges that differ by 10.8× (per-dim ranges = [1.0751873254776, 2.4232940673828125, 0.31259942054748535, 2.735541343688965, 3.3677592277526855, 3.3745102882385254]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_field_runs_through_the_pipeline
+   /tmp/resum-flex-04a/core/target_sampling.py:103: ScaleImbalanceWarning:phi has feature ranges that differ by 52.2× (per-dim ranges = [0.07292914390563965, 0.09207713603973389, 0.06374362111091614, 3.3291168212890625, 3.0064425468444824, 3.2319369316101074]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_field_runs_through_the_pipeline
+   /tmp/resum-flex-04a/core/target_sampling.py:103: ScaleImbalanceWarning:theta has feature ranges that differ by 22.4× (per-dim ranges = [0.13027815015220123, 2.924378084627257, 0.3223171875741821]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_bernoulli_field.py::test_field_runs_through_the_pipeline
+   /tmp/resum-flex-04a/core/target_sampling.py:103: ScaleImbalanceWarning:phi has feature ranges that differ by 17.2× (per-dim ranges = [0.18978369235992432, 2.8986451625823975, 0.3748651146888733, 3.2570719718933105, 2.742642641067505, 3.1974377632141113]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_gp_subsample.py::test_mfgp_stage_fits_on_design_point_subset
+tests/test_ragged_batches.py::test_mfgp_stage_uses_per_design_point_target_counts[log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log-binomial]
+   /tmp/resum-flex-04a/.venv-numpy1/lib/python3.12/site-packages/GPy/kern/src/stationary.py:144: RuntimeWarning:overflow encountered in square
+
+tests/test_gp_subsample.py::test_mfgp_stage_fits_on_design_point_subset
+tests/test_ragged_batches.py::test_mfgp_stage_uses_per_design_point_target_counts[log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log-binomial]
+   /tmp/resum-flex-04a/.venv-numpy1/lib/python3.12/site-packages/GPy/kern/src/stationary.py:145: RuntimeWarning:overflow encountered in square
+
+tests/test_gp_subsample.py::test_mfgp_stage_fits_on_design_point_subset
+tests/test_ragged_batches.py::test_mfgp_stage_uses_per_design_point_target_counts[log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log-binomial]
+   /tmp/resum-flex-04a/.venv-numpy1/lib/python3.12/site-packages/GPy/kern/src/stationary.py:146: RuntimeWarning:invalid value encountered in add
+
+tests/test_gp_subsample.py::test_mfgp_stage_fits_on_design_point_subset
+tests/test_ragged_batches.py::test_mfgp_stage_uses_per_design_point_target_counts[log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log]
+tests/test_surrogate_mfgp_stage.py::test_full_pipeline_and_mfgp_roundtrip[True-log-binomial]
+   /tmp/resum-flex-04a/.venv-numpy1/lib/python3.12/site-packages/GPy/kern/src/rbf.py:178: RuntimeWarning:invalid value encountered in multiply
+
+tests/test_inference_donors.py::test_donors_need_the_provider_transfer_rule
+   /tmp/resum-flex-04a/tests/test_inference_donors.py:15: ScaleImbalanceWarning:theta has feature ranges that differ by 13.8× (per-dim ranges = [0.11593749618062416, 1.597289728259887, 0.876933625357321]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_inference_donors.py::test_donors_need_the_provider_transfer_rule
+   /tmp/resum-flex-04a/tests/test_inference_donors.py:150: ScaleImbalanceWarning:theta has feature ranges that differ by 13.8× (per-dim ranges = [0.11593749618062416, 1.597289728259887, 0.876933625357321]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_mfgp_projections.py::test_joint_gp_covariance_excludes_observation_noise
+   /tmp/resum-flex-04a/.venv-numpy1/lib/python3.12/site-packages/GPy/kern/src/stationary.py:243: RuntimeWarning:invalid value encountered in divide
+
+tests/test_stream_field.py::test_stream_trained_field_gives_the_same_logits_on_design_point_inputs[field]
+tests/test_stream_field.py::test_stream_trained_field_gives_the_same_logits_on_design_point_inputs[mlp]
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:phi has feature ranges that differ by 18.3× (per-dim ranges = [1.4244176149368286, 0.9332578182220459, 0.20532011985778809, 3.5448102951049805, 3.7542519569396973, 3.4429092407226562]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_stream_field.py::test_stream_records_of_the_wrong_width_fail
+   /tmp/resum-flex-04a/.venv-numpy1/lib/python3.12/site-packages/pydantic/main.py:475: UserWarning:Pydantic serializer warnings:
+    PydanticSerializationUnexpectedValue(Expected `FieldModel` - serialized value may not be as expected [field_name='model', input_value={'kind': 'field', 'archit..., 'max_frequency': 4.0}}, input_type=dict])
+
+tests/test_stream_models.py::test_stream_records_are_the_physical_phi_columns
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:theta has feature ranges that differ by 16.6× (per-dim ranges = [1.3739511863909557, 0.08373772317195938, 0.08281249727187323]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_stream_models.py::test_stream_records_are_the_physical_phi_columns
+   /tmp/resum-flex-04a/tests/test_bernoulli_field.py:44: ScaleImbalanceWarning:phi has feature ranges that differ by 22.9× (per-dim ranges = [1.396575927734375, 0.13731974363327026, 0.1293603926897049, 2.3198060989379883, 2.4971413612365723, 2.959963798522949]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_train_sets.py::test_concatenate_pads_and_counts
+   /tmp/resum-flex-04a/tests/test_train_sets.py:17: ScaleImbalanceWarning:theta has feature ranges that differ by 16.2× (per-dim ranges = [0.0804607732696404, 1.306747450393296]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+tests/test_train_sets.py::test_concatenate_pads_and_counts
+   /tmp/resum-flex-04a/schemas/data_models.py:386: ScaleImbalanceWarning:theta has feature ranges that differ by 16.2× (per-dim ranges = [0.0804607732696404, 1.306747450393296]). The CNP encoder is sensitive to scale imbalance >10× and may become 'feature-blind' to small-magnitude dimensions. Consider normalizing with core.scaling.MinMaxScaler before constructing the StandardBatch.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_minimal_example_journey.py:17: Use the tutorial's notebook environment
+SKIPPED [1] tests/test_minimal_example_journey.py:66: could not import 'nbclient': No module named 'nbclient'
+FAILED tests/test_last_layer.py::test_transformer_features_are_joined_over_inference_chunks[transformer_ft]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[cnp-False]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[cnp-True]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[mlp-False]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[transformer-False]

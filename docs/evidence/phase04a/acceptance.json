@@ -1,0 +1,40 @@
+{
+  "scientific_executable_commit": "f1f93cb743325acecb3448a0208074e98eb5cf69",
+  "matrix_method": "Full suite once per canonical environment; retain initial failures, reproduce numerical failures on original Ann, run only affected corrections plus later-added oracle cases. No expensive redundant full run.",
+  "numpy2": {
+    "numpy": "2.5.3",
+    "GPy": "1.14.2",
+    "torch": "2.11.0+cpu",
+    "full_initial": {
+      "pass": 680,
+      "fail": 6,
+      "skip": 0,
+      "seconds_upper_bound": 308
+    },
+    "disposition": "2 local Jupyter socket denials pass with enabled access; 4 exact-sum roundoff tests reproduce on Ann and pass at bounded float64 tolerance; 3 newly added oracle tests pass separately. Composite 689 passing cases."
+  },
+  "numpy1": {
+    "numpy": "1.26.4",
+    "GPy": "1.13.2",
+    "torch": "2.11.0+cpu",
+    "full_initial": {
+      "pass": 682,
+      "fail": 5,
+      "skip": 2,
+      "seconds_upper_bound": 310
+    },
+    "disposition": "4 sum-roundoff and 1 transformer covariance zero-atol failure reproduce on Ann; affected cases pass after precision-aware test fixes. Composite 687 passing, 2 notebook-only skips (nbclient absent in this canonical group). Notebook lifecycle covered in NumPy2."
+  },
+  "optional_backends": {
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "both_environments": true
+  },
+  "application": "67 adapter tests PASS in actual installed integrated runtime; full external application limitation in application-comparison.json",
+  "paper": "Both original and integrated actual notebooks run with RESUM_GP_RESTARTS=1; all predictions, coverage, seven GP parameter vectors pass rtol1e-7 atol1e-9; 8.53s and8.91s",
+  "lifecycle": "Actual clean integrated research training24s; same installed interpreter S1 11s; finalization7s; selection and export complete. Earlier sandbox attempts preserved, not counted as successes.",
+  "static": "Ruff core/schemas/data/viz/tests/scripts/examples; NPY201 whole repo; uv lock --check offline; diff check PASS",
+  "model_scope": "Bundled LAr MLP/BLL only; seed/steps/learning_rate/hidden_dims trial knobs. Generic GP and other families retained, not automatically supported by LAr finalization.",
+  "budget": "Each attempt under600s; conservative total attempted runtime through final review2100s of3600s envelope, includes failed DNS review169s and both full external app suites.",
+  "independent_closeout": "PASS exact claude-opus-5-5,97.648s, read-only existing subscription; see opus-closeout.md for coverage limits"
+}

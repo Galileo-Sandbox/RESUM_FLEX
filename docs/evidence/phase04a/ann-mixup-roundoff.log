@@ -1,0 +1,231 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_mixup_shared_training_and_checkpoint[cnp-False] _____________
+
+kind = 'cnp', mix_context = False
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-64/test_mixup_shared_training_and0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7be37fc7fd10>
+
+    @pytest.mark.parametrize("kind,mix_context", MIXUP_CASES)
+    def test_mixup_shared_training_and_checkpoint(kind, mix_context, tmp_path, monkeypatch):
+        from core.mixup import ClassAwareMixupSource
+    
+        source = for_scenario("S1", seed=0)
+        batch = source.generate(n_trials=4, n_events=24)
+        batch.labels[:, :12] = 0
+        batch.labels[:, 12:] = 1
+        original = batch.labels.copy()
+        context, target = split_context_target(batch, 4, seed=3)
+        calls, sums, counts = [], [], []
+        original_next = ClassAwareMixupSource.next
+    
+        def capture(self, **kwargs):
+            ctx, tgt = original_next(self, **kwargs)
+            calls.append(0 if ctx is None else ctx.n_events)
+            sums.append(float(tgt.labels.sum()))
+            counts.append(tgt.labels.size)
+            if ctx is not None and not mix_context:
+                assert np.isin(ctx.labels, [0, 1]).all()
+            return ctx, tgt
+    
+        monkeypatch.setattr(ClassAwareMixupSource, "next", capture)
+        settings = NeuralTraining(
+            n_steps=6,
+            eval_every=3,
+            batch_size=2,
+            n_events=12,
+            **({"n_context_min": 2, "n_context_max": 5} if uses_context(kind) else {}),
+            sampling={
+                "strategy": "class_aware_mixup",
+                "mixup": {"alpha": 0.2, "mix_context": mix_context},
+            },
+        )
+        model = build_surrogate(spec(kind), source.dim_theta, source.dim_phi)
+        report = model.fit(
+            batch, settings, validation=Episode(context, target), checkpoints=tmp_path / "run"
+        )
+        if uses_context(kind):
+            assert len(set(calls)) > 1
+            assert all(2 <= n <= 5 for n in calls)
+        else:
+            assert set(calls) == {0} and set(counts) == {2 * 12}  # every drawn event a target
+        assert np.isfinite([r["training_loss"] for r in report.history]).all()
+        audit = report.sampling_audit
+>       assert audit["label_mass"] == sum(sums)
+E       assert 47.37249568155878 == 47.37249568155879
+E        +  where 47.37249568155879 = sum([3.027948991049077, 11.385843717684725, 8.778574743269731, 9.835181654339308, 9.046832910608599, 5.298113664607345])
+
+tests/test_surrogates.py:321: AssertionError
+_____________ test_mixup_shared_training_and_checkpoint[cnp-True] ______________
+
+kind = 'cnp', mix_context = True
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-64/test_mixup_shared_training_and1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7be37d567920>
+
+    @pytest.mark.parametrize("kind,mix_context", MIXUP_CASES)
+    def test_mixup_shared_training_and_checkpoint(kind, mix_context, tmp_path, monkeypatch):
+        from core.mixup import ClassAwareMixupSource
+    
+        source = for_scenario("S1", seed=0)
+        batch = source.generate(n_trials=4, n_events=24)
+        batch.labels[:, :12] = 0
+        batch.labels[:, 12:] = 1
+        original = batch.labels.copy()
+        context, target = split_context_target(batch, 4, seed=3)
+        calls, sums, counts = [], [], []
+        original_next = ClassAwareMixupSource.next
+    
+        def capture(self, **kwargs):
+            ctx, tgt = original_next(self, **kwargs)
+            calls.append(0 if ctx is None else ctx.n_events)
+            sums.append(float(tgt.labels.sum()))
+            counts.append(tgt.labels.size)
+            if ctx is not None and not mix_context:
+                assert np.isin(ctx.labels, [0, 1]).all()
+            return ctx, tgt
+    
+        monkeypatch.setattr(ClassAwareMixupSource, "next", capture)
+        settings = NeuralTraining(
+            n_steps=6,
+            eval_every=3,
+            batch_size=2,
+            n_events=12,
+            **({"n_context_min": 2, "n_context_max": 5} if uses_context(kind) else {}),
+            sampling={
+                "strategy": "class_aware_mixup",
+                "mixup": {"alpha": 0.2, "mix_context": mix_context},
+            },
+        )
+        model = build_surrogate(spec(kind), source.dim_theta, source.dim_phi)
+        report = model.fit(
+            batch, settings, validation=Episode(context, target), checkpoints=tmp_path / "run"
+        )
+        if uses_context(kind):
+            assert len(set(calls)) > 1
+            assert all(2 <= n <= 5 for n in calls)
+        else:
+            assert set(calls) == {0} and set(counts) == {2 * 12}  # every drawn event a target
+        assert np.isfinite([r["training_loss"] for r in report.history]).all()
+        audit = report.sampling_audit
+>       assert audit["label_mass"] == sum(sums)
+E       assert 47.37249568155878 == 47.37249568155879
+E        +  where 47.37249568155879 = sum([3.027948991049077, 11.385843717684725, 8.778574743269731, 9.835181654339308, 9.046832910608599, 5.298113664607345])
+
+tests/test_surrogates.py:321: AssertionError
+_____________ test_mixup_shared_training_and_checkpoint[mlp-False] _____________
+
+kind = 'mlp', mix_context = False
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-64/test_mixup_shared_training_and2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7be37cd02720>
+
+    @pytest.mark.parametrize("kind,mix_context", MIXUP_CASES)
+    def test_mixup_shared_training_and_checkpoint(kind, mix_context, tmp_path, monkeypatch):
+        from core.mixup import ClassAwareMixupSource
+    
+        source = for_scenario("S1", seed=0)
+        batch = source.generate(n_trials=4, n_events=24)
+        batch.labels[:, :12] = 0
+        batch.labels[:, 12:] = 1
+        original = batch.labels.copy()
+        context, target = split_context_target(batch, 4, seed=3)
+        calls, sums, counts = [], [], []
+        original_next = ClassAwareMixupSource.next
+    
+        def capture(self, **kwargs):
+            ctx, tgt = original_next(self, **kwargs)
+            calls.append(0 if ctx is None else ctx.n_events)
+            sums.append(float(tgt.labels.sum()))
+            counts.append(tgt.labels.size)
+            if ctx is not None and not mix_context:
+                assert np.isin(ctx.labels, [0, 1]).all()
+            return ctx, tgt
+    
+        monkeypatch.setattr(ClassAwareMixupSource, "next", capture)
+        settings = NeuralTraining(
+            n_steps=6,
+            eval_every=3,
+            batch_size=2,
+            n_events=12,
+            **({"n_context_min": 2, "n_context_max": 5} if uses_context(kind) else {}),
+            sampling={
+                "strategy": "class_aware_mixup",
+                "mixup": {"alpha": 0.2, "mix_context": mix_context},
+            },
+        )
+        model = build_surrogate(spec(kind), source.dim_theta, source.dim_phi)
+        report = model.fit(
+            batch, settings, validation=Episode(context, target), checkpoints=tmp_path / "run"
+        )
+        if uses_context(kind):
+            assert len(set(calls)) > 1
+            assert all(2 <= n <= 5 for n in calls)
+        else:
+            assert set(calls) == {0} and set(counts) == {2 * 12}  # every drawn event a target
+        assert np.isfinite([r["training_loss"] for r in report.history]).all()
+        audit = report.sampling_audit
+>       assert audit["label_mass"] == sum(sums)
+E       assert 73.41329945041208 == 73.41329945041207
+E        +  where 73.41329945041207 = sum([10.272938861936579, 12.218129419853959, 12.761552117585087, 13.496780654448095, 12.312160474550192, 12.351737922038163])
+
+tests/test_surrogates.py:321: AssertionError
+_________ test_mixup_shared_training_and_checkpoint[transformer-False] _________
+
+kind = 'transformer', mix_context = False
+tmp_path = PosixPath('/tmp/pytest-of-yuema137/pytest-64/test_mixup_shared_training_and3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7be37cd02ae0>
+
+    @pytest.mark.parametrize("kind,mix_context", MIXUP_CASES)
+    def test_mixup_shared_training_and_checkpoint(kind, mix_context, tmp_path, monkeypatch):
+        from core.mixup import ClassAwareMixupSource
+    
+        source = for_scenario("S1", seed=0)
+        batch = source.generate(n_trials=4, n_events=24)
+        batch.labels[:, :12] = 0
+        batch.labels[:, 12:] = 1
+        original = batch.labels.copy()
+        context, target = split_context_target(batch, 4, seed=3)
+        calls, sums, counts = [], [], []
+        original_next = ClassAwareMixupSource.next
+    
+        def capture(self, **kwargs):
+            ctx, tgt = original_next(self, **kwargs)
+            calls.append(0 if ctx is None else ctx.n_events)
+            sums.append(float(tgt.labels.sum()))
+            counts.append(tgt.labels.size)
+            if ctx is not None and not mix_context:
+                assert np.isin(ctx.labels, [0, 1]).all()
+            return ctx, tgt
+    
+        monkeypatch.setattr(ClassAwareMixupSource, "next", capture)
+        settings = NeuralTraining(
+            n_steps=6,
+            eval_every=3,
+            batch_size=2,
+            n_events=12,
+            **({"n_context_min": 2, "n_context_max": 5} if uses_context(kind) else {}),
+            sampling={
+                "strategy": "class_aware_mixup",
+                "mixup": {"alpha": 0.2, "mix_context": mix_context},
+            },
+        )
+        model = build_surrogate(spec(kind), source.dim_theta, source.dim_phi)
+        report = model.fit(
+            batch, settings, validation=Episode(context, target), checkpoints=tmp_path / "run"
+        )
+        if uses_context(kind):
+            assert len(set(calls)) > 1
+            assert all(2 <= n <= 5 for n in calls)
+        else:
+            assert set(calls) == {0} and set(counts) == {2 * 12}  # every drawn event a target
+        assert np.isfinite([r["training_loss"] for r in report.history]).all()
+        audit = report.sampling_audit
+>       assert audit["label_mass"] == sum(sums)
+E       assert 73.41329945041208 == 73.41329945041207
+E        +  where 73.41329945041207 = sum([10.272938861936579, 12.218129419853959, 12.761552117585087, 13.496780654448095, 12.312160474550192, 12.351737922038163])
+
+tests/test_surrogates.py:321: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[cnp-False]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[cnp-True]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[mlp-False]
+FAILED tests/test_surrogates.py::test_mixup_shared_training_and_checkpoint[transformer-False]

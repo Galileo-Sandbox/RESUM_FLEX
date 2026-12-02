@@ -1,0 +1,4 @@
+stp_file,tier,x_mm,y_mm,z_mm
+/tmp/resum-flex-04a/outputs/lar-training/phase04a-integrated/preparation/inputs/reserved/rate_test/run0000_x-0.069095_y+0.014411_z-0.009686.stp.lh5,hf,-69.095,14.411,-9.686
+/tmp/resum-flex-04a/outputs/lar-training/phase04a-integrated/preparation/inputs/reserved/rate_test/run0001_x-0.038885_y+0.062297_z-0.036505.stp.lh5,hf,-38.885000000000005,62.297,-36.505
+/tmp/resum-flex-04a/outputs/lar-training/phase04a-integrated/preparation/inputs/reserved/rate_test/run0002_x-0.069097_y+0.033909_z+0.004888.stp.lh5,hf,-69.09700000000001,33.909,4.888

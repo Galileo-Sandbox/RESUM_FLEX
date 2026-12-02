@@ -149,7 +149,11 @@ def test_transformer_features_are_joined_over_inference_chunks(kind):
     logits = features @ last_layer_weights(model)  # [B, N]
     np.testing.assert_allclose(logits, model.predict(batch).logits, rtol=1e-4, atol=1e-5)
     np.testing.assert_allclose(
-        fit_last_layer(model, batch).covariance, fit_last_layer(whole, batch).covariance, rtol=1e-4
+        # Float32 feature chunks can differ below one unit-scale float32 epsilon.
+        fit_last_layer(model, batch).covariance,
+        fit_last_layer(whole, batch).covariance,
+        rtol=1e-4,
+        atol=np.finfo(np.float32).eps,
     )
 
 

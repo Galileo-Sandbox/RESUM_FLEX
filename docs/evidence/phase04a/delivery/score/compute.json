@@ -1,0 +1,89 @@
+{
+  "stages": [
+    {
+      "name": "data_loading",
+      "wall_seconds": 0.0016372660029446706,
+      "cpu_seconds": 0.0016359999999999708,
+      "allocated_cores": 12,
+      "core_hours": 5.457553343148902e-06,
+      "cpu_utilization": 0.08326889649460224,
+      "torch_threads": 1
+    },
+    {
+      "name": "prediction",
+      "wall_seconds": 0.06677359399327543,
+      "cpu_seconds": 0.06668300000000005,
+      "allocated_cores": 12,
+      "core_hours": 0.00022257864664425143,
+      "cpu_utilization": 0.08322027218163952,
+      "torch_threads": 1
+    },
+    {
+      "name": "scoring",
+      "wall_seconds": 0.0026473019970580935,
+      "cpu_seconds": 0.0026489999999999014,
+      "allocated_cores": 12,
+      "core_hours": 8.824339990193644e-06,
+      "cpu_utilization": 0.08338678407121965,
+      "torch_threads": 1
+    },
+    {
+      "name": "plots",
+      "wall_seconds": 0.2612748380051926,
+      "cpu_seconds": 0.26126000000000005,
+      "allocated_cores": 12,
+      "core_hours": 0.0008709161266839753,
+      "cpu_utilization": 0.08332860076726555,
+      "torch_threads": 1
+    }
+  ],
+  "total": {
+    "name": "total",
+    "wall_seconds": 0.3600273339980049,
+    "cpu_seconds": 0.3601350000000001,
+    "allocated_cores": 12,
+    "core_hours": 0.001200091113326683,
+    "cpu_utilization": 0.08335825412680004,
+    "torch_threads": 1
+  },
+  "environment": {
+    "hostname": "ligroup",
+    "slurm_job_id": null,
+    "slurm_cpus_on_node": null,
+    "allocated_cpus": 24,
+    "allocated_cores": 12,
+    "gpus": "0",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "code": {
+    "source": "/tmp/resum-flex-04a",
+    "commit": "f1f93cb743325acecb3448a0208074e98eb5cf69",
+    "branch": "integrate/ann-framework-audit",
+    "dirty": false,
+    "python": "3.12.13",
+    "packages": {
+      "resum-flex": "0.0.1",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "torch": "2.11.0+cpu",
+      "pydantic": "2.13.5",
+      "pyyaml": "6.0.3",
+      "matplotlib": "3.11.1",
+      "GPy": "1.14.2",
+      "emukit": "0.5.1",
+      "scikit-learn": null,
+      "lightgbm": null
+    },
+    "torch_cuda": null,
+    "command": [
+      "/tmp/resum-flex-04a/core/surrogates/__main__.py",
+      "score",
+      "/tmp/resum-flex-04a/outputs/lar-training/phase04a-integrated/preparation/finalization/score.yaml"
+    ],
+    "modules": []
+  }
+}
