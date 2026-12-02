@@ -41,6 +41,9 @@ NERSC permission and a working SSH login.
 [Independent operations and architecture](docs/study-plugins.md) ·
 [Verify the release](docs/release-verification.md)
 
+The overview shows example requests, the agent’s actions and saved results, including
+a small real-data check. Its diagrams and narration explain how to read the plots.
+
 ![Independent study operations](docs/figures/capabilities.png)
 
 Codex and Claude Code discover the same checkout skills. Inspection, diagnosis,

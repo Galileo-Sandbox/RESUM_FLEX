@@ -1,82 +1,67 @@
 # RESUM_FLEX framework overview — transcript
 
-Authored by Claude Opus 5.5 (claude-opus-5-5); phase 04c revision: Claude Opus 5.5 (claude-opus-5-5), separate session. Times are actual narration segment times in `framework-overview.mp4`.
+Authored by Claude Opus 5.5 (claude-opus-5-5); release-video revision: Claude Opus 5.5 (claude-opus-5-5), session 664798d2-3aab-4b9a-9e63-7300e1ea89a5. Narration: AI-generated voice (OpenAI gpt-4o-mini-tts-2025-03-20, voice sage), from cached clips. Times are measured narration clip times in `framework-overview.mp4`.
 
 ## 0.0s — Overview
 
-- [0.5–5.0s] This is a short tour of RESUM_FLEX, a modular framework for rare-event design in physics simulations.
-- [5.4–14.0s] A conditional neural process denoises binary event outcomes, a multi-fidelity Gaussian process fuses cheap and expensive evidence, and integrated variance reduction suggests the next design.
-- [14.4–20.3s] Every number and plot comes from saved runs: current phase 04c runs, and clearly labeled historical examples.
+- [0.5–6.4s] This is RESUM_FLEX. It helps you plan expensive physics simulations.
+- [6.7–16.0s] Some events are rare. Simulating enough of them takes a long time. So a model learns from the simulations you already have.
+- [16.4–20.9s] It tells you what rates to expect, and where to simulate next.
+- [21.3–27.6s] You don't have to write the pipeline yourself. You ask your coding agent, in Codex or Claude Code.
+- [28.0–35.9s] Here's how the work splits. You ask, and you decide. The agent runs each step, and saves what it did.
 
-## 21.3s — Architecture: A small core, application adapters at the edge
+## 36.9s — First example · no detector needed: Start with a small example
 
-- [21.8–26.3s] The core owns the schemas, the universal encoder, the CNP, the Gaussian process and the optimizer.
-- [26.7–31.4s] Applications connect through adapters and presets, and keep their own science, formats and defaults.
-- [31.8–37.0s] The core never imports optical code, so the LAr example is a concrete integration, not a universal plugin API.
-- [37.4–39.9s] Codex and Claude Code both read the same checkout skills.
+- [37.4–42.9s] How do you start? With a small example that needs no detector at all.
+- [43.3–49.3s] You ask your agent to run it. It runs the demo, and saves everything in a new folder.
+- [49.7–57.9s] Here's how to read the first plot. The model learned how likely an event is, across a grid where the true answer is known.
+- [58.3–64.6s] Its average error is 0.0105. That's about one percentage point.
+- [65.0–72.8s] The last plot shows where three extra simulations went. The first one went to the left edge of the range.
+- [73.2–80.2s] Later, you can ask what the run found. The agent reads the saved files, and runs nothing new.
 
-## 40.9s — Independent operations: Every operation is explicit
+## 81.2s — Second example · synthetic detector data: Train a model on simulated detector data
 
-- [41.4–45.0s] Each operation is independent, and is only performed when you explicitly ask for it.
-- [45.4–49.5s] Inspection, diagnosis and comparison read saved evidence, and never launch missing runs.
-- [49.9–54.5s] A proposal is saved data, not a job; executing it writes a fresh output and preserves the baseline.
-- [54.9–59.1s] Dashed arrows are optional: you can stop after any run, and recovery is only for interruptions.
+- [81.7–88.2s] Next, a detector example. It uses synthetic liquid-argon data, so anyone can run it.
+- [88.6–96.0s] You ask for a first model. The agent prepares the data, and trains on cheap simulations.
+- [96.4–101.0s] Then it checks the model on more precise simulations it never saw.
+- [101.4–109.4s] Here's how to read the result. On the left, each dot is one region of the detector. A perfect prediction sits at zero.
+- [109.8–115.6s] Every dot sits above zero. The model predicts too high, everywhere.
+- [115.9–123.7s] On the right, the crosses are what was observed. None of them falls inside the model's predicted range.
 
-## 60.1s — General minimal example: S1: where should the simulator run next?
+## 124.7s — Second example · one change: Try a different model
 
-- [60.6–64.7s] The general minimal example needs no LAr application. From the checkout, run pixi run demo.
-- [65.1–72.1s] The CNP reconstructs event probability on the S1 analytical grid; the saved baseline recorded a mean absolute error of 0.0105.
-- [72.4–79.8s] Before active learning, the GP predicted 0.183 at θ ≈ 0.0101, with predictive variance 0.0014.
-- [80.2–88.3s] IVR then spent three extra simulations, first at θ = −1, and integrated variance fell from 0.0029 to 0.0022.
+- [125.2–129.5s] What would you change? You can ask the agent to suggest one next step.
+- [129.8–136.6s] It suggests another model and saves what will change. The data and training settings stay the same.
+- [136.9–142.3s] Here you asked for a suggestion only. You can read it, then ask for the new run.
+- [142.7–147.0s] The new model is checked on the same data as the first one.
+- [147.4–154.3s] The new model's average error is a little lower: 0.290, instead of 0.311.
+- [154.7–159.4s] But look at its plot. Every region is still predicted too high.
+- [159.8–165.4s] So neither model wins yet. That's worth knowing before you spend more time.
 
-## 89.3s — General explicit trial: One saved proposal: a seed sensitivity check
+## 166.4s — Real data: Try it on real data
 
-- [89.8–93.6s] A saved proposal changed only the CNP training sampling seed, from zero to one.
-- [94.0–99.1s] The repeat recorded a grid error of 0.0138, against 0.0105 for the baseline.
-- [99.5–103.2s] That is a sensitivity signal, not a ranking; the analytical grid guided this trial.
+- [166.9–172.5s] Now, real data. This was the actual request, translated from Chinese.
+- [172.8–178.3s] The agent follows the project's saved data settings and keeps the test data out.
+- [178.7–183.6s] It downloaded only a small, fixed set of development files.
+- [184.0–190.3s] It trained on sixty-four regions of cheap simulations, and made eight predictions.
+- [190.7–199.4s] Then it checked thirty-two regions of more precise simulations. It also ran everything again, and got the same numbers.
+- [199.8–210.6s] Here's how to read the plot. The larger dots are what was observed. The vertical bars show the model's predicted ranges. The dashed line is the training average.
+- [211.0–217.9s] On average, about 1.19 photons were detected per 1,000 simulated.
+- [218.2–230.6s] The model's average error was 0.70 per 1,000. Just using the training average gave 0.51. So the simple average did better.
+- [231.0–241.2s] 27 of the 32 observed rates fell inside the model's ranges. That is about 84%, below the 95% target.
+- [241.6–246.9s] So this small model didn't beat the simple average. That's useful to learn early.
 
-## 104.2s — LAr application · preparation: Synthetic optical inputs with fixed roles
+## 247.8s — Your decisions: Check the results and choose what to do next
 
-- [104.7–109.0s] The LAr example is a synthetic optical study built from pinned framework and application sources.
-- [109.4–113.7s] Preparation follows repeated photon records to one binary outcome per photon, and assigns roles.
-- [114.1–118.4s] Only development roles reach the provider; reserved test files and manifests are held back.
+- [248.3–254.7s] After each step, you decide what happens next. Every run keeps its settings and results.
+- [255.1–258.5s] You can try another idea, or stop here.
+- [258.9–269.7s] In the synthetic example, you can also pick a model and test it once. The test data is kept aside until you ask. The real-data check has no test step.
+- [270.0–280.1s] If a synthetic run stops partway, the agent can recover it. Finished training is kept. Training cut off midway is not resumed.
+- [280.5–284.1s] And you can share a readable report of what you found.
 
-## 119.3s — LAr application · phase 04c baseline (current): Baseline: MLP with a Bayesian last layer
+## 285.1s — Get started: Open the project and try it
 
-- [119.8–128.8s] On the integrated source, the research baseline trains a small MLP with a Bayesian last layer on LF events only, predicts eight unlabeled positions, and scores twenty-four HF validation voxels.
-- [129.1–134.6s] Sixteen are dense negative-x voxels and eight are sparse positive-x voxels, each with 512 photons.
-- [135.0–144.1s] It over-predicted every voxel: mean absolute error 0.311, none inside its 95% interval, and residuals tracked voxel y with correlation −0.973.
-
-## 145.1s — LAr application · phase 04c model choice (current): One model switch, fixed protocol, no winner
-
-- [145.6–152.7s] From that saved evidence, the host chose the other supported model: a neural field with the same Bayesian last layer, to test whether the position-aligned residuals change.
-- [153.1–161.4s] It adds sine and cosine features of voxel position, four frequencies up to two cycles per unit, and keeps raw position and every photon input; photon positions are not encoded.
-- [161.8–168.8s] Hyperparameters were kept, so only the model changes. The proposal saves the full before-and-after model, evidence and rationale; no config is edited.
-- [169.2–179.9s] On explicit request it ran in a fresh folder, with the same preparation, LF training and selection, HF voxels and donors. Mean absolute error was 0.311 for the MLP and 0.290 for the field.
-- [180.3–190.8s] Both still over-predicted every voxel and covered none; the y trend stayed, at −0.973 and −0.964. Mixed NLL was unstable in all voxels, so that conclusion is withheld.
-- [191.2–197.7s] The comparison declares no winner: one seed each, a fixture that guided the proposal, and both stopped at their last step, possibly undertrained.
-
-## 198.7s — LAr application · recovery: Stage recovery is not optimizer resume
-
-- [199.2–202.9s] If a run is interrupted, pixi run lar-train with --resume performs stage recovery.
-- [203.3–209.3s] It verifies saved receipts, skips completed training, and retries later stages, keeping at most three archived retries per stage.
-- [209.7–215.5s] It is not optimizer resume: no optimizer or random state is saved, so ambiguous interrupted training fails explicitly.
-
-## 216.5s — LAr application · select and test once: Freeze first, then open the test once
-
-- [217.0–221.6s] Neither phase 04c model has been selected or finalized; their test outcomes remain reserved.
-- [221.9–230.2s] A separate archived phase 03b example, a 300-step MLP run, shows the protocol: selection froze step 270 from development evidence alone.
-- [230.6–239.3s] Its finalization scored three 512-photon negative-x voxels, excluded three 128-photon positive-x voxels, and left evt_test unused.
-- [239.7–247.9s] All three fell inside conditional 95% intervals, with mean absolute error 0.033. That is not a field-model result, and it makes no sparse-region claim.
-
-## 248.9s — LAr application · export and limits: A readable delivery with explicit limits
-
-- [249.4–255.1s] In that archived 03b example, export wrote an HTML report, an eight-position map, and verified provenance.
-- [255.5–262.3s] Both studies use synthetic LF support models: not detector qualification, and not a fair comparison to rate models trained on LF2 plus HF.
-- [262.7–269.6s] Intervals are conditional; they exclude donor Monte Carlo error, training variability and misspecification, and mixed NLL depends on posterior draws.
-- [269.9–275.6s] Test results never steer this study. Any test-informed idea needs a newly documented study with independent confirmation data.
-
-## 276.6s — Recap: Explicit steps, traceable claims
-
-- [277.1–284.6s] Run, inspect, propose, execute, recover, select, finalize once, and export: each step explicit, each claim traceable to saved evidence.
-- [285.0–289.1s] Start with the general minimal example, then follow the complete LAr guide on the integrated source.
+- [285.6–290.1s] Ready to try it? Open the project in Codex or Claude Code.
+- [290.5–294.7s] Start with the small example. Then try the synthetic detector example.
+- [295.0–300.5s] If you have access to the real data, you can run the real-data check too.
+- [300.9–305.6s] Ask for the step you need. Read the plots. Decide what to try next.

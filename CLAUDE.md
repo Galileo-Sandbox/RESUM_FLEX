@@ -17,6 +17,20 @@ Open only the file the task needs: `docs/design.md` before changing code (data f
 file to open, why the rules exist), `docs/math.md` for losses and GP math, `docs/configs.md`
 for config settings.
 
+## User-facing language and visuals
+
+Use concrete everyday language in explanations, tutorials, video titles and narration.
+Describe what the user asks, what the agent does, and how to read the result. Prefer
+actions and results to abstract taglines; avoid unexplained acronyms and invented jargon.
+Keep necessary technical names in configuration and reference documentation. Video narration
+should sound like a conversational walkthrough, following the SIDERIUS introduction's short
+spoken units rather than reading implementation details aloud.
+
+Use flow diagrams, progressive reveals and actual plots instead of slides filled with text.
+Keep node labels short, provide generous padding, and connect arrows at box edges without
+crossing labels. Do not solve text density by shrinking fonts. Narration carries the details;
+the screen helps viewers follow the action and understand the result.
+
 ## Concepts
 - `θ` design parameters (one per simulation trial / design point), `φ` event parameters,
   `X` binary outcomes. Modes FULL (θ,φ,X), EVENT_ONLY (φ,X), DESIGN_ONLY (θ,X): missing inputs

@@ -1,329 +1,325 @@
 WEBVTT
 
 1
-00:00:00.500 --> 00:00:02.542
-This is a short tour of RESUM_FLEX, a modular
+00:00:00.500 --> 00:00:06.356
+This is RESUM_FLEX. It helps you plan expensive physics simulations.
 
 2
-00:00:02.542 --> 00:00:05.037
-framework for rare-event design in physics simulations.
+00:00:06.736 --> 00:00:11.292
+Some events are rare. Simulating enough of them takes a long
 
 3
-00:00:05.417 --> 00:00:09.691
-A conditional neural process denoises binary event outcomes, a multi-fidelity Gaussian process
+00:00:11.292 --> 00:00:16.000
+time. So a model learns from the simulations you already have.
 
 4
-00:00:09.691 --> 00:00:14.010
-fuses cheap and expensive evidence, and integrated variance reduction suggests the next design.
+00:00:16.380 --> 00:00:20.940
+It tells you what rates to expect, and where to simulate next.
 
 5
-00:00:14.390 --> 00:00:17.235
-Every number and plot comes from saved runs: current
+00:00:21.320 --> 00:00:24.313
+You don't have to write the pipeline yourself.
 
 6
-00:00:17.235 --> 00:00:20.299
-phase 04c runs, and clearly labeled historical examples.
+00:00:24.313 --> 00:00:27.632
+You ask your coding agent, in Codex or Claude Code.
 
 7
-00:00:21.779 --> 00:00:24.056
-The core owns the schemas, the universal encoder,
+00:00:28.012 --> 00:00:31.497
+Here's how the work splits. You ask, and you
 
 8
-00:00:24.056 --> 00:00:26.285
-the CNP, the Gaussian process and the optimizer.
+00:00:31.497 --> 00:00:35.932
+decide. The agent runs each step, and saves what it did.
 
 9
-00:00:26.665 --> 00:00:29.056
-Applications connect through adapters and presets,
+00:00:37.412 --> 00:00:39.847
+How do you start? With a small
 
 10
-00:00:29.056 --> 00:00:31.400
-and keep their own science, formats and defaults.
+00:00:39.847 --> 00:00:42.932
+example that needs no detector at all.
 
 11
-00:00:31.780 --> 00:00:34.404
-The core never imports optical code, so the LAr example
+00:00:43.312 --> 00:00:46.241
+You ask your agent to run it. It runs the
 
 12
-00:00:34.404 --> 00:00:36.981
-is a concrete integration, not a universal plugin API.
+00:00:46.241 --> 00:00:49.312
+demo, and saves everything in a new folder.
 
 13
-00:00:37.361 --> 00:00:39.936
-Codex and Claude Code both read the same checkout skills.
+00:00:49.692 --> 00:00:52.306
+Here's how to read the first plot. The
 
 14
-00:00:41.416 --> 00:00:45.036
-Each operation is independent, and is only performed when you explicitly ask for it.
+00:00:52.306 --> 00:00:54.852
+model learned how likely an event is,
 
 15
-00:00:45.416 --> 00:00:49.533
-Inspection, diagnosis and comparison read saved evidence, and never launch missing runs.
+00:00:54.852 --> 00:00:57.948
+across a grid where the true answer is known.
 
 16
-00:00:49.913 --> 00:00:52.224
-A proposal is saved data, not a job; executing it
+00:00:58.328 --> 00:01:01.179
+Its average error is 0.0105.
 
 17
-00:00:52.224 --> 00:00:54.536
-writes a fresh output and preserves the baseline.
+00:01:01.179 --> 00:01:04.640
+That's about one percentage point.
 
 18
-00:00:54.916 --> 00:00:59.074
-Dashed arrows are optional: you can stop after any run, and recovery is only for interruptions.
+00:01:05.020 --> 00:01:08.695
+The last plot shows where three extra simulations
 
 19
-00:01:00.554 --> 00:01:04.732
-The general minimal example needs no LAr application. From the checkout, run pixi run demo.
+00:01:08.695 --> 00:01:12.820
+went. The first one went to the left edge of the range.
 
 20
-00:01:05.112 --> 00:01:08.393
-The CNP reconstructs event probability on the S1 analytical
+00:01:13.200 --> 00:01:16.399
+Later, you can ask what the run found. The
 
 21
-00:01:08.393 --> 00:01:12.064
-grid; the saved baseline recorded a mean absolute error of 0.0105.
+00:01:16.399 --> 00:01:20.208
+agent reads the saved files, and runs nothing new.
 
 22
-00:01:12.444 --> 00:01:19.849
-Before active learning, the GP predicted 0.183 at θ ≈ 0.0101, with predictive variance 0.0014.
+00:01:21.688 --> 00:01:24.293
+Next, a detector example. It uses
 
 23
-00:01:20.229 --> 00:01:24.137
-IVR then spent three extra simulations, first at θ =
+00:01:24.293 --> 00:01:28.240
+synthetic liquid-argon data, so anyone can run it.
 
 24
-00:01:24.137 --> 00:01:28.271
-−1, and integrated variance fell from 0.0029 to 0.0022.
+00:01:28.620 --> 00:01:31.669
+You ask for a first model. The agent
 
 25
-00:01:29.751 --> 00:01:33.625
-A saved proposal changed only the CNP training sampling seed, from zero to one.
+00:01:31.669 --> 00:01:35.988
+prepares the data, and trains on cheap simulations.
 
 26
-00:01:34.005 --> 00:01:39.098
-The repeat recorded a grid error of 0.0138, against 0.0105 for the baseline.
+00:01:36.368 --> 00:01:38.637
+Then it checks the model on more
 
 27
-00:01:39.478 --> 00:01:43.240
-That is a sensitivity signal, not a ranking; the analytical grid guided this trial.
+00:01:38.637 --> 00:01:40.976
+precise simulations it never saw.
 
 28
-00:01:44.720 --> 00:01:46.691
-The LAr example is a synthetic optical study
+00:01:41.356 --> 00:01:45.398
+Here's how to read the result. On the left, each dot is one
 
 29
-00:01:46.691 --> 00:01:49.020
-built from pinned framework and application sources.
+00:01:45.398 --> 00:01:49.372
+region of the detector. A perfect prediction sits at zero.
 
 30
-00:01:49.400 --> 00:01:53.746
-Preparation follows repeated photon records to one binary outcome per photon, and assigns roles.
+00:01:49.752 --> 00:01:52.392
+Every dot sits above zero. The
 
 31
-00:01:54.126 --> 00:01:58.351
-Only development roles reach the provider; reserved test files and manifests are held back.
+00:01:52.392 --> 00:01:55.560
+model predicts too high, everywhere.
 
 32
-00:01:59.831 --> 00:02:02.729
-On the integrated source, the research baseline trains a small
+00:01:55.940 --> 00:01:59.611
+On the right, the crosses are what was observed.
 
 33
-00:02:02.729 --> 00:02:05.721
-MLP with a Bayesian last layer on LF events only, predicts eight
+00:01:59.611 --> 00:02:03.740
+None of them falls inside the model's predicted range.
 
 34
-00:02:05.721 --> 00:02:08.759
-unlabeled positions, and scores twenty-four HF validation voxels.
+00:02:05.220 --> 00:02:07.313
+What would you change? You can ask
 
 35
-00:02:09.139 --> 00:02:11.891
-Sixteen are dense negative-x voxels and eight are
+00:02:07.313 --> 00:02:09.468
+the agent to suggest one next step.
 
 36
-00:02:11.891 --> 00:02:14.587
-sparse positive-x voxels, each with 512 photons.
+00:02:09.848 --> 00:02:12.934
+It suggests another model and saves what will
 
 37
-00:02:14.967 --> 00:02:19.437
-It over-predicted every voxel: mean absolute error 0.311, none inside
+00:02:12.934 --> 00:02:16.568
+change. The data and training settings stay the same.
 
 38
-00:02:19.437 --> 00:02:24.102
-its 95% interval, and residuals tracked voxel y with correlation −0.973.
+00:02:16.948 --> 00:02:19.455
+Here you asked for a suggestion only.
 
 39
-00:02:25.582 --> 00:02:27.683
-From that saved evidence, the host chose the other
+00:02:19.455 --> 00:02:22.300
+You can read it, then ask for the new run.
 
 40
-00:02:27.683 --> 00:02:29.951
-supported model: a neural field with the same Bayesian
+00:02:22.680 --> 00:02:27.048
+The new model is checked on the same data as the first one.
 
 41
-00:02:29.951 --> 00:02:32.724
-last layer, to test whether the position-aligned residuals change.
+00:02:27.428 --> 00:02:30.669
+The new model's average error is a
 
 42
-00:02:33.104 --> 00:02:35.768
-It adds sine and cosine features of voxel position, four
+00:02:30.669 --> 00:02:34.292
+little lower: 0.290, instead of 0.311.
 
 43
-00:02:35.768 --> 00:02:38.243
-frequencies up to two cycles per unit, and keeps raw
+00:02:34.672 --> 00:02:36.741
+But look at its plot. Every
 
 44
-00:02:38.243 --> 00:02:41.383
-position and every photon input; photon positions are not encoded.
+00:02:36.741 --> 00:02:39.424
+region is still predicted too high.
 
 45
-00:02:41.763 --> 00:02:43.854
-Hyperparameters were kept, so only the model
+00:02:39.804 --> 00:02:42.308
+So neither model wins yet. That's
 
 46
-00:02:43.854 --> 00:02:45.565
-changes. The proposal saves the full
+00:02:42.308 --> 00:02:45.420
+worth knowing before you spend more time.
 
 47
-00:02:45.565 --> 00:02:48.797
-before-and-after model, evidence and rationale; no config is edited.
+00:02:46.900 --> 00:02:49.193
+Now, real data. This was the
 
 48
-00:02:49.177 --> 00:02:51.781
-On explicit request it ran in a fresh folder,
+00:02:49.193 --> 00:02:52.468
+actual request, translated from Chinese.
 
 49
-00:02:51.781 --> 00:02:54.212
-with the same preparation, LF training and
+00:02:52.848 --> 00:02:55.400
+The agent follows the project's saved
 
 50
-00:02:54.212 --> 00:02:56.874
-selection, HF voxels and donors. Mean absolute
+00:02:55.400 --> 00:02:58.296
+data settings and keeps the test data out.
 
 51
-00:02:56.874 --> 00:02:59.883
-error was 0.311 for the MLP and 0.290 for the field.
+00:02:58.676 --> 00:03:03.596
+It downloaded only a small, fixed set of development files.
 
 52
-00:03:00.263 --> 00:03:03.779
-Both still over-predicted every voxel and covered none;
+00:03:03.976 --> 00:03:07.171
+It trained on sixty-four regions of cheap
 
 53
-00:03:03.779 --> 00:03:07.295
-the y trend stayed, at −0.973 and −0.964. Mixed NLL was
+00:03:07.171 --> 00:03:10.288
+simulations, and made eight predictions.
 
 54
-00:03:07.295 --> 00:03:10.811
-unstable in all voxels, so that conclusion is withheld.
+00:03:10.668 --> 00:03:14.380
+Then it checked thirty-two regions of more precise
 
 55
-00:03:11.191 --> 00:03:13.145
-The comparison declares no winner: one seed
+00:03:14.380 --> 00:03:19.428
+simulations. It also ran everything again, and got the same numbers.
 
 56
-00:03:13.145 --> 00:03:15.189
-each, a fixture that guided the proposal, and
+00:03:19.808 --> 00:03:23.408
+Here's how to read the plot. The larger dots are what
 
 57
-00:03:15.189 --> 00:03:17.688
-both stopped at their last step, possibly undertrained.
+00:03:23.408 --> 00:03:26.668
+was observed. The vertical bars show the model's
 
 58
-00:03:19.168 --> 00:03:22.892
-If a run is interrupted, pixi run lar-train with --resume performs stage recovery.
+00:03:26.668 --> 00:03:30.608
+predicted ranges. The dashed line is the training average.
 
 59
-00:03:23.272 --> 00:03:25.971
-It verifies saved receipts, skips completed training, and
+00:03:30.988 --> 00:03:34.206
+On average, about 1.19 photons
 
 60
-00:03:25.971 --> 00:03:29.333
-retries later stages, keeping at most three archived retries per stage.
+00:03:34.206 --> 00:03:37.852
+were detected per 1,000 simulated.
 
 61
-00:03:29.713 --> 00:03:32.633
-It is not optimizer resume: no optimizer or random state is
+00:03:38.232 --> 00:03:42.146
+The model's average error was 0.70 per
 
 62
-00:03:32.633 --> 00:03:35.502
-saved, so ambiguous interrupted training fails explicitly.
+00:03:42.146 --> 00:03:46.060
+1,000. Just using the training average
 
 63
-00:03:36.982 --> 00:03:41.553
-Neither phase 04c model has been selected or finalized; their test outcomes remain reserved.
+00:03:46.060 --> 00:03:50.592
+gave 0.51. So the simple average did better.
 
 64
-00:03:41.933 --> 00:03:46.095
-A separate archived phase 03b example, a 300-step MLP run, shows the
+00:03:50.972 --> 00:03:55.423
+27 of the 32 observed rates fell inside the
 
 65
-00:03:46.095 --> 00:03:50.196
-protocol: selection froze step 270 from development evidence alone.
+00:03:55.423 --> 00:04:01.220
+model's ranges. That is about 84%, below the 95% target.
 
 66
-00:03:50.576 --> 00:03:54.567
-Its finalization scored three 512-photon negative-x voxels,
+00:04:01.600 --> 00:04:03.899
+So this small model didn't beat the
 
 67
-00:03:54.567 --> 00:03:59.301
-excluded three 128-photon positive-x voxels, and left evt_test unused.
+00:04:03.899 --> 00:04:06.856
+simple average. That's useful to learn early.
 
 68
-00:03:59.681 --> 00:04:03.685
-All three fell inside conditional 95% intervals, with mean absolute error
+00:04:08.336 --> 00:04:14.744
+After each step, you decide what happens next. Every run keeps its settings and results.
 
 69
-00:04:03.685 --> 00:04:07.908
-0.033. That is not a field-model result, and it makes no sparse-region claim.
+00:04:15.124 --> 00:04:18.484
+You can try another idea, or stop here.
 
 70
-00:04:09.388 --> 00:04:12.096
-In that archived 03b example, export wrote an HTML
+00:04:18.864 --> 00:04:24.155
+In the synthetic example, you can also pick a model and test it once. The
 
 71
-00:04:12.096 --> 00:04:15.074
-report, an eight-position map, and verified provenance.
+00:04:24.155 --> 00:04:29.664
+test data is kept aside until you ask. The real-data check has no test step.
 
 72
-00:04:15.454 --> 00:04:18.340
-Both studies use synthetic LF support models: not detector
+00:04:30.044 --> 00:04:34.813
+If a synthetic run stops partway, the agent can recover it.
 
 73
-00:04:18.340 --> 00:04:22.272
-qualification, and not a fair comparison to rate models trained on LF2 plus HF.
+00:04:34.813 --> 00:04:40.148
+Finished training is kept. Training cut off midway is not resumed.
 
 74
-00:04:22.652 --> 00:04:26.061
-Intervals are conditional; they exclude donor Monte Carlo error, training
+00:04:40.528 --> 00:04:44.080
+And you can share a readable report of what you found.
 
 75
-00:04:26.061 --> 00:04:29.564
-variability and misspecification, and mixed NLL depends on posterior draws.
+00:04:45.560 --> 00:04:50.072 line:82%
+<c.closing>Ready to try it? Open the project in Codex or Claude Code.</c>
 
 76
-00:04:29.944 --> 00:04:32.613
-Test results never steer this study. Any test-informed idea
+00:04:50.452 --> 00:04:52.522 line:82%
+<c.closing>Start with the small example. Then</c>
 
 77
-00:04:32.613 --> 00:04:35.599
-needs a newly documented study with independent confirmation data.
+00:04:52.522 --> 00:04:54.652 line:82%
+<c.closing>try the synthetic detector example.</c>
 
 78
-00:04:37.079 --> 00:04:39.346 line:82%
-<c.closing>Run, inspect, propose, execute, recover,</c>
+00:04:55.032 --> 00:04:57.756 line:82%
+<c.closing>If you have access to the real data,</c>
 
 79
-00:04:39.346 --> 00:04:41.840 line:82%
-<c.closing>select, finalize once, and export: each step</c>
+00:04:57.756 --> 00:05:00.480 line:82%
+<c.closing>you can run the real-data check too.</c>
 
 80
-00:04:41.840 --> 00:04:44.618 line:82%
-<c.closing>explicit, each claim traceable to saved evidence.</c>
+00:05:00.860 --> 00:05:03.092 line:82%
+<c.closing>Ask for the step you need. Read</c>
 
 81
-00:04:44.998 --> 00:04:46.826 line:82%
-<c.closing>Start with the general minimal example, then</c>
-
-82
-00:04:46.826 --> 00:04:49.111 line:82%
-<c.closing>follow the complete LAr guide on the integrated source.</c>
+00:05:03.092 --> 00:05:05.612 line:82%
+<c.closing>the plots. Decide what to try next.</c>

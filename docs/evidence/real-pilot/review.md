@@ -1,5 +1,7 @@
 # Independent summary and plot review
 
+Chinese quotation is rendered in English here; the original JSON receipt is unchanged.
+
 Reviewer: Claude Opus 5.5 (`canonicalModel: claude-opus-5-5`, first-party existing subscription). Scope: sanitized configuration summary, aggregate verification metrics and original derived plot. No code, raw files, event arrays or complete run receipts were supplied; this is not an independent implementation audit.
 
 ## Dispositions
@@ -79,7 +81,7 @@ The biggest leakage question can't be answered from here: does the reconstructed
 
 ## User experience
 
-- **The prompt drifts from what you asked.** You asked how it performs (表现). The prompt should lead with "compare against the constant baseline" and put verification second.
+- **The prompt drifts from what you asked.** You asked about performance. The prompt should lead with "compare against the constant baseline" and put verification second.
 - **Keep the negative result prominent.** Verification detail (2e-12, bit-identical replay) can read as validation of the model, so lead with the negative result. The plot titles already do this well.
 - **The summary is hard to read.** Words run together ("seed42", "within2e-12", "mean0.00119375"), and the text is a few dense paragraphs. The text uses fractions while the plot uses %. Restructure it into sections with a results table that has a baseline column.
 - **`lar-real-pilot` needs several changes:**

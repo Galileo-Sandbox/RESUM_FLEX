@@ -131,6 +131,12 @@ and model uncertainty. They are not intervals for the underlying rate alone.
 
 [Recorded acceptance and independent arithmetic](evidence/real-pilot/README.md).
 
+The first manual execution recorded repository `6531bbe`; the curated runner acceptance
+records `a929404`, followed by clean entry-point validation at `7551c2b`. The model, data
+and dependency sources were unchanged across these checkpoints; their recorded scientific
+source SHA-256 is `5763c66823bda0e399f925948c0ac44c648c31493a75f3ac4754dd505fe2e829`.
+The original execution receipts retain their own repository identities.
+
 Initial execution at integrated framework `6531bbe` gave MAE 0.000701129 and
 mixture NLL 2.957307. The LF constant baseline gave MAE 0.000506641 and NLL 2.545731.
 The small MLP did not improve on this baseline. Its mean predicted rate was

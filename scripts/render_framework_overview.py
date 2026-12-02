@@ -1,18 +1,24 @@
 """Render the RESUM_FLEX framework overview video from its authored storyboard.
 
 Maintainer tool. Script, storyboard and layout were authored for this video by
-Claude Opus 5.5 (claude-opus-5-5); the phase 04c revision (integrated-source LAr
-baseline, MLP/BLL -> Fourier-theta field/BLL model choice, historical labels on the
-phase 03b selection/finalization/export example) was authored by Claude Opus 5.5 in a
-separate session. Every number on screen is copied from a saved artifact named in the
-``evidence`` lists below; every plot is a shipped copy of a saved run figure (see
+Claude Opus 5.5 (claude-opus-5-5), including the natural-voice revision and
+request/action/result scenes (author session recorded in ``REVISION``). Every number on screen is copied from a saved artifact named in the
+``evidence`` lists below; every plot is a saved figure or is redrawn from its saved predictions (see
 docs/media/framework-assets/PROVENANCE.md). The phase 03b original is preserved in
 docs/media/archive/phase03b/.
 
-Requires Pillow, FFmpeg/FFprobe (PATH or ``FRAMEWORK_FFMPEG_DIR``) and the local
-libespeak-ng shared library. Writes only ``docs/media/framework-overview*``.
+Narration is an AI-generated voice (OpenAI ``gpt-4o-mini-tts``, voice ``sage``) read from
+an offline cache: a JSON manifest that maps each beat's exact narration text, with the
+model, voice and instructions it was synthesized with, to a local audio file. This script
+never synthesizes speech or calls a network API; a missing or mismatched clip stops the
+render. Clips are decoded unchanged (no tempo change, no trimming) and their measured
+lengths drive slide timing, captions, transcript and storyboard times.
 
-    FRAMEWORK_FFMPEG_DIR=/path/to/ffmpeg/bin PYTHON_WITH_PILLOW scripts/render_framework_overview.py
+Requires Pillow; a full render also needs FFmpeg/FFprobe (PATH or ``FRAMEWORK_FFMPEG_DIR``).
+``--stills-only`` needs neither audio nor FFmpeg. Writes only ``docs/media/framework-overview*``.
+
+    FRAMEWORK_FFMPEG_DIR=/path/to/ffmpeg/bin PYTHON_WITH_PILLOW scripts/render_framework_overview.py \
+        --audio-cache /path/to/narration-manifest.json
 """
 
 # Narration phrases remain intact for editorial review.
@@ -21,8 +27,6 @@ libespeak-ng shared library. Writes only ``docs/media/framework-overview*``.
 from __future__ import annotations
 
 import argparse
-import ctypes
-import ctypes.util
 import hashlib
 import json
 import os
@@ -41,7 +45,19 @@ ASSETS = MEDIA / "framework-assets"
 STEM = "framework-overview"
 W, H, FPS = 1920, 1080, 24
 AUTHOR = "Claude Opus 5.5 (claude-opus-5-5)"
-REVISION = "phase 04c revision: Claude Opus 5.5 (claude-opus-5-5), separate session"
+REVISION = "release-video revision: Claude Opus 5.5 (claude-opus-5-5), session 664798d2-3aab-4b9a-9e63-7300e1ea89a5"
+
+# Voice the cached clips must have been synthesized with (SIDERIUS intro, v3 instructions).
+VOICE = {
+    "model": "gpt-4o-mini-tts-2025-03-20",
+    "voice": "sage",
+    "instructions": "Warm, confident, conversational narrator for a product explainer aimed at "
+    "scientists. Speak at a brisk, lively pace, noticeably quicker than a typical documentary "
+    "narrator, with natural short pauses at commas and full stops. Clear articulation; "
+    "friendly, never salesy.",
+}
+VOICE_LABEL = f"AI-generated voice (OpenAI {VOICE['model']}, voice {VOICE['voice']})"
+SAMPLE_RATE = 24000  # decode rate for cached clips; resampling only, never a tempo change
 
 CREAM = (247, 242, 232)
 PAPER = (255, 251, 244)
@@ -142,7 +158,7 @@ class Bullets(Item):
     max_h: int = 700
 
     def visible(self, beat: int) -> bool:
-        return any(s <= beat for s, _ in self.rows)
+        return super().visible(beat) and any(s <= beat for s, _ in self.rows)
 
     def draw_beat(self, d: ImageDraw.ImageDraw, beat: int) -> None:
         f = font("regular", self.size)
@@ -169,8 +185,22 @@ class Picture(Item):
     path: str = ""
     source: str = ""
     note: str = "Saved artifact"
+    placeholder: bool = False  # draw a labeled box while the asset is not yet placed
 
     def draw(self, d: ImageDraw.ImageDraw, img: Image.Image) -> None:
+        if self.placeholder and not (ROOT / self.path).exists():
+            box = (self.x, self.y, self.x + self.w, self.y + self.h - 40)
+            d.rounded_rectangle(box, 16, fill=GREY_L)
+            dashed_rect(d, box, PURPLE)
+            Text(
+                x=self.x + 30,
+                y=self.y + 30,
+                w=self.w - 60,
+                size=26,
+                color=PURPLE,
+                text=f"PENDING ASSET: {self.path}",
+            ).draw(d, img)
+            return
         pic = Image.open(ROOT / self.path).convert("RGB")
         scale = min((self.w - 24) / pic.width, (self.h - 60) / pic.height)
         size = (int(pic.width * scale), int(pic.height * scale))
@@ -185,7 +215,7 @@ class Picture(Item):
         )
         img.paste(pic, (cx + 12, self.y + 12))
         f = font("regular", 20)
-        label = f"{self.note}: {self.source}"
+        label = f"{self.note}: {self.source}" if self.note else self.source
         d.text((cx, self.y + ch + 14), label, font=f, fill=MUTED)
 
 
@@ -435,31 +465,162 @@ def chips(y, labels, x0=120, w=300, h=96, gap=95, size=28, **kw):
     return out + arrows
 
 
+PILOT = "docs/media/framework-assets/lar-real-pilot.png"  # saved predictions, displayed per 1000
+PILOT_EV = "docs/evidence/real-pilot"
+
+
+def prompt(label, text, y=195, h=140, step=0, size=28, fill=PAPER, outline=TEAL, until=99):
+    """A labeled request box: example prompts and actual requests are named as such."""
+    return [
+        Node(step=step, until=until, x=120, y=y, w=1680, h=h, text="", fill=fill, outline=outline),
+        Text(
+            step=step,
+            until=until,
+            x=150,
+            y=y + 14,
+            w=1620,
+            size=22,
+            color=TEAL,
+            kind="bold",
+            text=label,
+        ),
+        Text(
+            step=step,
+            until=until,
+            x=150,
+            y=y + 48,
+            w=1620,
+            size=size,
+            color=INK,
+            max_h=h - 56,
+            text=text,
+        ),
+    ]
+
+
+def link(a, b, step=None, color=PURPLE, until=99):
+    """Arrow from box a to box b, tip on b's edge (left-to-right or top-to-bottom)."""
+    step = b.step if step is None else step
+    if b.x >= a.x + a.w:  # b to the right of a
+        p1, p2 = (a.x + a.w + 3, a.y + a.h // 2), (b.x - 3, b.y + b.h // 2)
+    elif b.y >= a.y + a.h:  # b below a
+        p1, p2 = (a.x + a.w // 2, a.y + a.h + 3), (b.x + b.w // 2, b.y - 3)
+    else:  # b above a
+        p1, p2 = (a.x + a.w // 2, a.y - 3), (b.x + b.w // 2, b.y + b.h + 3)
+    return Arrow(step=step, until=until, pts=[p1, p2], color=color)
+
+
+def under(box, text, step=None, size=24, color=MUTED, until=99):
+    """A short centered caption under a box."""
+    return Text(
+        step=box.step if step is None else step,
+        until=until,
+        x=box.x - 20,
+        y=box.y + box.h + 14,
+        w=box.w + 40,
+        size=size,
+        color=color,
+        align="center",
+        max_h=70,
+        text=text,
+    )
+
+
+def box(x, y, w, text, step=0, h=110, size=30, fill=PAPER, outline=PURPLE, **kw):
+    return Node(
+        step=step, x=x, y=y, w=w, h=h, text=text, size=size, fill=fill, outline=outline, **kw
+    )
+
+
+# Intro
+I_HAVE = box(160, 470, 420, "Simulations\nyou already have", step=1, h=130, fill=LAV)
+I_MODEL = box(750, 470, 420, "A model learns\nfrom them", step=1, h=130, fill=TEAL_L, outline=TEAL)
+I_NEXT = box(1340, 470, 420, "Expected rates +\nwhere to simulate next", step=2, h=130, fill=LAV)
+I_ASK = box(160, 740, 330, "You ask", step=3, fill=TEAL_L, outline=TEAL)
+I_RUN = box(600, 740, 330, "The agent runs it", step=4)
+I_SAVE = box(1040, 740, 330, "Results saved", step=4)
+I_DECIDE = box(1480, 740, 280, "You decide", step=4, fill=TEAL_L, outline=TEAL)
+
+# Small example
+M_ASK = box(120, 420, 360, "You ask", h=130, fill=TEAL_L, outline=TEAL, until=1)
+M_RUN = box(620, 420, 420, "The agent runs\nthe demo", step=1, h=130, until=1)
+M_SAVE = box(1180, 420, 420, "Plots + numbers\nin a new folder", step=1, h=130, until=1)
+M_Q = box(120, 420, 360, "You ask what\nit found", step=5, h=130, fill=TEAL_L, outline=TEAL)
+M_READ = box(620, 420, 420, "The agent reads\nthe saved files", step=5, h=130)
+M_ANS = box(1180, 420, 420, "An answer, with\nwhere it came from", step=5, h=130)
+
+# Detector example: four stages
+D = [
+    box(120, 360, 330, "You ask", fill=TEAL_L, outline=TEAL, until=2),
+    box(570, 360, 330, "Prepare\nthe data", step=1, until=2),
+    box(1020, 360, 330, "Train on cheap\nsimulations", step=1, until=2),
+    box(1470, 360, 330, "Check on precise\nsimulations", step=2, until=2),
+]
+
+# Second model: two parallel paths
+C_SRC = box(120, 380, 300, "Same data,\nsame settings", step=1, h=300, fill=LAV, until=4)
+C_A = box(530, 380, 330, "First model", step=1, until=4)
+C_AT = box(1200, 380, 300, "Train + check", step=3, until=4)
+C_B = box(530, 570, 330, "New model", step=1, fill=TEAL_L, outline=TEAL, until=4)
+C_GATE = box(930, 570, 200, "Run it", step=2, fill=TEAL_L, outline=TEAL, size=28, until=4)
+C_BT = box(1200, 570, 300, "Train + check", step=3, until=4)
+
+# Real data: four connected stages
+R = [
+    box(120, 470, 330, "You ask", fill=LAV, until=4),
+    box(570, 470, 330, "Prepare\nthe data", step=1, until=4),
+    box(1020, 470, 330, "Train and\npredict", step=3, until=4),
+    box(1470, 470, 330, "Check the\nresults", step=4, fill=TEAL_L, outline=TEAL, until=4),
+]
+
+# Decisions
+N_RES = box(120, 460, 300, "Results saved", size=30)
+N_DEC = box(520, 445, 280, "You decide", h=140, size=34, fill=TEAL_L, outline=TEAL)
+N_MORE = box(960, 250, 380, "Try another idea", step=1)
+N_STOP = box(960, 460, 380, "Stop here", step=1)
+N_PICK = box(960, 690, 260, "Pick a model", step=2, size=28)
+N_TEST = box(1300, 690, 230, "Test once", step=2, size=28)
+N_EXP = box(1610, 690, 190, "Share a\nreport", step=4, size=28)
+N_REC = box(
+    120, 690, 300, "Recover a\nsynthetic run", step=3, fill=GREY_L, outline=PURPLE, dashed=True
+)
+
+# Get started
+G = [
+    box(120, 380, 360, "Open the project", fill=TEAL_L, outline=TEAL),
+    box(560, 380, 360, "Small example", step=1),
+    box(1000, 380, 360, "Detector example", step=1),
+    box(1440, 380, 360, "Real data", step=2, fill=GREY_L, dashed=True),
+]
+
+
 SCENES = [
     Scene(
-        "01-title",
+        "01-intro",
         "Overview",
         "",
         [
             Beat(
-                "This is a short tour of RESUM_FLEX, a modular framework for rare-event design in physics simulations.",
-                "This is a short tour of RESUM FLEX, a modular framework for rare event design in physics simulations.",
+                "This is RESUM_FLEX. It helps you plan expensive physics simulations.",
+                "This is RESUM FLEX. It helps you plan expensive physics simulations.",
             ),
             Beat(
-                "A conditional neural process denoises binary event outcomes, a multi-fidelity Gaussian process fuses "
-                "cheap and expensive evidence, and integrated variance reduction suggests the next design."
+                "Some events are rare. Simulating enough of them takes a long time. "
+                "So a model learns from the simulations you already have."
+            ),
+            Beat("It tells you what rates to expect, and where to simulate next."),
+            Beat(
+                "You don't have to write the pipeline yourself. You ask your coding agent, in Codex or Claude Code."
             ),
             Beat(
-                "Every number and plot comes from saved runs: current phase 04c runs, and clearly labeled "
-                "historical examples.",
-                "Every number and plot comes from saved runs: current phase zero four C runs, and clearly "
-                "labeled historical examples.",
+                "Here's how the work splits. You ask, and you decide. "
+                "The agent runs each step, and saves what it did."
             ),
         ],
         [
             Text(
                 x=160,
-                y=250,
+                y=210,
                 w=1600,
                 text="RESUM_FLEX",
                 size=118,
@@ -469,1131 +630,537 @@ SCENES = [
             ),
             Text(
                 x=164,
-                y=410,
+                y=360,
                 w=1600,
-                text="A framework overview: rare-event design, one explicit step at a time",
                 size=44,
                 color=INK,
-                max_h=140,
-            ),
-            *[
-                Node(
-                    step=1,
-                    x=160 + i * 590,
-                    y=580,
-                    w=420,
-                    h=150,
-                    text=t,
-                    size=32,
-                    fill=LAV if i != 1 else TEAL_L,
-                    outline=PURPLE if i != 1 else TEAL,
-                )
-                for i, t in enumerate(
-                    [
-                        "CNP\ndenoise binary events",
-                        "MFGP\nfuse LF + HF evidence",
-                        "IVR\nchoose the next design",
-                    ]
-                )
-            ],
-            Arrow(step=1, pts=[(590, 655), (740, 655)]),
-            Arrow(step=1, pts=[(1180, 655), (1330, 655)]),
-            Text(
-                step=2,
-                x=164,
-                y=820,
-                w=1600,
-                size=34,
-                color=TEAL,
-                kind="bold",
-                text="Saved outputs only: phase 04c runs plus labeled historical 03b examples. "
-                "Synthetic data. No detector qualification.",
-            ),
-        ],
-        ["CLAUDE.md (pipeline)", "docs/media/framework-assets/PROVENANCE.md"],
-    ),
-    Scene(
-        "02-architecture",
-        "Architecture",
-        "A small core, application adapters at the edge",
-        [
-            Beat(
-                "The core owns the schemas, the universal encoder, the CNP, the Gaussian process and the optimizer."
-            ),
-            Beat(
-                "Applications connect through adapters and presets, and keep their own science, formats and defaults."
-            ),
-            Beat(
-                "The core never imports optical code, so the LAr example is a concrete integration, "
-                "not a universal plugin API.",
-                "The core never imports optical code, so the lar example is a "
-                "concrete integration, not a universal plugin A P I.",
-            ),
-            Beat("Codex and Claude Code both read the same checkout skills."),
-        ],
-        [
-            Node(
-                x=120,
-                y=250,
-                w=760,
-                h=600,
-                title="Framework core",
-                text="Schemas: StandardBatch, masks\nUniversal encoder with null embeddings\nCNP: event-level "
-                "denoising\nMFGP: Emukit / GPy co-kriging\nIVR active-learning optimizer",
-                size=32,
-                fill=LAV,
-                outline=PURPLE,
-                fg=INK,
-            ),
-            Node(
-                step=1,
-                x=1060,
-                y=250,
-                w=740,
-                h=360,
-                title="Application adapters",
-                text="Preset: public command + result location\nApplication owns science, input formats, "
-                "defaults and provider",
-                size=32,
-                fill=TEAL_L,
-                outline=TEAL,
-                fg=INK,
-            ),
-            Arrow(step=1, pts=[(1050, 440), (892, 440)], color=TEAL),
-            Arrow(step=2, pts=[(970, 240), (970, 860)], dashed=True, color=GREY, width=3),
-            Text(
-                step=2,
-                x=600,
-                y=870,
-                w=740,
-                size=26,
-                color=MUTED,
-                align="left",
-                text="Boundary: core and schemas import no optical modules",
-            ),
-            Node(
-                step=3,
-                x=1060,
-                y=650,
-                w=740,
-                h=80,
-                text="Shared checkout skills",
-                size=30,
-                fill=PAPER,
-                outline=TEAL,
-            ),
-            Node(
-                step=3,
-                x=1060,
-                y=760,
-                w=740,
-                h=80,
-                text="Codex  ·  Claude Code",
-                size=30,
-                fill=PAPER,
-                outline=PURPLE,
-            ),
-            Arrow(step=3, pts=[(1430, 758), (1430, 734)]),
-            Arrow(step=3, pts=[(1430, 648), (1430, 616)]),
-        ],
-        ["docs/study-plugins.md", "CLAUDE.md (module layout, decoupling rules)"],
-    ),
-    Scene(
-        "03-operations",
-        "Independent operations",
-        "Every operation is explicit",
-        [
-            Beat(
-                "Each operation is independent, and is only performed when you explicitly ask for it."
-            ),
-            Beat(
-                "Inspection, diagnosis and comparison read saved evidence, and never launch missing runs."
-            ),
-            Beat(
-                "A proposal is saved data, not a job; executing it writes a fresh output and preserves the baseline."
-            ),
-            Beat(
-                "Dashed arrows are optional: you can stop after any run, and recovery is only for interruptions."
-            ),
-        ],
-        [
-            *[
-                Node(
-                    x=120 + i * 345,
-                    y=270,
-                    w=270,
-                    h=100,
-                    text=t,
-                    size=29,
-                    fill=TEAL_L if ro else LAV,
-                    outline=TEAL if ro else PURPLE,
-                )
-                for i, (t, ro) in enumerate(
-                    [
-                        ("Run", 0),
-                        ("Inspect · Diagnose", 1),
-                        ("Propose", 0),
-                        ("Execute trial", 0),
-                        ("Compare", 1),
-                    ]
-                )
-            ],
-            Node(
-                x=120,
-                y=520,
-                w=270,
-                h=100,
-                text="Recover",
-                size=29,
-                fill=PAPER,
-                outline=PURPLE,
-                dashed=True,
-            ),
-            *[
-                Node(
-                    x=120 + i * 345, y=520, w=270, h=100, text=t, size=29, fill=LAV, outline=PURPLE
-                )
-                for i, t in [(2, "Select"), (3, "Finalize once"), (4, "Export")]
-            ],
-            Arrow(pts=[(1084, 320), (1148, 320)]),
-            Arrow(pts=[(1084, 570), (1148, 570)]),
-            Arrow(pts=[(1429, 570), (1493, 570)]),
-            Arrow(step=3, pts=[(390, 320), (455, 320)], dashed=True),
-            Arrow(step=3, pts=[(735, 320), (800, 320)], dashed=True),
-            Arrow(step=3, pts=[(1429, 320), (1493, 320)], dashed=True),
-            Arrow(step=3, pts=[(1635, 374), (1635, 445), (945, 445), (945, 512)], dashed=True),
-            Arrow(step=3, pts=[(255, 518), (255, 378)], dashed=True),
-            Text(
-                step=1,
-                x=120,
-                y=690,
-                w=1680,
-                size=32,
-                color=TEAL,
-                kind="bold",
-                max_h=60,
-                text="Read-only: inspect, diagnose, compare. They never launch missing runs.",
-            ),
-            Text(
-                step=2,
-                x=120,
-                y=760,
-                w=1680,
-                size=32,
-                color=INK,
-                max_h=100,
-                text="A proposal is data, not a job. Execution writes a fresh folder; the baseline is preserved.",
-            ),
-            Arrow(step=3, pts=[(120, 905), (250, 905)]),
-            Text(step=3, x=270, y=885, w=380, size=28, color=INK, text="required order"),
-            Arrow(step=3, pts=[(620, 905), (750, 905)], dashed=True),
-            Text(step=3, x=770, y=885, w=900, size=28, color=INK, text="optional transition"),
-        ],
-        [".agents/skills/*/SKILL.md", "docs/lar-complete-example.md"],
-    ),
-    Scene(
-        "04-general-demo",
-        "General minimal example",
-        "S1: where should the simulator run next?",
-        [
-            Beat(
-                "The general minimal example needs no LAr application. From the checkout, run pixi run demo.",
-                "The general minimal example needs no lar application. From the checkout, run pixie run demo.",
-            ),
-            Beat(
-                "The CNP reconstructs event probability on the S1 analytical grid; the saved baseline recorded "
-                "a mean absolute error of 0.0105.",
-                "The C N P reconstructs event probability on the S1 analytical grid; the saved baseline recorded "
-                "a mean absolute error of 0.0105.",
-            ),
-            Beat(
-                "Before active learning, the GP predicted 0.183 at θ ≈ 0.0101, with predictive variance 0.0014.",
-                "Before active learning, the G P predicted 0.183 at theta near 0.0101, with predictive variance "
-                "0.0014.",
-            ),
-            Beat(
-                "IVR then spent three extra simulations, first at θ = −1, and integrated variance fell from "
-                "0.0029 to 0.0022.",
-                "I V R then spent three extra simulations, first at theta equals minus one, and integrated "
-                "variance fell from 0.0029 to 0.0022.",
-            ),
-        ],
-        [
-            Command(x=120, y=250, w=640, text="pixi run demo"),
-            Text(
-                x=120,
-                y=350,
-                w=640,
-                size=28,
-                color=MUTED,
                 max_h=80,
-                text="Saved run shown: outputs/s1/delivery-baseline",
+                text="Plan expensive simulations by asking your coding agent",
             ),
-            Stat(
-                step=1,
-                x=120,
-                y=440,
-                w=640,
-                h=150,
-                value="0.0105",
-                label="CNP grid MAE vs analytical p",
-            ),
-            Stat(
-                step=2,
-                x=120,
-                y=615,
-                w=640,
-                h=150,
-                value="0.183  (var 0.0014)",
-                label="GP mean at θ ≈ 0.0101, before IVR",
-                vsize=40,
-            ),
-            Stat(
+            I_HAVE,
+            I_MODEL,
+            I_NEXT,
+            link(I_HAVE, I_MODEL),
+            link(I_MODEL, I_NEXT),
+            I_ASK,
+            I_RUN,
+            I_SAVE,
+            I_DECIDE,
+            link(I_ASK, I_RUN, color=TEAL),
+            link(I_RUN, I_SAVE),
+            link(I_SAVE, I_DECIDE),
+            Text(
                 step=3,
-                x=120,
-                y=790,
-                w=640,
-                h=150,
-                value="θ = −1.0 first",
-                vsize=40,
-                label="Integrated variance 0.0029 → 0.0022 in 3 picks",
+                x=160,
+                y=890,
+                w=1600,
+                size=24,
+                color=MUTED,
+                text="Codex or Claude Code · both use the same skills from the project folder",
             ),
-            Picture(
-                step=0,
+        ],
+        ["CLAUDE.md (pipeline)", "docs/general-minimal-example.md (hosts and shared skills)"],
+    ),
+    Scene(
+        "02-small-example",
+        "First example · no detector needed",
+        "Start with a small example",
+        [
+            Beat("How do you start? With a small example that needs no detector at all."),
+            Beat(
+                "You ask your agent to run it. It runs the demo, and saves everything in a new folder."
+            ),
+            Beat(
+                "Here's how to read the first plot. The model learned how likely an event is, "
+                "across a grid where the true answer is known."
+            ),
+            Beat("Its average error is 0.0105. That's about one percentage point."),
+            Beat(
+                "The last plot shows where three extra simulations went. "
+                "The first one went to the left edge of the range."
+            ),
+            Beat(
+                "Later, you can ask what the run found. The agent reads the saved files, and runs nothing new."
+            ),
+        ],
+        [
+            *prompt(
+                "EXAMPLE PROMPT",
+                "“Run the general minimal example and explain what it found.”",
+                y=215,
+                h=110,
                 until=1,
-                x=820,
-                y=300,
-                w=980,
-                h=420,
+            ),
+            M_ASK,
+            M_RUN,
+            M_SAVE,
+            link(M_ASK, M_RUN, color=TEAL, until=1),
+            link(M_RUN, M_SAVE, until=1),
+            under(M_RUN, "pixi run demo", until=1),
+            Picture(
+                step=2,
+                until=3,
+                x=120,
+                y=200,
+                w=1680,
+                h=600,
                 path="docs/images/s1-reconstruction.png",
                 source="docs/images/s1-reconstruction.png",
+                note="Saved plot",
             ),
-            Picture(
-                step=2,
-                until=2,
-                x=820,
-                y=250,
-                w=980,
-                h=640,
-                path="docs/images/s1-initial-gp.png",
-                source="docs/images/s1-initial-gp.png",
-            ),
-            Picture(
+            Stat(
                 step=3,
-                x=820,
-                y=300,
-                w=980,
-                h=430,
+                until=3,
+                x=620,
+                y=800,
+                w=680,
+                h=120,
+                vsize=40,
+                value="0.0105",
+                label="average error against the known answer",
+            ),
+            Picture(
+                step=4,
+                until=4,
+                x=120,
+                y=200,
+                w=1680,
+                h=640,
                 path="docs/images/s1-ivr.png",
                 source="docs/images/s1-ivr.png",
+                note="Saved plot",
             ),
+            M_Q,
+            M_READ,
+            M_ANS,
+            link(M_Q, M_READ, color=TEAL),
+            link(M_READ, M_ANS),
+            under(M_READ, "Nothing new runs", step=5, color=TEAL),
         ],
         [
-            f"{S1B}: grid_mae, initial_posterior, first_acquisition, ivr_trace",
-            "docs/general-minimal-example.md",
+            f"{S1B}: grid_mae 0.0105, first_acquisition θ = −1.0, ivr_trace",
+            "docs/general-minimal-example.md (inspect-study-run skill); example prompt shortened",
         ],
         ["pixi run demo"],
     ),
     Scene(
-        "05-general-trial",
-        "General explicit trial",
-        "One saved proposal: a seed sensitivity check",
+        "03-detector",
+        "Second example · synthetic detector data",
+        "Train a model on simulated detector data",
         [
             Beat(
-                "A saved proposal changed only the CNP training sampling seed, from zero to one.",
-                "A saved proposal changed only the C N P training sampling seed, from zero to one.",
+                "Next, a detector example. It uses synthetic liquid-argon data, so anyone can run it.",
+                "Next, a detector example. It uses synthetic liquid argon data, so anyone can run it.",
             ),
-            Beat("The repeat recorded a grid error of 0.0138, against 0.0105 for the baseline."),
             Beat(
-                "That is a sensitivity signal, not a ranking; the analytical grid guided this trial."
+                "You ask for a first model. The agent prepares the data, and trains on cheap simulations."
+            ),
+            Beat("Then it checks the model on more precise simulations it never saw."),
+            Beat(
+                "Here's how to read the result. On the left, each dot is one region of the detector. "
+                "A perfect prediction sits at zero."
+            ),
+            Beat("Every dot sits above zero. The model predicts too high, everywhere."),
+            Beat(
+                "On the right, the crosses are what was observed. "
+                "None of them falls inside the model's predicted range."
             ),
         ],
         [
-            Command(
-                x=120,
-                y=250,
-                w=1680,
-                text="pixi run demo --proposal outputs/proposals/s1-seed1.json "
-                "--output-dir outputs/s1/trial",
+            *prompt(
+                "EXAMPLE PROMPT",
+                "“Run the synthetic detector baseline and show me how well it does.”",
+                y=200,
+                h=110,
+                until=2,
             ),
-            Text(
-                x=120,
-                y=360,
-                w=1680,
-                size=30,
-                color=INK,
-                max_h=90,
-                text="Config diff: training.seed 0 → 1. Initialization, grid, GP-data and IVR seeds fixed.",
-            ),
-            Bars(
-                step=1,
-                x=120,
-                y=480,
-                w=1680,
-                vmax=0.015,
-                rows=[
-                    ("Baseline, seed 0", 0.010492767600452532, PURPLE),
-                    ("Trial, seed 1", 0.013768344527559045, TEAL),
-                ],
-            ),
-            Text(
-                step=1,
-                x=120,
-                y=680,
-                w=1680,
-                size=26,
-                color=MUTED,
-                text="grid_mae from outputs/s1/delivery-baseline and outputs/s1/delivery-trial",
-            ),
-            Node(
-                step=2,
-                x=120,
-                y=760,
-                w=1680,
-                h=150,
-                size=32,
-                fill=PAPER,
-                outline=TEAL,
-                text="Sensitivity, not a ranking. One repeat cannot establish robustness; "
-                "the analytical grid guided this trial.",
-            ),
-        ],
-        [
-            f"{S1B}: grid_mae",
-            f"{S1T}: grid_mae, proposal",
-            "outputs/proposals/s1-delivery.json: config_diff",
-        ],
-        ["pixi run demo --proposal outputs/proposals/s1-seed1.json --output-dir outputs/s1/trial"],
-    ),
-    Scene(
-        "06-lar-preparation",
-        "LAr application · preparation",
-        "Synthetic optical inputs with fixed roles",
-        [
-            Beat(
-                "The LAr example is a synthetic optical study built from pinned framework and application sources.",
-                "The lar example is a synthetic optical study built from pinned framework and application sources.",
-            ),
-            Beat(
-                "Preparation follows repeated photon records to one binary outcome per photon, and assigns roles."
-            ),
-            Beat(
-                "Only development roles reach the provider; reserved test files and manifests are held back."
-            ),
-        ],
-        [
-            Command(x=120, y=250, w=700, text="pixi run lar-demo"),
-            Bullets(
-                x=120,
-                y=380,
-                w=700,
-                size=32,
-                rows=[
-                    (0, "Synthetic LH5 inputs from pinned framework and application commits"),
-                    (1, "Repeated photon records → one binary outcome per photon"),
-                    (1, "Roles assigned before any training"),
-                    (2, "The provider sees development roles only"),
-                    (2, "Reserved test files and manifests stay held back"),
-                ],
-            ),
+            *D,
+            *[
+                link(a, b, color=TEAL if i == 0 else PURPLE, until=2)
+                for i, (a, b) in enumerate(zip(D, D[1:], strict=False))
+            ],
+            under(D[1], "synthetic inputs", until=2),
+            under(D[2], "cheap simulations only", until=2),
+            under(D[3], "24 regions it never saw", until=2),
             Picture(
-                x=880,
-                y=260,
-                w=920,
-                h=560,
-                path="docs/images/lar-roles.png",
-                source="docs/images/lar-roles.png",
-            ),
-        ],
-        ["docs/lar-synthetic-preparation.md", "docs/images/lar-roles.png"],
-        ["pixi run lar-demo"],
-    ),
-    Scene(
-        "07-lar-baseline",
-        "LAr application · phase 04c baseline (current)",
-        "Baseline: MLP with a Bayesian last layer",
-        [
-            Beat(
-                "On the integrated source, the research baseline trains a small MLP with a Bayesian last "
-                "layer on LF events only, predicts eight unlabeled positions, and scores twenty-four HF "
-                "validation voxels.",
-                "On the integrated source, the research baseline trains a small M L P with a Bayesian last "
-                "layer on L F events only, predicts eight unlabeled positions, and scores twenty-four H F "
-                "validation voxels.",
-            ),
-            Beat(
-                "Sixteen are dense negative-x voxels and eight are sparse positive-x voxels, each with 512 photons.",
-                "Sixteen are dense negative x voxels and eight are sparse positive x voxels, each with 512 photons.",
-            ),
-            Beat(
-                "It over-predicted every voxel: mean absolute error 0.311, none inside its 95% interval, "
-                "and residuals tracked voxel y with correlation −0.973.",
-                "It over predicted every voxel: mean absolute error 0.311, none inside its 95 percent "
-                "interval, and residuals tracked voxel y with correlation minus 0.973.",
-            ),
-        ],
-        [
-            Command(
+                step=3,
                 x=120,
-                y=240,
+                y=200,
                 w=1680,
-                size=24,
-                text="pixi run lar-research --framework-source integrated --output-dir "
-                "outputs/lar-training/phase04c-baseline",
-            ),
-            Picture(
-                x=120,
-                y=350,
-                w=1100,
-                h=470,
+                h=650,
                 path="docs/media/framework-assets/lar-04c-mlp-diagnostics.png",
                 source=f"{LB}/diagnostics.png",
-            ),
-            Stat(
-                step=0,
-                x=1250,
-                y=345,
-                w=550,
-                h=128,
-                vsize=40,
-                value="8 + 24",
-                label="unlabeled predictions + HF validation",
-            ),
-            Stat(
-                step=1,
-                x=1250,
-                y=478,
-                w=550,
-                h=128,
-                vsize=40,
-                value="16 + 8",
-                label="dense −x + sparse +x · 512 photons",
-            ),
-            Stat(
-                step=2,
-                x=1250,
-                y=611,
-                w=550,
-                h=128,
-                vsize=40,
-                value="MAE 0.311",
-                accent=PURPLE,
-                label="bias +0.309 dense / +0.315 sparse",
-            ),
-            Stat(
-                step=2,
-                x=1250,
-                y=744,
-                w=550,
-                h=128,
-                value="0 / 24 · r −0.973",
-                vsize=34,
-                accent=PURPLE,
-                label="inside 95% · residual vs voxel y",
+                note="Saved plot",
             ),
             Text(
-                x=120,
-                y=830,
-                w=1100,
-                size=24,
-                color=MUTED,
-                max_h=130,
-                text="Current run: outputs/lar-training/phase04c-baseline · MLP [16, 16], 30 steps, "
-                "lr 0.001, seed 0, BLL 1024 draws · clean framework 4d8eef3 · application 31ee07f",
-            ),
-        ],
-        [
-            f"{LB}/training-report.json: resolved_training, diagnostics.regions, "
-            "diagnostics.residual_y_correlation, verification.mae, identity.sources",
-            f"{EV4}/baseline.json",
-            f"{EV4}/independent-oracle.json: baseline.scores",
-            "docs/lar-study-comparison.md",
-        ],
-        [
-            "pixi run lar-research --framework-source integrated --output-dir "
-            "outputs/lar-training/phase04c-baseline"
-        ],
-    ),
-    Scene(
-        "08-lar-model-choice",
-        "LAr application · phase 04c model choice (current)",
-        "One model switch, fixed protocol, no winner",
-        [
-            Beat(
-                "From that saved evidence, the host chose the other supported model: a neural field with "
-                "the same Bayesian last layer, to test whether the position-aligned residuals change."
-            ),
-            Beat(
-                "It adds sine and cosine features of voxel position, four frequencies up to two cycles per "
-                "unit, and keeps raw position and every photon input; photon positions are not encoded."
-            ),
-            Beat(
-                "Hyperparameters were kept, so only the model changes. The proposal saves the full "
-                "before-and-after model, evidence and rationale; no config is edited."
-            ),
-            Beat(
-                "On explicit request it ran in a fresh folder, with the same preparation, LF training and "
-                "selection, HF voxels and donors. Mean absolute error was 0.311 for the MLP and 0.290 for the field.",
-                "On explicit request it ran in a fresh folder, with the same preparation, L F training and "
-                "selection, H F voxels and donors. Mean absolute error was 0.311 for the M L P and 0.290 for the field.",
-            ),
-            Beat(
-                "Both still over-predicted every voxel and covered none; the y trend stayed, at −0.973 and "
-                "−0.964. Mixed NLL was unstable in all voxels, so that conclusion is withheld.",
-                "Both still over predicted every voxel and covered none; the y trend stayed, at minus 0.973 and "
-                "minus 0.964. Mixed N L L was unstable in all voxels, so that conclusion is withheld.",
-            ),
-            Beat(
-                "The comparison declares no winner: one seed each, a fixture that guided the proposal, and "
-                "both stopped at their last step, possibly undertrained."
-            ),
-        ],
-        [
-            *chips(
-                235,
-                ["Diagnose", "Propose", "Execute trial", "Compare"],
-                w=330,
-                h=80,
-                gap=120,
-                size=28,
-                fill=LAV,
-                outline=PURPLE,
-            ),
-            Text(
-                x=570,
-                y=325,
-                w=420,
-                size=24,
-                color=TEAL,
-                kind="bold",
-                text="trials.py --model field",
-            ),
-            Node(
-                until=2,
-                x=120,
-                y=380,
-                w=800,
-                h=270,
-                title="Before: MLP / BLL",
-                size=28,
-                fill=LAV,
-                outline=PURPLE,
-                text="hidden [16, 16] · dropout 0\nBLL prior 1.0 · 1024 draws · seed 0\n"
-                "Inputs: raw θ + all photon inputs",
-            ),
-            Arrow(step=1, until=2, pts=[(930, 515), (1000, 515)], color=TEAL),
-            Node(
-                step=1,
-                until=2,
-                x=1010,
-                y=380,
-                w=790,
-                h=270,
-                title="After: Fourier-θ field / BLL",
-                size=28,
-                fill=TEAL_L,
-                outline=TEAL,
-                text="Same widths, dropout and BLL\nsin/cos of θ: 4 frequencies, max 2\n"
-                "Raw θ and all photon inputs kept",
-            ),
-            Text(
-                step=2,
-                until=2,
-                x=120,
-                y=690,
-                w=1680,
-                size=28,
-                color=TEAL,
-                kind="bold",
-                max_h=90,
-                text="Kept: 30 steps · lr 0.001 · seed 0 · widths, dropout, BLL. Proposal = canonical "
-                "before/after model + evidence + rationale. No user config edits.",
-            ),
-            Command(
-                step=2,
-                until=2,
-                x=120,
-                y=800,
-                w=1680,
-                size=22,
-                text="python3 examples/lar_synthetic/trials.py BASELINE --model field --field "
-                "diagnostics.residual_y_correlation --rationale '…' --output PROPOSAL",
-            ),
-            Command(
-                step=3,
-                x=120,
-                y=380,
-                w=1050,
-                size=22,
-                text="pixi run lar-train --proposal PROPOSAL --output-dir NEW_RUN",
-            ),
-            Picture(
-                step=3,
-                x=120,
-                y=470,
-                w=1050,
-                h=360,
-                path="docs/media/framework-assets/lar-04c-field-diagnostics.png",
-                source=f"{LT}/diagnostics.png",
-            ),
-            Table(
-                step=3,
-                x=1220,
-                y=380,
-                widths=[270, 150, 160],
-                size=25,
-                rows=[
-                    ("HF validation", "MLP", "field"),
-                    ("MAE", "0.311", "0.290"),
-                    ("bias, dense 16", "+0.309", "+0.294"),
-                    ("bias, sparse 8", "+0.315", "+0.281"),
-                ],
-            ),
-            Table(
-                step=4,
-                x=1220,
-                y=600,
-                widths=[270, 150, 160],
-                size=25,
-                header=False,
-                rows=[
-                    ("inside 95%", "0 / 24", "0 / 24"),
-                    ("residual–y r", "−0.973", "−0.964"),
-                    ("unstable NLL", "24 / 24", "24 / 24"),
-                    ("best step", "30 (last)", "30 (last)"),
-                ],
-            ),
-            Node(
                 step=5,
                 x=120,
-                y=850,
+                y=880,
                 w=1680,
-                h=64,
                 size=26,
-                fill=PAPER,
-                outline=TEAL,
-                text="winner: null · one seed · validation-guided fixture · exploratory, not proof of superiority",
+                color=PURPLE,
+                kind="bold",
+                align="center",
+                text="Average error 0.311 · 0 of 24 regions inside the 95% range",
             ),
         ],
         [
-            "outputs/proposals/phase04c-model.json: config_diff.model, evidence, rationale",
-            f"{EV4}/proposal.json, {EV4}/host-result.md",
-            f"{LT}/training-report.json: resolved_training, diagnostics.regions, residual_y_correlation, best_step",
-            f"{EV4}/comparison.json: difference_right_minus_left, unstable_nll_voxels, winner null",
-            f"{EV4}/independent-oracle.json: field.scores",
-            "docs/framework-integration.md#supported-study-choices (other families not offered)",
+            f"{LB}/training-report.json: diagnostics.regions, verification.mae 0.311, 0/24 inside 95%",
+            f"{EV4}/baseline.json",
+            "docs/lar-complete-example.md (section 1)",
         ],
         [
-            "python3 examples/lar_synthetic/trials.py outputs/lar-training/phase04c-baseline --model field "
-            "--field diagnostics.residual_y_correlation --rationale '…' --output outputs/proposals/phase04c-model.json",
-            "pixi run lar-train --proposal outputs/proposals/phase04c-model.json --output-dir "
-            "outputs/lar-training/phase04c-field",
-            "python3 examples/lar_synthetic/studies.py compare outputs/lar-training/phase04c-baseline "
-            "outputs/lar-training/phase04c-field",
+            "pixi run lar-research --framework-source integrated --output-dir outputs/lar-training/phase04c-baseline"
         ],
     ),
     Scene(
-        "09-recovery",
-        "LAr application · recovery",
-        "Stage recovery is not optimizer resume",
+        "04-second-model",
+        "Second example · one change",
+        "Try a different model",
         [
+            Beat("What would you change? You can ask the agent to suggest one next step."),
             Beat(
-                "If a run is interrupted, pixi run lar-train with --resume performs stage recovery.",
-                "If a run is interrupted, pixie run lar train with resume performs stage recovery.",
+                "It suggests another model and saves what will change. "
+                "The data and training settings stay the same."
             ),
             Beat(
-                "It verifies saved receipts, skips completed training, and retries later stages, keeping at "
-                "most three archived retries per stage."
+                "Here you asked for a suggestion only. You can read it, then ask for the new run."
             ),
-            Beat(
-                "It is not optimizer resume: no optimizer or random state is saved, so ambiguous interrupted "
-                "training fails explicitly."
-            ),
+            Beat("The new model is checked on the same data as the first one."),
+            Beat("The new model's average error is a little lower: 0.290, instead of 0.311."),
+            Beat("But look at its plot. Every region is still predicted too high."),
+            Beat("So neither model wins yet. That's worth knowing before you spend more time."),
         ],
         [
-            Command(x=120, y=250, w=900, text="pixi run lar-train --resume RUN"),
-            Node(
-                step=1,
-                x=120,
-                y=390,
-                w=820,
-                h=520,
-                title="Supported: stage recovery",
-                size=31,
-                fill=TEAL_L,
-                outline=TEAL,
-                text="Verifies saved stage receipts\nSkips completed training\nRetries prediction, validation "
-                "or reporting\nPartial output archived; at most 3 retries per stage",
-            ),
-            Node(
-                step=2,
-                x=980,
-                y=390,
-                w=820,
-                h=520,
-                title="Not supported",
-                size=31,
-                fill=GREY_L,
-                outline=PURPLE,
-                text="Partial optimizer or RNG resume\nA warm start presented as resume\nAmbiguous interrupted "
-                "training: explicit failure\nRetrying an interrupted or failed test attempt",
-            ),
-        ],
-        ["docs/study-recovery.md", ".agents/skills/recover-study-run/SKILL.md"],
-        ["pixi run lar-train --resume outputs/lar-training/trial"],
-    ),
-    Scene(
-        "10-select-finalize",
-        "LAr application · select and test once",
-        "Freeze first, then open the test once",
-        [
-            Beat(
-                "Neither phase 04c model has been selected or finalized; their test outcomes remain reserved.",
-                "Neither phase zero four C model has been selected or finalized; their test outcomes remain "
-                "reserved.",
-            ),
-            Beat(
-                "A separate archived phase 03b example, a 300-step MLP run, shows the protocol: selection "
-                "froze step 270 from development evidence alone.",
-                "A separate archived phase zero three B example, a 300 step M L P run, shows the protocol: "
-                "selection froze step 270 from development evidence alone.",
-            ),
-            Beat(
-                "Its finalization scored three 512-photon negative-x voxels, excluded three 128-photon "
-                "positive-x voxels, and left evt_test unused.",
-                "Its finalization scored three 512 photon negative x voxels, excluded three 128 photon "
-                "positive x voxels, and left the event test split unused.",
-            ),
-            Beat(
-                "All three fell inside conditional 95% intervals, with mean absolute error 0.033. That is "
-                "not a field-model result, and it makes no sparse-region claim.",
-                "All three fell inside conditional 95 percent intervals, with mean absolute error 0.033. "
-                "That is not a field model result, and it makes no sparse region claim.",
-            ),
-        ],
-        [
-            Node(
+            *prompt(
+                "EXAMPLE PROMPT",
+                "“Look at the saved results and suggest one next step. Don't run it yet.”",
+                y=200,
+                h=110,
                 until=0,
-                x=990,
-                y=240,
-                w=810,
-                h=300,
-                size=30,
-                fill=TEAL_L,
-                outline=TEAL,
-                text="Phase 04c (current): nothing selected or finalized. Test outcomes reserved; "
-                "finalization needs an explicit request.",
             ),
-            Command(x=120, y=240, w=820, size=27, text="pixi run lar-select RUN --reason '…'"),
-            Text(
-                step=1,
-                x=120,
-                y=330,
-                w=820,
-                size=26,
-                color=PURPLE,
-                kind="bold",
-                text="HISTORICAL 03b example · step 270 · not 04c",
+            C_SRC,
+            C_A,
+            C_B,
+            C_GATE,
+            C_AT,
+            C_BT,
+            Arrow(step=1, until=4, pts=[(423, 455), (527, 435)]),
+            Arrow(step=1, until=4, pts=[(423, 605), (527, 625)], color=TEAL),
+            link(C_B, C_GATE, color=TEAL, until=4),
+            link(C_GATE, C_BT, color=TEAL, until=4),
+            link(C_A, C_AT, until=4),
+            Stat(
+                step=4,
+                until=4,
+                x=1560,
+                y=375,
+                w=240,
+                h=120,
+                vsize=40,
+                value="0.311",
+                label="avg. error",
             ),
-            Command(x=120, y=395, w=820, size=27, text="pixi run lar-finalize RUN"),
-            Text(
-                x=120,
-                y=485,
-                w=820,
-                size=26,
-                color=MUTED,
-                text="Explicit request · one attempt · predeclared HF cohort",
-            ),
-            *[
-                Node(
-                    step=2,
-                    x=120 + i * 150,
-                    y=545,
-                    w=130,
-                    h=110,
-                    text="512\n−x",
-                    size=27,
-                    fill=TEAL_L,
-                    outline=TEAL,
-                )
-                for i in range(3)
-            ],
-            Text(
-                step=2,
-                x=580,
+            Stat(
+                step=4,
+                until=4,
+                x=1560,
                 y=565,
-                w=360,
-                size=28,
-                color=TEAL,
-                kind="bold",
-                text="scored · dense negative-x",
+                w=240,
+                h=120,
+                vsize=40,
+                value="0.290",
+                accent=PURPLE,
+                label="avg. error",
             ),
-            *[
-                Node(
-                    step=2,
-                    x=120 + i * 150,
-                    y=680,
-                    w=130,
-                    h=110,
-                    text="128\n+x",
-                    size=27,
-                    fill=GREY_L,
-                    outline=GREY,
-                    fg=MUTED,
-                    dashed=True,
-                )
-                for i in range(3)
-            ],
-            Text(
-                step=2,
-                x=580,
-                y=700,
-                w=360,
-                size=28,
-                color=MUTED,
-                kind="bold",
-                text="excluded · unmeasured",
-            ),
-            Node(
-                step=2,
-                x=120,
-                y=815,
-                w=430,
-                h=80,
-                text="evt_test · unused",
-                size=27,
-                fill=PAPER,
-                outline=GREY,
-                fg=MUTED,
-                dashed=True,
-            ),
-            Picture(
-                step=3,
-                x=990,
-                y=240,
-                w=810,
-                h=380,
-                path="docs/media/framework-assets/lar-map-and-test.png",
-                source="phase 03b outputs/lar-delivery/map-and-test.png",
-                note="Historical artifact",
-            ),
-            Table(
-                step=3,
-                x=1010,
-                y=640,
-                widths=[150, 170, 180, 270],
-                size=25,
-                row_h=46,
-                rows=[
-                    ("voxel", "observed", "predicted", "95% interval"),
-                    ("0", "102/512", "0.227", "0.178 – 0.283"),
-                    ("1", "149/512", "0.244", "0.180 – 0.309"),
-                    ("2", "123/512", "0.265", "0.213 – 0.322"),
-                ],
-            ),
-            Text(
-                step=3,
-                x=1010,
-                y=850,
-                w=790,
-                size=26,
-                color=PURPLE,
-                kind="bold",
-                text="3 / 3 inside · MAE 0.033 · no sparse-region claim",
-            ),
-        ],
-        [
-            f"{EV4}/final-preflight.json: selected false, finalized false, reserved outcomes not opened",
-            f"{FR} (historical 03b): selection.best_step, verification.mae",
-            f"{EV3}/development-delivery/test-predictions.csv (historical 03b)",
-            "docs/study-finalization.md",
-        ],
-        ["pixi run lar-select RUN --reason 'DEVELOPMENT RATIONALE'", "pixi run lar-finalize RUN"],
-    ),
-    Scene(
-        "11-export-caveats",
-        "LAr application · export and limits",
-        "A readable delivery with explicit limits",
-        [
-            Beat(
-                "In that archived 03b example, export wrote an HTML report, an eight-position map, and "
-                "verified provenance.",
-                "In that archived zero three B example, export wrote an H T M L report, an eight position "
-                "map, and verified provenance.",
-            ),
-            Beat(
-                "Both studies use synthetic LF support models: not detector qualification, and not a fair "
-                "comparison to rate models trained on LF2 plus HF.",
-                "Both studies use synthetic L F support models: not detector qualification, and not a fair "
-                "comparison to rate models trained on L F 2 plus H F.",
-            ),
-            Beat(
-                "Intervals are conditional; they exclude donor Monte Carlo error, training variability and "
-                "misspecification, and mixed NLL depends on posterior draws.",
-                "Intervals are conditional; they exclude donor Monte Carlo error, training variability and "
-                "misspecification, and mixed N L L depends on posterior draws.",
-            ),
-            Beat(
-                "Test results never steer this study. Any test-informed idea needs a newly documented study "
-                "with independent confirmation data."
-            ),
-        ],
-        [
-            Command(
-                x=120,
-                y=240,
-                w=1680,
-                text="pixi run study-export lar RUN --output-dir outputs/lar-delivery",
-            ),
-            Text(
-                x=1240,
-                y=455,
-                w=560,
-                size=22,
-                color=PURPLE,
-                kind="bold",
-                text="Shown: HISTORICAL 03b delivery, not 04c",
-            ),
-            *chips(
-                355,
-                ["report.html", "map.csv · 8 positions", "final-report.json"],
-                w=500,
-                h=80,
-                gap=90,
-                size=28,
-                fill=PAPER,
-                outline=TEAL,
-            ),
-            Node(
-                step=1,
-                x=120,
-                y=490,
-                w=540,
-                h=430,
-                title="Scope",
-                size=29,
-                fill=LAV,
-                outline=PURPLE,
-                text="Synthetic LF support models\nNot detector qualification\nNot a fair comparison to LF2 + HF "
-                "rate models",
-            ),
-            Node(
-                step=2,
-                x=690,
-                y=490,
-                w=540,
-                h=430,
-                title="Uncertainty",
-                size=29,
-                fill=LAV,
-                outline=PURPLE,
-                text="Conditional last-layer + binomial\nExcludes donor Monte Carlo error\nExcludes training "
-                "variability and misspecification",
-            ),
-            Node(
-                step=3,
-                x=1260,
-                y=490,
-                w=540,
-                h=430,
-                title="No test feedback",
-                size=29,
-                fill=TEAL_L,
-                outline=TEAL,
-                text="Test never guides this study\nNew idea: document a new study\nUse independent "
-                "confirmation data",
-            ),
-        ],
-        [
-            f"{FR} (historical 03b): scope, uncertainty",
-            f"{EV3}/development-delivery/map.csv, report.html (historical 03b)",
-            f"{LB}/training-report.json: diagnostics.interpretation, donor_monte_carlo_error",
-        ],
-        ["pixi run study-export lar outputs/lar-training/trial --output-dir outputs/lar-delivery"],
-    ),
-    Scene(
-        "12-close",
-        "Recap",
-        "Explicit steps, traceable claims",
-        [
-            Beat(
-                "Run, inspect, propose, execute, recover, select, finalize once, and export: each step explicit, "
-                "each claim traceable to saved evidence."
-            ),
-            Beat(
-                "Start with the general minimal example, then follow the complete LAr guide on the integrated source.",
-                "Start with the general minimal example, then follow the complete lar guide on the integrated source.",
-            ),
-        ],
-        [
-            *[
-                Node(
-                    x=120 + i * 212,
-                    y=300,
-                    w=190,
-                    h=90,
-                    text=t,
-                    size=25,
-                    fill=LAV if i % 2 else TEAL_L,
-                    outline=PURPLE if i % 2 else TEAL,
-                )
-                for i, t in enumerate(
-                    [
-                        "Run",
-                        "Inspect",
-                        "Propose",
-                        "Execute",
-                        "Recover",
-                        "Select",
-                        "Finalize\nonce",
-                        "Export",
-                    ]
-                )
-            ],
-            Text(
-                x=120,
-                y=460,
-                w=1680,
-                size=44,
-                color=PURPLE,
-                kind="bold",
-                text="Each step explicit. Each claim traceable to saved evidence.",
-            ),
-            Bullets(
-                x=120,
-                y=540,
-                w=1680,
-                size=32,
-                rows=[
-                    (1, "docs/general-minimal-example.md  ·  pixi run demo"),
-                    (
-                        1,
-                        "docs/lar-complete-example.md  ·  lar-research --framework-source integrated",
-                    ),
-                    (1, "docs/framework-integration.md  ·  supported model choices"),
-                    (1, "docs/media/framework-overview.md  ·  how this video is regenerated"),
-                ],
-            ),
+            Arrow(step=4, until=4, pts=[(1503, 435), (1557, 435)]),
+            Arrow(step=4, until=4, pts=[(1503, 625), (1557, 625)], color=TEAL),
             Text(
                 step=1,
-                x=120,
-                y=800,
-                w=1680,
+                until=4,
+                x=530,
+                y=760,
+                w=1270,
                 size=24,
                 color=MUTED,
-                max_h=90,
-                text=f"Script, storyboard and renderer authored by {AUTHOR}; {REVISION}. Narration: local "
-                "libespeak-ng. Synthetic data; 03b original archived in docs/media/archive/phase03b.",
+                align="center",
+                text="Average probability error (0–1 scale)",
+            ),
+            Picture(
+                step=5,
+                x=120,
+                y=200,
+                w=1680,
+                h=650,
+                path="docs/media/framework-assets/lar-04c-field-diagnostics.png",
+                source=f"{LT}/diagnostics.png",
+                note="Saved plot",
+            ),
+            Text(
+                step=6,
+                x=120,
+                y=880,
+                w=1680,
+                size=26,
+                color=PURPLE,
+                kind="bold",
+                align="center",
+                text="No winner yet · both predict too high · one run each",
             ),
         ],
-        ["docs/general-minimal-example.md", "docs/lar-complete-example.md"],
+        [
+            f"{EV4}/proposal.json: config_diff.model (MLP/BLL → Fourier-θ field/BLL), evidence, rationale",
+            f"{LT}/training-report.json: verification.mae 0.290, diagnostics.regions",
+            f"{EV4}/comparison.json: winner null",
+            "docs/lar-complete-example.md (section 2)",
+        ],
+        [
+            "python3 examples/lar_synthetic/trials.py BASELINE --model field --field "
+            "diagnostics.residual_y_correlation --rationale '…' --output PROPOSAL",
+            "pixi run lar-train --proposal PROPOSAL --output-dir NEW_RUN",
+            "python3 examples/lar_synthetic/studies.py compare BASELINE NEW_RUN",
+        ],
+    ),
+    Scene(
+        "05-real-data",
+        "Real data",
+        "Try it on real data",
+        [
+            Beat("Now, real data. This was the actual request, translated from Chinese."),
+            Beat(
+                "The agent follows the project's saved data settings and keeps the test data out."
+            ),
+            Beat("It downloaded only a small, fixed set of development files."),
+            Beat(
+                "It trained on sixty-four regions of cheap simulations, and made eight predictions."
+            ),
+            Beat(
+                "Then it checked thirty-two regions of more precise simulations. "
+                "It also ran everything again, and got the same numbers."
+            ),
+            Beat(
+                "Here's how to read the plot. The larger dots are what was observed. "
+                "The vertical bars show the model's predicted ranges. The dashed line is the training average."
+            ),
+            Beat(
+                "On average, about 1.19 photons were detected per 1,000 simulated.",
+                "On average, about 1.19 photons were detected per one thousand simulated.",
+            ),
+            Beat(
+                "The model's average error was 0.70 per 1,000. Just using the training average gave "
+                "0.51. So the simple average did better.",
+                "The model's average error was 0.70 per one thousand. Just using the training average "
+                "gave 0.51. So the simple average did better.",
+            ),
+            Beat(
+                "27 of the 32 observed rates fell inside the model's ranges. That is about 84%, below the 95% target.",
+                "27 of the 32 observed rates fell inside the model's ranges. That is about 84 percent, below the 95 percent target.",
+            ),
+            Beat(
+                "So this small model didn't beat the simple average. That's useful to learn early."
+            ),
+        ],
+        [
+            *prompt(
+                "ACTUAL USER REQUEST · translated from Chinese",
+                "“Assign an agent to test performance on the real data.”",
+                y=230,
+                h=120,
+                size=36,
+                fill=LAV,
+                outline=PURPLE,
+                until=4,
+            ),
+            *R,
+            *[link(a, b, until=4) for a, b in zip(R, R[1:], strict=False)],
+            under(R[1], "Test data kept out\nSmall fixed subset", step=1, until=4),
+            under(R[2], "64 training positions\n8 predictions", until=4),
+            under(R[3], "32 validation positions\nSame setup, same results", until=4),
+            Picture(
+                step=5,
+                x=120,
+                y=195,
+                w=1680,
+                h=600,
+                path=PILOT,
+                source="",
+                note="",
+            ),
+            Stat(
+                step=6,
+                x=120,
+                y=775,
+                w=540,
+                h=140,
+                vsize=36,
+                value="1.19 per 1,000",
+                label="observed detection rate",
+            ),
+            Stat(
+                step=7,
+                x=690,
+                y=775,
+                w=540,
+                h=140,
+                vsize=36,
+                value="0.70 vs 0.51",
+                accent=PURPLE,
+                label="Model / training average\nError per 1,000 (lower is better)",
+            ),
+            Stat(
+                step=8,
+                x=1260,
+                y=775,
+                w=540,
+                h=140,
+                vsize=36,
+                value="27 of 32",
+                label="inside 95.45% predicted ranges",
+            ),
+            Text(
+                step=9,
+                x=1070,
+                y=680,
+                w=600,
+                size=20,
+                color=MUTED,
+                align="center",
+                max_h=70,
+                text="Development check only; no final test.\n"
+                "Original study settings differ; results unavailable.",
+            ),
+        ],
+        [
+            f"{PILOT_EV}/verification.json: hf_voxels 32, mae, constant_mae, constant_training_rate, "
+            "raw_files_recounted, reserved_outcomes_read 0",
+            f"{PILOT_EV}/acceptance.json: cohort (64 LF train, 8 LF unlabeled, 32 HF validation), "
+            "original_split_seed, subset_seed",
+            f"{PILOT_EV}/replay-verification.json; {PILOT} (saved predictions rendered per 1000; see plot provenance)",
+            "docs/lar-real-pilot.md (coverage: 27/32 observed HF rates in nominal 95.45% predictive intervals)",
+        ],
+        ["pixi run lar-real-pilot"],
+    ),
+    Scene(
+        "06-decide",
+        "Your decisions",
+        "Check the results and choose what to do next",
+        [
+            Beat(
+                "After each step, you decide what happens next. Every run keeps its settings and results."
+            ),
+            Beat("You can try another idea, or stop here."),
+            Beat(
+                "In the synthetic example, you can also pick a model and test it once. "
+                "The test data is kept aside until you ask. The real-data check has no test step."
+            ),
+            Beat(
+                "If a synthetic run stops partway, the agent can recover it. "
+                "Finished training is kept. Training cut off midway is not resumed."
+            ),
+            Beat("And you can share a readable report of what you found."),
+        ],
+        [
+            N_RES,
+            Text(
+                x=120,
+                y=365,
+                w=300,
+                size=22,
+                color=MUTED,
+                max_h=70,
+                align="center",
+                text="Real data: fixed check only",
+            ),
+            N_DEC,
+            link(N_RES, N_DEC),
+            N_MORE,
+            N_STOP,
+            Arrow(step=1, pts=[(803, 480), (957, 310)], color=TEAL),
+            Arrow(step=1, pts=[(803, 515), (957, 515)], color=TEAL),
+            N_PICK,
+            N_TEST,
+            Arrow(step=2, pts=[(803, 550), (957, 735)], color=TEAL),
+            link(N_PICK, N_TEST),
+            Text(
+                step=2,
+                x=960,
+                y=640,
+                w=840,
+                size=24,
+                color=PURPLE,
+                kind="bold",
+                text="Synthetic example only",
+            ),
+            N_REC,
+            link(N_REC, N_RES, step=3, color=GREY),
+            N_EXP,
+            link(N_TEST, N_EXP),
+        ],
+        [
+            ".agents/skills/*/SKILL.md",
+            "docs/lar-complete-example.md (sections 3–4): recovery, selection, finalization, export",
+            "docs/study-recovery.md (no partial optimizer resume), docs/study-finalization.md",
+        ],
+        [
+            "pixi run lar-train --resume RUN",
+            "pixi run lar-select RUN --reason '…'",
+            "pixi run lar-finalize RUN",
+            "pixi run study-export lar RUN --output-dir DELIVERY",
+        ],
+    ),
+    Scene(
+        "07-start",
+        "Get started",
+        "Open the project and try it",
+        [
+            Beat("Ready to try it? Open the project in Codex or Claude Code."),
+            Beat("Start with the small example. Then try the synthetic detector example."),
+            Beat("If you have access to the real data, you can run the real-data check too."),
+            Beat("Ask for the step you need. Read the plots. Decide what to try next."),
+        ],
+        [
+            *G,
+            *[link(a, b) for a, b in zip(G, G[1:], strict=False)],
+            under(G[0], "Codex or Claude Code"),
+            under(G[1], "pixi run demo"),
+            under(G[2], "pixi run lar-research\n--framework-source integrated"),
+            under(G[3], "needs data access\npixi run lar-real-pilot"),
+            Text(
+                step=3,
+                x=120,
+                y=650,
+                w=1680,
+                size=46,
+                color=PURPLE,
+                kind="bold",
+                align="center",
+                text="Read the plots. Decide what comes next.",
+            ),
+            Text(
+                step=3,
+                x=120,
+                y=790,
+                w=1680,
+                size=22,
+                color=MUTED,
+                max_h=100,
+                align="center",
+                text="Video by Claude Opus 5.5 · AI-generated narration",
+            ),
+        ],
+        [
+            "docs/general-minimal-example.md",
+            "docs/lar-complete-example.md",
+            "docs/lar-real-pilot.md",
+            "docs/media/framework-overview.md",
+        ],
     ),
 ]
 
 
 # --------------------------------------------------------------------------- render
 # Scenes whose lowest element sits near the caption band get one-line cues (limit 60 chars).
-SHORT_CUES = {"08-lar-model-choice", "12-close"}
+SHORT_CUES = {"02-small-example", "03-detector", "04-second-model", "05-real-data", "07-start"}
 
 
 def render_still(scene: Scene, beat: int, index: int) -> Image.Image:
@@ -1618,53 +1185,44 @@ def render_still(scene: Scene, beat: int, index: int) -> Image.Image:
     return img
 
 
-class Speech:
-    """Synchronous libespeak-ng synthesis into 16-bit mono PCM."""
+class AudioCache:
+    """Offline narration clips from a JSON manifest; never synthesizes.
 
-    def __init__(self, rate: int) -> None:
-        name = ctypes.util.find_library("espeak-ng") or "libespeak-ng.so.1"
-        self.lib = ctypes.CDLL(name)
-        self.sample_rate = self.lib.espeak_Initialize(1, 0, None, 0)  # AUDIO_OUTPUT_RETRIEVAL
-        if self.sample_rate <= 0:
-            raise RuntimeError("libespeak-ng failed to initialize")
-        self._chunks: list[bytes] = []
-        proto = ctypes.CFUNCTYPE(
-            ctypes.c_int, ctypes.POINTER(ctypes.c_short), ctypes.c_int, ctypes.c_void_p
-        )
+    Manifest: ``{"model", "voice", "instructions", "clips": [{"text", "file"}, ...]}``, with
+    ``file`` relative to the manifest. Voice metadata must equal ``VOICE`` and each beat's
+    narration must match a clip's ``text`` exactly.
+    """
 
-        def collect(samples, count, _events):
-            if samples and count > 0:
-                self._chunks.append(ctypes.string_at(samples, count * 2))
-            return 0
+    def __init__(self, manifest: Path) -> None:
+        if not manifest.is_file():
+            raise SystemExit(f"Audio cache manifest not found: {manifest}")
+        data = json.loads(manifest.read_text())
+        meta = {k: data.get(k) for k in VOICE}
+        if meta != VOICE:
+            diff = sorted(k for k in VOICE if meta[k] != VOICE[k])
+            raise SystemExit(f"Audio cache {manifest}: voice metadata mismatch in {diff}")
+        self.manifest = manifest
+        self.clips: dict[str, Path] = {}
+        for clip in data.get("clips", []):
+            if clip["text"] in self.clips:
+                raise SystemExit(f"Audio cache {manifest}: duplicate text {clip['text'][:60]!r}")
+            path = manifest.parent / clip["file"]
+            if path.is_file() and clip.get("sha256") and sha256(path) != clip["sha256"]:
+                raise SystemExit(f"Audio cache clip checksum mismatch: {path.name}")
+            self.clips[clip["text"]] = path
 
-        self._callback = proto(collect)
-        self.lib.espeak_SetSynthCallback(self._callback)
-        self.lib.espeak_SetVoiceByName(b"en-us")
-        self.lib.espeak_SetParameter(1, rate, 0)  # espeakRATE
-        self.lib.espeak_SetParameter(3, 46, 0)  # espeakPITCH
-        self.lib.espeak_SetParameter(4, 40, 0)  # espeakRANGE
+    def missing(self, texts: list[str]) -> list[str]:
+        """Texts with no manifest entry or no audio file."""
+        return [t for t in texts if t not in self.clips or not self.clips[t].is_file()]
 
-    def say(self, text: str) -> bytes:
-        self._chunks = []
-        data = text.encode("utf-8")
-        self.lib.espeak_Synth(
-            data, len(data) + 1, 0, 1, 0, 1, None, None
-        )  # POS_CHARACTER, CHARS_UTF8
-        self.lib.espeak_Synchronize()
-        pcm = b"".join(self._chunks)
-        return trim_silence(pcm)
-
-
-def trim_silence(pcm: bytes, threshold: int = 120) -> bytes:
-    import array
-
-    samples = array.array("h", pcm)
-    start, end = 0, len(samples)
-    while start < end and abs(samples[start]) < threshold:
-        start += 1
-    while end > start and abs(samples[end - 1]) < threshold:
-        end -= 1
-    return samples[max(0, start - 200) : min(len(samples), end + 800)].tobytes()
+    def pcm(self, text: str) -> bytes:
+        """Decode a clip to 16-bit mono PCM at ``SAMPLE_RATE`` without changing its timing."""
+        return subprocess.run(
+            [tool("ffmpeg"), "-v", "error", "-i", str(self.clips[text])]
+            + ["-f", "s16le", "-acodec", "pcm_s16le", "-ac", "1", "-ar", str(SAMPLE_RATE), "-"],
+            check=True,
+            capture_output=True,
+        ).stdout
 
 
 def stamp(t: float) -> str:
@@ -1711,16 +1269,45 @@ def sha256(path: Path) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--rate", type=int, default=225, help="espeak words-per-minute")
     parser.add_argument(
-        "--stills-only", action="store_true", help="write one still per beat and stop"
+        "--audio-cache",
+        type=Path,
+        help="JSON manifest of cached narration clips (required unless --stills-only)",
+    )
+    parser.add_argument(
+        "--stills-only",
+        action="store_true",
+        help="write one still per beat to a temporary folder and stop; needs no audio or FFmpeg",
     )
     args = parser.parse_args()
 
-    lead, gap, tail, blend_scene, blend_beat = 0.5, 0.38, 0.6, 14, 7
     work = Path(tempfile.mkdtemp(prefix="framework-video-"))
-    speech = Speech(args.rate)
-    sr = speech.sample_rate
+    if args.stills_only:
+        for si, scene in enumerate(SCENES):
+            for bi in range(len(scene.beats)):
+                render_still(scene, bi, si).save(work / f"preview_{si:02d}_{bi:02d}.png")
+        print(f"stills: {work}")
+        return
+    if args.audio_cache is None:
+        raise SystemExit("--audio-cache is required for a full render")
+    absent = [
+        i.path
+        for s in SCENES
+        for i in s.items
+        if isinstance(i, Picture) and not (ROOT / i.path).exists()
+    ]
+    if absent:
+        raise SystemExit(f"Picture assets not placed yet: {absent}")
+    cache = AudioCache(args.audio_cache)
+    missing = cache.missing([b.say or b.caption for s in SCENES for b in s.beats])
+    if missing:
+        listing = "\n".join(f"  {t}" for t in missing)
+        raise SystemExit(
+            f"{len(missing)} narration clips missing from {cache.manifest}:\n{listing}"
+        )
+
+    lead, gap, tail, blend_scene, blend_beat = 0.5, 0.38, 0.6, 14, 7
+    sr = SAMPLE_RATE
     audio, timeline, cues, frame_list = bytearray(), [], [], []
     clock, prev = 0.0, None
     for si, scene in enumerate(SCENES):
@@ -1730,7 +1317,7 @@ def main() -> None:
             still = render_still(scene, bi, si)
             still_path = work / f"s{si:02d}b{bi:02d}.jpg"
             still.save(still_path, quality=94, subsampling=0)
-            pcm = speech.say(beat.say or beat.caption)
+            pcm = cache.pcm(beat.say or beat.caption)
             pre = lead if bi == 0 else 0.0
             post = gap + (tail if bi == len(scene.beats) - 1 else 0.0)
             speech_dur = len(pcm) / 2 / sr
@@ -1745,6 +1332,7 @@ def main() -> None:
                 {
                     "caption": beat.caption,
                     "narration": beat.say or beat.caption,
+                    "audio": str(cache.clips[beat.say or beat.caption]),
                     "start": round(start, 3),
                     "end": round(end, 3),
                 }
@@ -1759,8 +1347,6 @@ def main() -> None:
             else:
                 frame_list.append((still_path, seg_end - clock))
             clock, prev = seg_end, still
-            if args.stills_only:
-                still.save(work / f"preview_{si:02d}_{bi:02d}.png")
         timeline.append(
             {
                 "id": scene.sid,
@@ -1783,10 +1369,6 @@ def main() -> None:
         )
     total = clock
     print(f"narrated timeline: {total:.2f}s  work: {work}")
-    if args.stills_only:
-        return
-    if not 180 <= total <= 300:
-        raise SystemExit(f"Total {total:.1f}s outside 180-300s; adjust --rate")
 
     wav = work / "narration.wav"
     with wave.open(str(wav), "wb") as w:
@@ -1861,7 +1443,8 @@ def main() -> None:
     md = [
         "# RESUM_FLEX framework overview — transcript",
         "",
-        f"Authored by {AUTHOR}; {REVISION}. Times are actual narration segment times in `{STEM}.mp4`.",
+        f"Authored by {AUTHOR}; {REVISION}. Narration: {VOICE_LABEL}, from cached clips. "
+        f"Times are measured narration clip times in `{STEM}.mp4`.",
         "",
     ]
     for scene in timeline:
@@ -1895,17 +1478,22 @@ def main() -> None:
         "title": "RESUM_FLEX framework overview",
         "author": AUTHOR,
         "renderer": "scripts/render_framework_overview.py",
-        "narration": "local libespeak-ng, en-us",
-        "rate_wpm": args.rate,
+        "narration": {
+            **VOICE,
+            "disclosure": VOICE_LABEL,
+            "audio_cache": str(cache.manifest),
+            "audio_cache_sha256": sha256(cache.manifest),
+            "timing": "measured cached clip lengths; no tempo change or trimming",
+        },
         "resolution": [W, H],
         "fps": FPS,
         "duration": round(total, 3),
         "probe": probe,
         "mp4_sha256": sha256(mp4),
         "revision": REVISION,
-        "archive": "docs/media/archive/phase03b",
+        "archives": ["docs/media/archive/phase03b", "docs/media/archive/phase04c"],
         "regenerate": "FRAMEWORK_FFMPEG_DIR=<ffmpeg bin> <python with Pillow> "
-        "scripts/render_framework_overview.py",
+        "scripts/render_framework_overview.py --audio-cache <manifest.json>",
         "scenes": timeline,
     }
     (MEDIA / f"{STEM}-storyboard.json").write_text(
@@ -1915,7 +1503,7 @@ def main() -> None:
         "# RESUM_FLEX framework overview — storyboard",
         "",
         f"Authored by {AUTHOR}; {REVISION}. Generated from `SCENES` in `scripts/render_framework_overview.py`; edit there.",
-        f"Duration {total:.1f}s, {W}x{H} @ {FPS} fps.",
+        f"Duration {total:.1f}s, {W}x{H} @ {FPS} fps. Narration: {VOICE_LABEL}.",
         "",
         "| Scene | Time (s) | Visuals | Commands shown/documented | Evidence |",
         "| --- | --- | --- | --- | --- |",
