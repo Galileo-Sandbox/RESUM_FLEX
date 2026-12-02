@@ -1,0 +1,105 @@
+{
+  "title": "Synthetic support-model demonstration",
+  "benchmark_set": "rate_validation/hf",
+  "voxels": 24,
+  "mean_observed_rate": 0.18009440104166666,
+  "mean_trials": 512.0,
+  "reference": "Small LF support mlp / BLL",
+  "rate_unit": 1.0,
+  "config": {
+    "title": "Synthetic support-model demonstration",
+    "partition": "rate_validation",
+    "fidelity": "hf",
+    "unblind_test": false,
+    "reference": null,
+    "rate_unit": 1.0,
+    "output_directory": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/benchmark",
+    "models": [
+      {
+        "label": "Small LF support mlp / BLL",
+        "kind": "event_model",
+        "run": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/model",
+        "score": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/score",
+        "checkpoint": "best",
+        "event_inputs": "donors",
+        "compute": [],
+        "note": "Small synthetic demonstration; not detector qualification."
+      }
+    ]
+  },
+  "code": {
+    "source": "/tmp/resum-flex-04c/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de/legend_optical_map_ml",
+    "commit": "31ee07fbc516222dea0e49050a208daa115321de",
+    "branch": null,
+    "dirty": false,
+    "python": "3.12.13",
+    "packages": {
+      "legend-optical-map-ml": "0.1.0",
+      "resum-flex": "0.0.1",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "h5py": "3.16.0",
+      "pydantic": "2.13.5",
+      "pyyaml": "6.0.3",
+      "matplotlib": "3.11.1"
+    },
+    "torch_cuda": null,
+    "command": [
+      "/tmp/resum-flex-04c/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de/legend_optical_map_ml/benchmark.py",
+      "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/benchmark.yaml"
+    ],
+    "modules": [],
+    "resum_flex": {
+      "source": "/tmp/resum-flex-04c",
+      "commit": "4d8eef3ea8cc5c482cb8d4facd005b3d7bae4392",
+      "branch": "feat/lar-model-family-trials",
+      "dirty": false
+    }
+  },
+  "models": [
+    {
+      "label": "Small LF support mlp / BLL",
+      "kind": "event_model",
+      "run": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/model",
+      "prediction": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/score/rate_validation_hf_best_predictive.npz",
+      "note": "Small synthetic demonstration; not detector qualification.",
+      "scores": {
+        "voxels": 24,
+        "count_nll": 118.4920609023896,
+        "predictive_nll": 61.10207539503447,
+        "mae": 0.3111236095428467,
+        "rmse": 0.31863800844092144,
+        "crps": 0.2861031370703131,
+        "pearson_r": -0.3116799250860965,
+        "bias": 1.7275584790160416,
+        "bias_se": 0.20596331464827053,
+        "coverage": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.041666666666666664
+        },
+        "delta_nll": 0.0,
+        "delta_nll_se": 0.0
+      },
+      "compute": {
+        "cpu_hours": 0.0009452838888888889,
+        "core_hours": 0.01136072326330274,
+        "wall_hours": 0.0009467269386085617,
+        "runs": [
+          {
+            "source": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/model/compute.json",
+            "wall_seconds": 2.6185976330016274,
+            "cpu_seconds": 2.6162579999999998,
+            "core_hours": 0.008728658776672091
+          },
+          {
+            "source": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline/score/compute.json",
+            "wall_seconds": 0.7896193459891947,
+            "cpu_seconds": 0.786764,
+            "core_hours": 0.002632064486630649
+          }
+        ]
+      }
+    }
+  ]
+}

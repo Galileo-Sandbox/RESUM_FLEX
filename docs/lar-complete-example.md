@@ -1,8 +1,9 @@
 # A complete synthetic LAr study
 
 For new runs against the integrated framework, append `--framework-source integrated`
-to `lar-demo`, `lar-train` or `lar-research` (recommended). Existing commands below
-retain the historical pinned mode used by the saved figures and overview video.
+to `lar-demo`, `lar-train` or `lar-research` (recommended). The baseline below uses
+that mode. Commands without the flag retain the historical pin; historical figures
+and the archived overview keep their original provenance.
 Trials inherit their baseline's source; recovery and finalization use saved identity.
 See [runtime source modes](framework-integration.md).
 

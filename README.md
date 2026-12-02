@@ -66,8 +66,8 @@ pixi run lar-research --framework-source integrated
 ```
 
 Only the application is fetched at its historical pin in this mode. Existing
-commands without the flag retain their pinned runtime, as shown in the overview
-video. See [source modes and compatibility](docs/framework-integration.md).
+commands without the flag retain their pinned runtime, as shown in the archived
+phase03b overview. See [source modes and compatibility](docs/framework-integration.md).
 The bundled LAr study supports **MLP/BLL and Fourier-field/BLL** model choices,
 plus seed, steps, learning rate and hidden-width trials. The field adds sinusoidal
 features of voxel position; photon inputs remain raw. Both use the same LF training

@@ -1,0 +1,101 @@
+{
+  "left": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-baseline",
+  "right": "/tmp/resum-flex-04c/outputs/lar-training/phase04c-field",
+  "compatible": true,
+  "models": {
+    "left": {
+      "kind": "mlp",
+      "architecture": {
+        "hidden_dims": [
+          16,
+          16
+        ],
+        "dropout": 0.0
+      },
+      "last_layer": {
+        "prior_precision": 1.0,
+        "draws": 1024,
+        "seed": 0
+      }
+    },
+    "right": {
+      "kind": "field",
+      "architecture": {
+        "hidden_dims": [
+          16,
+          16
+        ],
+        "dropout": 0.0
+      },
+      "direction": null,
+      "encoding": {
+        "kind": "fourier",
+        "columns": "theta",
+        "n_frequencies": 4,
+        "max_frequency": 2.0
+      },
+      "last_layer": {
+        "prior_precision": 1.0,
+        "draws": 1024,
+        "seed": 0
+      }
+    }
+  },
+  "validation_voxels": 24,
+  "difference_right_minus_left": {
+    "predictive_nll": -12.593112350537858,
+    "plugin_count_nll": -14.053678510113883,
+    "count_nll": -14.152502088204074,
+    "mae": -0.021123011906941713,
+    "rmse": -0.022435479949612036
+  },
+  "unstable_nll_voxels": [
+    24,
+    24
+  ],
+  "predictive_nll_conclusion": "withheld: Monte Carlo instability in one or both runs",
+  "winner": null,
+  "interpretation": "All voxels retained. Paired on this validation fixture and donor assignment only. No significance or generalization claim; validation used for proposal is not independent confirmation.",
+  "regions": {
+    "left": {
+      "dense": {
+        "voxels": 16,
+        "bias": 0.3091299533843994,
+        "mae": 0.3091299533843994,
+        "rmse": 0.3157144076696307,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.03748758483291287,
+        "unstable_nll_voxels": 16
+      },
+      "sparse": {
+        "voxels": 8,
+        "bias": 0.3151109218597412,
+        "mae": 0.3151109218597412,
+        "rmse": 0.32440617572607744,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.05818532425880853,
+        "unstable_nll_voxels": 8
+      }
+    },
+    "right": {
+      "dense": {
+        "voxels": 16,
+        "bias": 0.29435908794403076,
+        "mae": 0.29435908794403076,
+        "rmse": 0.29983732189586626,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.042935164960226854,
+        "unstable_nll_voxels": 16
+      },
+      "sparse": {
+        "voxels": 8,
+        "bias": 0.2812836170196533,
+        "mae": 0.2812836170196533,
+        "rmse": 0.2887957313579344,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.0578612341671047,
+        "unstable_nll_voxels": 8
+      }
+    }
+  }
+}

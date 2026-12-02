@@ -1,0 +1,9 @@
+{
+  "supported_preflight": {
+    "baseline": "mlp",
+    "field": "field"
+  },
+  "selected": false,
+  "finalized": false,
+  "reserved_outcomes": "not opened"
+}
