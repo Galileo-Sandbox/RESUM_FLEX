@@ -24,6 +24,11 @@ Reference paper: [RESuM: A Rare Event Surrogate Model](https://openreview.net/pd
 The full test suite passes on both NumPy 1.26 and NumPy 2.x. See `CLAUDE.md` for the full
 architecture brief and math reference.
 
+## General minimal tutorial
+
+Run `pixi run demo` to generate the illustrated S1 notebook. Each run saves its own result.
+[Read the tutorial](docs/general-minimal-example.md).
+
 ## Install
 
 ```bash
