@@ -44,10 +44,12 @@ missing caches fail before fetching, package changes fail, and model/HP changes
 are separate proposals. Historical records need no new metadata: inspection still
 works; execution/finalization still require their original source identity.
 
-Targeted validation: 84 adapter cases in composite evidence, 13 native field/scorer
+Targeted validation: 84 adapter cases (7.70 s in the final run), 13 native field/scorer
 cases, required generic CLI smoke 10.1 s, Ruff and three shared skill validators.
 No full core matrix was repeated because native algorithms were unchanged.
-The new video and final publication checks are recorded below once verified.
+The revised video is independently Opus-authored; render/playback evidence and the
+current scene mapping follow below. Exact publication checks are recorded in the PR
+and canonical execution ledger, not inferred from these local tests.
 
 ## Phase 04a integration evidence
 
@@ -174,9 +176,43 @@ at the top of this page. Phase 04b covers external
 permissions and a real reference baseline; this release grants no Ann remote
 write authority or real-data qualification.
 
+## Current 04c video scene → claim → executed evidence
+
+The revised overview runs 290.091 s, generated from the independent exact
+[Opus author's source and handoff](evidence/phase04c/video-author.md). The primary
+agent rendered that source; it supplied no replacement narration. The original
+[277-second overview](media/archive/phase03b/framework-overview.html) and its
+editorial artifacts remain preserved, as do all original plot assets.
+
+| Scene | Claim / command | Executed or preserved actual evidence |
+|---|---|---|
+| 01 Framework overview | General pipeline and independent operations | S1 evidence 03b/04a; current 04c host model-choice execution |
+| 02 Architecture | Core/application separation | No core/schema/Pixi/bootstrap changes in 04c; pinned external provider/module paths in both runtime records |
+| 03 Independent capabilities | Shared propose, execute, inspect, compare, select, finalize, export | Current host/inspect transcripts; historical 03b lifecycle records |
+| 04 General S1 | `pixi run demo` | Historical 03b S1 plots, plus 04a same-framework S1 result; unchanged command |
+| 05 S1 seed trial | Saved proposal, explicit trial and comparison | Preserved 03b S1 proposal/trial/grid evidence; no new measurement claimed |
+| 06 LAr sampling | `pixi run lar-demo` preparation concepts | Preserved actual sampling/preparation plots; 04c baseline also executed actual preparation |
+| 07 Current MLP/BLL | `lar-research --framework-source integrated --output-dir outputs/lar-training/phase04c-baseline` | Current baseline report/diagnostic plot; 24 HF validation voxels, 8 unlabeled predictions, clean 4d8eef3 |
+| 08 Current model choice | `trials.py BASELINE --model field …`; `lar-train --proposal …`; `studies.py compare …` | Actual host proposal, field trial, paired comparison and independent per-voxel oracle; model-only change, no winner |
+| 09 Recovery | `lar-train --resume RUN` | Historical 03b receipt/crash/recovery gates; current deterministic lifecycle regression; no new crash test claimed |
+| 10 Freeze/finalize | `lar-select …`, explicit `lar-finalize …` | Explicitly labeled historical 03b final result; 04c preflight only, neither candidate selected/finalized, tests reserved |
+| 11 Export | `study-export lar …` | Explicitly labeled historical 03b HTML/map/final evidence; no 04c final score or detector qualification implied |
+| 12 Recap | Current guides and independent operations | Docs, current exact host evidence, preserved historical lifecycle evidence |
+
+The renderer generates MP4, VTT, transcript and storyboard from the same measured
+segments. Full-file decode, actual extracted frames and actual Firefox start/mid/end
+playback are verified separately; see [media verification](evidence/phase04c/video/verification.json),
+[Firefox playback](evidence/phase04c/video/firefox.json) and
+[actual frames](evidence/phase04c/video/contact-sheet.png). All 82 cues loaded;
+playback advanced at 3, 35, 140, 145, 193, 218, 245, 269 and 285 s.
+The same exact author corrected caption overlaps found during playback;
+[authorship handoff](evidence/phase04c/video-author-caption2.md). Caption
+"95%" retains the documented rounding of two-sigma nominal 95.45%. NLL remains
+draw-sensitive; repeated synthetic evidence is not independent scientific confirmation.
+
 ## Historical phase03b scene / claim → command → evidence checklist
 
-The [independently authored storyboard](media/framework-overview-storyboard.md)
+The [independently authored storyboard](media/archive/phase03b/framework-overview-storyboard.md)
 contains scene times, visuals and original paths. Shortened on-screen paths are
 examples, not renamed historical evidence. All rows below were checked against
 saved artifacts and current public commands; no missing measurement was invented.

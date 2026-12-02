@@ -22,10 +22,21 @@
     "generic_cli_smoke_seconds": 10.1,
     "ruff": "PASS",
     "skill_validators": 3,
-    "full_core_matrix": "NOT RUN; no native algorithm changes"
+    "full_core_matrix": "NOT RUN; no native algorithm changes",
+    "adapter_final_seconds": 7.7
   },
-  "video": "PENDING exact Opus author/render/playback/final review",
-  "remote_ci": "PENDING exact final head; absence must not be called green",
+  "video": {
+    "status": "PASS: render/decode/caption/Firefox and independent final review",
+    "duration_seconds": 290.091,
+    "authorship": "exact Opus5.5 separate session, including caption layout fixes",
+    "verification": "video/verification.json",
+    "playback": "video/firefox.json",
+    "archived_original": "video/archive-hashes.json"
+  },
+  "remote_ci": {
+    "evidence_location": "PR and canonical execution ledger, checked against exact published head before merge",
+    "local_checks_are_remote_ci": false
+  },
   "limits": [
     "both models poor biased fits",
     "24/24 mixed-NLL instability in both",
@@ -33,5 +44,6 @@
     "direct rate-model GP families unsupported by LAr contract",
     "146 preexisting broader application optimizer failures remain",
     "04b NERSC read permissions and Ann baseline identity blocked"
-  ]
+  ],
+  "final_review": "opus-final.md: accepted, no blockers; dispositions in review-disposition.md"
 }

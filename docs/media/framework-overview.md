@@ -4,58 +4,60 @@
 [WebVTT captions](framework-overview.vtt) · [Transcript](framework-overview-transcript.md) ·
 [Storyboard](framework-overview-storyboard.md) ([JSON](framework-overview-storyboard.json))
 
-A narrated overview (about 4 min 37 s, 1920×1080, H.264 yuv420p + AAC, faststart)
-of the framework and both bundled examples:
+A narrated overview (290.091 s, rendered from measured narration at 225 wpm; 1920×1080, H.264
+yuv420p + AAC, faststart) of the framework and both bundled examples. The phase 03b original
+(277 s) is preserved unchanged in [archive/phase03b](archive/phase03b/README.md).
 
-1. Pipeline: CNP → MFGP → IVR.
-2. Architecture: framework core versus application adapters and presets; core and schemas
-   import no optical modules; both hosts share the checkout skills.
-3. Independent operations: run, inspect/diagnose, propose, execute trial, compare, recover,
-   select, finalize once, export. Solid arrows are required order; dashed arrows are optional.
-4. General S1 minimal example (`pixi run demo`) and its explicit seed-repeat trial.
-5. LAr synthetic study: preparation, research baseline, diagnosis and proposal, explicit
-   trial, descriptive comparison, stage recovery (not optimizer resume), selection,
-   one final HF test, export, and scope/uncertainty/feedback limits.
+1. Pipeline CNP → MFGP → IVR; architecture; independent operations (unchanged).
+2. General S1 example and seed-repeat trial (historical 03b runs; the integrated 04a S1 run
+   recorded identical grid MAE, GP posterior and IVR trace).
+3. LAr, current phase 04c: integrated-source preparation and MLP/BLL baseline
+   (`--framework-source integrated`, clean framework `4d8eef3`, application `31ee07f`), then the
+   host's model choice: Fourier-θ field/BLL with every hyperparameter retained, a canonical
+   before/after proposal, explicit execution and read-only comparison.
+4. Stage recovery; selection, one final test and export shown as a **separate, labeled
+   historical 03b example** (300-step MLP). No 04c model has been selected or finalized; 04c
+   test outcomes remain reserved.
 
 ## Authorship
 
-The script, narration wording, scene order, storyboard, layout and renderer were authored
-for this video by **Claude Opus 5.5 (`claude-opus-5-5`)**, working as the video author in
-this checkout. No script was supplied. Narration is synthesized locally with libespeak-ng
-(`en-us`); no network service or speech API is used.
+Original script, narration, storyboard, layout and renderer: **Claude Opus 5.5
+(`claude-opus-5-5`)**, phase 03b. Phase 04c revision (the model-choice scene, current/historical wording and labels,
+04c assets and this page): **Claude Opus 5.5
+(`claude-opus-5-5`)** in a separate author session. The primary agent supplied no script or
+narration. Narration is synthesized locally with libespeak-ng (`en-us`); no network or speech API.
 
 ## Evidence
 
-Every number on screen is copied from saved development or final-report artifacts named in
-the storyboard's `evidence` column, and every plot is a saved run figure. See
-[framework-assets/PROVENANCE.md](framework-assets/PROVENANCE.md) for copied files and hashes.
-The shown runs are `outputs/s1/delivery-{baseline,trial}`,
-`outputs/lar-training/delivery-{baseline,trial}` and `outputs/lar-delivery`; on-screen
-commands use the shorter output names and placeholders from the guides
-(`docs/general-minimal-example.md`, `docs/lar-complete-example.md`).
+Current 04c numbers: `outputs/lar-training/phase04c-{baseline,field}/training-report.json`, shipped
+as `docs/evidence/phase04c/{baseline,field,comparison,independent-oracle,proposal}.json`.
+Historical numbers: `docs/evidence/phase03b/`. Plot copies and hashes:
+[framework-assets/PROVENANCE.md](framework-assets/PROVENANCE.md). Storyboard `evidence` columns
+name the field for every scene.
 
 Claims and limits stated in the video:
 
-- S1 seed 0 → 1 changed grid MAE 0.0105 → 0.0138: a sensitivity signal from one repeat,
-  guided by the analytical grid, not a ranking.
-- LAr trial (`training.n_steps` 30 → 300) versus baseline on identical validation voxels and
-  scoring: development evidence only; one seed; validation guided both the proposal and the
-  selection; the comparison tool declares no winner.
-- Final test: three 512-photon negative-x voxels scored once (3/3 inside conditional 95%
-  intervals, MAE 0.033); three 128-photon positive-x voxels excluded and unmeasured; `evt_test`
-  unused; no sparse-region claim.
-- Synthetic LF support model: no detector qualification and no fair comparison to LF2 + HF
-  rate models. Intervals exclude donor Monte Carlo error, training variability and
-  misspecification. Test results never steer this study; test-informed ideas require a newly
-  documented study and independent confirmation data.
-- Recovery is stage recovery: no optimizer or RNG state is restored.
+- 04c baseline MLP/BLL, 30 steps: MAE 0.311, bias +0.309 dense / +0.315 sparse, 0/24 inside 95%,
+  residual–y r −0.973.
+- 04c field/BLL, same hyperparameters, LF training/selection, 24 HF voxels and donors: MAE 0.290,
+  bias +0.294 / +0.281, 0/24 inside, r −0.964; mixed NLL unstable 24/24 in both, conclusion
+  withheld; best step 30 = last step in both (possibly undertrained); `winner: null`. One seed;
+  validation guided the proposal; exploratory. Not a photon-position encoding, not a GP rate
+  model, not proof of superiority. Other families: `docs/framework-integration.md`.
+- Historical 03b final test (separate archived example, not a 04c result): step 270, 3 × 512-photon
+  voxels, 3/3 inside conditional 95% intervals, MAE 0.033; 3 × 128-photon voxels excluded;
+  `evt_test` unused; no sparse-region claim.
+- Synthetic LF support models: no detector qualification, no fair comparison to LF2 + HF rate
+  models. Intervals exclude donor Monte Carlo error, training variability and misspecification;
+  mixed NLL is draw-sensitive. Test results never steer a study.
 
 ## Regenerate
 
 Maintainer tool; requires Pillow, FFmpeg/FFprobe and the local libespeak-ng library.
 
 ```bash
-FRAMEWORK_FFMPEG_DIR=/path/to/ffmpeg/bin .venv-notebook/bin/python scripts/render_framework_overview.py
+FRAMEWORK_FFMPEG_DIR=/path/to/ffmpeg/bin outputs/lar-runtime/environment-integrated/bin/python \
+  scripts/render_framework_overview.py
 ```
 
 Edit scenes, narration (`Beat.caption`; `Beat.say` overrides pronunciation only) and layout in
@@ -63,7 +65,7 @@ Edit scenes, narration (`Beat.caption`; `Beat.say` overrides pronunciation only)
 beat to a temporary folder without encoding. The renderer measures each synthesized narration
 segment and derives slide timing, WebVTT cues, transcript times and storyboard times from those
 actual durations; it refuses totals outside 180–300 s (`--rate` changes the speech rate, default
-205). Output depends on the installed espeak-ng and font versions, so byte-identical output across
+225; the 03b original used 205). Output depends on the installed espeak-ng and font versions, so byte-identical output across
 machines is not expected.
 
 ## Interval naming
@@ -76,15 +78,12 @@ historical artifacts shown here are retained unchanged. That includes
 
 ## Known limitations
 
-- Captions were refreshed from the author's balanced `caption_chunks` function and
-  the saved measured sentence times after rendering; no narration or video was
-  changed. Intra-sentence boundaries remain approximate. Source metadata now uses
-  the documented 300-step proposal filename for the shown LAr trial.
 - The recovery scene abbreviates later-stage handling: prediction, score and
   benchmark subprocess retries archive partial outputs (at most 3); notebook/report
   verification is re-executed from verified stage evidence.
 
-- Synthetic speech is intelligible but robotic; some terms use spelled-out pronunciations.
+- Speech is synthesized locally; some terms use spelled-out pronunciations. No independent
+  subjective listening assessment is claimed.
 - Motion is limited to cross-fades and progressive reveals between static slides.
 - Long captions are split by character count, so intra-sentence cue boundaries are approximate;
   sentence boundaries match measured audio.

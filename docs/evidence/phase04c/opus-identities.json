@@ -90,5 +90,107 @@
     },
     "is_error": false,
     "permission_denials": []
+  },
+  "video_author": {
+    "duration_ms": 151988,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 88,
+        "outputTokens": 61516,
+        "thinkingTokens": 35408,
+        "cacheReadInputTokens": 4834580,
+        "cacheCreationInputTokens": 157213,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 157213,
+        "webSearchRequests": 0,
+        "costUSD": 3.455292,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "session_id": "5892dedb-2441-4301-8b65-b5eb437b017a",
+    "is_error": false,
+    "permission_denials": [],
+    "prior_attempt": {
+      "duration_ms": 500000,
+      "exit_code": 124,
+      "same_session": true,
+      "status": "inconclusive; partial edits preserved"
+    }
+  },
+  "video_author_caption": {
+    "duration_ms": 73290,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 98,
+        "outputTokens": 67692,
+        "thinkingTokens": 39099,
+        "cacheReadInputTokens": 5502756,
+        "cacheCreationInputTokens": 334529,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 334529,
+        "webSearchRequests": 0,
+        "costUSD": 5.131015199999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "session_id": "5892dedb-2441-4301-8b65-b5eb437b017a",
+    "is_error": false,
+    "permission_denials": []
+  },
+  "video_author_caption2": {
+    "duration_ms": 51823,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 104,
+        "outputTokens": 72498,
+        "thinkingTokens": 41466,
+        "cacheReadInputTokens": 6045700,
+        "cacheCreationInputTokens": 346536,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 346536,
+        "webSearchRequests": 0,
+        "costUSD": 5.431804,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "session_id": "5892dedb-2441-4301-8b65-b5eb437b017a",
+    "is_error": false,
+    "permission_denials": []
+  },
+  "opus-final": {
+    "duration_ms": 90458,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 24,
+        "outputTokens": 9255,
+        "cacheReadInputTokens": 633553,
+        "cacheCreationInputTokens": 64517,
+        "webSearchRequests": 0,
+        "costUSD": 0.8280426000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3732,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 64517,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "session_id": "3a931823-2cb4-4565-b3f5-638897a94f38",
+    "is_error": false,
+    "permission_denials": []
   }
 }
