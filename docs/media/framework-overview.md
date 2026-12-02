@@ -79,9 +79,9 @@ historical artifacts shown here are retained unchanged. That includes
 - Captions were refreshed from the author's balanced `caption_chunks` function and
   the saved measured sentence times after rendering; no narration or video was
   changed. Intra-sentence boundaries remain approximate. Source metadata now uses
-  the documented300-step proposal filename for the shown LAr trial.
+  the documented 300-step proposal filename for the shown LAr trial.
 - The recovery scene abbreviates later-stage handling: prediction, score and
-  benchmark subprocess retries archive partial outputs (at most3); notebook/report
+  benchmark subprocess retries archive partial outputs (at most 3); notebook/report
   verification is re-executed from verified stage evidence.
 
 - Synthetic speech is intelligible but robotic; some terms use spelled-out pronunciations.

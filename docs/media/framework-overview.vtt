@@ -257,13 +257,21 @@ Test results never steer this study. Any test-informed idea
 needs a newly documented study with independent confirmation data.
 
 65
-00:04:23.874 --> 00:04:28.041
-Run, inspect, propose, execute, recover, select, finalize once, and
+00:04:23.874 --> 00:04:26.380 line:74%
+<c.closing>Run, inspect, propose, execute, recover,</c>
 
 66
-00:04:28.041 --> 00:04:32.207
-export: each step explicit, each claim traceable to saved evidence.
+00:04:26.380 --> 00:04:29.137 line:74%
+<c.closing>select, finalize once, and export: each step</c>
 
 67
-00:04:32.587 --> 00:04:36.052
-Start with the general minimal example, then follow the complete LAr guide.
+00:04:29.137 --> 00:04:32.207 line:74%
+<c.closing>explicit, each claim traceable to saved evidence.</c>
+
+68
+00:04:32.587 --> 00:04:33.992 line:74%
+<c.closing>Start with the general minimal</c>
+
+69
+00:04:33.992 --> 00:04:36.052 line:74%
+<c.closing>example, then follow the complete LAr guide.</c>

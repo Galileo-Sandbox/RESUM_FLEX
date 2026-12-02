@@ -1598,7 +1598,9 @@ def main() -> None:
             start = clock + pre
             end = start + speech_dur
             seg_end = len(audio) / 2 / sr
-            cues += caption_chunks(beat.caption, start, end)
+            cues += caption_chunks(
+                beat.caption, start, end, limit=60 if scene.sid == "12-close" else 96
+            )
             beats_out.append(
                 {
                     "caption": beat.caption,
@@ -1710,7 +1712,10 @@ def main() -> None:
 
     vtt = ["WEBVTT", ""]
     for i, (a, b, text) in enumerate(cues, 1):
-        vtt += [str(i), f"{stamp(a)} --> {stamp(b)}", text, ""]
+        closing = a >= timeline[-1]["start"]
+        settings = " line:74%" if closing else ""
+        caption = f"<c.closing>{text}</c>" if closing else text
+        vtt += [str(i), f"{stamp(a)} --> {stamp(b)}{settings}", caption, ""]
     (MEDIA / f"{STEM}.vtt").write_text("\n".join(vtt))
 
     md = [

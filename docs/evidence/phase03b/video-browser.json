@@ -4,7 +4,7 @@
   "records": [
     {
       "before": 3,
-      "after": 4.125741,
+      "after": 4.123563,
       "paused": false,
       "readyState": 4,
       "width": 1920,
@@ -13,7 +13,7 @@
       "tracks": [
         {
           "mode": "showing",
-          "cues": 67,
+          "cues": 69,
           "active": 1
         }
       ],
@@ -22,7 +22,7 @@
     },
     {
       "before": 138,
-      "after": 139.166547,
+      "after": 139.163788,
       "paused": false,
       "readyState": 4,
       "width": 1920,
@@ -31,7 +31,7 @@
       "tracks": [
         {
           "mode": "showing",
-          "cues": 67,
+          "cues": 69,
           "active": 1
         }
       ],
@@ -40,7 +40,7 @@
     },
     {
       "before": 272,
-      "after": 273.163889,
+      "after": 273.162959,
       "paused": false,
       "readyState": 4,
       "width": 1920,
@@ -49,7 +49,7 @@
       "tracks": [
         {
           "mode": "showing",
-          "cues": 67,
+          "cues": 69,
           "active": 1
         }
       ],

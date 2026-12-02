@@ -65,7 +65,7 @@ Validation used to choose a follow-up is exploratory, not independent confirmati
 
 ### The actual development trial shown in the overview
 
-The recorded baseline was still improving on LF validation at its30-step budget.
+The recorded baseline was still improving on LF validation at its 30-step budget.
 The demonstrated proposal tested a longer training budget; it did not use final
 test results. Instead of the seed-repeat proposal above, that question can be
 recorded explicitly as:
