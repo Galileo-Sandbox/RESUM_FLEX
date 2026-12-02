@@ -1,0 +1,13 @@
+{
+  "raw_files_recounted": 112,
+  "hf_voxels": 32,
+  "hf_photons": 160000,
+  "hf_hits": 191,
+  "predictive_nll": 2.9573074580386747,
+  "mae": 0.0007011291503906243,
+  "rmse": 0.0008470371154514512,
+  "constant_training_rate": 0.00128125,
+  "constant_mae": 0.000506640625,
+  "constant_count_nll": 2.5457309633554632,
+  "reserved_outcomes_read": 0
+}

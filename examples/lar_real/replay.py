@@ -29,7 +29,32 @@ for stage in ["train", "score"]:
             timeout=600,
         )
     records.append({"stage": stage, "seconds": time.monotonic() - t})
+t = time.monotonic()
+with (r / "replay-predict.log").open("w") as log:
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "core.surrogates",
+            "predict",
+            str(r / "replay-model/checkpoints/best"),
+            str(r / "prepared"),
+            "rate_unlabeled",
+            "--fidelity",
+            "lf",
+        ],
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        check=True,
+        timeout=600,
+    )
+records.append({"stage": "predict", "seconds": time.monotonic() - t})
 checks = {}
+a = np.load(r / "model/inference/best/rate_unlabeled_lf.npz")
+b = np.load(r / "replay-model/inference/best/rate_unlabeled_lf.npz")
+for k in a.files:
+    np.testing.assert_array_equal(a[k], b[k])
+    checks["unlabeled_prediction." + k] = "exact equality"
 for name in ["prediction", "predictive"]:
     filename = "rate_validation_hf_best_" + name + ".npz"
     a = np.load(r / "score" / filename)

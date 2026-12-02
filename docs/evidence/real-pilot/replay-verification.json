@@ -1,0 +1,36 @@
+{
+  "commands": [
+    {
+      "stage": "train",
+      "seconds": 7.024544212996261
+    },
+    {
+      "stage": "score",
+      "seconds": 3.0186899559921585
+    }
+  ],
+  "checks": {
+    "prediction.design_point_ids": "exact equality",
+    "prediction.coordinates": "exact equality",
+    "prediction.mean_probability": "exact equality",
+    "prediction.donor_index": "exact equality",
+    "prediction.probability_draws": "exact equality",
+    "prediction.probability_mean": "exact equality",
+    "prediction.probability_sd": "exact equality",
+    "predictive.observed": "exact equality",
+    "predictive.hits": "exact equality",
+    "predictive.target_events": "exact equality",
+    "predictive.mean": "exact equality",
+    "predictive.sigma": "exact equality",
+    "predictive.probability_mean": "exact equality",
+    "predictive.probability_sd": "exact equality",
+    "predictive.lower_1": "exact equality",
+    "predictive.upper_1": "exact equality",
+    "predictive.lower_2": "exact equality",
+    "predictive.upper_2": "exact equality",
+    "predictive.lower_3": "exact equality",
+    "predictive.upper_3": "exact equality"
+  },
+  "same_cpu_environment": true,
+  "meaning": "One exact same-environment seeded replay; not cross-platform determinism"
+}

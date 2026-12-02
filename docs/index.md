@@ -21,6 +21,7 @@ One topic per file. Read the one you need, not all of them.
 | [python-api.md](python-api.md) | Configs in code, legacy CNP training and checkpoints |
 | [install.md](install.md) | Python versions, extras, pixi/uv, NumPy 1/2 matrix, paper replay notebook |
 | [synthetic.md](synthetic.md) | Phase scripts, validation grid, smoke check, tests |
+| [lar-real-pilot.md](lar-real-pilot.md) | Run a bounded real LAr development cohort, inspect results and verify a seeded replay |
 | [nersc.md](nersc.md) | Running on NERSC Perlmutter / Slurm |
 
 Paper (problem setup, CNP loss, MFGP / IVR): [openreview lqTILjL6lP](https://openreview.net/pdf?id=lqTILjL6lP).

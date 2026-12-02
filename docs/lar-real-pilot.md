@@ -56,8 +56,8 @@ A suggested prompt is:
 The agent runs `pixi run lar-real-pilot`, reads `verification.json`,
 `score/score.json` and `replay-verification.json`, and explains
 `real-data-pilot.png`. It should report a poor model honestly and avoid using HF
-validation to silently change the declared experiment. The actual request that
-initiated the recorded pilot was: “派一个agent去测试真实的数据上的表现”.
+validation to silently change the declared experiment. An English translation of the actual request that initiated the recorded pilot
+is: “Assign an agent to test performance on the real data”.
 The suggested English prompt above is not a fabricated execution transcript.
 
 ## What happens to the data
@@ -118,6 +118,10 @@ calculation recomputes the mixture NLL without calling the production scorer.
 The constant baseline is estimated from LF training counts alone. Its NLL is a
 plug-in count probability mass; the MLP/BLL NLL mixes count masses over its draws.
 Both are evaluated on identical HF outcomes, but their uncertainty models differ.
+
+![Real LAr pilot: observed and predicted validation rates](evidence/real-pilot/real-data-pilot.png)
+
+[Recorded acceptance and independent arithmetic](evidence/real-pilot/README.md).
 
 Initial execution at integrated framework `6531bbe` gave MAE 0.000701129 and
 mixture NLL 2.957307. The LF constant baseline gave MAE 0.000506641 and NLL 2.545731.

@@ -35,6 +35,12 @@ def main():
     )
     args = parser.parse_args()
     config = tomllib.loads(args.config.read_text())
+    supported_root = (
+        "/global/cfs/cdirs/m2676/users/calgaro/lbnl_secondment/"
+        "voxel_sets_x-800-600_y+50+250_z+400+600_5mm"
+    )
+    if config["remote_root"] != supported_root:
+        parser.error("This pilot supports only the pinned negative-x volume; restore remote_root")
     cache = (args.cache_dir or ROOT / config["cache_root"]).resolve()
     output = (
         args.output_dir
