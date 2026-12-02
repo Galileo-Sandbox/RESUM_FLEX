@@ -1,0 +1,16 @@
+{
+  "reviewer": "Claude Opus 5.5 via Claude Code CLI",
+  "model": "claude-opus-5-5",
+  "session_id": "742ef585-de84-4d17-b8dd-87dfcf348438",
+  "result": "PASS",
+  "scope": "Public capability documentation, documentation-only metadata, two stale model-support statements, source-owner consistency. No private arrays or raw collaborator data.",
+  "production_scope": "Documentation only. No visual production or approval is claimed.",
+  "first_review_result": "Changes requested; material findings corrected and re-reviewed in the same independent session.",
+  "validation": {
+    "binding_check": "passed",
+    "negative_drift_probes": 4,
+    "skill_validation": "both passed",
+    "ruff": "passed",
+    "smoke_wall_seconds": 11.0
+  }
+}
