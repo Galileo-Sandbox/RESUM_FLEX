@@ -1,0 +1,6 @@
+# Only development files selected by the original application split are downloaded.
+remote_root = "/global/cfs/cdirs/m2676/users/calgaro/lbnl_secondment/voxel_sets_x-800-600_y+50+250_z+400+600_5mm"
+ssh_host = "perlmutter.nersc.gov"
+ssh_identity = "~/.ssh/nersc"
+cache_root = "outputs/lar-real-cache"
+output_root = "outputs/lar-real"

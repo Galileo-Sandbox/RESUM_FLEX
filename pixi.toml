@@ -40,3 +40,6 @@ cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/finalizat
 
 [tasks.study-export]
 cmd = "uv run --no-project --python 3.11 python scripts/export_study.py"
+
+[tasks.lar-real-pilot]
+cmd = "uv run --no-project --python 3.11 python examples/lar_real/bootstrap.py"
