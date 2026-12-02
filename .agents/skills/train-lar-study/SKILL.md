@@ -1,0 +1,53 @@
+---
+name: train-lar-study
+description: Train the bundled synthetic LAr baseline, predict unlabeled inputs and score HF validation, or inspect those saved results. Use for LAr model training and validation requests; preparation alone belongs to prepare-lar-study. Test evaluation and follow-up trials are not supported here.
+---
+
+# Train or inspect the synthetic LAr baseline
+
+Read `docs/lar-synthetic-training.md` for commands and score meanings. The
+`lar-training` preset owns the public command; `examples/lar_synthetic/training.yaml`
+owns model settings, and `config.toml` retains preparation defaults and source pins.
+
+For an authorized new training run, execute `pixi run lar-train` from the checkout
+root. It prepares fresh bundled development inputs and runs the real pinned CPU
+training, prediction, scoring and benchmark commands. If the user supplies a
+completed preparation folder, append `--prepared-run PATH` to reuse it unchanged.
+An explicit `--output-dir PATH` must be new. Quote each path as one argument.
+Do not edit scientific defaults or substitute another runtime/provider.
+Allow up to ten minutes, polling background execution if needed. An interrupted
+or failed run is partial evidence; report its folder/log without replacing it
+with a historical success. Start a new output folder for an authorized retry.
+
+For inspection only, do not run Pixi, train, score, execute a notebook, install
+packages or modify artifacts. Read the explicit folder's `training-report.json`.
+For the latest completed training result use the read-only helper
+`python3 scripts/study_presets.py latest --preset lar-training`, then read the
+adjacent report. Apply `inspect-study-run` evidence rules without routing back
+here recursively. A preparation report is not a training result: identify its
+stage and missing evidence instead of training implicitly.
+
+Check `status == complete`, stage, command return codes and recorded identity.
+Use that run's config and data identities, never today's defaults. Cite exact
+artifact paths and fields. Explain:
+
+- `best_step`: selected on LF event validation; HF scoring did not choose it.
+- `unlabeled_predictions`: own-photon predictions, with no labels or scores.
+- `per_voxel`: raw unique detections / photons, donor file, trained-weight
+  probability, predictive fraction mean / standard deviation and z.
+- `verification`: independently checked mixture count NLL, trained-weight
+  plug-in NLL, application benchmark count NLL, MAE and RMSE. These NLLs differ;
+  use the tutorial's definitions rather than calling all of them “the score”.
+  With one model, benchmark `delta_nll` is zero by construction. Define bias
+  before citing it: benchmark `bias` is a ratio minus one, whereas scorer
+  `mean_bias` is a mean predicted-minus-observed fraction.
+- `scoring_selection`: exact included/excluded files and view hashes. With the
+  default two scored voxels, donors must swap. Correlation and coverage are not
+  meaningful quality estimates, and the sparse positive-x voxel is not scored.
+
+The model trains on `evt_train/lf` only. Do not present this as a fair comparison
+with rate models trained on LF2 plus HF. The demonstration proves execution and
+arithmetic, not detector realism or model quality. Do not infer improvement.
+Donor Monte Carlo error is unquantified and absent from last-layer uncertainty.
+Reserved test outcomes must never be opened, hashed, passed to a provider or
+scored. No GP, model comparison, trial loop or final evaluation runs here.

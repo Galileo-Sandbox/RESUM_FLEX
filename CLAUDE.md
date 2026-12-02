@@ -357,3 +357,17 @@ and manifests remain reserved. No optical imports enter core or schemas. Shared
 host discovery uses the specialized `prepare-lar-study` skill and the `lar` preset.
 See `docs/lar-synthetic-preparation.md` and `docs/study-plugins.md`. Training and
 scoring are excluded. The general S1 task still uses its original environment.
+
+## Bundled optical training example (PR 02b)
+
+`pixi run lar-train` uses the same pinned isolated runtime and preserves
+`lar-demo` preparation semantics. `training.yaml` owns the small LF support-model
+config. The actual framework CLI trains, predicts unlabeled LF inputs and scores
+a metadata-selected equal-count HF validation subset; the actual application
+benchmark reads those artifacts. `training.py` verifies saved draws against raw
+unique photon detections independently and checks immutable preparation identity.
+Only complete runs with successful notebooks and source checks are discoverable.
+The `lar-training` preset routes to shared `train-lar-study`; inspection is read-only.
+Two scored voxels demonstrate lifecycle/arithmetic only, with no quality or fair
+rate-model comparison claim. No test evaluation, GP or trial loop is implemented.
+See `docs/lar-synthetic-training.md`. The phase 02a video remains preparation-only.

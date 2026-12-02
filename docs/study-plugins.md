@@ -11,14 +11,19 @@ flowchart LR
     S --> P[study-presets.toml]
     P --> G[General S1 command]
     P --> L[LAr preparation command]
+    P --> T[LAr training command]
+    T --> C
     L --> C[Pinned application and framework]
     C --> V[Development views]
     V --> R[Notebook and report]
+    T --> M[Checkpoints, predictions, validation scores]
+    M --> R
     G --> N[S1 notebook]
 ```
 
 The LAr example is a concrete integration, not a universal plugin API.
-`study-presets.toml` declares `lar` and points to its specialized skill.
+`study-presets.toml` declares `lar` for preparation and `lar-training` for
+training through HF validation, each pointing to its specialized skill.
 `examples/lar_synthetic/config.toml` owns source pins, seed, geometry, roles and
 feature settings. Its bootstrap uses ignored checkouts and the external package's
 dependency ownership. Core code and schemas import no optical application modules.

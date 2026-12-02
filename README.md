@@ -762,3 +762,16 @@ stay reserved; this example does not train or score models.
 
 See the [LAr preparation tutorial](docs/lar-synthetic-preparation.md) and
 [study integration guide](docs/study-plugins.md). The general demo remains independent.
+
+### Train and score the synthetic optical baseline
+
+Run `pixi run lar-train` for fresh preparation, small CPU training, unlabeled
+predictions and HF validation scoring through the pinned application. Use
+`--prepared-run PATH` to reuse an existing preparation unchanged. The default
+two-voxel score demonstrates execution and independently checked arithmetic; it
+does not establish model quality. Test outcomes stay reserved.
+
+See the [training tutorial](docs/lar-synthetic-training.md) and
+[plotted notebook](notebooks/lar_synthetic_training.ipynb). Ask either host to
+“train the synthetic LAr baseline and explain its HF validation score,” or ask
+for inspection only to read an existing result without starting a run.

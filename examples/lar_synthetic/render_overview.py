@@ -187,7 +187,7 @@ def main() -> None:
         draw.rectangle((0, 0, 1280, 12), fill="#176B87")
         draw.text(
             (55, 35),
-            f"RESUM FLEX  /  SYNTHETIC OPTICAL PREPARATION     {index:02} / 08",
+            f"RESUM FLEX / PREPARATION ONLY (PHASE 02a) — NOT TRAINING   {index:02} / 08",
             font=fonts[20],
             fill="#526276",
         )

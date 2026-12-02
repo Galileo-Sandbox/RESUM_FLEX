@@ -21,14 +21,18 @@ is also readable before execution. A failed run saves a `.failed.ipynb`, never a
 successful result. If a download fails, check network access and rerun; incomplete
 checkout downloads are not reused.
 
-## Watch the overview
+For CPU training, prediction and HF validation, continue with the
+[training tutorial](lar-synthetic-training.md). `lar-demo` still stops at preparation.
+
+## Watch the preparation-only overview
 
 [Watch the 3:51 overview (MP4, about 4 MB)](media/lar-preparation-overview.mp4),
 read its [transcript](media/lar-preparation-overview.md), or download the
 [captions](media/lar-preparation-overview.srt). It uses original narrated slides
 and verified run figures, inspired by the question-to-evidence presentation at
 [SIDERIUS](https://siderius.scitra.org/). Narration is local synthetic speech;
-this is an overview, not a screen recording.
+this is an intermediate phase 02a overview, not a screen recording or training
+demonstration. The broader video will be updated after phase 03.
 
 The optional maintainer renderer is
 `examples/lar_synthetic/render_overview.py REPORT_JSON NEW_VIDEO_DIRECTORY`.
@@ -130,8 +134,9 @@ packages such as h5py are resolved at installation and their versions are record
 not claimed to be locked. No external implementation is copied into this repository.
 
 This is a reviewable bundled example pending agreement on its eventual application
-home. It stops after preparation. Training, prediction, validation scoring and final
-test evaluation belong to later steps. The [general S1 demo](general-minimal-example.md)
+home. It stops after preparation. CPU training, unlabeled prediction and HF validation
+scoring are in the [training tutorial](lar-synthetic-training.md); final test
+evaluation belongs to a later step. The [general S1 demo](general-minimal-example.md)
 still works without this application installed.
 
 Run one preparation command at a time per checkout; commands share the cached environment.
