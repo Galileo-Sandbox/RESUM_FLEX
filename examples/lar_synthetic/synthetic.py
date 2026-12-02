@@ -20,6 +20,14 @@ def defaults() -> dict:
     return tomllib.loads((HERE / "config.toml").read_text())
 
 
+def research_config() -> dict:
+    config = defaults()
+    profile = tomllib.loads((HERE / "research.toml").read_text())
+    config["seed"] = profile["seed"]
+    config["roles"]["rate_validation"].update(profile["validation"])
+    return config
+
+
 def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2) + "\n")
 
@@ -101,7 +109,10 @@ def assert_roles(rows: list[dict], half_width: float = 0.002) -> dict:
 
 def generate(output: Path, config: dict | None = None) -> list[dict]:
     using_defaults = config is None
-    config = defaults() if using_defaults else config
+    if using_defaults:
+        request = output / "request.json"
+        research = request.exists() and json.loads(request.read_text()).get("profile") == "research"
+        config = research_config() if research else defaults()
     volume = config["volume"]
     root = output / "inputs"
     root.mkdir(exist_ok=False)
@@ -150,8 +161,8 @@ def generate(output: Path, config: dict | None = None) -> list[dict]:
         reserved = spec.get("reserved", False)
         manifest_rows = []
         for index, (center, region) in enumerate(centers):
-            n = volume[f"{spec['fidelity']}_photons"]
-            if region == "sparse":
+            n = spec.get("photons", volume[f"{spec['fidelity']}_photons"])
+            if region == "sparse" and "photons" not in spec:
                 n //= volume["sparse_photon_divisor"]
             x, y, z = center
             name = f"run{index:04}_x{x:+.6f}_y{y:+.6f}_z{z:+.6f}.stp.lh5"

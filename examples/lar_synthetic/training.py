@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tomllib
 from pathlib import Path
 
 import h5py
@@ -173,6 +174,15 @@ def prepare_training(output):
         "commands": [],
     }
     config = yaml.safe_load((HERE / "training.yaml").read_text())
+    request = read_json(output / "request.json")
+    report["profile"] = request.get("profile", "demo")
+    if report["profile"] == "research":
+        profile = tomllib.loads((HERE / "research.toml").read_text())
+        config["model"]["last_layer"].update(profile["posterior"])
+        require(
+            len(selection["selected"]) >= 16,
+            "Research comparison needs at least 16 validation voxels",
+        )
     config.update(
         data_directory=str(source / "prepared/views/absolute"),
         output_directory=str(output / "model"),
@@ -408,7 +418,29 @@ def verify_training(output):
         for p in sorted((output / folder).rglob("*"))
         if p.is_file()
     }
+    from diagnostics import plot_diagnostics, saved_diagnostics
+
+    report["diagnostics"] = saved_diagnostics(report, prediction, predictive)
+    report["resolved_training"] = experiment["resolved_config"]
+    report["rng"] = {
+        "training": experiment["resolved_config"]["training"]["seed"],
+        "posterior_and_count": experiment["resolved_config"]["model"]["last_layer"]["seed"],
+        "donor": read_json(output / "score/score.json")["resolved_config"]["seed"],
+    }
+    import platform
+
+    import torch
+
+    report["runtime_provenance"] = {
+        "python": sys.version,
+        "platform": platform.platform(),
+        "torch": torch.__version__,
+        "numpy": np.__version__,
+        "device": "cpu",
+        "threads": 1,
+    }
     write_json(output / "training-report.json", report)
+    plot_diagnostics(output, report)
     plot_training(output, report)
     return report
 

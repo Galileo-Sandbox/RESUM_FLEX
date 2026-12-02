@@ -175,7 +175,9 @@ def recount_provider(output: Path, rows: list[dict]) -> tuple[list[dict], dict]:
                     n == int(h["number_of_simulated_events"][()]) == row["photons"],
                     f"Raw photon count mismatch: {path}",
                 )
-                require(int(batch.event_counts[b]) == n, f"Provider count mismatch: {path}")
+                require(
+                    int(batch.events_per_design_point[b]) == n, f"Provider count mismatch: {path}"
+                )
                 positions = np.column_stack([h[f"vtx/{a}loc"][:] for a in "xyz"])
                 particle_ids = h["particles/evtid"][:].tolist()
                 lookup = {event: i for i, event in enumerate(particle_ids)}
@@ -190,7 +192,9 @@ def recount_provider(output: Path, rows: list[dict]) -> tuple[list[dict], dict]:
                     (batch, provider, raw),
                     (absolute_batch, absolute, raw_absolute),
                 ):
-                    require(int(data.event_counts[b]) == n, f"View count mismatch: {path}")
+                    require(
+                        int(data.events_per_design_point[b]) == n, f"View count mismatch: {path}"
+                    )
                     norm = owning_provider.normalization()["phi"]
                     recovered = data.phi[b, :n] * np.asarray(norm["scale"]) + norm["offset"]
                     # EventCache deliberately stores float32; tolerance is below 0.1 micrometre.
@@ -214,7 +218,7 @@ def recount_provider(output: Path, rows: list[dict]) -> tuple[list[dict], dict]:
                         "photons": n,
                         "hit_records": len(hits) if labeled else None,
                         "positive_events": positives,
-                        "provider_photons": int(batch.event_counts[b]),
+                        "provider_photons": int(batch.events_per_design_point[b]),
                         "provider_positive_events": int(batch.labels[b, :n].sum())
                         if labeled
                         else None,

@@ -53,8 +53,13 @@ def main() -> None:
     parser.add_argument("--stage", choices=("preparation", "training"), default="preparation")
     parser.add_argument("--prepared-run", type=Path)
     parser.add_argument("--preset")
+    parser.add_argument("--profile", choices=("demo", "research"), default="demo")
     args = parser.parse_args()
-    expected_preset = "lar" if args.stage == "preparation" else "lar-training"
+    expected_preset = (
+        "lar"
+        if args.stage == "preparation"
+        else ("lar-research" if args.profile == "research" else "lar-training")
+    )
     if args.preset is not None and args.preset != expected_preset:
         parser.error(f"This task runs preset {expected_preset!r}")
     if args.prepared_run is not None and args.stage != "training":
@@ -133,7 +138,7 @@ def main() -> None:
     }
     authored = [
         *sorted(HERE.glob("*.py")),
-        HERE / "config.toml",
+        *sorted(HERE.glob("*.toml")),
         ROOT / "notebooks/lar_synthetic_preparation.ipynb",
         *sorted(HERE.glob("*.yaml")),
         *sorted((ROOT / "notebooks").glob("lar_synthetic_training.ipynb")),
@@ -150,10 +155,27 @@ def main() -> None:
         subprocess.run(
             ["uv", "pip", "freeze", "--python", str(python)], stdout=stream, check=True, env=env
         )
+    if args.stage == "training" and args.profile == "research" and args.prepared_run is None:
+        preparation = output / "preparation"
+        preparation.mkdir()
+        (preparation / "runtime.json").write_text(json.dumps(identity, indent=2) + "\n")
+        (preparation / "request.json").write_text(json.dumps({"profile": "research"}))
+        run(
+            [str(python), str(HERE / "run_notebook.py"), str(preparation), "preparation"],
+            cwd=preparation,
+            env=env,
+        )
+        prepared_report = json.loads((preparation / "report.json").read_text())
+        prepared_report["status"] = "complete"
+        (preparation / "report.json").write_text(json.dumps(prepared_report, indent=2) + "\n")
+        args.prepared_run = preparation
     if args.stage == "training":
         (output / "request.json").write_text(
             json.dumps(
-                {"prepared_run": str(args.prepared_run.resolve()) if args.prepared_run else None}
+                {
+                    "prepared_run": str(args.prepared_run.resolve()) if args.prepared_run else None,
+                    "profile": args.profile,
+                }
             )
             + "\n"
         )
@@ -181,7 +203,20 @@ def main() -> None:
     report = json.loads(report_path.read_text())
     report["status"] = "complete"
     report["source_integrity_after_run"] = "no tracked or non-ignored source changes"
+    if args.stage == "training":
+        report["completed_artifacts"] = {
+            name: hashlib.sha256((output / name).read_bytes()).hexdigest()
+            for name in (
+                "lar_synthetic_training.executed.ipynb",
+                "diagnostics.png",
+                "validation.png",
+            )
+        }
     report_path.write_text(json.dumps(report, indent=2) + "\n")
+    if args.stage == "training":
+        (output / "training-report.sha256").write_text(
+            hashlib.sha256(report_path.read_bytes()).hexdigest() + "\n"
+        )
 
 
 if __name__ == "__main__":

@@ -28,3 +28,6 @@ cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap
 
 [tasks.lar-train]
 cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap.py --stage training"
+
+[tasks.lar-research]
+cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap.py --stage training --profile research"
