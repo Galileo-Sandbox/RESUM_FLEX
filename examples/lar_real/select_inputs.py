@@ -19,6 +19,9 @@ rows = []
 runs = []
 for i, m in enumerate(config.source.manifests):
     for r in csv.DictReader((root / "manifests" / m.path.name).open()):
+        relative = Path(r["stp_file"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Expected a relative raw-file path within the configured volume")
         r["_source"] = i
         r["_file"] = str(m.path.parent / r["stp_file"])
         rows.append(r)
@@ -46,11 +49,10 @@ for role, n in [
         and tuple(float(r[a + "_mm"]) / 1000 for a in "xyz") not in reserved
     ]
     candidates = sorted(candidates, key=lambda r: r["_file"])
+    if len(candidates) < n:
+        raise ValueError(f"{role}: requires {n} development voxels, found {len(candidates)}")
     rng = np.random.default_rng(20261202)
-    chosen = [
-        candidates[i]
-        for i in sorted(rng.choice(len(candidates), min(n, len(candidates)), replace=False))
-    ]
+    chosen = [candidates[i] for i in sorted(rng.choice(len(candidates), n, replace=False))]
     fields = [k for k in chosen[0] if not k.startswith("_")]
     with (root / (role + ".csv")).open("w") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -74,6 +76,10 @@ for role, n in [
             "selection_seed": 20261202,
             "original_split_seed": 42,
             "reserved_positions_excluded": len(reserved),
+            "original_role_counts": {
+                role: list(assign.values()).count(role) for role in sorted(set(assign.values()))
+            },
+            "selected_reserved_overlap": 0,
             "rows": selection,
         },
         indent=2,

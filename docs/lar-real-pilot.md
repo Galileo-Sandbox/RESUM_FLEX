@@ -12,18 +12,16 @@ You need access to the configured NERSC dataset, a current SSH certificate, and
 `ssh`, `scp` and `rsync` on your local machine. Training runs locally on CPU, not on
 a NERSC login node. The selected raw files occupy about 22 MiB.
 
-Set your login once in `examples/lar_real/config.toml`:
-
-```toml
-ssh_host = "yourname@perlmutter.nersc.gov"
-ssh_identity = "~/.ssh/nersc"
-```
-
-Then run:
+If your current username or existing SSH configuration already works with
+NERSC, start directly:
 
 ```bash
 pixi run lar-real-pilot
 ```
+
+If your NERSC username differs, use `--host yourname@perlmutter.nersc.gov`, or
+save that value once as `ssh_host` in `examples/lar_real/config.toml`. The default
+identity file is `~/.ssh/nersc`; save a different `ssh_identity` there if needed.
 
 The command prepares an isolated runtime, downloads the selected development files,
 and prints the new result directory. Every run gets a fresh timestamped output.

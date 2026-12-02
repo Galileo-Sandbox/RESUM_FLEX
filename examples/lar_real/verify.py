@@ -17,6 +17,10 @@ from legend_optical_map_ml.provider import OpticalDataset
 r = Path(sys.argv[1]).resolve()
 p = OpticalDataset(r / "prepared")
 counts = []
+selected = {
+    str(Path(x["local"]).resolve()): x
+    for x in json.loads((r / "selection.json").read_text())["rows"]
+}
 for role, fid in p.view.available():
     assert not role.endswith("test")
     if role == "rate_unlabeled":
@@ -27,6 +31,8 @@ for role, fid in p.view.available():
             ids = h["vtx/evtid"][:]
             hits = np.isin(ids, np.unique(h["stp/optical/evtid"][:])).sum()
             n = len(ids)
+        assert n == selected[str(Path(f).resolve())]["n_primaries"]
+        assert role == selected[str(Path(f).resolve())]["role"]
         assert n == int(b.events_per_design_point[i])
         assert hits == int(np.asarray(b.labels[i]).sum())
         counts.append(
