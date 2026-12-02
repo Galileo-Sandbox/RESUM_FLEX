@@ -56,3 +56,25 @@ def test_s1_incompatible_grid_is_rejected(monkeypatch):
     monkeypatch.setattr(s1_studies, "load", lambda r: left if r == "a" else right)
     with pytest.raises(ValueError, match="Incompatible"):
         s1_studies.compare("a", "b")
+
+
+def test_saved_trial_copy_and_cycle_are_rejected(tmp_path):
+    run = tmp_path / "trial"
+    run.mkdir()
+    (run / "minimal_example.executed.ipynb").write_text("{}")
+    (run / "config.yaml").write_text("training: {seed: 1}")
+    proposal = {"baseline": str(run), "config_diff": {"training.seed": {"before": 0, "after": 1}}}
+    (run / "proposal.json").write_text(json.dumps(proposal))
+    report = {
+        "notebook_sha256": s1_studies.sha(run / "minimal_example.executed.ipynb"),
+        "config_path": str(run / "config.yaml"),
+        "config_sha256": s1_studies.sha(run / "config.yaml"),
+        "proposal": proposal,
+        "proposal_sha256": s1_studies.sha(run / "proposal.json"),
+    }
+    (run / "study-result.json").write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="cycles"):
+        s1_studies.load(run)
+    (run / "proposal.json").write_text("{}")
+    with pytest.raises(ValueError, match="copy changed"):
+        s1_studies.load(run)

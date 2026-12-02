@@ -12,12 +12,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory, mkdtemp
 
+from lifecycle import atomic_json, inherited_fds, lock, sha, verify_identity
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 
 def run(command: list[str], *, cwd: Path, env: dict | None = None) -> None:
-    subprocess.run(command, cwd=cwd, env=env, check=True)
+    subprocess.run(command, cwd=cwd, env=env, check=True, pass_fds=inherited_fds())
 
 
 def git(path: Path, *args: str) -> str:
@@ -50,12 +52,40 @@ def checkout(parent: Path, name: str, source: dict) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument(
+        "--resume",
+        type=Path,
+        help="Recover this run after completed stages; never resume partial training",
+    )
     parser.add_argument("--stage", choices=("preparation", "training"), default="preparation")
     parser.add_argument("--prepared-run", type=Path)
+    parser.add_argument(
+        "--stop-after",
+        choices=("train", "predict", "score"),
+        help="Stop at a durable stage boundary; recover with --resume",
+    )
     parser.add_argument("--preset")
     parser.add_argument("--proposal", type=Path, help="Explicitly execute a saved follow-up")
     parser.add_argument("--profile", choices=("demo", "research"))
     args = parser.parse_args()
+    if args.resume is not None:
+        if (
+            args.output_dir
+            or args.proposal
+            or args.prepared_run
+            or args.profile
+            or args.preset
+            or args.stop_after
+        ):
+            parser.error("--resume takes the saved run only; settings cannot be overridden")
+        resume_run(args.resume.resolve())
+        return
+    if args.stop_after and args.stage != "training":
+        parser.error("--stop-after requires training")
+    if args.stop_after:
+        os.environ["RESUM_STOP_AFTER"] = args.stop_after
+    else:
+        os.environ.pop("RESUM_STOP_AFTER", None)
     proposal = None
     proposal_bytes = None
     if args.proposal is not None:
@@ -158,6 +188,7 @@ def main() -> None:
         *sorted((ROOT / "notebooks").glob("lar_synthetic_training.ipynb")),
     ]
     identity["example"] = {
+        "root": str(ROOT),
         "commit": git(ROOT, "rev-parse", "HEAD"),
         "dirty": bool(git(ROOT, "status", "--porcelain")),
         "files_sha256": {
@@ -202,6 +233,20 @@ def main() -> None:
             )
             + "\n"
         )
+    if args.stage == "training":
+        atomic_json(
+            output / "recovery.json",
+            {
+                "version": 1,
+                "run": str(output),
+                "stage": "training",
+                "request_sha256": {
+                    name: sha(output / name)
+                    for name in ("runtime.json", "request.json", "installed-requirements.txt")
+                    + (("proposal.json",) if proposal else ())
+                },
+            },
+        )
     # This workspace core/schemas must not shadow the pinned fork; use the fresh output cwd.
     try:
         run(
@@ -211,8 +256,13 @@ def main() -> None:
         )
     except subprocess.CalledProcessError as error:
         raise RuntimeError(
-            f"Notebook failed; inspect {output / f'lar_synthetic_{args.stage}.failed.ipynb'}"
+            f"Notebook stopped; inspect {output / f'lar_synthetic_{args.stage}.failed.ipynb'}. "
+            f"For an initialized training run: pixi run lar-train --resume {output}"
         ) from error
+    publish_run(output, args.stage, identity, config, cache, proposal)
+
+
+def publish_run(output, stage, identity, config, cache, proposal=None):
     for name, spec in config["sources"].items():
         checkout(cache, name, spec)  # Detect source changes made during execution too.
     if git(ROOT, "rev-parse", "HEAD") != identity["example"]["commit"]:
@@ -224,13 +274,16 @@ def main() -> None:
         from trials import validate_proposal
 
         validate_proposal(output / "proposal.json")
-    report_path = output / (
-        "report.json" if args.stage == "preparation" else "training-report.json"
-    )
+    report_path = output / ("report.json" if stage == "preparation" else "training-report.json")
     report = json.loads(report_path.read_text())
     report["status"] = "complete"
     report["source_integrity_after_run"] = "no tracked or non-ignored source changes"
-    if args.stage == "training":
+    if stage == "training":
+        if (output / "lar_synthetic_training.failed.ipynb").exists():
+            report["recovery_note"] = (
+                "Earlier failed notebook retained as historical evidence; "
+                "superseded by the completed executed notebook."
+            )
         report["completed_artifacts"] = {
             name: hashlib.sha256((output / name).read_bytes()).hexdigest()
             for name in (
@@ -240,16 +293,65 @@ def main() -> None:
                 "installed-requirements.txt",
             )
         }
-    report_path.write_text(json.dumps(report, indent=2) + "\n")
-    if args.stage == "training":
+    atomic_json(report_path, report)
+    if stage == "training":
         (output / "training-report.sha256").write_text(
             hashlib.sha256(report_path.read_bytes()).hexdigest() + "\n"
         )
 
 
+def resume_run(output):
+    os.environ.pop("RESUM_STOP_AFTER", None)
+    if not (output / "recovery.json").exists():
+        raise ValueError(
+            "No recovery receipt: interrupted initial preparation is unsupported; "
+            "preserve this output and explicitly start a new run"
+        )
+    record = verify_identity(output)
+    if record["run"] != str(output) or record["stage"] != "training":
+        raise ValueError("Recovery identity/path mismatch")
+    identity = json.loads((output / "runtime.json").read_text())
+    if identity["example"].get("root") != str(ROOT):
+        raise ValueError("Resume from the original checkout; saved absolute paths must stay valid")
+    if git(ROOT, "rev-parse", "HEAD") != identity["example"]["commit"]:
+        raise ValueError("Resume requires the original Git revision; no stages executed")
+    config = tomllib.loads((HERE / "config.toml").read_text())
+    cache = ROOT / config["cache_root"]
+    for name, spec in config["sources"].items():
+        checkout(cache, name, spec)
+    python = cache / "environment/bin/python"
+    installed = subprocess.check_output(["uv", "pip", "freeze", "--python", str(python)])
+    if installed != (output / "installed-requirements.txt").read_bytes():
+        raise ValueError("Installed runtime changed; recovery stopped")
+    report_path = output / "training-report.json"
+    if report_path.exists() and json.loads(report_path.read_text())["status"] == "complete":
+        from studies import load_run
+
+        load_run(output)
+        print(f"Already complete; no stages executed: {report_path}")
+        return
+    env = os.environ.copy()
+    for key in ("PYTHONPATH", "PYTHONHOME", "PYTHONOPTIMIZE"):
+        env.pop(key, None)
+    env.update(
+        PYTHONNOUSERSITE="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1"
+    )
+    run([str(python), str(HERE / "run_notebook.py"), str(output), "training"], cwd=output, env=env)
+    proposal = (
+        json.loads((output / "proposal.json").read_text())
+        if (output / "proposal.json").exists()
+        else None
+    )
+    publish_run(output, "training", identity, config, cache, proposal)
+    print(f"Recovered same run: {report_path}")
+
+
 if __name__ == "__main__":
     try:
-        main()
+        (ROOT / "outputs").mkdir(exist_ok=True)
+        with lock(ROOT / "outputs/.lar-operation.lock") as operation:
+            os.environ["RESUM_LOCK_FDS"] = str(operation.fileno())
+            main()
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         raise SystemExit(
             f"LAr run stopped: {error}. Review the preceding stage error and named path."

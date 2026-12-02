@@ -6,18 +6,21 @@ import copy
 import hashlib
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
 import time
 import tomllib
 from pathlib import Path
+from tempfile import mkdtemp
 
 import h5py
 import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 from legend_optical_map_ml.provider import OpticalDataset
+from lifecycle import atomic_json, hashes, inherited_fds, verify, verify_identity
 from synthetic import assert_roles, defaults, development_hashes, generate, write_json
 from workflow import prepare_and_inspect, recount_provider, require, source_identity
 
@@ -136,6 +139,11 @@ def scoring_view(source, output, rows):
 
 
 def prepare_training(output):
+    if (output / "training-report.json").exists():
+        verify_identity(output)
+        report = read_json(output / "training-report.json")
+        require(report["status"] != "complete", "Completed runs are immutable")
+        return report
     identity = source_identity(output)
     requested = read_json(output / "request.json")["prepared_run"]
     internal = requested is None
@@ -251,7 +259,7 @@ def prepare_training(output):
     report["config_sha256"] = {
         f"{n}.yaml": digest(output / f"{n}.yaml") for n in ("train", "score", "benchmark")
     }
-    write_json(output / "training-report.json", report)
+    atomic_json(output / "training-report.json", report)
     return report
 
 
@@ -275,40 +283,85 @@ def run_stage(output, stage):
         "benchmark": ["-m", "legend_optical_map_ml.benchmark", str(output / "benchmark.yaml")],
     }
     require(report["status"] != "complete", "Completed runs are immutable; start a new run")
-    require(stage not in [r["stage"] for r in report["commands"]], "Stage already attempted")
-    # Benchmark itself overwrites derived reports, so enforce freshness in this wrapper.
+    verify_identity(output)
+    order = ["train", "predict", "score", "benchmark"]
+    previous = [r for r in report["commands"] if r["stage"] == stage]
+    if previous and previous[-1]["status"] == "finished":
+        verify(output, previous[-1]["artifacts"])
+        print(f"{stage}: reusing verified completed stage (no execution)")
+        return
     require(
-        not (
-            output
-            / {
-                "train": "model",
-                "score": "score",
-                "benchmark": "benchmark",
-                "predict": "model/inference",
-            }[stage]
-        ).exists(),
-        f"Refusing existing {stage} output",
+        all(
+            any(r["stage"] == prior and r["status"] == "finished" for r in report["commands"])
+            for prior in order[: order.index(stage)]
+        ),
+        "Earlier stages have not completed",
     )
+    folder = (
+        output
+        / {
+            "train": "model",
+            "score": "score",
+            "benchmark": "benchmark",
+            "predict": "model/inference",
+        }[stage]
+    )
+    if previous or folder.exists():
+        require(
+            stage != "train",
+            "Interrupted training has no successful receipt. Partial "
+            "optimizer/RNG resume is unsupported; no training was restarted. Preserve "
+            "this run and explicitly start a new run if needed.",
+        )
+        attempts = output / "attempts"
+        attempts.mkdir(exist_ok=True)
+        require(
+            len(list(attempts.glob(f"{stage}-*"))) < 3,
+            f"{stage} recovery retry limit reached (three archived attempts)",
+        )
+        archive = Path(mkdtemp(prefix=f"{stage}-", dir=attempts))
+        if folder.exists():
+            folder.rename(archive / "partial-output")
+        log_path = output / f"{stage}.log"
+        if log_path.exists():
+            log_path.rename(archive / log_path.name)
+        report.setdefault("attempts", []).extend(
+            [{**entry, "archive": str(archive)} for entry in previous]
+        )
+        report["commands"] = [r for r in report["commands"] if r["stage"] != stage]
+
     command = [sys.executable, *commands[stage]]
     entry = dict(stage=stage, command=command, status="running")
     report["commands"].append(entry)
     report["status"] = f"running {stage}"
-    write_json(report_path, report)
+    atomic_json(report_path, report)
     started = time.monotonic()
     with (output / f"{stage}.log").open("w") as log:
         result = subprocess.run(
-            command, cwd=output, stdout=log, stderr=subprocess.STDOUT, timeout=120, check=False
+            command,
+            cwd=output,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            timeout=120,
+            check=False,
+            pass_fds=inherited_fds(),
         )
     entry.update(
         returncode=result.returncode,
         wall_seconds=time.monotonic() - started,
         status="finished" if result.returncode == 0 else "failed",
     )
+    if result.returncode == 0:
+        entry["artifacts"] = hashes(output, folder)
     report["status"] = (
         f"{stage} finished; verification pending" if result.returncode == 0 else "failed"
     )
-    write_json(report_path, report)
+    atomic_json(report_path, report)
     require(result.returncode == 0, f"{stage} failed: inspect {output / (stage + '.log')}")
+    if os.environ.get("RESUM_STOP_AFTER") == stage:
+        raise RuntimeError(
+            f"Stopped after durable {stage} receipt. Recover this same run with --resume."
+        )
     print(f"{stage}: finished in {entry['wall_seconds']:.1f} s; {output / (stage + '.log')}")
 
 
@@ -345,6 +398,11 @@ def independent_scores(hits, trials, draws, plugin, fraction_mean):
 
 def verify_training(output):
     report = read_json(output / "training-report.json")
+    if report["status"] == "verified; notebook completion pending":
+        verify_identity(output)
+        verify(output, report["artifact_sha256"])
+        plot_diagnostics_recovered(output, report)
+        return report
     require(
         report["status"] == "benchmark finished; verification pending",
         "Already verified or incomplete; completed results are immutable",
@@ -468,10 +526,17 @@ def verify_training(output):
         "device": "cpu",
         "threads": 1,
     }
-    write_json(output / "training-report.json", report)
+    atomic_json(output / "training-report.json", report)
     plot_diagnostics(output, report)
     plot_training(output, report)
     return report
+
+
+def plot_diagnostics_recovered(output, report):
+    from diagnostics import plot_diagnostics
+
+    plot_diagnostics(output, report)
+    plot_training(output, report)
 
 
 def plot_training(output, report):

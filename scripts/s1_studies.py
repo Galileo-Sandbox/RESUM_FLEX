@@ -29,6 +29,23 @@ def load(run):
         cfg = ROOT / cfg
     if sha(cfg) != r["config_sha256"]:
         raise ValueError("Recorded configuration changed or missing")
+    if r.get("proposal"):
+        path = run / "proposal.json"
+        if sha(path) != r["proposal_sha256"] or read(path) != r["proposal"]:
+            raise ValueError("Saved proposal copy changed")
+        p = r["proposal"]
+        parent_path = Path(p["baseline"]).resolve()
+        if parent_path == run or read(parent_path / "study-result.json").get("proposal"):
+            raise ValueError("Trial lineage must name a baseline, without cycles or chains")
+        if set(p["config_diff"]) != {"training.seed"}:
+            raise ValueError("Saved proposal has unsupported settings")
+        if sha(Path(p["baseline"]) / "study-result.json") != p["baseline_sha256"]:
+            raise ValueError("Saved baseline lineage changed")
+        parent = load(parent_path)
+        expected = copy.deepcopy(parent["config"])
+        expected["training"]["seed"] = p["config_diff"]["training.seed"]["after"]
+        if r["config"] != expected:
+            raise ValueError("Trial configuration differs from saved proposal")
     return r
 
 
