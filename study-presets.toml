@@ -14,3 +14,11 @@ output_root = "outputs/lar"
 completed_notebook = "lar_synthetic_preparation.executed.ipynb"
 completion_record = "report.json"
 skill = ".agents/skills/prepare-lar-study/SKILL.md"
+
+[presets.lar-training]
+description = "Synthetic LAr support-model training, unlabeled prediction and HF validation"
+command = ["pixi", "run", "lar-train"]
+output_root = "outputs/lar-training"
+completed_notebook = "lar_synthetic_training.executed.ipynb"
+completion_record = "training-report.json"
+skill = ".agents/skills/train-lar-study/SKILL.md"

@@ -64,12 +64,12 @@ photons per voxel.
 15
 00:01:18,672 --> 00:01:24,495
 Roles are assigned before preparation. Development data supplies the
-prepared views. Four high fidelity
+prepared views. 4 high fidelity
 
 16
 00:01:24,495 --> 00:01:30,318
 positions intentionally share low fidelity input positions. All other voxel
-volumes are separate. Twelve
+volumes are separate. 12
 
 17
 00:01:30,318 --> 00:01:36,141

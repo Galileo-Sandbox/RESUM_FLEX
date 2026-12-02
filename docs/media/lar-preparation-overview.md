@@ -1,6 +1,14 @@
 # Synthetic LAr preparation overview
 
-Original narrated slides inspired by https://siderius.scitra.org/. Local synthetic speech; captions included. Figures and counts come from the recorded pre-commit `gate-reviewed/report.json` snapshot (seed 20261202, commit debcf22 plus recorded local changes), not final-head acceptance evidence. The tutorial regenerates the same default counts and records fresh provenance. This is an overview, not a screen recording.
+**Preparation only (phase 02a).** This overview stops before training. For CPU
+training, unlabeled prediction and HF validation, see the
+[training tutorial](../lar-synthetic-training.md). A broader overview will follow phase 03.
+
+Original narrated slides inspired by https://siderius.scitra.org/. Local synthetic speech; captions included. Figures and counts come from the saved `baseline-02b/report.json` preparation artifact (clean commit `d1eedc0`; archived in canonical `evidence-02b`). The preparation snapshot ran at clean commit `d1eedc0`; it is historical
+preparation evidence, not phase 02b final training acceptance. This is an overview,
+not a screen recording. The editable source is
+[`render_overview.py`](../../examples/lar_synthetic/render_overview.py); render it
+with a completed preparation report and a fresh output directory.
 
 ## 00:00:00,000 — Where are we missing samples?
 
@@ -16,7 +24,7 @@ A voxel is a small region of space. Each event is one emitted photon, with a pos
 
 ## 00:01:18,672 — Keep tests outside preparation
 
-Roles are assigned before preparation. Development data supplies the prepared views. Four high fidelity positions intentionally share low fidelity input positions. All other voxel volumes are separate. Twelve test files remain reserved. Their positions can appear in this metadata plot, but their outcomes never enter the provider. This matters because the pinned provider automatically reports outcomes during preparation.
+Roles are assigned before preparation. Development data supplies the prepared views. 4 high fidelity positions intentionally share low fidelity input positions. All other voxel volumes are separate. 12 test files remain reserved. Their positions can appear in this metadata plot, but their outcomes never enter the provider. This matters because the pinned provider automatically reports outcomes during preparation.
 
 ## 00:01:49,786 — Real provider. Checked rows.
 

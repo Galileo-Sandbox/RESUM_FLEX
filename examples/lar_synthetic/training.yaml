@@ -1,0 +1,26 @@
+# Small support-model demonstration, not a rate-model benchmark comparison.
+model:
+  kind: mlp
+  architecture: {hidden_dims: [16, 16], dropout: 0.0}
+  last_layer: {prior_precision: 1.0, draws: 128, seed: 0}
+training:
+  backend: neural
+  loss: bernoulli
+  n_steps: 30
+  eval_every: 10
+  learning_rate: 0.001
+  batch_size: 4
+  n_events: 16
+  seed: 0
+  device: cpu
+selection: bernoulli_log_loss
+selection_fidelity: lf
+lf_validation: true
+hf_validation: false
+test_fidelities: []
+unblind_test: false
+train_sets: [{partition: evt_train, fidelity: lf}]
+partitions: {train: evt_train, validation: evt_validation, test: rate_test}
+data_provider: legend_optical_map_ml.provider:OpticalDataset
+evaluation_threads: 1
+within_point_null_draws: 100

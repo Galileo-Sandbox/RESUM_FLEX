@@ -9,6 +9,8 @@ Read `study-presets.toml` at the checkout root. Resolve the requested preset
 against its entries; use its `default` only when none was specified. Report
 unknown names and available presets before launching anything. The config owns
 study defaults; scientific settings remain in the existing notebook and YAML.
+Choose the preset by the requested operation as well as the application;
+preparation and training may have separate commands.
 If the preset declares `skill`, read that checkout-relative skill and follow its
 application workflow. That skill owns its scientific boundaries and artifacts;
 do not apply the S1 notebook assumptions below to it.

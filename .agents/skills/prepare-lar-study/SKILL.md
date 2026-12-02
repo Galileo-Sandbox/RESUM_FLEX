@@ -38,8 +38,9 @@ Test LH5 files and CSVs under `inputs/reserved/` are generated but never passed
 to the provider or read for outcome analysis. Use `input-index.json` and
 `role-audit.json` for test-position metadata only. The pinned provider automatically
 computes outcome reports, so extending preparation to test roles would unblind
-them. Do not inspect reserved outcomes, train, score, or run a trial loop under
-this skill. Describe these as later steps when requested evidence is absent.
+them. Do not inspect reserved outcomes or run a trial loop. For an authorized training,
+prediction or HF validation request, read `../train-lar-study/SKILL.md` and use
+its workflow. Preparation inspection alone never authorizes training.
 
 A successful answer identifies the run, actual application/framework revisions,
 sampling counts and their meaning. Historical config comes from that run's
