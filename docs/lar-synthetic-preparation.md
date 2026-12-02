@@ -48,10 +48,11 @@ and **6 positions and 416 photons at x > 0**. These are equal-volume halves of t
 same box. Positive x has fewer sampled positions and fewer photons at each position.
 That makes it sparsely sampled; it does not demonstrate a lower detection probability.
 Totals combine low- and high-fidelity files and labeled and unlabeled photons.
-The embedded figures and video use the recorded pre-commit `gate-reviewed` snapshot
-(commit debcf22 plus recorded local changes, seed 20261202). They illustrate the
-bundled defaults, not final-head acceptance evidence. Your run's `report.json` is
-authoritative for its counts.
+The embedded figures use the recorded pre-commit `gate-reviewed` snapshot
+(commit debcf22 plus recorded local changes, seed 20261202). The preparation-only
+video was re-rendered from a clean `d1eedc0` preparation with the same defaults.
+Both are historical illustrations, not phase 02b final-head acceptance evidence.
+Your run's `report.json` is authoritative for its counts.
 
 One voxel is a small region of space. One event is one photon, with its own position
 and momentum. Low fidelity (LF) and high fidelity (HF) mean fewer and more photons per voxel here.

@@ -4,7 +4,7 @@
 training, unlabeled prediction and HF validation, see the
 [training tutorial](../lar-synthetic-training.md). A broader overview will follow phase 03.
 
-Original narrated slides inspired by https://siderius.scitra.org/. Local synthetic speech; captions included. Figures and counts come from `/tmp/resum-flex-02b/outputs/lar/baseline-02b/report.json`. The preparation snapshot ran at clean commit `d1eedc0`; it is historical
+Original narrated slides inspired by https://siderius.scitra.org/. Local synthetic speech; captions included. Figures and counts come from the saved `baseline-02b/report.json` preparation artifact (clean commit `d1eedc0`; archived in canonical `evidence-02b`). The preparation snapshot ran at clean commit `d1eedc0`; it is historical
 preparation evidence, not phase 02b final training acceptance. This is an overview,
 not a screen recording. The editable source is
 [`render_overview.py`](../../examples/lar_synthetic/render_overview.py); render it
