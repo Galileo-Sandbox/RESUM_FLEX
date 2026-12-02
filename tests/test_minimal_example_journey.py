@@ -70,6 +70,10 @@ def test_stale_outputs_cannot_survive_failed_execution(tmp_path):
     (checkout / "notebooks").mkdir()
     runner = checkout / "scripts/run_minimal_example.py"
     runner.write_bytes((ROOT / "scripts/run_minimal_example.py").read_bytes())
+    (checkout / "scripts/study_presets.py").write_bytes(
+        (ROOT / "scripts/study_presets.py").read_bytes()
+    )
+    (checkout / "study-presets.toml").write_bytes((ROOT / "study-presets.toml").read_bytes())
     notebook = json.loads(SOURCE.read_text())
     code_cells = [c for c in notebook["cells"] if c["cell_type"] == "code"]
     for cell in code_cells:
