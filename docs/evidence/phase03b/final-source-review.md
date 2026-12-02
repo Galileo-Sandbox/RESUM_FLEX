@@ -15,7 +15,7 @@ I found no blockers in the source or tutorials. Your two caption/spacing fixes i
    - Lines 71–73: "Video:277.04s", "AAC48kHz", "3,138 and272s", "all67"
    - Lines 98–107: "MAE0.0105", "points: ,8 … and24", "record ,3×512", "best270", "CSV ,8"; ",8" also appears at 101 and 104; "to95%", "The3-voxel"
    - Line 113: "bounded580s"
-   
+
    This is the public acceptance page. Fix: one pass adding a space between each word or punctuation mark and the number that follows it.
 2. **`docs/lar-complete-example.md:68`** reads "its30-step budget"; it should be "its 30-step budget".
 3. **Promise with nothing behind it, `docs/release-verification.md:78-79`:** "Independent final source/frame/transcript review and exact published-head CI inspection are recorded below after completion." Nothing is recorded below. Fix: add the record once it exists, or reword to "will be recorded after publication". No CI or merge success is claimed anywhere.
