@@ -1,0 +1,65 @@
+"""Execute the S1 tutorial in this interpreter and preserve a fresh notebook."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "notebooks/minimal_example.ipynb"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        import GPy  # noqa: F401
+        import nbformat
+        from jupyter_client import AsyncKernelManager
+        from jupyter_client.kernelspec import KernelSpecManager
+        from nbclient import NotebookClient
+    except ImportError as error:
+        parser.error(f"{error}. Run uv sync --frozen --extra gp --group numpy2 --group notebook")
+    output = args.output_dir.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    notebook = nbformat.read(SOURCE, as_version=4)
+    for cell in notebook.cells:
+        if cell.cell_type == "code":
+            cell.outputs = []
+            cell.execution_count = None
+    notebook.metadata["tutorial_source_sha256"] = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+    # A private kernelspec prevents a user-level python3 kernel selecting another environment.
+    with TemporaryDirectory() as directory:
+        spec = Path(directory) / "resum-minimal"
+        spec.mkdir()
+        (spec / "kernel.json").write_text(
+            json.dumps(
+                {
+                    "argv": [sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"],
+                    "display_name": "RESUM minimal example",
+                    "language": "python",
+                }
+            )
+        )
+        manager = AsyncKernelManager(
+            kernel_name="resum-minimal",
+            kernel_spec_manager=KernelSpecManager(kernel_dirs=[directory]),
+        )
+        client = NotebookClient(notebook, km=manager, timeout=600, allow_errors=False)
+        try:
+            client.execute(cwd=str(ROOT), cleanup_kc=True)
+        except Exception:
+            nbformat.write(notebook, output / "minimal_example.failed.ipynb")
+            raise
+    target = output / "minimal_example.executed.ipynb"
+    nbformat.write(notebook, target)
+    print(target)
+
+
+if __name__ == "__main__":
+    main()

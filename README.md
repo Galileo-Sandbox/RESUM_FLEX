@@ -24,6 +24,11 @@ Reference paper: [RESuM: A Rare Event Surrogate Model](https://openreview.net/pd
 The full test suite passes on both NumPy 1.26 and NumPy 2.x. See `CLAUDE.md` for the full
 architecture brief and math reference.
 
+## General minimal tutorial
+
+[Run S1 and inspect its saved posterior and first IVR selection](docs/general-minimal-example.md)
+using the locked CPU notebook environment. Preserve the executed notebook for later inspection.
+
 ## Install
 
 ```bash
