@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "selection_sha256": "34cecafef43f3ba80e61762860a457cfeb3ba90750a9ac314698dd9fd7b4c1ef",
+  "run": "/tmp/resum-flex-03b/outputs/lar-training/delivery-trial",
+  "test_access": "explicit finalize request",
+  "retry": "at most one attempt; interrupted or failed scoring never repeated",
+  "artifacts": {
+    "report.html": "dd102fd370a45c446d575428ca546c9e1857eac5889d71e862d8033eea6fc282",
+    "report.md": "876b48ecd2d58295ba4dd8811b4b3902b5efc95a8cc601e02c377c608b0397b5",
+    "final-report.json": "1242de2b65015c48bc07ede604bf0b0940bb892b3d78d252e24e03c548e5100f",
+    "map.csv": "99c2aee69af78c1e656eefee49049de56bd6315f47fd4c30b6b0790d78a58588",
+    "map.npz": "88772c1c86401c6c26dd3ba6802dc1a7c0059eaf34d5d2b603b814bf5c205f97",
+    "test-predictions.csv": "8aa0b96ee7aa2dd4be49df966dfea18e07a263a6e16c0636403be6a708b2fd12",
+    "map-and-test.png": "b2ce9593af8777412db32c4d6f4eb93c03357d489c4019731792d96e80d1a12e",
+    "data.yaml": "5404f6871d4bc7031c5a85fe49ffd1567aeb20c66c18b2cd170da7093f0d7f1b",
+    "score.yaml": "27bda6261716f377698739572bd48e93921fa4d4662d2362586c766a946742b4",
+    "benchmark.yaml": "25725297ffe8a31ad14c82793b34f595c3519c94f0e65ee3c68f1a6fb0d43c32",
+    "score/compute.json": "416c5e22268944c8f8b8f36e8f3f8809e32db7525e21f9ce7af9f1def20286a2",
+    "score/rate_test_hf_best_coverage.png": "495a58a4a713219908d87bf7e360fddbba0e9807e9f7413d6210f4f68bd97e25",
+    "score/rate_test_hf_best_prediction.npz": "522bd6bd373d4defb076fcedb4fc561b843843b538b2ca0e7c79668c5af1c8f3",
+    "score/rate_test_hf_best_predictive.npz": "0aea1c175a897140879633e99629a0804b53cb2dcdce58117495f1f23855700e",
+    "score/rate_test_hf_best_zscore.png": "472f46877eec0447021d83721f353053c65414f61d2947b1bd4b4e51be7d8ea9",
+    "score/score.json": "377708ba39247d7f951893fc9ce183791d040b83e706c8a2645d24f11744679f",
+    "score/score.yaml": "27bda6261716f377698739572bd48e93921fa4d4662d2362586c766a946742b4",
+    "benchmark/benchmark.csv": "7b5476d8ee576f3e42156145b3d1dc8029ded180387099cb81f011b4234ee45a",
+    "benchmark/benchmark.json": "d7d69fb0b43b3c221e6afc2b0843d5518b1488153cf666fecd80c0e7f54bbb7e",
+    "benchmark/benchmark.png": "65562e8af960ecdefef94546f6a3c5aaba4c753191a53388d95e9f4737b0be94",
+    "benchmark/report.md": "e294fea8b795a342f31f0656a6c1f38dd98072d3e9fbc48e0818e5190c6e3eb1"
+  }
+}

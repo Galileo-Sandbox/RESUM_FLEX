@@ -1,0 +1,879 @@
+{
+  "version": 1,
+  "settings": {
+    "manifests": [
+      {
+        "path": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+        "role": "evt_train",
+        "fractions": null,
+        "counts": null,
+        "fidelity": null
+      },
+      {
+        "path": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_validation.csv",
+        "role": "evt_validation",
+        "fractions": null,
+        "counts": null,
+        "fidelity": null
+      },
+      {
+        "path": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv",
+        "role": "rate_unlabeled",
+        "fractions": null,
+        "counts": null,
+        "fidelity": null
+      },
+      {
+        "path": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_train.csv",
+        "role": "rate_train",
+        "fractions": null,
+        "counts": null,
+        "fidelity": null
+      },
+      {
+        "path": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+        "role": "rate_validation",
+        "fractions": null,
+        "counts": null,
+        "fidelity": null
+      },
+      {
+        "path": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/selected-test.csv",
+        "role": "rate_test",
+        "fractions": null,
+        "counts": null,
+        "fidelity": null
+      }
+    ]
+  },
+  "files": [
+    {
+      "file": "hf/../inputs/reserved/rate_test/run0000_x-0.069095_y+0.014411_z-0.009686.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/selected-test.csv",
+      "group_id": "176cd1ad12729997",
+      "nominal_center": [
+        -0.069095,
+        0.014411,
+        -0.009686
+      ],
+      "fingerprint": "4338f64301a41d8bb501c152ed8cabb24bfeb3bc1f387791e53d17b284fdecd1",
+      "split": "rate_test"
+    },
+    {
+      "file": "hf/../inputs/reserved/rate_test/run0001_x-0.038885_y+0.062297_z-0.036505.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/selected-test.csv",
+      "group_id": "66b67ff6722c133e",
+      "nominal_center": [
+        -0.038885,
+        0.062297,
+        -0.036505
+      ],
+      "fingerprint": "3bd8eaee3e68ec16339c2f82d7c3e419e0b383df6324f0bf0b03e2a760bc94b5",
+      "split": "rate_test"
+    },
+    {
+      "file": "hf/../inputs/reserved/rate_test/run0002_x-0.069097_y+0.033909_z+0.004888.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/selected-test.csv",
+      "group_id": "3f7acc8001334d7e",
+      "nominal_center": [
+        -0.069097,
+        0.033909,
+        0.004888
+      ],
+      "fingerprint": "12d5877a55da21d9ab8946aef6656a18e9a95133514b105b2b1c524b4cffad9e",
+      "split": "rate_test"
+    },
+    {
+      "file": "hf/development/rate_train/run0000_x-0.065972_y+0.065492_z+0.026270.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_train.csv",
+      "group_id": "0481635505be28be",
+      "nominal_center": [
+        -0.06597199999999999,
+        0.06549200000000001,
+        0.026269999999999998
+      ],
+      "fingerprint": "b354af484210963a460728b9736cd16e15accf88e91404020001c352682a129d",
+      "split": "rate_train"
+    },
+    {
+      "file": "hf/development/rate_train/run0001_x-0.079681_y-0.026006_z-0.023815.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_train.csv",
+      "group_id": "85ac89797476f18c",
+      "nominal_center": [
+        -0.079681,
+        -0.026006,
+        -0.023815000000000003
+      ],
+      "fingerprint": "1d665a1e661eead4b88fe518cd9a4f2fe2b5f6b5eafcb3f18f6f9e90896494db",
+      "split": "rate_train"
+    },
+    {
+      "file": "hf/development/rate_train/run0002_x-0.031557_y-0.048071_z+0.004185.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_train.csv",
+      "group_id": "281e75ac1793b163",
+      "nominal_center": [
+        -0.031557,
+        -0.048070999999999996,
+        0.0041849999999999995
+      ],
+      "fingerprint": "8ed51446bfd50c83b7b1e990942809c622baa5b4a115e36cbf6a6548b58e3e23",
+      "split": "rate_train"
+    },
+    {
+      "file": "hf/development/rate_train/run0003_x+0.020028_y+0.069737_z+0.016641.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_train.csv",
+      "group_id": "981cad493f8f778a",
+      "nominal_center": [
+        0.020027999999999997,
+        0.069737,
+        0.016641
+      ],
+      "fingerprint": "5c3f538068d00aa5dcf20dace3cb036f5c93bace280c89ee19c939ac11f2a466",
+      "split": "rate_train"
+    },
+    {
+      "file": "hf/development/rate_validation/run0000_x-0.062901_y-0.049030_z-0.036346.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "612c8929f8e481ae",
+      "nominal_center": [
+        -0.062901,
+        -0.049030000000000004,
+        -0.036345999999999996
+      ],
+      "fingerprint": "abfd236df58d1185479df4f2e1699fd2b7002a95f1efe554572420ff7a622658",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0001_x-0.026796_y+0.024194_z-0.013377.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "0cd8886afed04f12",
+      "nominal_center": [
+        -0.026796,
+        0.024194,
+        -0.013377
+      ],
+      "fingerprint": "c7c8ddecd67248d6391d80a2d63313515269440cf51dfae1de27afb80a5ae8f4",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0002_x-0.090896_y-0.000927_z+0.022754.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "e9a0cd737782f7c1",
+      "nominal_center": [
+        -0.090896,
+        -0.0009270000000000001,
+        0.022754
+      ],
+      "fingerprint": "500496610a9e34de5004229962887874418cd3dfd4257d71594e3608aaf47dc9",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0003_x-0.086795_y-0.009602_z+0.012884.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "dbb381933647a75f",
+      "nominal_center": [
+        -0.086795,
+        -0.009602000000000001,
+        0.012884
+      ],
+      "fingerprint": "445ce9228401460d044395d0a384abb8735c40a0a5a17066afbf8be8080f2fba",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0004_x-0.081177_y+0.049878_z-0.000193.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "ba5ea550ac345f9d",
+      "nominal_center": [
+        -0.08117700000000001,
+        0.049878,
+        -0.000193
+      ],
+      "fingerprint": "acdea8098ab01d2831bf5094287d444bad2c3cb762ae5bfe5e0d2d2a178b7963",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0005_x-0.021165_y+0.050941_z+0.024149.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "ce29d0d574a9c5c3",
+      "nominal_center": [
+        -0.021165,
+        0.050941,
+        0.024149
+      ],
+      "fingerprint": "6b8834ebbc8d3849462a19a5f45d1f22ded3cd0b3e35f2152afedb8d197c9fbb",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0006_x-0.076110_y+0.018861_z-0.007189.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "1664d95b5d67369e",
+      "nominal_center": [
+        -0.07611,
+        0.018861,
+        -0.007189
+      ],
+      "fingerprint": "f613b20e57e716af925347f53940f2a4a77b084009a91835ff511da4f7306324",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0007_x-0.072192_y-0.036164_z-0.033591.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "f9fdfa641233d2e5",
+      "nominal_center": [
+        -0.07219199999999999,
+        -0.036164,
+        -0.033591
+      ],
+      "fingerprint": "9c970383b260dc7cc57fb949c3194fbc4a4d0228776be1d14356732dc3ae3e68",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0008_x-0.051847_y-0.045255_z+0.003319.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "00d87b9c4f7887e2",
+      "nominal_center": [
+        -0.051847000000000004,
+        -0.045255000000000004,
+        0.003319
+      ],
+      "fingerprint": "674aefbfc1a565d77bb825821e3399ecf8837672226f2cfce5acbe47eeb46486",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0009_x-0.061431_y-0.014871_z+0.000754.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "acea5b614aa24ad1",
+      "nominal_center": [
+        -0.061431,
+        -0.014871,
+        0.000754
+      ],
+      "fingerprint": "de792dc5461db39e2bcd47adb0849f5403786f63bac39c97eccd118077c7275f",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0010_x-0.056409_y-0.045301_z-0.031293.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "8b6a4a4edb0509e4",
+      "nominal_center": [
+        -0.056409,
+        -0.045301,
+        -0.031293
+      ],
+      "fingerprint": "3655d5a6492d6c80dd35bdcf46c15627b0b388b9b22a2c62488b93f41045088e",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0011_x-0.018128_y+0.012557_z+0.001880.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "fa01d221813ddbd6",
+      "nominal_center": [
+        -0.018128000000000002,
+        0.012557,
+        0.00188
+      ],
+      "fingerprint": "9ac8b0e1859d044aa37ae5ed63476685bd85a28988b6980eb28a2852c6ea34d7",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0012_x-0.029032_y-0.053938_z-0.033879.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "3d914e60c86960da",
+      "nominal_center": [
+        -0.029032,
+        -0.053938,
+        -0.033879
+      ],
+      "fingerprint": "b0ca9013c9c8e2228f064e515df6932790a9d340219e89effc9d2c432f1ca5d8",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0013_x-0.088938_y-0.058954_z+0.026969.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "fb0589fb3974fb89",
+      "nominal_center": [
+        -0.088938,
+        -0.058954,
+        0.026969
+      ],
+      "fingerprint": "63e94759a6a6a5fb28349a8dc8a65b662dba4885192c876d73bacf96e7d8f352",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0014_x-0.017881_y-0.070396_z-0.028617.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "b282d6f050321959",
+      "nominal_center": [
+        -0.017881,
+        -0.070396,
+        -0.028617
+      ],
+      "fingerprint": "96646f0cd21dfa6ab2b15f914f8a51278707dccf2f083e40265fc8e8a377c1dd",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0015_x-0.027324_y-0.015930_z+0.024774.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "2edeb346402755a2",
+      "nominal_center": [
+        -0.027324,
+        -0.01593,
+        0.024774
+      ],
+      "fingerprint": "59d4326c37c745117e5c98d1cdb4e4d1964b6ccfed87eb1ebb1553cb2592316d",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0016_x+0.022564_y+0.064502_z-0.027475.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "cb1a92b3db7ee9e0",
+      "nominal_center": [
+        0.022564,
+        0.06450199999999999,
+        -0.027475000000000003
+      ],
+      "fingerprint": "5293456e18fcee2f5c47f8728e889c8c2174e6a5e864a71ae24f2646e05e473b",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0017_x+0.031842_y+0.010002_z-0.040464.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "aabc58ae05614a37",
+      "nominal_center": [
+        0.031841999999999995,
+        0.010002,
+        -0.040464
+      ],
+      "fingerprint": "82fa59b7061f18afdb1a64edb2ef5b95ad5638d6de4582b96a4cdd6d50ea654f",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0018_x+0.025420_y-0.061915_z+0.020061.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "377a7007479a174a",
+      "nominal_center": [
+        0.02542,
+        -0.061915,
+        0.020061
+      ],
+      "fingerprint": "0d2bad0ec44a8799022b0ae37236682b28b8b15ee1c80016378482507c674776",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0019_x+0.019301_y+0.008594_z+0.032139.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "6e79625ae69f922c",
+      "nominal_center": [
+        0.019301,
+        0.008594,
+        0.032139
+      ],
+      "fingerprint": "b3d3b4346fc336e9d7f51e99d69fce4e405269bfbebf591e0018e846bf198c2b",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0020_x+0.074633_y-0.050595_z-0.044072.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "75a2bd68c7db477e",
+      "nominal_center": [
+        0.07463299999999999,
+        -0.050595,
+        -0.044072
+      ],
+      "fingerprint": "fed9384cd4669b15940560b730db3ce39637040629f0ca3c684374899a30f3e7",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0021_x+0.071930_y-0.020074_z+0.036723.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "1c444a57f9f24ed1",
+      "nominal_center": [
+        0.07193000000000001,
+        -0.020074,
+        0.036723
+      ],
+      "fingerprint": "f0b08135b9b0c3b42ee1c2aed10fe8286c959b8057d47f60b68a2dce24ddcd69",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0022_x+0.025747_y+0.059023_z+0.017176.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "17c815161133b6a5",
+      "nominal_center": [
+        0.025747,
+        0.059023000000000006,
+        0.017175999999999997
+      ],
+      "fingerprint": "4f13f5e7e9363c6a25d2d09cdd8ae829b4d14da6af8eae4f24aa66e5a5c09511",
+      "split": "rate_validation"
+    },
+    {
+      "file": "hf/development/rate_validation/run0023_x+0.038791_y-0.057080_z-0.026463.stp.lh5",
+      "fidelity": "hf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_validation.csv",
+      "group_id": "a9229d47bfcc49d0",
+      "nominal_center": [
+        0.038791,
+        -0.05708,
+        -0.026463
+      ],
+      "fingerprint": "b46ee9d03be7e01859e5e0cac714e6e41948a075f048ec62686a9094c012b9ac",
+      "split": "rate_validation"
+    },
+    {
+      "file": "lf/development/evt_train/run0000_x-0.074024_y+0.036624_z+0.035262.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "a88b689a0d754b50",
+      "nominal_center": [
+        -0.074024,
+        0.036624000000000004,
+        0.035262
+      ],
+      "fingerprint": "df77f92ceda3d4b2b8d8f3e0dc986ec1db361cbf12309c396245997187003419",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0001_x-0.068573_y-0.006486_z+0.018149.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "0389e3580acde05c",
+      "nominal_center": [
+        -0.068573,
+        -0.006486,
+        0.018149000000000002
+      ],
+      "fingerprint": "d579335998b6117257b2a0ad30a45c55c1f81c3516e4118b99f7b8d63f3fe0d2",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0002_x-0.056018_y+0.047954_z-0.034850.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "b370257f71a09420",
+      "nominal_center": [
+        -0.056018,
+        0.047954000000000004,
+        -0.03485
+      ],
+      "fingerprint": "bb376e14c778d6533bc648f33b24614f36b682c359f893d7cf196bd607a59125",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0003_x-0.026026_y+0.022065_z+0.004187.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "63a09ac08171dd1d",
+      "nominal_center": [
+        -0.026026,
+        0.022065,
+        0.004187000000000001
+      ],
+      "fingerprint": "8afd3ede18a09c9978e5ce16bbf5bd769cac66bf12c6b13e5b1b36138b1f7daa",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0004_x-0.065762_y-0.025196_z+0.034308.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "49e635f66184b855",
+      "nominal_center": [
+        -0.065762,
+        -0.025196000000000003,
+        0.034308
+      ],
+      "fingerprint": "85b827b13420a8f4226acf3497809c7cb496aa7302a558bd2dcb2c816f04e18d",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0005_x-0.031245_y-0.040434_z+0.025490.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "2e6b7116c005f505",
+      "nominal_center": [
+        -0.031245000000000002,
+        -0.040434,
+        0.02549
+      ],
+      "fingerprint": "05c7e7ee02d2e66071916805b66fe961522d3b64e8b227b20efe8501d713bfcf",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0006_x-0.060872_y+0.014128_z+0.013752.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "12784ce2b679d2a2",
+      "nominal_center": [
+        -0.060872,
+        0.014128,
+        0.013752
+      ],
+      "fingerprint": "68f1519b73f3dea95420a8e64e582cc642762662ad55f01eb1a3a001baf16207",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0007_x-0.026564_y+0.027972_z+0.022912.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "c1c64cac3bc8dc90",
+      "nominal_center": [
+        -0.026564,
+        0.027972,
+        0.022912
+      ],
+      "fingerprint": "fda26da66c579baa2cab0242e911bce72f3446128c39666b9cee55b6f54d761f",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0008_x-0.027239_y-0.028020_z+0.015164.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "e3269aa77ca82732",
+      "nominal_center": [
+        -0.027239,
+        -0.02802,
+        0.015164
+      ],
+      "fingerprint": "0e74292f3006846689d17778e0413883e45b645a3b96cd5c1a182f3abca60b09",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0009_x-0.087414_y-0.028532_z-0.011511.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "d8057261417fdaa8",
+      "nominal_center": [
+        -0.087414,
+        -0.028532,
+        -0.011510999999999999
+      ],
+      "fingerprint": "4eb074d218f8adad066cbb5e2437932eb2b9f5d03e48e6978d889d63be4c0539",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0010_x-0.016552_y+0.061713_z+0.044717.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "96c36abd2af0ac9b",
+      "nominal_center": [
+        -0.016552,
+        0.061713000000000004,
+        0.044717
+      ],
+      "fingerprint": "e4a8c315ea81b567d17794eff3d4e720370e8442bd359b49c372acdee5b52291",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0011_x-0.043752_y+0.001824_z+0.020747.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "0a6570f45820e8c5",
+      "nominal_center": [
+        -0.043752,
+        0.001824,
+        0.020747
+      ],
+      "fingerprint": "97e71c5e4eaf36fb6e60075094e7713c622c34624764230d18765584eab7b02c",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0012_x+0.040794_y-0.016364_z-0.013991.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "929b5917e2b3ff2d",
+      "nominal_center": [
+        0.040794,
+        -0.016364,
+        -0.013991
+      ],
+      "fingerprint": "a1b8572c40d5ebaed839eb10156ab1a01dddbef718f49b84aeef902b1007bcc9",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_train/run0013_x+0.025507_y-0.029830_z+0.044571.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_train.csv",
+      "group_id": "fb1891857d3f9889",
+      "nominal_center": [
+        0.025507000000000002,
+        -0.02983,
+        0.044571
+      ],
+      "fingerprint": "9c196b8d544ca7bcd5cae81aacd91585f14ac40ceea23a908cc7cb39704d4357",
+      "split": "evt_train"
+    },
+    {
+      "file": "lf/development/evt_validation/run0000_x-0.032513_y-0.012674_z-0.036300.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_validation.csv",
+      "group_id": "bbc2dbd6ad603788",
+      "nominal_center": [
+        -0.032513,
+        -0.012674,
+        -0.0363
+      ],
+      "fingerprint": "ff77482c64a3b745fc251a5da3a9e048d10750b042ffc0e0ca78bed7f32cb6dd",
+      "split": "evt_validation"
+    },
+    {
+      "file": "lf/development/evt_validation/run0001_x-0.086338_y+0.062640_z+0.032961.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_validation.csv",
+      "group_id": "b5e47fae3b8531b7",
+      "nominal_center": [
+        -0.086338,
+        0.06264,
+        0.032961
+      ],
+      "fingerprint": "b5cabcdfc73548039bad3f59db3ee3f5f34f2feec71aa805eacb5b366bc44fd2",
+      "split": "evt_validation"
+    },
+    {
+      "file": "lf/development/evt_validation/run0002_x-0.017408_y-0.047699_z-0.024833.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_validation.csv",
+      "group_id": "ae1da4d41ba2c9cd",
+      "nominal_center": [
+        -0.017408,
+        -0.047699,
+        -0.024832999999999997
+      ],
+      "fingerprint": "4b1bb792dbbb5b3f1eff0ecec79599f8054b6b3b7dc417b0c5fb86db61136004",
+      "split": "evt_validation"
+    },
+    {
+      "file": "lf/development/evt_validation/run0003_x-0.025955_y+0.042799_z-0.026922.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_validation.csv",
+      "group_id": "724a39850c726c9d",
+      "nominal_center": [
+        -0.025955,
+        0.042799,
+        -0.026922
+      ],
+      "fingerprint": "6a7c7557678d41a1c3efd6ebd450b2aaeac36699bc59ac78c76d9bf451c35a00",
+      "split": "evt_validation"
+    },
+    {
+      "file": "lf/development/evt_validation/run0004_x+0.042426_y-0.024848_z+0.012876.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/evt_validation.csv",
+      "group_id": "0b4ec8f70ff483b7",
+      "nominal_center": [
+        0.042426000000000005,
+        -0.024848,
+        0.012876
+      ],
+      "fingerprint": "078731084ccd035f87f9773d01c5d43a1ab9017f701ff14c018611dca9ed8aaf",
+      "split": "evt_validation"
+    },
+    {
+      "file": "lf/development/rate_unlabeled/run0000_x-0.065972_y+0.065492_z+0.026270.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv",
+      "group_id": "0481635505be28be",
+      "nominal_center": [
+        -0.06597199999999999,
+        0.06549200000000001,
+        0.026269999999999998
+      ],
+      "fingerprint": "34b9f91b0ad7e07a0fcdb9132d2104f90258f6b53964651c2849ed8c1964c3db",
+      "split": "rate_unlabeled"
+    },
+    {
+      "file": "lf/development/rate_unlabeled/run0001_x-0.079681_y-0.026006_z-0.023815.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv",
+      "group_id": "85ac89797476f18c",
+      "nominal_center": [
+        -0.079681,
+        -0.026006,
+        -0.023815000000000003
+      ],
+      "fingerprint": "5af3c5d69e60bd1bfa0968aed7a4454663b6376d567adef067a35bda1b4187b6",
+      "split": "rate_unlabeled"
+    },
+    {
+      "file": "lf/development/rate_unlabeled/run0002_x-0.031557_y-0.048071_z+0.004185.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv",
+      "group_id": "281e75ac1793b163",
+      "nominal_center": [
+        -0.031557,
+        -0.048070999999999996,
+        0.0041849999999999995
+      ],
+      "fingerprint": "9e6014ebb2b9cec6d8b80690455eb715b9f82786eecb592ee2cdeee6a15efbdb",
+      "split": "rate_unlabeled"
+    },
+    {
+      "file": "lf/development/rate_unlabeled/run0003_x-0.044398_y+0.031413_z-0.006895.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv",
+      "group_id": "38195bf0e5f9ac08",
+      "nominal_center": [
+        -0.044398,
+        0.031413,
+        -0.006894999999999999
+      ],
+      "fingerprint": "d1aa48a7449112cfcf4d9a5cf69f0acbaa621bc5523dc821db4d9482562c852d",
+      "split": "rate_unlabeled"
+    },
+    {
+      "file": "lf/development/rate_unlabeled/run0004_x-0.074369_y-0.041926_z+0.039671.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv",
+      "group_id": "b440a95890768eff",
+      "nominal_center": [
+        -0.074369,
+        -0.041926000000000005,
+        0.039671
+      ],
+      "fingerprint": "cbcda52970893d57320fa1e9f14954eb8b28afd3d42ec3c4ce647b689cb226e6",
+      "split": "rate_unlabeled"
+    },
+    {
+      "file": "lf/development/rate_unlabeled/run0005_x-0.034313_y-0.066594_z+0.003419.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv",
+      "group_id": "b37833c34195eee3",
+      "nominal_center": [
+        -0.034313,
+        -0.066594,
+        0.003419
+      ],
+      "fingerprint": "7931493f269a9801eeec77fd35f946274b3e4377ace30a10d156d2932d243157",
+      "split": "rate_unlabeled"
+    },
+    {
+      "file": "lf/development/rate_unlabeled/run0006_x+0.020028_y+0.069737_z+0.016641.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv",
+      "group_id": "981cad493f8f778a",
+      "nominal_center": [
+        0.020027999999999997,
+        0.069737,
+        0.016641
+      ],
+      "fingerprint": "57ff5e9a69aaa48d77a409903a4497561b4cdda8970ee0970cf51d0f07bd58c9",
+      "split": "rate_unlabeled"
+    },
+    {
+      "file": "lf/development/rate_unlabeled/run0007_x+0.035769_y+0.053038_z+0.030223.stp.lh5",
+      "fidelity": "lf",
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/inputs/rate_unlabeled.csv",
+      "group_id": "0e66e61bddc6528a",
+      "nominal_center": [
+        0.035768999999999995,
+        0.053037999999999995,
+        0.030223
+      ],
+      "fingerprint": "99ec06e1fde6ab60f44145303d95b77d94929ef3e936c35112adc354a1615cfc",
+      "split": "rate_unlabeled"
+    }
+  ],
+  "targets": [
+    [
+      14,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      24
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "actual_counts": [
+    [
+      14,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      24
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "split_order": [
+    "evt_train",
+    "evt_validation",
+    "evt_test",
+    "rate_train",
+    "rate_unlabeled",
+    "rate_validation",
+    "rate_test"
+  ],
+  "fidelity_order": [
+    "lf",
+    "hf"
+  ],
+  "overlapping_groups": 4
+}

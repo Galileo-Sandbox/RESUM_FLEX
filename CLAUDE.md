@@ -38,7 +38,8 @@ Three input modalities must be supported: `FULL (θ,φ,X)`, `EVENT_ONLY (φ,X)`,
   `numpy2` groups validate the published `numpy>=1.24,<3` range in separate
   `.venv-numpy1` and `.venv-numpy2` environments.
 - Pixi owns only the external `uv` executable, task orchestration, and
-  `pixi.lock`. Every Python-running Pixi task delegates to `uv --frozen`.
+  `pixi.lock`. Project-environment tasks delegate to `uv --frozen`; standard-library LAr
+  launchers use `uv --no-project` and separately pinned application sources.
 - The development matrix pins CPU Torch 2.11.0 in both environments to isolate
   NumPy-stack differences; published metadata remains `torch>=2.3` and
   backend-neutral.
@@ -57,7 +58,9 @@ Three input modalities must be supported: `FULL (θ,φ,X)`, `EVENT_ONLY (φ,X)`,
 - `StandardBatch._check_consistency` emits a `ScaleImbalanceWarning` when per-feature ranges differ by more than `SCALE_IMBALANCE_THRESHOLD` (default 10×). Detection only — the framework does not auto-scale, since silent unit changes would surprise users querying back at predict time.
 
 ### Status
-First task is to define `schemas/data_models.py`. No code exists yet beyond this CLAUDE.md.
+The core modules and synthetic studies are implemented. For current runnable
+entry points use README.md, docs/study-plugins.md and docs/release-verification.md;
+the architectural requirements below explain the core design.
 
 ## Validation Matrix (Combinatorial Dimension Test)
 
@@ -386,5 +389,7 @@ General S1 independently saves analytical-grid/IVR records and supports an expli
 CNP training sampling-seed repeat via `scripts/s1_studies.py` and `demo --proposal`.
 Shared diagnose/compare/propose/execute skills are independent; no new agent runtime.
 See docs/lar-study-comparison.md and docs/general-study-comparison.md. The historical
-preparation video is not the final full-framework overview. Finalization/recovery,
-full dual-host tutorial/video acceptance and real-data qualification remain later.
+preparation video is not the final full-framework overview. Recovery, frozen selection, explicit finalization and export are documented in
+`docs/lar-complete-example.md`; the current framework overview is linked in
+`docs/media/framework-overview.md`. See `docs/release-verification.md` for actual
+host/video acceptance. Real-data qualification remains outside this release.

@@ -47,3 +47,15 @@ is rejected. The comparison reports a numerical grid-MAE difference with no
 winner: the analytical grid is exploratory synthetic evidence, not a detector
 test or an independent confirmation set. Final-test coverage is not used to
 choose these follow-ups. No LAr package or count-likelihood definition is needed.
+
+
+Export the completed trial into a new readable report:
+
+```bash
+pixi run study-export s1 outputs/s1/trial --output-dir outputs/s1-delivery
+```
+
+Open `report.html` in that directory. It contains the real notebook figures and
+recorded provenance. Export never repeats fitting. S1 has no partial notebook
+resume or LAr-style HF finalization; [the general tutorial](general-minimal-example.md)
+explains these boundaries and shows actual plots.

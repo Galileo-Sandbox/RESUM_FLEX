@@ -1,0 +1,2 @@
+✨ Pixi task (lar-finalize): uv run --no-project --python 3.11 python examples/lar_synthetic/finalization.py finalize outputs/lar-training/trial
+/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/report.html

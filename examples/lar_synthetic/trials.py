@@ -67,6 +67,10 @@ def baseline(run):
 def propose(run, changes, rationale, field, output):
     run = Path(run).resolve()
     r = baseline(run)
+    require(
+        not (Path(r["prepared_source"]) / "selection.json").exists(),
+        "Study selection is frozen; document a new study before further exploration",
+    )
     require(bool(rationale.strip()), "Explain the development evidence and question")
     require(
         field.startswith("diagnostics.") or field.startswith("verification."),
@@ -140,6 +144,10 @@ def validate_proposal(path, *, check_source=True, content=None):
     )
     apply_diff(r["resolved_training"], p["config_diff"])
     if check_source:
+        require(
+            not (Path(r["prepared_source"]) / "selection.json").exists(),
+            "Study selection is frozen; further trial execution is closed",
+        )
         for name, expected in r["identity"]["sources"]["example"]["files_sha256"].items():
             require((ROOT / name).resolve().is_relative_to(ROOT), "Invalid source path")
             require(sha(ROOT / name) == expected, f"Implementation changed since baseline: {name}")

@@ -5,26 +5,15 @@ specialized skill. The host selects the requested study. The application owns it
 scientific defaults, input formats and provider; the generic skills own execution
 routing and evidence-based inspection.
 
-```mermaid
-flowchart LR
-    H[Codex or Claude Code] --> S[Shared checkout skills]
-    S --> P[study-presets.toml]
-    P --> G[General S1 command]
-    P --> L[LAr preparation command]
-    P --> T[LAr training command]
-    T --> C
-    L --> C[Pinned application and framework]
-    C --> V[Development views]
-    V --> R[Notebook and report]
-    T --> M[Checkpoints, predictions, validation scores]
-    M --> R
-    G --> N[S1 notebook]
-```
+![Architecture](figures/architecture.png)
+
+[Editable Graphviz sources and render commands](figures/README.md)
 
 The LAr example is a concrete integration, not a universal plugin API.
 `study-presets.toml` declares `lar` for preparation and `lar-training` for
 training through HF validation; `lar-research` selects a separate comparison
-fixture. All point to the specialized training skill.
+fixture. Preparation routes to `prepare-lar-study`; the two training presets
+route to `train-lar-study`.
 `examples/lar_synthetic/config.toml` owns source pins, seed, geometry, roles and
 feature settings. Its bootstrap uses ignored checkouts and the external package's
 dependency ownership. Core code and schemas import no optical application modules.
@@ -69,3 +58,19 @@ owns its analytical grid and sampling-seed repeat. Other studies can expose thei
 existing commands and artifacts without adopting either scientific definition,
 a fixed node sequence or a new agent runtime. A proposal is data, not executable
 code. Missing evidence produces an explained limitation, never implicit training.
+
+| Request | Shared capability | Evidence or output | Side effects |
+|---|---|---|---|
+| Recover an interrupted LAr run | recover-study-run | Same run and verified completed stages | Retries incomplete nontraining stages only |
+| Choose the final LAr candidate | select-study-model | Frozen checkpoint, rationale, protocol | Closes this preparation to further trials; no test reads |
+| Evaluate the frozen candidate | finalize-study | Held-out cohort scores and reproducibility report | One explicit test attempt; failed attempts terminal |
+| Deliver saved results | export-study | New HTML/Markdown report and actual plot/data copies | No new training or scoring |
+
+![Capability map](figures/capabilities.png)
+
+![LAr lifecycle](figures/lar-lifecycle.png)
+
+The diagram shows useful optional transitions, not a mandatory agent sequence.
+See [the complete LAr tutorial](lar-complete-example.md) for commands and output
+paths. S1 exports its saved notebook evidence; the LAr-specific frozen-selection
+and held-out-test protocol is not imposed on S1 or arbitrary research files.

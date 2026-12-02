@@ -1,0 +1,105 @@
+{
+  "title": "Selected synthetic model: final held-out HF test",
+  "benchmark_set": "rate_test/hf",
+  "voxels": 3,
+  "mean_observed_rate": 0.24348958333333334,
+  "mean_trials": 512.0,
+  "reference": "Small LF support MLP",
+  "rate_unit": 1.0,
+  "config": {
+    "title": "Selected synthetic model: final held-out HF test",
+    "partition": "rate_test",
+    "fidelity": "hf",
+    "unblind_test": true,
+    "reference": null,
+    "rate_unit": 1.0,
+    "output_directory": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/benchmark",
+    "models": [
+      {
+        "label": "Small LF support MLP",
+        "kind": "event_model",
+        "run": "/tmp/resum-03b-clean-claude/outputs/lar-training/trial/model",
+        "score": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/score",
+        "checkpoint": "best",
+        "event_inputs": "donors",
+        "compute": [],
+        "note": "Excluded count groups are unmeasured. No sparse-region test claim."
+      }
+    ]
+  },
+  "code": {
+    "source": "/tmp/resum-03b-clean-claude/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de/legend_optical_map_ml",
+    "commit": "31ee07fbc516222dea0e49050a208daa115321de",
+    "branch": null,
+    "dirty": false,
+    "python": "3.11.15",
+    "packages": {
+      "legend-optical-map-ml": "0.1.0",
+      "resum-flex": "0.0.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "h5py": "3.16.0",
+      "pydantic": "2.13.5",
+      "pyyaml": "6.0.3",
+      "matplotlib": "3.11.1"
+    },
+    "torch_cuda": null,
+    "command": [
+      "/tmp/resum-03b-clean-claude/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de/legend_optical_map_ml/benchmark.py",
+      "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/benchmark.yaml"
+    ],
+    "modules": [],
+    "resum_flex": {
+      "source": "/tmp/resum-03b-clean-claude/outputs/lar-runtime/framework-b185b97dceb8158513a74b1c1b17fe7821f3cfed",
+      "commit": "b185b97dceb8158513a74b1c1b17fe7821f3cfed",
+      "branch": null,
+      "dirty": false
+    }
+  },
+  "models": [
+    {
+      "label": "Small LF support MLP",
+      "kind": "event_model",
+      "run": "/tmp/resum-03b-clean-claude/outputs/lar-training/trial/model",
+      "prediction": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/score/rate_test_hf_best_predictive.npz",
+      "note": "Excluded count groups are unmeasured. No sparse-region test claim.",
+      "scores": {
+        "voxels": 3,
+        "count_nll": 4.844550242112807,
+        "predictive_nll": 4.249927287847605,
+        "mae": 0.03331565856933594,
+        "rmse": 0.0347743201193969,
+        "crps": 0.020713907356063526,
+        "pearson_r": 0.38186204864308304,
+        "bias": 0.007230218081550888,
+        "bias_se": 0.1015733575626209,
+        "coverage": {
+          "1": 0.3333333333333333,
+          "2": 1.0,
+          "3": 1.0
+        },
+        "delta_nll": 0.0,
+        "delta_nll_se": 0.0
+      },
+      "compute": {
+        "cpu_hours": 0.0009109680555555557,
+        "core_hours": 0.010930982933350606,
+        "wall_hours": 0.0009109152444458838,
+        "runs": [
+          {
+            "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/trial/model/compute.json",
+            "wall_seconds": 2.8801594709948404,
+            "cpu_seconds": 2.879945,
+            "core_hours": 0.009600531569982801
+          },
+          {
+            "source": "/tmp/resum-03b-clean-claude/outputs/lar-training/baseline/preparation/finalization/score/compute.json",
+            "wall_seconds": 0.3991354090103414,
+            "cpu_seconds": 0.39954,
+            "core_hours": 0.0013304513633678047
+          }
+        ]
+      }
+    }
+  ]
+}

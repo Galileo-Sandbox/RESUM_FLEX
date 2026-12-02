@@ -29,3 +29,8 @@ explicit allow-list of recorded development artifacts. Do not use blanket
 `find`, `rglob`, or checksum commands across reserved directories. For bundled
 LAr, `studies.py fingerprint RUN` excludes reserved directories before traversal;
 `diagnose` and `compare` already verify development evidence without test access.
+
+A frozen LAr preparation is closed to further trials. Never use final test
+results to choose another model in that study. Test-informed research requires a
+documented new study and independent confirmation data; regenerating the same
+seeded fixture does not restore independence.

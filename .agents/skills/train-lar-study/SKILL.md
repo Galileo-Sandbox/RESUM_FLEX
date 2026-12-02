@@ -1,6 +1,6 @@
 ---
 name: train-lar-study
-description: Train the bundled synthetic LAr baseline, predict unlabeled inputs and score HF validation, or inspect those saved results. Use for LAr model training and validation requests; preparation alone belongs to prepare-lar-study. For follow-up requests use the independent proposal and execution skills; test evaluation remains unsupported.
+description: Train the bundled synthetic LAr baseline, predict unlabeled inputs and score HF validation, or inspect those saved results. Use for LAr model training and validation requests; preparation alone belongs to prepare-lar-study. For follow-up requests use the independent proposal and execution skills; final evaluation belongs to finalize-study.
 ---
 
 # Train or inspect the synthetic LAr baseline
@@ -21,9 +21,9 @@ training, prediction, scoring and benchmark commands. If the user supplies a
 completed preparation folder, append `--prepared-run PATH` to reuse it unchanged.
 An explicit `--output-dir PATH` must be new. Quote each path as one argument.
 Do not edit scientific defaults or substitute another runtime/provider.
-Allow up to ten minutes, polling background execution if needed. An interrupted
-or failed run is partial evidence; report its folder/log without replacing it
-with a historical success. Start a new output folder for an authorized retry.
+Allow up to ten minutes, polling background execution if needed. An interrupted or failed run is partial evidence. For an explicit recovery request,
+read `docs/study-recovery.md` and use `recover-study-run`; do not silently repeat
+completed training or claim partial optimizer resume.
 
 For inspection only, do not run Pixi, train, score, execute a notebook, install
 packages or modify artifacts. Read the explicit folder's `training-report.json`.

@@ -1,0 +1,13 @@
+title: 'Selected synthetic model: final held-out HF test'
+partition: rate_test
+fidelity: hf
+unblind_test: true
+rate_unit: 1.0
+output_directory: /tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/finalization/benchmark
+models:
+- label: Small LF support MLP
+  kind: event_model
+  run: /tmp/resum-flex-03b/outputs/lar-training/delivery-trial/model
+  score: /tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/finalization/score
+  event_inputs: donors
+  note: Excluded count groups are unmeasured. No sparse-region test claim.

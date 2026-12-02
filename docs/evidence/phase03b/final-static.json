@@ -1,0 +1,17 @@
+{
+  "head": "9e0df1ec69b5c0b0ca3cf99f651a48130e1795e2",
+  "working_tree": "",
+  "ruff_check": "PASS",
+  "ruff_format": "23 files already formatted",
+  "git_diff_check": "PASS",
+  "lar_tests": 62,
+  "s1_preset_tests": 10,
+  "full_core_suite": "not rerun: core unchanged",
+  "delivery_receipts": {
+    "development": 21,
+    "clean": 25
+  },
+  "local_document_links": "PASS",
+  "video_sha256": "30f3fc16f9589457a3ebbd9a8a79f5310812f223cf83bf54d46593faa873d5c5",
+  "clean_gate_scientific_source_diff": "empty vs b7a88c4"
+}

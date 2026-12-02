@@ -92,3 +92,38 @@ For analytical-grid residuals, saved-run comparison and an explicitly requested
 CNP training sampling-seed repeat, follow the
 [general comparison example](general-study-comparison.md). These operations do
 not require the LAr application. Inspection and comparison never launch training.
+
+## Complete the research and delivery journey
+
+To follow a reproducible baseline, proposal and explicit trial, use
+[the general comparison tutorial](general-study-comparison.md). The analytical
+grid can guide a sampling-seed question; do not use the notebook's held-out
+coverage results to choose that follow-up. IVR's new simulation design points
+are a separate operation from changing the model-training seed.
+
+These plots come from an actual phase03b development run, not hand-drawn results.
+Your executed notebook and JSON are authoritative for your own run.
+
+![Actual CNP reconstruction and residuals](images/s1-reconstruction.png)
+
+![Actual initial GP prediction](images/s1-initial-gp.png)
+
+![Actual three-step IVR acquisition](images/s1-ivr.png)
+
+After the trial, create a readable delivery without new training:
+
+```bash
+pixi run study-export s1 outputs/s1/trial --output-dir outputs/s1-delivery
+```
+
+Open `outputs/s1-delivery/report.html`. It embeds the actual notebook figures and
+records configs, revisions, grid residuals, GP prediction and IVR trace. The
+export includes the executed notebook and config as separate files. A new output
+directory prevents accidental overwrite. It installs no LAr package.
+
+S1 does not save recoverable notebook/model stages. If interrupted, inspect its
+failed notebook, then explicitly start a new output directory if you want a
+repeat. It has no LAr-style frozen HF final test; its analytical-grid and coverage
+roles remain unchanged. See [operation boundaries](study-plugins.md) and the
+[framework overview](media/framework-overview.md) for how both examples share
+independent skills while keeping their scientific protocols separate.

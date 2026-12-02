@@ -1,0 +1,2 @@
+✨ Pixi task (study-export): uv run --no-project --python 3.11 python scripts/export_study.py lar outputs/lar-training/trial --output-dir outputs/lar-delivery
+/tmp/resum-03b-clean-claude/outputs/lar-delivery/report.html

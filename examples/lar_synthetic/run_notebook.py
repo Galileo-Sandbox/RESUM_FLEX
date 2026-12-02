@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import nbformat
 from jupyter_client import AsyncKernelManager
 from jupyter_client.kernelspec import KernelSpecManager
+from lifecycle import inherited_fds
 from nbclient import NotebookClient
 
 HERE = Path(__file__).resolve().parent
@@ -53,7 +54,7 @@ def main():
         )
         client = NotebookClient(notebook, km=manager, timeout=300, allow_errors=False)
         try:
-            client.execute(cwd=str(output), cleanup_kc=True)
+            client.execute(cwd=str(output), cleanup_kc=True, pass_fds=inherited_fds())
         except Exception:
             nbformat.write(notebook, output / f"{name}.failed.ipynb")
             raise

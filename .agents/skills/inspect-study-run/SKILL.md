@@ -71,3 +71,9 @@ explicit allow-list of recorded development artifacts. Do not use blanket
 `find`, `rglob`, or checksum commands across reserved directories. For bundled
 LAr, `studies.py fingerprint RUN` excludes reserved directories before traversal;
 `diagnose` and `compare` already verify development evidence without test access.
+
+For explicitly named LAr final deliveries, read `docs/study-finalization.md`.
+`attempt.json` is the completion authority; a surviving HTML/plot is insufficient.
+Inspect only the named exported evidence, never reopen reserved source inputs or
+feed final scores into development decisions. Latest training discovery does not
+select a final delivery.

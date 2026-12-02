@@ -1,0 +1,227 @@
+[
+  {
+    "gate": "opus-design",
+    "session_id": "7e420b46-1de5-47d2-8661-b981440c8934",
+    "duration_ms": 77161,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 16,
+        "outputTokens": 7258,
+        "cacheReadInputTokens": 350432,
+        "cacheCreationInputTokens": 46098,
+        "webSearchRequests": 0,
+        "costUSD": 0.5840943999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3802,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 46098,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "transcript_sha256": "75665ab7ab96d92fa04344fc6e6cfe6ada5e386f3f2b785cf413b3a994f805a1",
+    "transcript": "/home/yuema137/RESUM_FLEX/.structured-coding/plans/resum-study-skills/evidence-03b/opus-design.jsonl"
+  },
+  {
+    "gate": "opus-recovery",
+    "session_id": "32adb2ad-c71d-4aef-bb7e-c59c8fa4c5a4",
+    "duration_ms": 167886,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 24,
+        "outputTokens": 16746,
+        "cacheReadInputTokens": 661496,
+        "cacheCreationInputTokens": 60666,
+        "webSearchRequests": 0,
+        "costUSD": 0.9526431999999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 12088,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 60666,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "transcript_sha256": "b7d8f7876cf748b19baaeff8f5e0a95d66d5eeb8dadf417b0d71f06c39c9341e",
+    "transcript": "/home/yuema137/RESUM_FLEX/.structured-coding/plans/resum-study-skills/evidence-03b/opus-recovery.jsonl"
+  },
+  {
+    "gate": "opus-trial",
+    "session_id": "d29ee87a-b465-4b7f-8b8e-d152165da4e6",
+    "duration_ms": 99900,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 30,
+        "outputTokens": 8741,
+        "cacheReadInputTokens": 706805,
+        "cacheCreationInputTokens": 54804,
+        "webSearchRequests": 0,
+        "costUSD": 0.7547330000000001,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2343,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 54804,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "transcript_sha256": "0119021ca835ca154a7600f96fa8e01a0f8e86b00a89f1a2eaa7fcdd8c2eb759",
+    "transcript": "/home/yuema137/RESUM_FLEX/.structured-coding/plans/resum-study-skills/evidence-03b/opus-trial.jsonl"
+  },
+  {
+    "gate": "opus-finalize",
+    "session_id": "1c947a7f-bd1c-491d-b2d3-fe62267ca022",
+    "duration_ms": 129330,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 50,
+        "outputTokens": 12135,
+        "cacheReadInputTokens": 1479356,
+        "cacheCreationInputTokens": 66803,
+        "webSearchRequests": 0,
+        "costUSD": 1.0731951999999998,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3823,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 66803,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "transcript_sha256": "2d1cabaf168042c062df390d0bad6f24b74f5edefd38c786f427f086c261142c",
+    "transcript": "/home/yuema137/RESUM_FLEX/.structured-coding/plans/resum-study-skills/evidence-03b/opus-finalize.jsonl"
+  },
+  {
+    "gate": "opus-finalization-review",
+    "session_id": "7cc16134-8551-4151-9a6d-3d24a1fe26d7",
+    "duration_ms": 148925,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 15402,
+        "cacheReadInputTokens": 524484,
+        "cacheCreationInputTokens": 75890,
+        "webSearchRequests": 0,
+        "costUSD": 1.0201288,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 10131,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 75890,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "transcript_sha256": "99ba4fb963c8584e3eb69955958b7c6d10740092b500ea9d7e5692f89cd385ee",
+    "transcript": "/home/yuema137/RESUM_FLEX/.structured-coding/plans/resum-study-skills/evidence-03b/opus-finalization-review.jsonl"
+  },
+  {
+    "gate": "opus-video-author-close",
+    "session_id": "a3208367-1688-4ed9-8d3c-052b110693d8",
+    "duration_ms": 39756,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 82,
+        "outputTokens": 64270,
+        "thinkingTokens": 23746,
+        "cacheReadInputTokens": 4674749,
+        "cacheCreationInputTokens": 154561,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 154561,
+        "webSearchRequests": 0,
+        "costUSD": 3.4571658000000003,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "transcript_sha256": "438a2d844ea79cf805f92216fd4e0cebe0368e533b0ab1b406f6d5608a7b5874",
+    "transcript": "/home/yuema137/RESUM_FLEX/.structured-coding/plans/resum-study-skills/evidence-03b/opus-video-author-close.jsonl"
+  },
+  {
+    "gate": "opus-clean-host",
+    "session_id": "411faf72-2a46-455a-b651-c114d9c80ffa",
+    "duration_ms": 389793,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 118,
+        "outputTokens": 36598,
+        "cacheReadInputTokens": 5244392,
+        "cacheCreationInputTokens": 137753,
+        "webSearchRequests": 0,
+        "costUSD": 2.8833344,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 9611,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 137753,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "transcript_sha256": "7d133b445b3ee21b108000751411b54d6dfb20363d8491ecbc28c462e1634f7c",
+    "transcript": "/home/yuema137/RESUM_FLEX/.structured-coding/plans/resum-study-skills/evidence-03b/opus-clean-host.jsonl"
+  },
+  {
+    "gate": "opus-final-review",
+    "session_id": "51eab842-359f-4710-b9ca-4e6ba52f0fb8",
+    "duration_ms": 64663,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 6592,
+        "cacheReadInputTokens": 297165,
+        "cacheCreationInputTokens": 53127,
+        "webSearchRequests": 0,
+        "costUSD": 0.616337,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 2910,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 53127,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "transcript_sha256": "48ecbf21484804cf3548214d0e3acfb3e349cf9c12fd75289c2d39f93b78bff1",
+    "transcript": "/home/yuema137/RESUM_FLEX/.structured-coding/plans/resum-study-skills/evidence-03b/opus-final-review.jsonl"
+  },
+  {
+    "gate": "opus-final-source-followup",
+    "session_id": "51eab842-359f-4710-b9ca-4e6ba52f0fb8",
+    "duration_ms": 56699,
+    "modelUsage": {
+      "claude-opus-5-5": {
+        "inputTokens": 26,
+        "outputTokens": 12197,
+        "thinkingTokens": 4307,
+        "cacheReadInputTokens": 876215,
+        "cacheCreationInputTokens": 80300,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 80300,
+        "webSearchRequests": 0,
+        "costUSD": 1.061687,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "canonicalModel": "claude-opus-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "transcript_sha256": "8803b67e18142aaf14a0483bf9a79aa04d5f65c67b68a38f6b0196ce57e419ed",
+    "transcript": "/home/yuema137/RESUM_FLEX/.structured-coding/plans/resum-study-skills/evidence-03b/opus-final-source-followup.jsonl"
+  }
+]

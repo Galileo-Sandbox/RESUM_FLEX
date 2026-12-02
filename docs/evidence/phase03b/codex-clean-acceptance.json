@@ -1,0 +1,24 @@
+{
+  "host": "Codex root agent, no subagent",
+  "head": "b7a88c4cee26cef7b457a48a0c4bf067c9bc7fb2",
+  "tracked_status": "",
+  "skill_link": "../.agents/skills",
+  "skills_read": [
+    "run-study",
+    "execute-study-trial",
+    "export-study"
+  ],
+  "commands": [
+    "pixi run demo --output-dir outputs/s1/baseline",
+    "python3 scripts/s1_studies.py diagnose outputs/s1/baseline",
+    "python3 scripts/s1_studies.py propose outputs/s1/baseline --seed 1 --rationale <saved grid rationale> --output outputs/proposals/s1-seed1.json",
+    "pixi run demo --proposal outputs/proposals/s1-seed1.json --output-dir outputs/s1/trial",
+    "python3 scripts/s1_studies.py compare outputs/s1/baseline outputs/s1/trial",
+    "pixi run study-export s1 outputs/s1/trial --output-dir outputs/s1-delivery"
+  ],
+  "baseline_sha256": "a90a449bb84b71203c40ff917b15b754e37b8e2d491cac83cd29e0b9cd85af16",
+  "trial_sha256": "b6611a7c1d13ff7dba4a7c8d9a5619b3516d8b51db1d9fe88e5cc49fe9405dde",
+  "lar_runtime_present": false,
+  "scope": "software acceptance, not independent scientific confirmation",
+  "lar_package_available": "False"
+}

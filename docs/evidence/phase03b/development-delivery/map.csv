@@ -1,0 +1,9 @@
+id,x_m,y_m,z_m,probability
+/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/inputs/development/rate_unlabeled/run0000_x-0.065972_y+0.065492_z+0.026270.stp.lh5,-0.06597199999999999,0.06549200000000001,0.026269999999999998,0.2652033807416232
+/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/inputs/development/rate_unlabeled/run0001_x-0.079681_y-0.026006_z-0.023815.stp.lh5,-0.079681,-0.026006,-0.023815000000000003,0.11378151228704811
+/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/inputs/development/rate_unlabeled/run0002_x-0.031557_y-0.048071_z+0.004185.stp.lh5,-0.031557,-0.048070999999999996,0.0041849999999999995,0.12449707075016585
+/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/inputs/development/rate_unlabeled/run0003_x-0.044398_y+0.031413_z-0.006895.stp.lh5,-0.044398,0.031413,-0.006894999999999999,0.27419258916084716
+/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/inputs/development/rate_unlabeled/run0004_x-0.074369_y-0.041926_z+0.039671.stp.lh5,-0.074369,-0.041926000000000005,0.039671,0.09074882469382262
+/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/inputs/development/rate_unlabeled/run0005_x-0.034313_y-0.066594_z+0.003419.stp.lh5,-0.034313,-0.066594,0.003419,0.0849851776216492
+/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/inputs/development/rate_unlabeled/run0006_x+0.020028_y+0.069737_z+0.016641.stp.lh5,0.020027999999999997,0.069737,0.016641,0.2125262314597221
+/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/inputs/development/rate_unlabeled/run0007_x+0.035769_y+0.053038_z+0.030223.stp.lh5,0.035768999999999995,0.053037999999999995,0.030223,0.19808250806750097

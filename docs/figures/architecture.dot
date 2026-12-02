@@ -1,0 +1,16 @@
+digraph architecture {
+  graph [bgcolor="#fcfaf6", pad="0.35", nodesep="0.5", ranksep="0.65", fontname="DejaVu Sans", fontsize=25, fontcolor="#302c47", labelloc=t, label="One shared capability set, application-owned science"];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#ded8d9", penwidth=1.5, fontname="DejaVu Sans", fontsize=16, fontcolor="#302c47", margin="0.28,0.2"];
+  edge [color="#427674", penwidth=1.6, arrowsize=0.8];
+  host [label="Codex or Claude Code\nUser request + existing authorization"];
+  skills [label="Shared checkout skills\n.agents/skills ← .claude/skills symlink\nChoose independent operations; cite recorded evidence"];
+  presets [label="study-presets.toml + public Pixi tasks\nApplication routing, not a new agent runtime"];
+  general [label="General S1 example\nLocked core environment\nCNP → MFGP → IVR\nNo LAr installation"];
+  lar [label="Bundled synthetic LAr adapter\nSeparate pinned Ann runtime\nReal provider / train / score / benchmark\nApplication owns roles and donor protocol"];
+  {rank=same; general; lar;}
+  results [label="Recorded evidence\nConfigs · revisions · source paths · IDs · hashes\nNotebooks · predictions · diagnostics · readable reports"];
+  host -> skills -> presets;
+  presets -> general; presets -> lar;
+  general -> results; lar -> results;
+  results -> skills [style=dashed, label="read saved evidence", fontname="DejaVu Sans", fontsize=13, fontcolor="#71527d", color="#71527d"];
+}

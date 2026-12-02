@@ -1,0 +1,4 @@
+# Saved scientific evidence must keep the exact bytes named by its receipts.
+docs/evidence/** -text
+# Python's CSV writer emits CRLF; retain that format without whitespace warnings.
+docs/evidence/**/*.csv whitespace=cr-at-eol

@@ -126,9 +126,10 @@ Neither a proposal nor a comparison request authorizes training. One pair cannot
 separate general performance from seed variability; changing several settings
 also confounds their effects. Once validation guides a proposal, results on that
 same validation fixture are exploratory, not independent confirmation. No
-improvement is required. Recovery, final selection, held-out test evaluation and
-map/report export belong to the later lifecycle work. The existing preparation
-video remains a historical preparation-only overview.
+improvement is required. Use the [complete tutorial](lar-complete-example.md) for stage recovery, frozen
+selection, explicitly requested held-out test evaluation and map/report export.
+The existing preparation video remains historical; the
+[framework overview](media/framework-overview.md) covers the release.
 
 ## Recorded example, not a performance claim
 

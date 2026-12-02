@@ -1,0 +1,19 @@
+{
+  "application": "s1",
+  "baseline": "/tmp/resum-flex-03b/outputs/s1/delivery-baseline",
+  "baseline_sha256": "272966b669eede371de41c0de0ef739757cd38e76bda035064db311ee8e57424",
+  "evidence": {
+    "path": "/tmp/resum-flex-03b/outputs/s1/delivery-baseline/study-result.json",
+    "sha256": "272966b669eede371de41c0de0ef739757cd38e76bda035064db311ee8e57424",
+    "field": "grid_mae",
+    "value": 0.010492767600452532
+  },
+  "rationale": "Measure whether the recorded analytical-grid reconstruction error is sensitive to the CNP training sampling seed; one repeat is exploratory.",
+  "config_diff": {
+    "training.seed": {
+      "before": 0,
+      "after": 1
+    }
+  },
+  "interpretation": "CNP training sampling seed only; initialization and evaluation seeds fixed. Analytical grid used to guide this trial."
+}

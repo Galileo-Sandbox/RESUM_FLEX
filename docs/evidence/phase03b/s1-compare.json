@@ -1,0 +1,8 @@
+{
+  "compatible": true,
+  "grid_mae_left": 0.010492767600452532,
+  "grid_mae_right": 0.013768344527559045,
+  "difference_right_minus_left": 0.0032755769271065136,
+  "winner": null,
+  "interpretation": "Exploratory synthetic analytical grid; one seed pair cannot establish generalization. IVR design-point acquisition is distinct from this model-training follow-up."
+}
