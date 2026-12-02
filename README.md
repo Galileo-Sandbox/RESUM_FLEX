@@ -21,14 +21,33 @@ Reference paper: [RESuM: A Rare Event Surrogate Model](https://openreview.net/pd
 | 4 | MFGP co-kriging via Emukit/GPy + held-out coverage gate | ✅ |
 | 5 | Active learning — IVR (exploration) + EI (exploitation) | ✅ |
 
-The full test suite passes on both NumPy 1.26 and NumPy 2.x. See `CLAUDE.md` for the full
-architecture brief and math reference.
+The NumPy 1.26 and NumPy 2.x compatibility environments have separate test tasks.
+See [release verification](docs/release-verification.md) for the checks performed
+on this study release and `CLAUDE.md` for the architecture brief.
 
-## General minimal tutorial
+## Run a complete synthetic study
 
-Run `pixi run demo` to generate the illustrated S1 notebook. Each run saves its own result.
-[Read the tutorial](docs/general-minimal-example.md), then
-[compare saved S1 results or propose a seed repeat](docs/general-study-comparison.md).
+Start with either English tutorial. Commands create real plots and print the saved
+notebook or report path; no user configuration editing is needed.
+
+| Example | One-command start | Continue |
+|---|---|---|
+| General S1: CNP → MFGP → IVR | `pixi run demo` | [Full tutorial](docs/general-minimal-example.md) · [Research loop](docs/general-study-comparison.md) |
+| Synthetic LAr support model | `pixi run lar-research` | [Full tutorial: baseline through final report](docs/lar-complete-example.md) |
+
+[Watch the framework overview](docs/media/framework-overview.md) ·
+[Independent operations and architecture](docs/study-plugins.md) ·
+[Verify the release](docs/release-verification.md)
+
+![Independent study operations](docs/figures/capabilities.png)
+
+Codex and Claude Code discover the same checkout skills. Inspection, diagnosis,
+comparison, proposals, execution, recovery, selection and export are separate
+requests. LAr uses a separate pinned application runtime on Linux/macOS; the S1
+example requires no LAr installation. Recovery verifies and reuses completed
+stages; partial optimizer-state resume is unsupported. LAr test inputs remain
+excluded until an explicit finalization request after model selection.
+These examples demonstrate synthetic workflows, not real-detector qualification.
 
 ## Install
 
@@ -86,7 +105,9 @@ pixi run numpy2-check       # NumPy 2 removed/deprecated API scan
 pixi run lock-check         # fail if pyproject.toml and uv.lock diverge
 ```
 
-All Pixi tasks invoke uv with `--frozen`; Pixi never installs Python packages
+Project-environment Pixi tasks invoke uv with `--frozen`; standard-library
+application launchers use `uv --no-project` and build their separately pinned runtime.
+Pixi never installs Python packages
 into its own environment. The two NumPy variants use separate virtualenvs, so
 switching compatibility tests cannot mutate the other environment. The NumPy 2
 test task fixes BLAS to one thread because its OpenBLAS build otherwise creates

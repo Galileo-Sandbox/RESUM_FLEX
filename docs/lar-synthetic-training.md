@@ -35,7 +35,8 @@ Replace `MY_PREPARATION` with the actual folder printed by `pixi run lar-demo`.
 Without `--prepared-run`, training prepares fresh inputs inside its own run folder
 using the unchanged preparation defaults. For a chosen fresh destination, append
 `--output-dir outputs/lar-training/MY_NEW_RUN`. An existing destination is an error;
-partial outputs are preserved, never resumed or overwritten. Run one operation
+partial outputs are preserved. Explicit stage recovery is documented in
+[the recovery guide](study-recovery.md); partial optimizer resume is unsupported. Run one operation
 at a time per checkout because the runtime environment is shared.
 
 Ask Codex or Claude Code:
@@ -166,10 +167,7 @@ Do not move the original preparation or runtime while inspecting a checkpoint th
 references their absolute paths. Saved JSON and NPZ evidence remains readable
 without executing a notebook.
 
-The [3:51 preparation overview](media/lar-preparation-overview.md) is an intermediate
-phase 02a video. It explains preparation only, not this training workflow. Its
-editable renderer and captions remain available. The broader overview will be
-updated after the phase 03 trial workflow, as authorized; it is not a demonstration
-of the current comparison workflow, final test evaluation or map export.
-The historical video remains preparation-only; the final full-framework video
-belongs to the later lifecycle release.
+The [3:51 preparation overview](media/lar-preparation-overview.md) remains historical
+and preparation-only. Use the [complete LAr tutorial](lar-complete-example.md) for
+recovery, frozen selection, explicit final test evaluation and map/report export,
+and the [framework overview](media/framework-overview.md) for the full release.

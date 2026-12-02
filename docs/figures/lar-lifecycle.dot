@@ -1,0 +1,26 @@
+digraph lar {
+  graph [bgcolor="#fcfaf6", layout=neato, splines=ortho, overlap=true, pad="0.4", nodesep="0.5", ranksep="0.7", fontname="DejaVu Sans", fontsize=25, fontcolor="#302c47", labelloc=t, label="Synthetic LAr lifecycle\nReal CPU operations; no detector or NERSC qualification"];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#ded8d9", penwidth=1.5, fontname="DejaVu Sans", fontsize=16, fontcolor="#302c47", margin="0.25,0.2"];
+  edge [color="#427674", penwidth=1.6, arrowsize=0.8, fontname="DejaVu Sans", fontsize=12, fontcolor="#306e69"];
+  prepare [pos="0,380!", label="Prepare / inspect sampling\nlar-demo (independent)\nDevelopment views + sampling plots\nTest inputs excluded"];
+  baseline [pos="400,380!", label="Train research baseline\nlar-research\nLF train; LF checkpoint selection\n24 HF validation voxels"];
+  analyze [pos="800,380!", label="Diagnose / compare\nSaved validation evidence only\nCheck IDs, counts, donors and draws\nNo training or test access"];
+  {rank=same; prepare; baseline; analyze;}
+  propose [pos="800,190!", label="Save a proposed follow-up\nEvidence + rationale + exact diff\nNo execution"];
+  trial [pos="400,190!", label="Explicitly execute trial\nlar-train --proposal\nFresh run; same preparation\nModel setting or seed repeat"];
+  recover [pos="0,190!", label="Recover interrupted stages\nlar-train --resume\nVerify and skip finished training\nPartial optimizer resume unsupported"];
+  {rank=same; propose; trial; recover;}
+  select [pos="0,0!", label="Freeze selected model\nlar-select\nChoice based on development evidence\nNo test reads"];
+  final [pos="400,0!", label="Explicit final evaluation\nlar-finalize\nOne attempt; selected HF test cohort\n3 × 512 photons; 3 × 128 excluded"];
+  export [pos="800,0!", label="Open / export delivery\nstudy-export lar\nEight-position sampled map\nCSV / NPZ / HTML / provenance"];
+  {rank=same; select; final; export;}
+  prepare -> baseline [style=dashed,];
+  baseline -> analyze; analyze -> propose [style=dashed,];
+  propose -> trial []; trial -> analyze [style=dashed,constraint=false];
+  trial -> recover [style=dashed,];
+  analyze -> select [style=dashed,label="stop exploring"];
+  recover -> select [style=invis];
+  select -> final []; final -> export;
+  note [pos="400,-140!", shape=plaintext, fontsize=15, label="Final test results never feed this exploration loop.\nFailed test attempts stay incomplete and cannot be rescored.\nPositive-x test voxels are excluded by the equal-count rule; evt_test stays reserved."];
+  select -> note [style=invis]; final -> note [style=invis]; export -> note [style=invis];
+}

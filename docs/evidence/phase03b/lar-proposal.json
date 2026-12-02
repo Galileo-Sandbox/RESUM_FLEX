@@ -1,0 +1,39 @@
+{
+  "application": "lar-synthetic",
+  "baseline": "/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline",
+  "baseline_sha256": "611d0d106ded8bbaac01798e9751bb0eb38d59ee052081d4118bcc7316e7adc0",
+  "rationale": "Baseline overpredicts HF validation uniformly (diagnostics.regions bias +0.309 dense / +0.315 sparse, 95% coverage 0/16 and 0/8), while LF-validation bias was still falling at every eval (0.321, 0.309, 0.296 at steps 10/20/30) and best_step equals the final step 30. Test whether a 10x longer optimisation budget (30 -> 300 steps; lr, architecture, seed, data and scoring fixed) reduces this region-independent bias. Single seed, same validation fixture: exploratory only; no improvement is assumed.",
+  "evidence": {
+    "path": "/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/training-report.json",
+    "sha256": "611d0d106ded8bbaac01798e9751bb0eb38d59ee052081d4118bcc7316e7adc0",
+    "field": "diagnostics.regions",
+    "value": {
+      "dense": {
+        "voxels": 16,
+        "bias": 0.30912768840789795,
+        "mae": 0.30912768840789795,
+        "rmse": 0.3157114749290771,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.0374924142342034,
+        "unstable_nll_voxels": 16
+      },
+      "sparse": {
+        "voxels": 8,
+        "bias": 0.3151271343231201,
+        "mae": 0.3151271343231201,
+        "rmse": 0.3244080838609375,
+        "covered_95": 0,
+        "mean_predictive_sd": 0.05821194908919207,
+        "unstable_nll_voxels": 8
+      }
+    }
+  },
+  "config_diff": {
+    "training.n_steps": {
+      "before": 30,
+      "after": 300
+    }
+  },
+  "validation_use": "Exploratory: validation guided this proposal; child validation is not independent confirmation",
+  "execution": "Not executed. Requires explicit request; fresh output and fixed data/scoring protocol."
+}

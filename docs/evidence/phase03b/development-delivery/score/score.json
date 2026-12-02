@@ -1,0 +1,107 @@
+{
+  "run": "/tmp/resum-flex-03b/outputs/lar-training/delivery-trial/model",
+  "stream_run": false,
+  "resolved_config": {
+    "run": "/tmp/resum-flex-03b/outputs/lar-training/delivery-trial/model",
+    "checkpoints": [
+      "best"
+    ],
+    "sets": [
+      "rate_test/hf"
+    ],
+    "donors": "scored",
+    "seed": 0,
+    "threads": 1,
+    "data_provider": "run",
+    "data_directory": "/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/finalization/prepared/views/absolute",
+    "plot_ylim": null,
+    "unblind_test": true,
+    "output_directory": "/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/finalization/score"
+  },
+  "data_directory": "/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/finalization/prepared/views/absolute",
+  "rows": [
+    {
+      "checkpoint": "best",
+      "step": 270,
+      "partition": "rate_test",
+      "fidelity": "hf",
+      "events": 1536,
+      "data": {
+        "path": "/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/finalization/prepared/views/absolute/view.npy",
+        "partition": "rate_test",
+        "sha256": "ca46abe15b2c6b13e48c62bb7cd448a90aee138e56ba62c75ab99b9dd6a14998"
+      },
+      "event_inputs": {
+        "donor_partition": "rate_test",
+        "donor_fidelity": "hf",
+        "seed": 0,
+        "donor_index": [
+          2,
+          2,
+          1
+        ],
+        "own_excluded": true,
+        "transfer": "provider transfer_events"
+      },
+      "normalization_check": "provider normalization equals checkpoint normalization",
+      "uncertainty": {
+        "method": "Laplace last layer",
+        "draws": 1024,
+        "seed": 0
+      },
+      "data_provider": "legend_optical_map_ml.provider:OpticalDataset",
+      "design_points": 3,
+      "hits": 374,
+      "weighting": "equal per validation design point",
+      "response_units": "original response",
+      "mean_observed": 0.24348958333333334,
+      "mean_predicted": 0.24525006612141928,
+      "mean_bias": 0.0017604827880859375,
+      "mae": 0.03331565856933594,
+      "rmse": 0.0347743201193969,
+      "pearson_r": 0.38186204864308304,
+      "spearman_r": 0.5,
+      "calibration_slope": 0.9106659196123947,
+      "calibration_intercept": 0.020148706333870448,
+      "calibration_note": "Descriptive OLS: observed = intercept + slope * predicted; noisy observations",
+      "crps": 0.020713907356063526,
+      "interval_metrics": {
+        "1": {
+          "nominal_probability": 0.6826894921370859,
+          "inside": 1,
+          "total": 3,
+          "coverage": 0.3333333333333333,
+          "mean_width": 0.05859375,
+          "interval_score": 0.08731824259471437
+        },
+        "2": {
+          "nominal_probability": 0.9544997361036416,
+          "inside": 3,
+          "total": 3,
+          "coverage": 1.0,
+          "mean_width": 0.11422736330340194,
+          "interval_score": 0.11422736330340194
+        },
+        "3": {
+          "nominal_probability": 0.9973002039367398,
+          "inside": 3,
+          "total": 3,
+          "coverage": 1.0,
+          "mean_width": 0.165116663346441,
+          "interval_score": 0.165116663346441
+        }
+      },
+      "weighted_interval_score": 0.009507611056513904,
+      "predictive_nll": 4.249927287847605,
+      "predictive_distribution": "binomial counts mixed over draws of p",
+      "nll_measure": "count probability mass; not comparable to a density NLL",
+      "coverage": {
+        "1": 0.3333333333333333,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "draws": 1024,
+      "plugin_count_nll": 4.871279367197943
+    }
+  ]
+}

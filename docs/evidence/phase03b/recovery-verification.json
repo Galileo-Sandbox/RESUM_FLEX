@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "identity": "/tmp/resum-flex-03b/outputs/lar-training/recovery-baseline",
+  "training_invocations": 1,
+  "training_receipt_unchanged": true,
+  "validation_voxels": 24,
+  "stages": [
+    [
+      "train",
+      5.021558535998338
+    ],
+    [
+      "predict",
+      1.216301514999941
+    ],
+    [
+      "score",
+      1.766966458002571
+    ],
+    [
+      "benchmark",
+      1.466380507001304
+    ]
+  ]
+}

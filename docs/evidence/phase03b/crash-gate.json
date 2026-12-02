@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "wall_seconds": 19.71795931199449,
+  "hard_killed_stage": "predict",
+  "surviving_child_lock": "PASS",
+  "train_receipt_unchanged": true,
+  "training_invocations": 1,
+  "archive": "/tmp/resum-flex-03b/outputs/lar-training/crash-baseline/attempts/predict-gt9w443b",
+  "run": "/tmp/resum-flex-03b/outputs/lar-training/crash-baseline"
+}

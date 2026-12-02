@@ -1,0 +1,19 @@
+{
+  "examples/lar_synthetic/finalization.py": "e9fa8a626c4f5ab865136260b281a7c37f2d179e1b4fc0c6c9cd4bd5e7f58f30",
+  "examples/lar_synthetic/training.py": "02203dff60acd6aba9584324aef6c3ad2301fe3cc9af6615221b3986328d1c0c",
+  "examples/lar_synthetic/trials.py": "1554f78d2ec9de6448bdcf4225a53a8edb17b06f094738da51c71dd5bc2e9079",
+  "examples/lar_synthetic/diagnostics.py": "86fbe92de1d7cfd783498ac4f92b5dd9e55d61b6940cd22c879581925c093f20",
+  "examples/lar_synthetic/lifecycle.py": "fb6df0841b4aea378049c5aeb0bff319d099044de7c00c7dfea111cefd5d2d8d",
+  "examples/lar_synthetic/run_notebook.py": "e2484313e416315ad34835b831f64b40db341fed14d80cf9ca7722d310a958d4",
+  "examples/lar_synthetic/workflow.py": "1ad5c414aa3448691cf49ec487e5267aa0865fa096b1c00f3d304edaea5d4dcb",
+  "examples/lar_synthetic/final_evaluation.py": "6e85b11b7e4acf3ac9e6c6b217ff6fe0c5cbb0155336c6948bdd71b945bdb126",
+  "examples/lar_synthetic/studies.py": "6df9a2537f4c1187885379b55a5ded91ab5deef88f225b675b82d058c2c9fa31",
+  "examples/lar_synthetic/synthetic.py": "dc2a7c3fe4e6973b42f819a8e3a00bd8d840be581cf63e797f87e1d83acb0b0f",
+  "examples/lar_synthetic/render_overview.py": "21c8dfbbb8370d39d452e65c374bd0cc12c00e8a610a7e82e5c3a4261a1f566c",
+  "examples/lar_synthetic/bootstrap.py": "8796afc2399d02d039eef4407b05272f3aa41a719ca99c8cead1b3cdad0b438f",
+  "examples/lar_synthetic/config.toml": "8987fe8b2654572d6661dbc44973a01237086b8674355747a9e62e3f581c1ebe",
+  "examples/lar_synthetic/research.toml": "9e30fce49079a1e85d0e2fa7db102b5bc526c841e057db90241e25461d03234b",
+  "examples/lar_synthetic/training.yaml": "6a058cf137db7ff2643fbfd940b32d51af04ec40a25654612133a6563875a220",
+  "notebooks/lar_synthetic_preparation.ipynb": "bddeaace49e8a1a887271b93722e0c0215089565abd288c2d8f869466480bd0c",
+  "notebooks/lar_synthetic_training.ipynb": "c36d7547083195d787e7ad696b7c3fbf2429a9576765e6516583c1a9ca1220f9"
+}

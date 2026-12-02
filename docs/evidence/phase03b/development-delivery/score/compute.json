@@ -1,0 +1,99 @@
+{
+  "stages": [
+    {
+      "name": "data_loading",
+      "wall_seconds": 0.0015499660075875,
+      "cpu_seconds": 0.0015479999999998828,
+      "allocated_cores": 12,
+      "core_hours": 5.1665533586249996e-06,
+      "cpu_utilization": 0.08322763168256632,
+      "torch_threads": 1
+    },
+    {
+      "name": "prediction",
+      "wall_seconds": 0.012584242998855188,
+      "cpu_seconds": 0.012573999999999863,
+      "allocated_cores": 12,
+      "core_hours": 4.1947476662850626e-05,
+      "cpu_utilization": 0.08326550380731246,
+      "torch_threads": 1
+    },
+    {
+      "name": "scoring",
+      "wall_seconds": 0.0025168279971694574,
+      "cpu_seconds": 0.002517999999999798,
+      "allocated_cores": 12,
+      "core_hours": 8.389426657231525e-06,
+      "cpu_utilization": 0.0833721388864495,
+      "torch_threads": 1
+    },
+    {
+      "name": "plots",
+      "wall_seconds": 0.3097324339905754,
+      "cpu_seconds": 0.3097289999999999,
+      "allocated_cores": 12,
+      "core_hours": 0.0010324414466352512,
+      "cpu_utilization": 0.08333240942014283,
+      "torch_threads": 1
+    }
+  ],
+  "total": {
+    "name": "total",
+    "wall_seconds": 0.39454340700467583,
+    "cpu_seconds": 0.394838,
+    "allocated_cores": 12,
+    "core_hours": 0.0013151446900155862,
+    "cpu_utilization": 0.08339555567906556,
+    "torch_threads": 1
+  },
+  "environment": {
+    "hostname": "ligroup",
+    "slurm_job_id": null,
+    "slurm_cpus_on_node": null,
+    "allocated_cpus": 24,
+    "allocated_cores": 12,
+    "gpus": "0",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "code": {
+    "source": "/tmp/resum-flex-03b/outputs/lar-runtime/framework-b185b97dceb8158513a74b1c1b17fe7821f3cfed",
+    "commit": "b185b97dceb8158513a74b1c1b17fe7821f3cfed",
+    "branch": null,
+    "dirty": false,
+    "python": "3.11.15",
+    "packages": {
+      "resum-flex": "0.0.1",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "torch": "2.11.0+cpu",
+      "pydantic": "2.13.5",
+      "pyyaml": "6.0.3",
+      "matplotlib": "3.11.1",
+      "GPy": null,
+      "emukit": null,
+      "scikit-learn": null,
+      "lightgbm": null
+    },
+    "torch_cuda": null,
+    "command": [
+      "/tmp/resum-flex-03b/outputs/lar-runtime/framework-b185b97dceb8158513a74b1c1b17fe7821f3cfed/core/surrogates/__main__.py",
+      "score",
+      "/tmp/resum-flex-03b/outputs/lar-training/delivery-baseline/preparation/finalization/score.yaml"
+    ],
+    "modules": [
+      {
+        "module": "legend_optical_map_ml.provider",
+        "distribution": "legend-optical-map-ml",
+        "version": "0.1.0",
+        "source": "/tmp/resum-flex-03b/outputs/lar-runtime/application-31ee07fbc516222dea0e49050a208daa115321de/legend_optical_map_ml",
+        "commit": "31ee07fbc516222dea0e49050a208daa115321de",
+        "branch": null,
+        "dirty": false
+      }
+    ]
+  }
+}

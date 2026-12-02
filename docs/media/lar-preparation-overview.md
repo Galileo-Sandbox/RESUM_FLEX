@@ -2,7 +2,8 @@
 
 **Preparation only (phase 02a).** This overview stops before training. For CPU
 training, unlabeled prediction and HF validation, see the
-[training tutorial](../lar-synthetic-training.md). A broader overview will follow phase 03.
+[training tutorial](../lar-synthetic-training.md). For the full released lifecycle, watch the
+[framework overview](framework-overview.md).
 
 Original narrated slides inspired by https://siderius.scitra.org/. Local synthetic speech; captions included. Figures and counts come from the saved `baseline-02b/report.json` preparation artifact (clean commit `d1eedc0`; archived in canonical `evidence-02b`). The preparation snapshot ran at clean commit `d1eedc0`; it is historical
 preparation evidence, not phase 02b final training acceptance. This is an overview,

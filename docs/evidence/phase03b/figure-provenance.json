@@ -1,0 +1,32 @@
+{
+  "s1-reconstruction.png": {
+    "source": "outputs/s1/delivery-baseline/minimal_example.executed.ipynb",
+    "source_sha256": "83add2fbdd82e8ec31eee33a19f7665462d00d83845736616541a6b2b84d6f5b",
+    "figure_sha256": "eca12728aa1a0b59f5157426de53d58f9ff61367961a7ff120c330f0232245a5"
+  },
+  "s1-initial-gp.png": {
+    "source": "outputs/s1/delivery-baseline/minimal_example.executed.ipynb",
+    "source_sha256": "83add2fbdd82e8ec31eee33a19f7665462d00d83845736616541a6b2b84d6f5b",
+    "figure_sha256": "95ae85bc8d6a987397c02346e995b141ed2dc635f3d9539808517406c9df7d86"
+  },
+  "s1-ivr.png": {
+    "source": "outputs/s1/delivery-baseline/minimal_example.executed.ipynb",
+    "source_sha256": "83add2fbdd82e8ec31eee33a19f7665462d00d83845736616541a6b2b84d6f5b",
+    "figure_sha256": "a90f6f6561eac05440ede3279eb55c723defad3d21abf52cd8e838ec9ce0070e"
+  },
+  "lar-research-diagnostics.png": {
+    "source": "outputs/lar-training/delivery-baseline/diagnostics.png",
+    "source_sha256": "611d98b18a0477caa941bd5cf3393a7fbad1a97cb86415ad3ea91bc80f7b3b0d",
+    "figure_sha256": "611d98b18a0477caa941bd5cf3393a7fbad1a97cb86415ad3ea91bc80f7b3b0d"
+  },
+  "lar-trial-diagnostics.png": {
+    "source": "outputs/lar-training/delivery-trial/diagnostics.png",
+    "source_sha256": "645dd40c6d359a0cfe9237e368ed6770b6b79514dac8a00371fcec186b82f56c",
+    "figure_sha256": "645dd40c6d359a0cfe9237e368ed6770b6b79514dac8a00371fcec186b82f56c"
+  },
+  "lar-final-map.png": {
+    "source": "outputs/lar-delivery/map-and-test.png",
+    "source_sha256": "b2ce9593af8777412db32c4d6f4eb93c03357d489c4019731792d96e80d1a12e",
+    "figure_sha256": "b2ce9593af8777412db32c4d6f4eb93c03357d489c4019731792d96e80d1a12e"
+  }
+}
