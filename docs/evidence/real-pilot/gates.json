@@ -1,0 +1,34 @@
+{
+  "online_entrypoint": {
+    "command": "pixi run lar-real-pilot --cache-dir CACHE --output-dir NEW_OUTPUT --runtime INSTALLED_PYTHON",
+    "complete": true,
+    "includes": [
+      "SSH manifest transfer",
+      "selected-file rsync",
+      "native training",
+      "input-only prediction",
+      "HF score",
+      "raw recount",
+      "scalar score check",
+      "fresh full replay"
+    ]
+  },
+  "cold_scientific_environment": {
+    "command": "pixi run lar-real-pilot --offline --cache-dir CACHE --output-dir NEW_OUTPUT",
+    "complete": true,
+    "new_venv": true,
+    "package_download_cache_reused": true,
+    "framework_lock_frozen": true,
+    "application_constrained_to_framework": true,
+    "raw_data_cache_reused": true
+  },
+  "offline_entrypoint": {
+    "complete": true,
+    "unlabeled_and_HF_arrays_exact": true
+  },
+  "negative_checks": [
+    "unsupported volume rejected before transfer",
+    "existing output rejected before transfer"
+  ],
+  "plot_review_correction": "Saved 95.45% predictive intervals replace 1 SD bars; no model rerun or new score selection"
+}

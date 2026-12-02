@@ -169,3 +169,10 @@ freezes development; only explicit finalization opens the declared final HF coho
 at most once. Partial optimizer resume is unsupported. Tutorials, actual artifacts
 and the independent Opus-authored overview are mapped in docs/release-verification.md.
 Real-detector/NERSC qualification remains separate and externally blocked.
+
+`pixi run lar-real-pilot` runs the bounded external-provider real-data example in
+`examples/lar_real`, documented in `docs/lar-real-pilot.md`. It downloads only a
+fixed development subset after reconstructing the original application split,
+excludes reserved positions, trains an LF-only MLP/BLL and verifies a fresh seeded
+replay. It is not Ann's full benchmark reproduction or a final-test operation.
+Raw data remain in ignored cache; never commit raw inputs or private event arrays.

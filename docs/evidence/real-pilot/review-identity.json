@@ -1,0 +1,23 @@
+{
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 38321,
+      "cacheReadInputTokens": 12918,
+      "cacheCreationInputTokens": 17270,
+      "webSearchRequests": 0,
+      "costUSD": 0.9071796,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 34838,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17270,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "is_error": false,
+  "permission_denials": [],
+  "coverage": "Sanitized aggregate summary and derived plot only; no raw arrays or implementation audit"
+}
