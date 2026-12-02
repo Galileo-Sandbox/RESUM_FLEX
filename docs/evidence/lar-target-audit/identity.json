@@ -1,0 +1,13 @@
+{
+  "model": "claude-opus-5-5",
+  "session_id": "5b13ba46-77e0-4340-b3a2-77122a4f87a4",
+  "verdict": "PASS",
+  "scope": "Audit plus listed public source files and approved 120-file max_n_part aggregate; no raw/private/test data",
+  "disposition": "Applied nonblocking cache-preservation precision and exact link-line corrections; no change to scientific conclusions",
+  "not_independently_checked": [
+    "Parent-reported version diff",
+    "Selected-file metadata aggregate",
+    "Parent-executed synthetic fixture tests",
+    "Upstream detector-response campaign configuration"
+  ]
+}
