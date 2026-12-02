@@ -25,15 +25,17 @@ The NumPy 1.26 and NumPy 2.x compatibility environments have separate test tasks
 See [release verification](docs/release-verification.md) for the checks performed
 on this study release and `CLAUDE.md` for the architecture brief.
 
-## Run a complete synthetic study
+## Run a study example
 
-Start with either English tutorial. Commands create real plots and print the saved
-notebook or report path; no user configuration editing is needed.
+Start with an English tutorial. Commands create plots and print the saved notebook
+or report path. Synthetic examples need no data access; the real-data pilot requires
+NERSC permission and a working SSH login.
 
 | Example | One-command start | Continue |
 |---|---|---|
 | General S1: CNP → MFGP → IVR | `pixi run demo` | [Full tutorial](docs/general-minimal-example.md) · [Research loop](docs/general-study-comparison.md) |
 | Synthetic LAr support model | `pixi run lar-research` | [Full tutorial: baseline through final report](docs/lar-complete-example.md) |
+| Real LAr development pilot (requires NERSC permission) | `pixi run lar-real-pilot` | [Tutorial, measured results and exact replay](docs/lar-real-pilot.md) |
 
 [Watch the framework overview](docs/media/framework-overview.md) ·
 [Independent operations and architecture](docs/study-plugins.md) ·
@@ -47,7 +49,8 @@ requests. LAr uses a separate pinned application runtime on Linux/macOS; the S1
 example requires no LAr installation. Recovery verifies and reuses completed
 stages; partial optimizer-state resume is unsupported. LAr test inputs remain
 excluded until an explicit finalization request after model selection.
-These examples demonstrate synthetic workflows, not real-detector qualification.
+The real-data pilot evaluates a fixed development cohort and leaves final test data
+reserved. None of these examples establishes real-detector qualification.
 
 ## Generic surrogate toolkit
 
