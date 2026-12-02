@@ -35,6 +35,16 @@ Keep node labels short, provide generous padding, and connect arrows at box edge
 crossing labels. Do not solve text density by shrinking fonts. Narration carries the details;
 the screen helps viewers follow the action and understand the result.
 
+All project images, diagrams and videos must be authored **and** rendered/exported
+by an actual Claude Opus 5.5 session, as explicitly requested by the operator.
+Coordinating workers may gather facts, read references and verify results; they
+must not create or redesign visual assets, or represent review-only involvement
+as production. Use the actual SIDERIUS video and GonnaGiveYouUp workflow sources
+as read-only design references; avoid text-heavy boxes. Produce small design
+proofs before bulk rendering so visual feedback can be incorporated early.
+Existing authorization still applies; this staging does not introduce a new
+approval requirement.
+
 ## Concepts
 - `θ` design parameters (one per simulation trial / design point), `φ` event parameters,
   `X` binary outcomes. Modes FULL (θ,φ,X), EVENT_ONLY (φ,X), DESIGN_ONLY (θ,X): missing inputs
@@ -198,3 +208,10 @@ fixed development subset after reconstructing the original application split,
 excludes reserved positions, trains an LF-only MLP/BLL and verifies a fresh seeded
 replay. It is not Ann's full benchmark reproduction or a final-test operation.
 Raw data remain in ignored cache; never commit raw inputs or private event arrays.
+
+Capability documentation lives in `docs/study-capabilities.md`;
+`docs/contracts/study-capabilities.json` describes existing skills and application
+bindings only and is never an execution registry. After changing documented
+routes or contracts, run `python3 scripts/build_study_capability_reference.py` to rebuild
+the detailed reference, then use `--check` to verify binding
+and generated-text consistency. Review the hand-written overview separately.

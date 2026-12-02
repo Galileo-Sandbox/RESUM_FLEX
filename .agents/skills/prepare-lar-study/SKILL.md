@@ -15,8 +15,10 @@ read `docs/framework-integration.md` for source identity and limits. The applica
 stays pinned. Commands without this flag preserve the historical pinned mode shown
 in the overview. A reused preparation or trial inherits its recorded source; never
 substitute today's source when recovering or inspecting a historical run.
-The bundled LAr selection path supports MLP with a Bayesian last layer only. Generic
-GP/model-family availability does not expand the supported trial or finalization protocol.
+The bundled LAr baseline uses MLP with a Bayesian last layer. The research trial
+and selection paths also support the native Fourier-theta field with a Bayesian
+last layer; see `docs/lar-study-comparison.md`. Generic GP/model-family availability
+does not expand the supported trial or finalization protocol.
 
 For a request to generate or prepare a new example, run `pixi run lar-demo` from
 this checkout's root. Pixi installs the isolated pinned runtime and creates a fresh

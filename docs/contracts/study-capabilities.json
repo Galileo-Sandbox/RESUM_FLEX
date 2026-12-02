@@ -1,0 +1,411 @@
+{
+  "format_version": 1,
+  "purpose": "Documentation metadata only. No runtime reads this file; it neither executes nor validates a study.",
+  "preset_snapshot": {
+    "s1": {
+      "description": "Bundled synthetic S1 minimal example",
+      "command": [
+        "pixi",
+        "run",
+        "demo"
+      ],
+      "output_root": "outputs/s1",
+      "completed_notebook": "minimal_example.executed.ipynb"
+    },
+    "lar": {
+      "description": "Bundled synthetic optical volume and development-only preparation",
+      "command": [
+        "pixi",
+        "run",
+        "lar-demo"
+      ],
+      "output_root": "outputs/lar",
+      "completed_notebook": "lar_synthetic_preparation.executed.ipynb",
+      "completion_record": "report.json",
+      "skill": ".agents/skills/prepare-lar-study/SKILL.md"
+    },
+    "lar-training": {
+      "description": "Synthetic LAr support-model training, unlabeled prediction and HF validation",
+      "command": [
+        "pixi",
+        "run",
+        "lar-train"
+      ],
+      "output_root": "outputs/lar-training",
+      "completed_notebook": "lar_synthetic_training.executed.ipynb",
+      "completion_record": "training-report.json",
+      "skill": ".agents/skills/train-lar-study/SKILL.md"
+    },
+    "lar-research": {
+      "description": "Synthetic LAr research fixture with 24 disjoint HF validation voxels",
+      "command": [
+        "pixi",
+        "run",
+        "lar-research"
+      ],
+      "output_root": "outputs/lar-training",
+      "completed_notebook": "lar_synthetic_training.executed.ipynb",
+      "completion_record": "training-report.json",
+      "completion_fields": {
+        "profile": "research"
+      },
+      "skill": ".agents/skills/train-lar-study/SKILL.md"
+    },
+    "lar-real": {
+      "description": "Fixed real LAr development pilot with raw-count checks and exact same-environment replay; requires NERSC data access",
+      "command": [
+        "pixi",
+        "run",
+        "lar-real-pilot"
+      ],
+      "output_root": "outputs/lar-real",
+      "skill": ".agents/skills/run-lar-real-pilot/SKILL.md"
+    }
+  },
+  "integrations": [
+    {
+      "id": "s1",
+      "title": "General S1 example",
+      "presets": [
+        "s1"
+      ],
+      "skills": [
+        "run-study",
+        "inspect-study-run",
+        "diagnose-study",
+        "compare-study-runs",
+        "propose-study-trial",
+        "execute-study-trial",
+        "export-study"
+      ],
+      "note": "Seed-repeat proposal only; no stage recovery or final HF selection."
+    },
+    {
+      "id": "lar-synthetic",
+      "title": "Synthetic LAr example",
+      "presets": [
+        "lar",
+        "lar-training",
+        "lar-research"
+      ],
+      "skills": [
+        "run-study",
+        "prepare-lar-study",
+        "train-lar-study",
+        "inspect-study-run",
+        "diagnose-study",
+        "compare-study-runs",
+        "propose-study-trial",
+        "execute-study-trial",
+        "recover-study-run",
+        "select-study-model",
+        "finalize-study",
+        "export-study"
+      ],
+      "note": "Research profile for proposals and selection; comparison requires at least 16 compatible validation voxels."
+    },
+    {
+      "id": "lar-real",
+      "title": "Real LAr pilot",
+      "presets": [
+        "lar-real"
+      ],
+      "skills": [
+        "run-study",
+        "run-lar-real-pilot",
+        "inspect-study-run"
+      ],
+      "note": "Run a fixed pilot or inspect its explicit path; no synthetic trial/finalization compatibility."
+    }
+  ],
+  "skills": [
+    {
+      "id": "run-study",
+      "title": "Run a supported example",
+      "inputs": [
+        "request: a new run; preset?: one of the five names in study-presets.toml (default s1)",
+        "output_dir?: fresh directory path; settings come from the preset and recorded scientific configuration"
+      ],
+      "outputs": [
+        "S1 RUN/minimal_example.executed.ipynb: executed cells and figures",
+        "S1 RUN/study-result.json: grid_mae:number, grid_axes, proposal:null-or-object, comparison_protocol, rng, initial_posterior, ivr_trace, config, config_path, config_sha256, notebook_sha256, source.files_sha256, packages",
+        "Other presets: the delegated skill owns all artifacts; no common result object"
+      ],
+      "owners": [
+        "scripts/study_presets.py:resolve_preset",
+        "scripts/run_minimal_example.py:main"
+      ],
+      "commands": [
+        "pixi run demo --output-dir RUN"
+      ],
+      "boundary": "Delegates specialized presets and stops generic routing. A requested run never becomes an automatic campaign."
+    },
+    {
+      "id": "inspect-study-run",
+      "title": "Inspect saved evidence",
+      "inputs": [
+        "artifact: explicit file or resolved run directory, including partial/failed evidence; alternatively latest + preset",
+        "question: requested quantities or interpretation; no serialized request schema"
+      ],
+      "outputs": [
+        "answer: facts, units/stage, artifact path + field/cell references, missing or contradictory evidence; conversational contract, not a JSON response model",
+        "latest helper stdout: one absolute notebook path; selection is not proof of scientific coherence"
+      ],
+      "owners": [
+        "scripts/study_presets.py:select_result",
+        "scripts/study_presets.py:is_completed"
+      ],
+      "commands": [
+        "python3 scripts/study_presets.py latest --preset s1"
+      ],
+      "boundary": "Read-only. Real pilot requires an explicit run path. Never execute a notebook or read reserved test outcomes to fill a gap."
+    },
+    {
+      "id": "diagnose-study",
+      "title": "Diagnose saved errors and residuals",
+      "inputs": [
+        "run: existing S1 or synthetic LAr directory; relevant logs/artifacts for an incomplete run",
+        "S1: study-result.json plus hash-linked notebook/config; LAr: completed training-report.json and referenced development evidence for the helper"
+      ],
+      "outputs": [
+        "S1 stdout JSON: grid_mae, comparison_protocol, rng, initial_posterior, ivr_trace",
+        "LAr stdout JSON: run, report_sha256, status, validation_voxels, verification, diagnostics, rng, trial_lineage, scope",
+        "Agent interpretation: observations and uncertainty limitations with references; no mandatory saved diagnosis file"
+      ],
+      "owners": [
+        "scripts/s1_studies.py:load",
+        "scripts/s1_studies.py:diagnose",
+        "examples/lar_synthetic/studies.py:load_run",
+        "examples/lar_synthetic/studies.py:diagnose"
+      ],
+      "commands": [
+        "python3 scripts/s1_studies.py diagnose RUN",
+        "python3 examples/lar_synthetic/studies.py diagnose RUN"
+      ],
+      "boundary": "Read-only. Incomplete evidence can be explained, but the completed-run helper may reject it. Real-pilot-specific inspection belongs to its own skill."
+    },
+    {
+      "id": "compare-study-runs",
+      "title": "Compare two saved development runs",
+      "inputs": [
+        "left, right: two existing compatible run directories; recorded configuration and evidence, not current defaults",
+        "LAr helper: saved diagnostics v1, same data/donors/scoring/source/runtime, at least 16 validation voxels"
+      ],
+      "outputs": [
+        "S1 stdout JSON: compatible:true, grid_mae_left:number, grid_mae_right:number, difference_right_minus_left:number, winner:null, interpretation:string",
+        "LAr stdout JSON: left, right, compatible:true, models, validation_voxels, difference_right_minus_left:{predictive_nll,plugin_count_nll,count_nll,mae,rmse}, unstable_nll_voxels, predictive_nll_conclusion, winner:null, interpretation, regions"
+      ],
+      "owners": [
+        "scripts/s1_studies.py:compare",
+        "examples/lar_synthetic/studies.py:compatibility",
+        "examples/lar_synthetic/studies.py:compare"
+      ],
+      "commands": [
+        "python3 scripts/s1_studies.py compare LEFT RIGHT",
+        "python3 examples/lar_synthetic/studies.py compare LEFT RIGHT"
+      ],
+      "boundary": "Read-only. Incompatibility is an error, not a forced ranking. An unstable count NLL cannot establish improvement. No synthetic-versus-real comparison contract."
+    },
+    {
+      "id": "propose-study-trial",
+      "title": "Save a bounded follow-up",
+      "inputs": [
+        "baseline: completed baseline path, not a child trial; LAr requires profile=research and an unfrozen preparation; saved diagnostics.version=1 and full compatibility checks are required for LAr",
+        "rationale: nonempty development-evidence text; output: new JSON file outside runs/preparation",
+        "S1 seed: integer 0..2147483647 different from baseline training.seed; evidence field fixed to grid_mae",
+        "LAr changes: allowed dotted keys or one native model switch; field: existing diagnostics.* or verification.* report field"
+      ],
+      "outputs": [
+        "PROPOSAL.json: application:string, baseline:absolute path, baseline_sha256:SHA-256, evidence:{path,sha256,field,value}, rationale:string, config_diff:{dotted_key:{before,after}}",
+        "S1 adds interpretation:string; LAr adds validation_use:string and execution:string. See the field table in docs/study-capabilities.md."
+      ],
+      "owners": [
+        "scripts/s1_studies.py:propose",
+        "scripts/s1_studies.py:validate_proposal",
+        "examples/lar_synthetic/trials.py:propose",
+        "examples/lar_synthetic/trials.py:apply_diff",
+        "examples/lar_synthetic/trials.py:validate_proposal"
+      ],
+      "commands": [
+        "python3 scripts/s1_studies.py propose RUN --seed 1 --rationale REASON --output PROPOSAL.json",
+        "python3 examples/lar_synthetic/trials.py RUN --change training.seed=1 --field verification.mae --rationale REASON --output PROPOSAL.json"
+      ],
+      "boundary": "Writes a proposal only. Model selection and rationale are host reasoning; application code validates supported changes. No automatic tuning chains or guaranteed improvement."
+    },
+    {
+      "id": "execute-study-trial",
+      "title": "Execute an identified proposal",
+      "inputs": [
+        "request: explicit execution of a named saved proposal, including existing session authorization",
+        "proposal: validated PROPOSAL.json; output_dir: new child directory; original baseline sources/runtime and evidence must remain available"
+      ],
+      "outputs": [
+        "S1 child RUN/config.yaml, proposal.json, study-result.json: proposal object + proposal_sha256, actual config, notebook and results",
+        "LAr child RUN/proposal.json, train.yaml, training-report.json: proposal lineage, resolved_training and development results; prepared_source remains the original preparation"
+      ],
+      "owners": [
+        "scripts/s1_studies.py:validate_proposal",
+        "scripts/run_minimal_example.py:main",
+        "examples/lar_synthetic/trials.py:validate_proposal",
+        "examples/lar_synthetic/bootstrap.py:main"
+      ],
+      "commands": [
+        "pixi run demo --proposal PROPOSAL.json --output-dir CHILD",
+        "pixi run lar-train --proposal PROPOSAL.json --output-dir CHILD"
+      ],
+      "boundary": "Fresh outputs preserve baseline. Revalidates hashes and allowed diff. Does not turn one authorized trial into an unbounded search; real pilot is unsupported."
+    },
+    {
+      "id": "recover-study-run",
+      "title": "Recover verified development stages",
+      "inputs": [
+        "run: explicit interrupted synthetic LAr training directory in original checkout/runtime; existing session authorization",
+        "saved runtime/config/source hashes and stage receipts: reusable only when verified; no changed settings"
+      ],
+      "outputs": [
+        "Same RUN: verified completed stages retained; unfinished supported development stages completed; prior failed stage outputs archived under attempts/",
+        "RUN/training-report.json and executed notebook on completion; preserved failure evidence if recovery is refused"
+      ],
+      "owners": [
+        "examples/lar_synthetic/bootstrap.py:resume_run",
+        "examples/lar_synthetic/training.py:run_stage",
+        "examples/lar_synthetic/lifecycle.py:verify_identity"
+      ],
+      "commands": [
+        "pixi run lar-train --resume RUN"
+      ],
+      "boundary": "No partial optimizer/RNG resume. Ambiguous training attempts and interrupted preparation cannot resume. Nontraining stages permit at most three archived retries. No S1/real-pilot/final-test recovery."
+    },
+    {
+      "id": "select-study-model",
+      "title": "Freeze a chosen model",
+      "inputs": [
+        "run: explicitly chosen completed synthetic LAr research candidate (MLP/BLL or Fourier-theta field/BLL)",
+        "reason: nonempty development rationale; recorded preparation/model/checkpoint identity; no test outcomes"
+      ],
+      "outputs": [
+        "PREPARATION/selection.json: version:1, run:absolute path, study:absolute preparation path, reason, decision_evidence, report_sha256, checkpoint:\"best\", best_step, checkpoint_sha256:{path:hash}, test_protocol, test_access, post_test",
+        "PREPARATION/selection.sha256: selection integrity digest"
+      ],
+      "owners": [
+        "examples/lar_synthetic/finalization.py:select",
+        "examples/lar_synthetic/finalization.py:validate_selection",
+        "examples/lar_synthetic/model_options.py:preflight_model"
+      ],
+      "commands": [
+        "pixi run lar-select RUN --reason REASON"
+      ],
+      "boundary": "One frozen choice per shared preparation closes further trials. Selection uses metadata only and does not authorize test access. No S1 or real-pilot selection protocol."
+    },
+    {
+      "id": "finalize-study",
+      "title": "Evaluate the frozen final test once",
+      "inputs": [
+        "request: explicit final evaluation of the selected candidate, including applicable existing authorization",
+        "run: frozen research candidate; selection.json and unchanged checkpoint/protocol/runtime; no new settings"
+      ],
+      "outputs": [
+        "PREPARATION/finalization/attempt.json: status started/failed/complete; complete record includes selection_sha256, run and artifacts hashes",
+        "Final directory: final-report.json, map.csv/map.npz, map-and-test.png, test-predictions.csv, score/, benchmark/, report.html/report.md"
+      ],
+      "owners": [
+        "examples/lar_synthetic/finalization.py:validate_selection",
+        "examples/lar_synthetic/finalization.py:finalize"
+      ],
+      "commands": [
+        "pixi run lar-finalize RUN"
+      ],
+      "boundary": "Only the frozen three 512-photon HF rate_test voxels; three 128-photon voxels excluded and evt_test unused. At most one attempt; failure is terminal. Never route test scores into this study's next proposal."
+    },
+    {
+      "id": "export-study",
+      "title": "Export verified saved results",
+      "inputs": [
+        "application: s1 or lar; run: saved S1 result or selected LAr candidate with complete finalization",
+        "output_dir: new delivery directory; source artifacts remain available for verification"
+      ],
+      "outputs": [
+        "S1 delivery: report.html/report.md, figure-N.png, study-result.json, config.yaml, minimal_example.executed.ipynb",
+        "LAr delivery: recorded finalization artifacts plus attempt.json; report.html and sampled map with provenance"
+      ],
+      "owners": [
+        "scripts/export_study.py:export_s1",
+        "scripts/export_study.py:export_lar"
+      ],
+      "commands": [
+        "pixi run study-export s1 RUN --output-dir DELIVERY",
+        "pixi run study-export lar RUN --output-dir DELIVERY"
+      ],
+      "boundary": "Reads existing evidence and writes a new delivery; no training, scoring, implicit finalization or relocatable runtime. No real-pilot export command."
+    },
+    {
+      "id": "prepare-lar-study",
+      "title": "Prepare synthetic optical data",
+      "inputs": [
+        "request: new preparation, or inspect an explicit saved preparation",
+        "output_dir?: fresh path; framework_source?: integrated or pinned; pinned application/config.toml and synthetic generation defaults"
+      ],
+      "outputs": [
+        "RUN/report.json: status complete for finished tutorial; sampling, recounts, sample and source identity",
+        "RUN/lar_synthetic_preparation.executed.ipynb, input-index.json, role-audit.json, development inputs and prepared artifacts",
+        "Reserved test files are generated, but only non-outcome position metadata may be inspected"
+      ],
+      "owners": [
+        "examples/lar_synthetic/bootstrap.py:main",
+        "examples/lar_synthetic/training.py:validate_prepared",
+        "scripts/study_presets.py:is_completed"
+      ],
+      "commands": [
+        "pixi run lar-demo --framework-source integrated --output-dir RUN"
+      ],
+      "boundary": "Preparation is not training. Sparse coverage does not establish low response. Integrated framework recommended for new runs; historical runs retain recorded source mode."
+    },
+    {
+      "id": "train-lar-study",
+      "title": "Train, predict and validate synthetic LAr",
+      "inputs": [
+        "request: new training or inspect a saved training result; profile: demo or research selected by public task",
+        "output_dir?: fresh path; prepared_run?: completed compatible preparation; framework_source?: integrated or pinned, inherited when reusing preparation",
+        "training.yaml: native support model and training defaults; research.toml: 24-voxel validation fixture"
+      ],
+      "outputs": [
+        "RUN/training-report.json: status complete, stage support-model-hf-validation, profile, prepared_source, resolved_training, best_step, unlabeled_predictions, per_voxel, verification, scoring_selection, identity and hashes",
+        "RUN/lar_synthetic_training.executed.ipynb; model/, score/, benchmark/ and diagnostics for research runs"
+      ],
+      "owners": [
+        "examples/lar_synthetic/bootstrap.py:main",
+        "examples/lar_synthetic/training.py:validate_prepared",
+        "examples/lar_synthetic/training.py:verify_training",
+        "examples/lar_synthetic/studies.py:load_run"
+      ],
+      "commands": [
+        "pixi run lar-train --framework-source integrated --output-dir RUN",
+        "pixi run lar-research --framework-source integrated --output-dir RUN"
+      ],
+      "boundary": "LF event training/checkpoint selection, then HF development scoring. Default demo has only two scored voxels. No GP/IVR or final test. Predictive intervals omit donor Monte Carlo error."
+    },
+    {
+      "id": "run-lar-real-pilot",
+      "title": "Run or inspect the fixed real LAr pilot",
+      "inputs": [
+        "request: new pilot, or explicit existing run path for read-only inspection",
+        "config?: connection TOML with remote_root (fixed supported volume), ssh_host, ssh_identity, cache_root, output_root; host/identity/cache-dir/output-dir/runtime overrides are CLI paths/settings",
+        "offline?: reuse cached data; valid NERSC permission and SSH certificate needed for downloads; fresh output directory"
+      ],
+      "outputs": [
+        "RUN/identity.json, commands.json, verification.json, score/score.json, replay-verification.json and real-data-pilot.png",
+        "RUN/selection.json rows and raw-counts.json record LF training/checkpoint pools and HF development counts; verification.json compares model metrics with a training-only constant; replay-verification.json records exact same-environment replay.",
+        "RUN/selection.json: selected input rows/pools, not a frozen model; raw-counts.json: independent per-file counts; actions.json: launcher steps; packages.json: recorded runtime packages"
+      ],
+      "owners": [
+        "examples/lar_real/bootstrap.py:main",
+        "examples/lar_real/verify.py",
+        "examples/lar_real/replay.py"
+      ],
+      "commands": [
+        "pixi run lar-real-pilot --output-dir RUN"
+      ],
+      "boundary": "Fixed LF-only local CPU pilot; no notebook latest lookup, partial resume, model tuning, synthetic lifecycle or Ann reference benchmark reproduction. Raw photon arrays remain private."
+    }
+  ]
+}
