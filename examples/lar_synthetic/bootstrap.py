@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -63,6 +64,7 @@ def main() -> None:
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
     env.pop("PYTHONHOME", None)
+    env.pop("PYTHONOPTIMIZE", None)
     env.update(UV_PROJECT_ENVIRONMENT=str(environment), PYTHONNOUSERSITE="1")
     for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
         env[key] = "1"
@@ -122,19 +124,38 @@ def main() -> None:
         }
         for name, path in sources.items()
     }
+    authored = [
+        *sorted(HERE.glob("*.py")),
+        HERE / "config.toml",
+        ROOT / "notebooks/lar_synthetic_preparation.ipynb",
+    ]
+    identity["example"] = {
+        "commit": git(ROOT, "rev-parse", "HEAD"),
+        "dirty": bool(git(ROOT, "status", "--porcelain")),
+        "files_sha256": {
+            str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in authored
+        },
+    }
     (output / "runtime.json").write_text(json.dumps(identity, indent=2) + "\n")
     with (output / "installed-requirements.txt").open("w") as stream:
         subprocess.run(
             ["uv", "pip", "freeze", "--python", str(python)], stdout=stream, check=True, env=env
         )
     # This workspace core/schemas must not shadow the pinned fork; use the fresh output cwd.
-    run([str(python), str(HERE / "run_notebook.py"), str(output)], cwd=output, env=env)
+    try:
+        run([str(python), str(HERE / "run_notebook.py"), str(output)], cwd=output, env=env)
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(
+            f"Notebook failed; inspect {output / 'lar_synthetic_preparation.failed.ipynb'}"
+        ) from error
+    for name, spec in config["sources"].items():
+        checkout(cache, name, spec)  # Detect source changes made during execution too.
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
         raise SystemExit(
-            f"LAr preparation stopped: {error}. Check network/access and the named path."
+            f"LAr preparation stopped: {error}. Review the preceding stage error and named path."
         ) from error
