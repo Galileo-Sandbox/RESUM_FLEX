@@ -32,3 +32,56 @@ its configuration, kernel and package versions.
 The [inspection skill](../.agents/skills/inspect-study-run/SKILL.md) can answer
 from saved outputs. Try asking for ROC AUC as well: the demo records coverage
 and prediction error, so a good answer will identify the missing ROC AUC result.
+
+## Run and inspect in either host
+
+Install Pixi and sign in to your chosen host using your existing account. Open
+this repository's root as the workspace. No LAr application is needed.
+
+| Host | Project setup |
+| --- | --- |
+| Codex | Open the checkout; repository skills are discovered in `.agents/skills`. |
+| Claude Code | Start `claude` in the checkout; `.claude/skills` links to the same maintained skills. |
+
+Use a Git checkout that preserves symbolic links. If your Git installation
+materializes `.claude/skills` as a text file, enable symlinks and check out again
+before using Claude Code. No skills need copying into your home directory.
+
+Ask either host:
+
+> Run the general minimal example and explain the initial GP prediction at the
+> recorded query point and the first design IVR selected. Cite the saved result.
+
+The host runs the public Pixi task and reads the exact notebook path that run
+prints. A follow-up such as “Inspect my latest completed S1 demo and explain
+those two quantities again, without running anything” reads saved evidence.
+The shared skills are [run-study](../.agents/skills/run-study/SKILL.md) and
+[inspect-study-run](../.agents/skills/inspect-study-run/SKILL.md).
+
+## Presets and one-run overrides
+
+[study-presets.toml](../study-presets.toml) declares `s1` as the default, its
+public command and successful output location. Scientific settings stay in
+`notebooks/config_minimal.yaml`. Unknown preset names fail before execution;
+there is no silent fallback or external plugin installation.
+
+For a particular new output location, ask the host to use a fresh directory, or run:
+
+```bash
+pixi run demo --preset s1 --output-dir outputs/my-trial
+```
+
+The directory must not exist. This changes only this execution's output path,
+not the config or previous results. Custom locations are inspected by explicit
+path; they are not included in the default `outputs/s1` search.
+
+For latest selection, the read-only helper is
+`python3 scripts/study_presets.py latest` (Python 3.11+). It skips failed,
+malformed and incomplete notebooks and uses the completed file's modification
+time; ties require an explicit path. Copying files may change timestamps, so
+supply a path when historical ordering is uncertain. A notebook's execution
+counts alone do not prove coherent provenance; inspection checks its outputs.
+
+For historical inspection, provide the exact notebook path. Its recorded
+configuration and identity remain authoritative even if today's defaults differ.
+Missing historical settings are unknown, not values to borrow from the checkout.

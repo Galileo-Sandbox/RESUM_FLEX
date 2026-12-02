@@ -1,12 +1,26 @@
 ---
 name: inspect-study-run
-description: Inspect user-supplied scientific run artifacts, explain recorded results with source references, and identify missing evidence. Use for questions about an existing study run, not for launching or modifying a run.
+description: Inspect explicit scientific artifacts or the latest completed bundled study run, explain recorded results with source references, and identify missing evidence. Use for questions about an existing study run, not for launching or modifying a run.
 ---
 
 # Inspect a study run
 
-Use the artifact supplied by the user as the starting point. If no artifact or
-unambiguous run location is available, ask for it. Read only the files needed to
+An explicit artifact path is authoritative, including an older or failed run.
+Do not replace it with the latest result or resolve its settings from today's
+preset. If the user names a run directory, identify the artifact inside it;
+ask if multiple relevant artifacts make the choice ambiguous.
+
+For a request for the latest completed bundled demo, run the read-only helper
+`python3 scripts/study_presets.py latest` from the checkout root (Python 3.11+;
+use an already available interpreter). Pass `--preset NAME` if specified.
+The helper uses `study-presets.toml`, ignores failed, malformed and incompletely
+executed notebooks, and selects the unique greatest completion-file mtime.
+Report the exact selected path. Equal mtimes are ambiguous; copied files may
+have changed timestamps, so report uncertainty if other recorded evidence
+contradicts the ordering. This selects a candidate; still check its coherence.
+Do not install dependencies or run Pixi just to inspect. For other studies,
+use their supplied artifact paths. If no artifact or unambiguous run location
+is available, ask for it. Read only the files needed to
 answer the question and resolve their meaning. No application registry, domain
 plugin, or universal artifact schema is required.
 
