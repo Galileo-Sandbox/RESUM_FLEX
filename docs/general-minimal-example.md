@@ -19,7 +19,7 @@ plot averages over events and shows what the model knows about each design.
 The last plot shows where three extra simulations were spent.
 
 For the exact numbers, find **Saved inspection result**. Its
-`initial_posterior` records the GP prediction before active learning;
+`initial_posterior` records the GP prediction before active learning, with predictive variance including fitted observation noise;
 `first_acquisition` identifies the first design selected. The run also saves
 its configuration, Python interpreter and package versions.
 
