@@ -1,0 +1,9 @@
+# Explicit comparison fixture; preparation-only config.toml remains unchanged.
+seed = 20261203
+[validation]
+dense = 16
+sparse = 8
+photons = 512
+[posterior]
+draws = 1024
+seed = 0

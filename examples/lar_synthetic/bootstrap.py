@@ -53,8 +53,27 @@ def main() -> None:
     parser.add_argument("--stage", choices=("preparation", "training"), default="preparation")
     parser.add_argument("--prepared-run", type=Path)
     parser.add_argument("--preset")
+    parser.add_argument("--proposal", type=Path, help="Explicitly execute a saved follow-up")
+    parser.add_argument("--profile", choices=("demo", "research"))
     args = parser.parse_args()
-    expected_preset = "lar" if args.stage == "preparation" else "lar-training"
+    proposal = None
+    proposal_bytes = None
+    if args.proposal is not None:
+        from trials import validate_proposal
+
+        if args.stage != "training" or args.prepared_run is not None or args.profile == "demo":
+            parser.error("A proposal requires research mode and supplies its own preparation")
+        proposal_bytes = args.proposal.read_bytes()
+        proposal = validate_proposal(args.proposal, content=proposal_bytes)
+        baseline = json.loads((Path(proposal["baseline"]) / "training-report.json").read_text())
+        args.prepared_run = Path(baseline["prepared_source"])
+        args.profile = "research"
+    args.profile = args.profile or "demo"
+    expected_preset = (
+        "lar"
+        if args.stage == "preparation"
+        else ("lar-research" if args.profile == "research" else "lar-training")
+    )
     if args.preset is not None and args.preset != expected_preset:
         parser.error(f"This task runs preset {expected_preset!r}")
     if args.prepared_run is not None and args.stage != "training":
@@ -133,7 +152,7 @@ def main() -> None:
     }
     authored = [
         *sorted(HERE.glob("*.py")),
-        HERE / "config.toml",
+        *sorted(HERE.glob("*.toml")),
         ROOT / "notebooks/lar_synthetic_preparation.ipynb",
         *sorted(HERE.glob("*.yaml")),
         *sorted((ROOT / "notebooks").glob("lar_synthetic_training.ipynb")),
@@ -150,10 +169,36 @@ def main() -> None:
         subprocess.run(
             ["uv", "pip", "freeze", "--python", str(python)], stdout=stream, check=True, env=env
         )
+    if proposal is not None:
+        expected_environment = Path(proposal["baseline"]) / "installed-requirements.txt"
+        if (
+            output / "installed-requirements.txt"
+        ).read_bytes() != expected_environment.read_bytes():
+            raise ValueError("Runtime packages changed since baseline; refusing trial")
+    if args.stage == "training" and args.profile == "research" and args.prepared_run is None:
+        preparation = output / "preparation"
+        preparation.mkdir()
+        (preparation / "runtime.json").write_text(json.dumps(identity, indent=2) + "\n")
+        (preparation / "request.json").write_text(json.dumps({"profile": "research"}))
+        run(
+            [str(python), str(HERE / "run_notebook.py"), str(preparation), "preparation"],
+            cwd=preparation,
+            env=env,
+        )
+        prepared_report = json.loads((preparation / "report.json").read_text())
+        prepared_report["status"] = "complete"
+        (preparation / "report.json").write_text(json.dumps(prepared_report, indent=2) + "\n")
+        args.prepared_run = preparation
+    if proposal is not None:
+        (output / "proposal.json").write_bytes(proposal_bytes)
     if args.stage == "training":
         (output / "request.json").write_text(
             json.dumps(
-                {"prepared_run": str(args.prepared_run.resolve()) if args.prepared_run else None}
+                {
+                    "prepared_run": str(args.prepared_run.resolve()) if args.prepared_run else None,
+                    "profile": args.profile,
+                    "proposal": str(args.proposal.resolve()) if args.proposal else None,
+                }
             )
             + "\n"
         )
@@ -175,13 +220,31 @@ def main() -> None:
     for name, expected in identity["example"]["files_sha256"].items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Example source changed during execution: {name}")
+    if proposal is not None:
+        from trials import validate_proposal
+
+        validate_proposal(output / "proposal.json")
     report_path = output / (
         "report.json" if args.stage == "preparation" else "training-report.json"
     )
     report = json.loads(report_path.read_text())
     report["status"] = "complete"
     report["source_integrity_after_run"] = "no tracked or non-ignored source changes"
+    if args.stage == "training":
+        report["completed_artifacts"] = {
+            name: hashlib.sha256((output / name).read_bytes()).hexdigest()
+            for name in (
+                "lar_synthetic_training.executed.ipynb",
+                "diagnostics.png",
+                "validation.png",
+                "installed-requirements.txt",
+            )
+        }
     report_path.write_text(json.dumps(report, indent=2) + "\n")
+    if args.stage == "training":
+        (output / "training-report.sha256").write_text(
+            hashlib.sha256(report_path.read_bytes()).hexdigest() + "\n"
+        )
 
 
 if __name__ == "__main__":

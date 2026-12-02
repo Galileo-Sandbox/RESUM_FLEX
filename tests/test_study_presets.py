@@ -123,3 +123,18 @@ def test_application_completion_record_required(checkout):
             study.select_result(preset="lar", root=checkout)
     (target.parent / "report.json").write_text('{"status": "complete"}')
     assert study.select_result(preset="lar", root=checkout) == target
+
+
+def test_latest_research_skips_newer_demo_profile(checkout):
+    paths = []
+    for name, time, profile in [("research", 100, "research"), ("demo", 200, "demo")]:
+        src = notebook(checkout, name, time)
+        target = checkout / "outputs/lar-training" / name / "lar_synthetic_training.executed.ipynb"
+        target.parent.mkdir(parents=True)
+        src.rename(target)
+        (target.parent / "training-report.json").write_text(
+            json.dumps({"status": "complete", "profile": profile})
+        )
+        paths.append(target)
+    assert study.select_result(preset="lar-research", root=checkout) == paths[0]
+    assert study.select_result(preset="lar-training", root=checkout) == paths[1]

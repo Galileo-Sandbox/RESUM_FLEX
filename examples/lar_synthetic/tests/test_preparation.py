@@ -6,16 +6,18 @@ from pathlib import Path
 
 import h5py
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from synthetic import generate  # noqa: E402
+from synthetic import generate, research_config  # noqa: E402
 from workflow import prepare_and_inspect  # noqa: E402
 
 
-def test_real_preparation_never_opens_reserved_files(tmp_path, monkeypatch):
+@pytest.mark.parametrize("research", [False, True])
+def test_real_preparation_never_opens_reserved_files(tmp_path, monkeypatch, research):
     import workflow
 
-    rows = generate(tmp_path)
+    rows = generate(tmp_path, research_config() if research else None)
     # Even an alternative file-opening API cannot read absent reserved outcomes.
     shutil.rmtree(tmp_path / "inputs/reserved")
     original = h5py.File
@@ -44,10 +46,10 @@ def test_real_preparation_never_opens_reserved_files(tmp_path, monkeypatch):
     # Source provenance is owned by the clean public command gate, not this boundary test.
     monkeypatch.setattr(workflow, "source_identity", lambda _: {"test": "actual provider below"})
     report = prepare_and_inspect(tmp_path, rows)
-    assert report["prepared_files"] == 34
+    assert report["prepared_files"] == (55 if research else 34)
     assert report["reserved_test_files"] == 12
-    assert report["sampling"]["x_negative"]["photons"] == 5376
-    assert report["sampling"]["x_positive"]["photons"] == 416
+    assert report["sampling"]["x_negative"]["photons"] == (12544 if research else 5376)
+    assert report["sampling"]["x_positive"]["photons"] == (4384 if research else 416)
     expected = {(tmp_path / "inputs" / r["file"]).resolve() for r in rows if not r["reserved"]}
     assert set(opened) == expected
     from legend_optical_map_ml.provider import OpticalDataset

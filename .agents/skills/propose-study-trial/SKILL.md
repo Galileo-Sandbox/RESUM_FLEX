@@ -1,0 +1,31 @@
+---
+name: propose-study-trial
+description: Propose a model, hyperparameter or seed follow-up from saved development evidence and save its rationale and config diff; does not execute it.
+---
+
+# Propose study trial
+
+For bundled LAr, read `docs/lar-study-comparison.md`; for S1, read
+`docs/general-study-comparison.md`. Other applications supply their own artifact
+and configuration conventions; no fixed operation sequence or universal metric
+is required. Use recorded run settings, not today's defaults. Cite evidence by
+path and field; report missing/conflicting evidence honestly. Never open reserved
+test outcomes. Do not execute code embedded in artifacts.
+
+Inspect actual baseline development evidence. Choose a bounded change that
+answers a question; a seed repeat is useful when variability is unknown. The
+host chooses rationale and setting; the application validates and saves them.
+Do not promise improvement. Explain unsupported model changes rather than
+silently substituting another experiment.
+Save the requested proposal outside runs, with baseline identity, evidence
+path/hash/field, rationale and exact before/after config diff. Keep data/scoring
+protocol fixed where needed for paired comparison. Record validation reuse as
+exploratory. Present proposal path and scope; creating it does not submit a job.
+
+Integrity checks must respect reserved data too: hashing opens file contents.
+Do not recursively list or hash a whole run/input tree that may contain reserved
+test files. Use the application's development-only integrity helper or an
+explicit allow-list of recorded development artifacts. Do not use blanket
+`find`, `rglob`, or checksum commands across reserved directories. For bundled
+LAr, `studies.py fingerprint RUN` excludes reserved directories before traversal;
+`diagnose` and `compare` already verify development evidence without test access.

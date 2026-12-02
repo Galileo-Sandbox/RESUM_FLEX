@@ -369,5 +369,22 @@ unique photon detections independently and checks immutable preparation identity
 Only complete runs with successful notebooks and source checks are discoverable.
 The `lar-training` preset routes to shared `train-lar-study`; inspection is read-only.
 Two scored voxels demonstrate lifecycle/arithmetic only, with no quality or fair
-rate-model comparison claim. No test evaluation, GP or trial loop is implemented.
+rate-model comparison claim. This phase added no test evaluation, GP or trial
+loop; PR03a below adds independent explicit follow-ups.
 See `docs/lar-synthetic-training.md`. The phase 02a video remains preparation-only.
+
+## Study comparison and follow-ups (PR 03a)
+
+`lar-research` adds a separate 24-voxel synthetic validation fixture; preparation
+and original training defaults remain unchanged. Application `diagnostics.py`
+saves residuals/regions and mixed-count Monte Carlo checks, while `studies.py`
+reads JSON and hashes with no scientific dependencies or writes. `trials.py`
+validates host-authored bounded diffs; `lar-train --proposal` inherits the recorded
+baseline config and preparation in fresh output. Test outcomes remain reserved.
+
+General S1 independently saves analytical-grid/IVR records and supports an explicit
+CNP training sampling-seed repeat via `scripts/s1_studies.py` and `demo --proposal`.
+Shared diagnose/compare/propose/execute skills are independent; no new agent runtime.
+See docs/lar-study-comparison.md and docs/general-study-comparison.md. The historical
+preparation video is not the final full-framework overview. Finalization/recovery,
+full dual-host tutorial/video acceptance and real-data qualification remain later.
