@@ -20,6 +20,7 @@ One topic per file. Read the one you need, not all of them.
 | [gp-api.md](gp-api.md) | MFGP and active learning from Python |
 | [python-api.md](python-api.md) | Configs in code, legacy CNP training and checkpoints |
 | [install.md](install.md) | Python versions, extras, pixi/uv, NumPy 1/2 matrix, paper replay notebook |
+| [storage.md](storage.md) | Scratch-backed outputs, local storage settings and the home-directory limit |
 | [synthetic.md](synthetic.md) | Phase scripts, validation grid, smoke check, tests |
 | [study-capabilities.md](study-capabilities.md) | Agent operations, application skill sets, input/output contracts and validation owners |
 | [contracts/study-capabilities.md](contracts/study-capabilities.md) | Exact inputs, outputs, commands and limits for each shared skill |

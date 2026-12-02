@@ -44,6 +44,7 @@ Thumbs.db
 runs/
 checkpoints/
 outputs/
+/outputs
 viz_output/
 *.ckpt
 *.pt
@@ -55,6 +56,7 @@ mlruns/
 .env
 .env.*
 !.env.example
+storage.local.toml
 
 # Local presentation materials and slide decks
 presentations/

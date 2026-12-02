@@ -17,6 +17,17 @@ Open only the file the task needs: `docs/design.md` before changing code (data f
 file to open, why the rules exist), `docs/math.md` for losses and GP math, `docs/configs.md`
 for config settings.
 
+## Storage
+
+Keep the operator's home directory below 100 GB. Store large datasets, study outputs,
+videos and rendering/browser caches in the operator's scratch directory. Read the
+ignored `storage.local.toml` for this machine's paths; do not ask the user to remember
+storage flags. The local `outputs/` path can be a symlink to scratch, preserving public
+commands. Keep source, documentation and small reference assets in the checkout.
+Do not add new large media or cache files to Git, remove unrelated files, rewrite
+historical run identities or delete existing tracked media as an implicit cleanup.
+See `docs/storage.md` for the local routing and migration rules.
+
 ## User-facing language and visuals
 
 Use concrete everyday language in explanations, tutorials, video titles and narration.
