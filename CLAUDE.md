@@ -40,9 +40,10 @@ by an actual Claude Opus 5.5 session, as explicitly requested by the operator.
 Coordinating workers may gather facts, read references and verify results; they
 must not create or redesign visual assets, or represent review-only involvement
 as production. Use the actual SIDERIUS video and GonnaGiveYouUp workflow sources
-as read-only design references; avoid text-heavy boxes. Present three design
-proofs for the user's visual-direction review before bulk rendering. This does
-not add approval requirements beyond that visual-direction review.
+as read-only design references; avoid text-heavy boxes. Produce small design
+proofs before bulk rendering so visual feedback can be incorporated early.
+Existing authorization still applies; this staging does not introduce a new
+approval requirement.
 
 ## Concepts
 - `θ` design parameters (one per simulation trial / design point), `φ` event parameters,
