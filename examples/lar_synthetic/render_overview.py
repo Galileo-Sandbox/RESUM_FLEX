@@ -98,11 +98,14 @@ def scenes(report: dict) -> list[tuple[str, str, str, str | None]]:
         ),
         (
             "Keep tests outside preparation",
-            "34 development files prepared • 12 test files reserved",
+            f"{report['prepared_files']} development files prepared • "
+            f"{report['reserved_test_files']} test files reserved",
             "Roles are assigned before preparation. Development data supplies the prepared views. "
-            "Four high fidelity positions intentionally share low fidelity input positions."
+            f"{report['role_audit']['nested_lf_hf_positions']} high fidelity positions "
+            "intentionally share low fidelity input positions."
             " All other "
-            "voxel volumes are separate. Twelve test files remain reserved. Their positions"
+            f"voxel volumes are separate. {report['reserved_test_files']} test files remain "
+            "reserved. Their positions"
             " can appear "
             "in this metadata plot, but their outcomes never enter the provider. This "
             "matters because "

@@ -12,7 +12,10 @@ Do not install a different application revision or move domain defaults into gen
 
 For a request to generate or prepare a new example, run `pixi run lar-demo` from
 this checkout's root. Pixi installs the isolated pinned runtime and creates a fresh
-output folder. An explicit fresh output path can be passed as `--output-dir PATH`;
+output folder. Allow up to ten minutes for first-run setup and notebook execution;
+use background execution with status polling if the host tool has a shorter timeout.
+If interrupted, report the partial folder as incomplete. Rerun only when requested,
+using a fresh output folder rather than reusing the partial one. An explicit fresh output path can be passed as `--output-dir PATH`;
 quote it as one argument. Existing output paths fail rather than overwrite.
 Use the exact successful notebook/report paths printed by this invocation.
 A failed notebook is partial evidence; never substitute a historical success.

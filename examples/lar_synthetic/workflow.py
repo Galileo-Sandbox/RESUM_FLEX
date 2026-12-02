@@ -194,11 +194,12 @@ def recount_provider(output: Path, rows: list[dict]) -> tuple[list[dict], dict]:
                     norm = owning_provider.normalization()["phi"]
                     recovered = data.phi[b, :n] * np.asarray(norm["scale"]) + norm["offset"]
                     # EventCache deliberately stores float32; tolerance is below 0.1 micrometre.
-                    np.testing.assert_allclose(recovered, raw_phi, atol=2e-8, rtol=2e-5)
+                    np.testing.assert_allclose(recovered, raw_phi, atol=2e-8, rtol=0)
                 hits = h["stp/optical/evtid"][:].tolist() if labeled else None
                 positives = len(set(hits)) if labeled else None
                 if labeled:
-                    expected = np.array([int(event in set(hits)) for event in ids])
+                    detected = set(hits)
+                    expected = np.array([int(event in detected) for event in ids])
                     np.testing.assert_array_equal(batch.labels[b, :n], expected)
                     np.testing.assert_array_equal(absolute_batch.labels[b, :n], expected)
                     require(
@@ -287,7 +288,7 @@ def prepare_and_inspect(output: Path, rows: list[dict]) -> dict:
         "test_outcome_policy": "reserved and unread by this workflow",
         "provider_roles": sorted({r["role"] for r in recounts}),
         "preflight_files": len(inputs),
-        "reserved_files_passed_to_provider": len(preflight_paths - expected_paths),
+        "reserved_files_in_data_config": len(preflight_paths - expected_paths),
         "prepared_files": len(recounts),
         "recounts": recounts,
         "sample": example,

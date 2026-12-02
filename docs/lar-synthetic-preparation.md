@@ -9,8 +9,8 @@ pixi run lar-demo
 No optical data or configuration edits are needed. The first run downloads two
 pinned research repositories and a CPU Python environment from GitHub and package
 indexes. As a planning estimate, allow several minutes and roughly 2 GB of disk space; network access is
-required. Later runs reuse the checkouts and package cache under `outputs/lar-runtime/`,
-but synchronization may reinstall application extras and still needs network access. Each run creates a new folder
+required. Later runs reuse the checkouts and environment under `outputs/lar-runtime/`,
+with uv's download cache in its usual user location. Synchronization may reinstall application extras and still needs network access. Each run creates a new folder
 under `outputs/lar/` and prints the exact notebook and report paths.
 
 Open `lar_synthetic_preparation.executed.ipynb` at that printed path. To rerun, use
@@ -44,7 +44,10 @@ and **6 positions and 416 photons at x > 0**. These are equal-volume halves of t
 same box. Positive x has fewer sampled positions and fewer photons at each position.
 That makes it sparsely sampled; it does not demonstrate a lower detection probability.
 Totals combine low- and high-fidelity files and labeled and unlabeled photons.
-Your run's `report.json` is authoritative for its counts.
+The embedded figures and video use the recorded pre-commit `gate-reviewed` snapshot
+(commit debcf22 plus recorded local changes, seed 20261202). They illustrate the
+bundled defaults, not final-head acceptance evidence. Your run's `report.json` is
+authoritative for its counts.
 
 One voxel is a small region of space. One event is one photon, with its own position
 and momentum. Low fidelity (LF) and high fidelity (HF) mean fewer and more photons per voxel here.
@@ -93,7 +96,7 @@ when checking out the repository.
 
 For inspection only, provide the saved report path and say “Explain these sampling
 counts without running anything.” For the latest completed default-location run,
-ask for the latest LAr example. The read-only selector is:
+ask for the latest LAr example. The read-only selector uses Python 3.11 or newer:
 
 ```bash
 python3 scripts/study_presets.py latest --preset lar
@@ -130,3 +133,6 @@ This is a reviewable bundled example pending agreement on its eventual applicati
 home. It stops after preparation. Training, prediction, validation scoring and final
 test evaluation belong to later steps. The [general S1 demo](general-minimal-example.md)
 still works without this application installed.
+
+Run one preparation command at a time per checkout; commands share the cached environment.
+The provider is the application's data loader. A view is one representation of the same cached photons.

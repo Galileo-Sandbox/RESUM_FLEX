@@ -150,6 +150,11 @@ def main() -> None:
         ) from error
     for name, spec in config["sources"].items():
         checkout(cache, name, spec)  # Detect source changes made during execution too.
+    report_path = output / "report.json"
+    report = json.loads(report_path.read_text())
+    report["status"] = "complete"
+    report["source_integrity_after_run"] = "no tracked or non-ignored source changes"
+    report_path.write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

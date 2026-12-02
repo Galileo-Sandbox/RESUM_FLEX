@@ -57,10 +57,6 @@ def main():
             raise
     target = output / "lar_synthetic_preparation.executed.ipynb"
     nbformat.write(notebook, target)
-    report_path = output / "report.json"
-    report = json.loads(report_path.read_text())
-    report["status"] = "complete"
-    report_path.write_text(json.dumps(report, indent=2) + "\n")
     print(f"Prepared development data. Open: {target}")
     print(f"Machine-readable evidence: {output / 'report.json'}")
 

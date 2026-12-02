@@ -34,7 +34,7 @@ skill and defaults in application configuration. Reuse the shared-host link.
 
 A public command must reject unsupported preset names and existing output folders,
 record actual imported source identity, and print the exact result path. Test the
-command from an empty output directory and ask a real host to use it. A historical
+command with a new, not-yet-existing output path and ask a real host to use it. A historical
 result's settings remain authoritative even when checkout defaults change.
 
 Do not add domain imports to `core/`, `schemas/` or generic skills. Do not add an

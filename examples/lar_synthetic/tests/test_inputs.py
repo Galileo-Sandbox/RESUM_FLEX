@@ -74,8 +74,10 @@ def test_actual_reader_and_independent_event_counts(tmp_path):
 
 
 @pytest.mark.parametrize("damage", ["missing", "unreadable", "bad_units"])
-def test_preflight_fails_before_preparation(tmp_path, damage):
-    from legend_optical_map_ml.config import load_optical_config
+def test_preflight_fails_before_preparation(tmp_path, damage, monkeypatch):
+    import workflow
+
+    monkeypatch.setattr(workflow, "source_identity", lambda _: {"test": "preflight boundary"})
 
     rows = generate(tmp_path)
     file = tmp_path / "inputs" / rows[0]["file"]
@@ -87,6 +89,23 @@ def test_preflight_fails_before_preparation(tmp_path, damage):
         with h5py.File(file, "a") as h:
             h["vtx/xloc"].attrs["units"] = "mm"
     with pytest.raises((ValueError, FileNotFoundError), match=re.escape(file.name)):
-        preflight(load_optical_config(tmp_path / "data.yaml"))
+        workflow.prepare_and_inspect(tmp_path, rows)
     assert not (tmp_path / "prepared").exists()
     assert not (tmp_path / "event-cache").exists()
+
+
+@pytest.mark.parametrize("damage", ["near_overlap", "nested_tier", "reserved_flag", "unnested"])
+def test_role_policy_rejects_semantic_corruption(tmp_path, damage):
+    rows = generate(tmp_path)
+    test = next(r for r in rows if r["reserved"])
+    hf = next(r for r in rows if r["role"] == "rate_train")
+    if damage == "near_overlap":
+        test["center_m"] = [v + 0.001 for v in rows[0]["center_m"]]
+    elif damage == "nested_tier":
+        hf["fidelity"] = "lf"
+    elif damage == "reserved_flag":
+        test["reserved"] = False
+    else:
+        hf["center_m"] = [0.5, 0.5, 0.5]
+    with pytest.raises(ValueError):
+        assert_roles(rows)

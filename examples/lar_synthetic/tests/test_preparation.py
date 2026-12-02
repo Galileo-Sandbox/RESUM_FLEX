@@ -1,5 +1,6 @@
 """Real provider boundary: reserved outcomes must never be opened during preparation."""
 
+import shutil
 import sys
 from pathlib import Path
 
@@ -15,6 +16,8 @@ def test_real_preparation_never_opens_reserved_files(tmp_path, monkeypatch):
     import workflow
 
     rows = generate(tmp_path)
+    # Even an alternative file-opening API cannot read absent reserved outcomes.
+    shutil.rmtree(tmp_path / "inputs/reserved")
     original = h5py.File
     opened = []
 

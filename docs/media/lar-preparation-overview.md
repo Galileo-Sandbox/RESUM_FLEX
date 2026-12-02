@@ -1,6 +1,6 @@
 # Synthetic LAr preparation overview
 
-Original narrated slides inspired by https://siderius.scitra.org/. Local synthetic speech; captions included. Figures and counts come from `/tmp/resum-flex-02a/outputs/lar/gate-reviewed/report.json`. This is an overview, not a screen recording.
+Original narrated slides inspired by https://siderius.scitra.org/. Local synthetic speech; captions included. Figures and counts come from the recorded pre-commit `gate-reviewed/report.json` snapshot (seed 20261202, commit debcf22 plus recorded local changes), not final-head acceptance evidence. The tutorial regenerates the same default counts and records fresh provenance. This is an overview, not a screen recording.
 
 ## 00:00:00,000 — Where are we missing samples?
 
