@@ -26,8 +26,8 @@ architecture brief and math reference.
 
 ## General minimal tutorial
 
-[Run S1 and inspect its saved posterior and first IVR selection](docs/general-minimal-example.md)
-using the locked CPU notebook environment. Preserve the executed notebook for later inspection.
+Run `pixi run demo` to generate the illustrated S1 notebook. Each run saves its own result.
+[Read the tutorial](docs/general-minimal-example.md).
 
 ## Install
 

@@ -6,8 +6,9 @@ import argparse
 import hashlib
 import json
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, mkdtemp
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "notebooks/minimal_example.ipynb"
@@ -15,7 +16,11 @@ SOURCE = ROOT / "notebooks/minimal_example.ipynb"
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help="Use a specific new directory instead of an automatic run folder",
+    )
     args = parser.parse_args()
     try:
         import GPy  # noqa: F401
@@ -24,9 +29,16 @@ def main() -> None:
         from jupyter_client.kernelspec import KernelSpecManager
         from nbclient import NotebookClient
     except ImportError as error:
-        parser.error(f"{error}. Run uv sync --frozen --extra gp --group numpy2 --group notebook")
-    output = args.output_dir.resolve()
-    output.mkdir(parents=True, exist_ok=False)
+        parser.error(f"{error}. Run pixi run demo from the repository root")
+    if args.output_dir is None:
+        runs = ROOT / "outputs" / "s1"
+        runs.mkdir(parents=True, exist_ok=True)
+        prefix = datetime.now(UTC).strftime("%Y%m%d-%H%M%SZ-")
+        output = Path(mkdtemp(prefix=prefix, dir=runs))
+    else:
+        output = args.output_dir.resolve()
+        output.mkdir(parents=True, exist_ok=False)
+    print(f"Running S1 in {output}", flush=True)
     notebook = nbformat.read(SOURCE, as_version=4)
     for cell in notebook.cells:
         if cell.cell_type == "code":

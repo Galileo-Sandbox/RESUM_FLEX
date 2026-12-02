@@ -25,6 +25,12 @@ def test_minimal_example_journey(tmp_path):
     assert all(c["execution_count"] is not None for c in cells)
     outputs = [o for c in cells for o in c["outputs"]]
     assert not any(o["output_type"] == "error" for o in outputs)
+    for heading in ("Where does reconstruction miss", "What changed after acquisition"):
+        index = next(
+            i for i, cell in enumerate(notebook["cells"]) if heading in "".join(cell["source"])
+        )
+        figure = notebook["cells"][index + 1]
+        assert any("image/png" in out.get("data", {}) for out in figure["outputs"])
     (result,) = [
         o["data"]["application/json"] for o in outputs if "application/json" in o.get("data", {})
     ]
