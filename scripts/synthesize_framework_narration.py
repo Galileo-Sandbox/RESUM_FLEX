@@ -19,7 +19,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from render_framework_overview import SCENES, VOICE
+from render_framework_overview import SCENES, VOICE, scene_narration
 
 
 def save(path: Path, value: object) -> None:
@@ -39,7 +39,7 @@ def main() -> None:
         parser.error("--budget-usd must be a positive finite amount")
     if not math.isfinite(args.previous_reserved_usd) or args.previous_reserved_usd < 0:
         parser.error("--previous-reserved-usd must be a nonnegative finite amount")
-    texts = list(dict.fromkeys(b.say or b.caption for s in SCENES for b in s.beats))
+    texts = list(dict.fromkeys(scene_narration(s) for s in SCENES))
     entries = []
     for text in texts:
         request = {
@@ -109,7 +109,7 @@ def main() -> None:
                         "--connect-timeout",
                         "8",
                         "--max-time",
-                        "45",
+                        "90",
                         "--request",
                         "POST",
                         "https://api.openai.com/v1/audio/speech",
@@ -125,7 +125,7 @@ def main() -> None:
                     input=f'header = "Authorization: Bearer {key}"\n',
                     text=True,
                     capture_output=True,
-                    timeout=55,
+                    timeout=100,
                 )
                 timing = json.loads(response.stdout)
                 attempt.update(

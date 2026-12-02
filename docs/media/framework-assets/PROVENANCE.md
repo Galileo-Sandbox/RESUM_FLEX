@@ -54,3 +54,13 @@ Pilot metrics, fixed cohort, independent counts and replay checks are recorded i
 `docs/evidence/real-pilot/`. This is a limited development pilot with different settings
 from Ann’s original study; her original numerical results are unavailable. No held-out
 test outcomes were evaluated.
+
+## Particle-physics explanatory diagrams
+
+The current renderer draws schematic voxels/sensors, an MLP, photon-input transfer and
+illustrative rate/count distributions. These explain the computation; they are not measured
+detector geometry, saved posterior histograms or new experimental results. They are labeled
+as schematics/illustrations. The real-pilot plot and metrics retain the saved evidence above.
+The effective real offset-view configuration and selected photon counts are recorded in
+`docs/evidence/video-natural/domain-input-facts.json`. Its best-checkpoint marker is the
+actual step 1000 from `model/checkpoints/best/model.json`, not an arbitrary diagram choice.

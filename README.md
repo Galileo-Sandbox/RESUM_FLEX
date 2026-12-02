@@ -41,8 +41,8 @@ NERSC permission and a working SSH login.
 [Independent operations and architecture](docs/study-plugins.md) ·
 [Verify the release](docs/release-verification.md)
 
-The overview shows example requests, the agent’s actions and saved results, including
-a small real-data check. Its diagrams and narration explain how to read the plots.
+The overview explains photon detection, voxel-rate prediction, data splits and predictive
+uncertainty through a real LAr development pilot, with separate general and synthetic examples.
 
 ![Independent study operations](docs/figures/capabilities.png)
 

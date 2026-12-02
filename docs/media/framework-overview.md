@@ -4,28 +4,40 @@
 [Transcript](framework-overview-transcript.md) · [Captions](framework-overview.vtt) ·
 [Storyboard](framework-overview-storyboard.md)
 
-See what to ask Codex or Claude Code, what the agent runs, and how to read the results.
-The walkthrough uses short flow diagrams and actual saved plots. Example prompts are
-labeled as examples; the real-data request is an English translation of the user's request.
+This walkthrough is for particle-physics researchers familiar with Monte Carlo simulation,
+without assuming knowledge of the ML implementation. A real LAr development pilot provides
+the worked example: emitted photons become binary detection labels, the network predicts
+per-photon probabilities, and averaging those probabilities gives a voxel detection rate.
 
-The video follows three examples:
+The diagrams show the actual real-pilot inputs (voxel centre, photon emission offset and
+momentum), the training/checkpoint/development/test roles, and the application's donor-input
+scoring protocol. The result plot distinguishes the predictive mean from the predictive
+interval; a separate diagram explains last-layer uncertainty and binomial count noise.
+The latter is the scorer's count approximation, not an exact likelihood for heterogeneous
+photon-specific probabilities. Earlier-layer uncertainty, finite donor Monte Carlo error and
+model mismatch are not a complete part of that error budget.
 
-- [General minimal example](../general-minimal-example.md): run a small study, read its
-  plots, and inspect the saved results without launching another run.
-- [Synthetic detector example](../lar-complete-example.md): train a baseline, suggest
-  another model, run the saved suggestion, and compare the results.
-- [Real-data pilot](../lar-real-pilot.md): prepare a fixed development subset, train,
-  predict, check the results, and run it again. This example requires data access.
+The worked cohort has 64 training voxels and 16 checkpoint-validation voxels, each with
+1,500 photons. Eight further voxels receive input-only predictions. Held-out development scoring uses 32 HF voxels with 5,000 photons each; it is not the final test.
+There were 191 detected photons among those 160,000 validation photons. A constant fitted
+from training alone (123 detections / 96,000 photons) beat the small network: average errors
+were 0.51 versus 0.70 detected photons per 1,000 simulated photons. The model's predictive
+intervals covered 27/32 observed fractions, against a nominal 95.45%. This result neither
+qualifies a detector model nor reproduces Ann's unavailable benchmark.
 
-The real pilot's model did worse than a constant prediction based on the training average:
-its average error was about 0.70 detected photons per 1,000 simulated photons, versus 0.51.
-Its predictive intervals contained 27 of 32 observed validation rates (84.375%, against a
-nominal 95.45%). This is a small development check with different settings from Ann's original
-study; her original numerical outputs are unavailable. No final test was evaluated.
+Two separate examples show additional supported work:
 
-Model selection, final testing, recovery and report export in the decision diagram apply to
-the synthetic example. The real-pilot command is a fixed check. A request for a suggestion
-alone does not run it; a user can also authorize several steps together.
+- The [general minimal example](../general-minimal-example.md) demonstrates GP reconstruction
+  and IVR acquisition on an analytical toy. Those stages do not run in the LAr support-model pilot.
+- The [synthetic LAr research example](../lar-study-comparison.md) demonstrates a saved model
+  proposal, execution and paired comparison. Its 24-voxel development result is synthetic;
+  it is not evidence that changing the model improves the real optical map.
+
+Start with the [synthetic tutorial](../lar-complete-example.md) without collaborator-data
+access, or run the [real pilot](../lar-real-pilot.md) with the required NERSC access.
+Example prompts are labeled; the actual real-data request is translated into English.
+The real-pilot command is a fixed check, not an implemented autonomous real-data tuning loop.
+Users may request an individual operation or authorize a complete supported workflow.
 
 ## Voice and authorship
 
@@ -37,8 +49,8 @@ lengths. There is no fixed video-length target, silence trimming or speed adjust
 Claude Opus 5.5 authored the narration, storyboard, flow layouts and renderer changes in
 session `664798d2-3aab-4b9a-9e63-7300e1ea89a5`. Integration incorporated the user's wording
 preferences, independent review, verified results, plot-unit conversion and the explicit
-speech-cache tool. [Authorship record](../evidence/video-natural/authorship.json) ·
-[Independent pre-render review](../evidence/video-natural/review-pre-render.md).
+speech-cache tool. [Authorship record](../evidence/video-natural/domain-authorship.json) ·
+[Scientific storyboard review](../evidence/video-natural/domain-review-final.md).
 
 The original SIDERIUS request used the model alias `gpt-4o-mini-tts`. Several alias and
 December-snapshot requests timed out here; the March snapshot returned the approved opening
@@ -55,7 +67,8 @@ timeouts. [Reference voice settings](../evidence/video-natural/voice-reference.j
   percentage plot remains unchanged.
 - Figure origins: [asset provenance](framework-assets/PROVENANCE.md).
 
-Earlier movies remain in [phase 04c](archive/phase04c/README.md) and
+The superseded [generic natural-voice draft](archive/generic-natural-draft/README.md)
+was rejected by the user for insufficient scientific detail. Earlier movies remain in [phase 04c](archive/phase04c/README.md) and
 [phase 03b](archive/phase03b/README.md). They retain their original speech and historical labels.
 
 ## Rebuild the video
@@ -90,6 +103,7 @@ The speech model is scheduled to retire on January 6, 2027. Existing cached clip
 rendering remain usable; new synthesis will need a reviewed replacement after that date.
 [OpenAI speech API reference](https://developers.openai.com/api/reference/python/resources/audio/subresources/speech/methods/create).
 
-Captions share the measured clip boundaries. Within a spoken beat, short caption cues use
-approximate character-based timing; they are not word-aligned transcripts. Byte-identical
+Each scene has one uninterrupted cached speech clip. Scene lengths are measured from audio;
+progressive visual beats and short caption cues within scenes use approximate character-based
+timing. They are not word-aligned transcripts, and playback checks assess their readability. Byte-identical
 video output across different font and FFmpeg versions is not promised.

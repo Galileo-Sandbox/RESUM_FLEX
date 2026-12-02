@@ -1,0 +1,45 @@
+{
+  "implementation_base": "99f7742 (superseded generic draft) on main 888165a",
+  "duration_seconds": 501.852,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "scenes": 9,
+  "scene_audio_clips": 9,
+  "visual_beats": 63,
+  "caption_cues": 144,
+  "full_file_decode_passed": true,
+  "source_manifest_storyboard_transcript_captions_consistent": true,
+  "cached_clip_checksums_passed": true,
+  "portable_relative_audio_paths": true,
+  "scene_pcm_reassembly_byte_identical": true,
+  "audio_integrity": "domain-audio-validation.json",
+  "voice": {
+    "model": "gpt-4o-mini-tts-2025-03-20",
+    "voice": "sage",
+    "instructions": "Warm, confident, conversational narrator for a product explainer aimed at scientists. Speak at a brisk, lively pace, noticeably quicker than a typical documentary narrator, with natural short pauses at commas and full stops. Clear articulation; friendly, never salesy."
+  },
+  "timing": "Measured scene audio; character-proportional within-scene beat/caption estimates. No trimming, rate change or beat gaps.",
+  "browser_check": "domain-browser/browser-evidence.json",
+  "browser_points": 14,
+  "scientific_review": "domain-review-final.md",
+  "visual_review": "domain-visual-final.md",
+  "no_new_scientific_runs": true,
+  "subjective_voice_listening_claimed": false,
+  "forced_word_alignment_claimed": false,
+  "conservative_cost_reservations_usd": 12.4,
+  "cost_note": "Request reservations, not actual provider billing, including previous attempts. Authorized maximum USD20.",
+  "sha256": {
+    "docs/media/framework-overview.mp4": "03d73a119a795d4d407ee2b0a6a295d7ab9318d57c0d85c0145873ebcf90dc1c",
+    "docs/media/framework-overview.vtt": "a4785c192f2f1764d097a14cb0ecd853b59c2aee84380169f5d7773f0211afbb",
+    "docs/media/framework-overview-transcript.md": "b58d9853b1e38779d1537012a71abaf6ff994e9aaa59793d6643484b316c6c4b",
+    "docs/media/framework-overview-storyboard.json": "e485df3e75dffe8e42ae612c89564bf1b638aec02871551ed05cc8abef3afcb4",
+    "docs/media/framework-audio/manifest.json": "6e06a479456bdc5754add3db73963b4494ec9d39bc095732dbf34de9a7b51f3c",
+    "scripts/render_framework_overview.py": "b677f63de1387c373ce74a6c2bdf155b08bc876d58e2b41f671c949b9b388f86",
+    "scripts/synthesize_framework_narration.py": "401c1ca9228bb2a64f1b18257cb9b75d5d483225254ec026a549b4191ed0e27e",
+    "docs/media/framework-assets/lar-real-pilot.png": "0d1728b559bdc71d7d133eb27897f31bfe71e05a52fa70c60cf5fa4e78ffe262"
+  },
+  "independent_release_review": "domain-release-review.md",
+  "root_visual_check": "Accepted actual photon/donor/uncertainty browser screenshots after final render."
+}

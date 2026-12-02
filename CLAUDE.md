@@ -22,8 +22,12 @@ for config settings.
 Use concrete everyday language in explanations, tutorials, video titles and narration.
 Describe what the user asks, what the agent does, and how to read the result. Prefer
 actions and results to abstract taglines; avoid unexplained acronyms and invented jargon.
-Keep necessary technical names in configuration and reference documentation. Video narration
-should sound like a conversational walkthrough, following the SIDERIUS introduction's short
+The primary LAr audience is particle-physics researchers. Plain language must preserve
+the scientific content: simulated photons, voxel inputs, detection counts and rates, data
+splits, model assumptions, uncertainty and the meaning of plotted metrics. Explain unfamiliar
+ML steps concretely; do not remove domain detail or replace it with generic promises.
+Use technical names where they help explain those mechanisms, including in narration.
+Video narration should sound like a conversational walkthrough, following the SIDERIUS introduction's short
 spoken units rather than reading implementation details aloud.
 
 Use flow diagrams, progressive reveals and actual plots instead of slides filled with text.

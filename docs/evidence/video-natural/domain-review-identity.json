@@ -1,0 +1,13 @@
+{
+  "author_model": "claude-opus-5-5",
+  "author_session": "664798d2-3aab-4b9a-9e63-7300e1ea89a5",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "5b13ba46-77e0-4340-b3a2-77122a4f87a4",
+  "draft_sha256": "211d9db74761f97c8539b2f07d3dd119beafe218b57060943bb15fdb81130e2b",
+  "review_scope": "Scientific accuracy and particle-physics audience comprehension; draft only, no rendering or subjective audio assessment.",
+  "no_new_tts": true,
+  "prior_budget_reservations_usd": 10.6,
+  "status": "Draft reviewed; awaiting root implementation checkpoint",
+  "root_integration": "Bounded scientific wording corrections integrated after author draft and independent review.",
+  "post_review_editorial_cleanup": "Updated stale NLL wording note and narration word-count estimate; spoken content unchanged."
+}

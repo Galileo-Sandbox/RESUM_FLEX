@@ -1,0 +1,302 @@
+{
+  "url": "http://127.0.0.1:8896/framework-overview.html",
+  "hasVideo": true,
+  "records": [
+    {
+      "before": 38.59,
+      "after": 39.481462,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "That number carries Monte Carlo"
+          ]
+        }
+      ],
+      "requested": 38.59,
+      "duration": 501.852
+    },
+    {
+      "before": 82.402,
+      "after": 83.57178,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "Input scaling is fitted on the training voxels only."
+          ]
+        }
+      ],
+      "requested": 82.402,
+      "duration": 501.852
+    },
+    {
+      "before": 125.907,
+      "after": 127.078763,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "Keep that in mind. The Gaussian process runs here, in"
+          ]
+        }
+      ],
+      "requested": 125.907,
+      "duration": 501.852
+    },
+    {
+      "before": 184.048,
+      "after": 185.215712,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "And thirty-two high-fidelity voxels, with five"
+          ]
+        }
+      ],
+      "requested": 184.048,
+      "duration": 501.852
+    },
+    {
+      "before": 255.41,
+      "after": 256.574651,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "That reuse only makes sense if photons are sampled the"
+          ]
+        }
+      ],
+      "requested": 255.41,
+      "duration": 501.852
+    },
+    {
+      "before": 336.002,
+      "after": 337.176838,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "The network also predicted about"
+          ]
+        }
+      ],
+      "requested": 336.002,
+      "duration": 501.852
+    },
+    {
+      "before": 392.22,
+      "after": 393.388476,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "So read them as conditional"
+          ]
+        }
+      ],
+      "requested": 392.22,
+      "duration": 501.852
+    },
+    {
+      "before": 460.801,
+      "after": 461.968043,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "And that doesn't say anything about the real data."
+          ]
+        }
+      ],
+      "requested": 460.801,
+      "duration": 501.852
+    },
+    {
+      "before": 493.03,
+      "after": 494.196905,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "<c.closing>Ask for the step you need, or a complete supported</c>"
+          ]
+        }
+      ],
+      "requested": 493.03,
+      "duration": 501.852
+    },
+    {
+      "before": 219.917,
+      "after": 221.086267,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "At prediction time, detection labels are never"
+          ]
+        }
+      ],
+      "requested": 219.917,
+      "duration": 501.852
+    },
+    {
+      "before": 68.592,
+      "after": 69.757956,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "Average that probability over a voxel's"
+          ]
+        }
+      ],
+      "requested": 68.592,
+      "duration": 501.852
+    },
+    {
+      "before": 74.492,
+      "after": 75.657977,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "Then compare it with counts. The scorer compares the"
+          ]
+        }
+      ],
+      "requested": 74.492,
+      "duration": 501.852
+    },
+    {
+      "before": 363.288,
+      "after": 364.463208,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "Sampling these weights gives a spread of possible rates."
+          ]
+        }
+      ],
+      "requested": 363.288,
+      "duration": 501.852
+    },
+    {
+      "before": 366.979,
+      "after": 368.14566,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "showing",
+          "cues": 144,
+          "active": 1,
+          "text": [
+            "Each possible rate then predicts a"
+          ]
+        }
+      ],
+      "requested": 366.979,
+      "duration": 501.852
+    }
+  ],
+  "mp4_sha256": "03d73a119a795d4d407ee2b0a6a295d7ab9318d57c0d85c0145873ebcf90dc1c",
+  "scope": "Muted local Firefox playback, seeking, active caption text and progressive visual checks; not subjective speech or word alignment."
+}

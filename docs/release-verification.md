@@ -176,9 +176,40 @@ at the top of this page. Phase 04b covers external
 permissions and a real reference baseline; this release grants no Ann remote
 write authority or real-data qualification.
 
-## Current narrated walkthrough: prompts, actions and saved results
+## Current particle-physics walkthrough
 
-The current [overview](media/framework-overview.md) is 306.592 seconds, with seven
+The current [overview](media/framework-overview.md) is **501.852 seconds** (8:22), with
+nine scenes, nine uninterrupted cached speech clips, 63 progressive visual beats and
+144 caption cues. It replaces the generic natural-voice draft below, whose scientific
+content the user did not accept despite passing technical checks.
+
+| Scenes | Scientific content | Existing evidence |
+| --- | --- | --- |
+| 1–2 | One photon → binary detection → event probability → averaged voxel rate; actual centre, offset and momentum inputs | Pinned optical provider; effective real configuration in `evidence/video-natural/domain-input-facts.json` |
+| 3 | Separate analytical S1 reconstruction and GP/IVR example | General tutorial and preserved S1 plots; no GP stage claimed for the LAr pilot |
+| 4–5 | Actual request, four data cohorts, best checkpoint at step 1000, development score, reserved test and declared donor-input protocol | Real-pilot acceptance; runtime best-checkpoint metadata; 64/16/8 LF voxels at 1,500 photons and 32 HF voxels at 5,000 photons |
+| 6 | Observed fractions, model predictive means/intervals, training-only constant and negative result | Same saved real-pilot counts and predictions; 191/160,000 validation detections; model error 0.70 vs constant 0.51 per 1,000 |
+| 7 | Conditional last-layer uncertainty plus binomial count noise, with missing uncertainty stated | Core Laplace/last-layer and scorer implementation; coverage 27/32 at nominal 95.45%; illustrative distributions labeled |
+| 8–9 | Arithmetic/replay checks, separate synthetic model follow-up, supported commands | Real replay; 04c synthetic 24-voxel comparison with no winner; current tutorial and skill entries |
+
+[Authorship](evidence/video-natural/domain-authorship.json),
+[scientific storyboard review](evidence/video-natural/domain-review-final.md),
+[implemented visual/transcript review](evidence/video-natural/domain-visual-final.md),
+[final player review](evidence/video-natural/domain-release-review.md),
+[audio integrity](evidence/video-natural/domain-audio-validation.json) and
+[final media verification](evidence/video-natural/domain-verification.json) record this version.
+No additional scientific run or Ann-reference reproduction was performed.
+
+Scene durations are measured from the cached sage audio. Within-scene visual and caption
+boundaries are estimated from narration text length, not forced word alignment. Rejoining
+the scheduled PCM slices reproduces each original decoded scene clip byte for byte: no
+words, samples or natural pauses are removed, and no speed adjustment is applied.
+Browser checks establish actual video/caption playback and diagram clearance. They do not
+constitute a subjective listening or word-alignment assessment.
+
+## Superseded generic natural-voice draft (99f7742)
+
+The [superseded generic draft](media/archive/generic-natural-draft/README.md) is 306.592 seconds, with seven
 scenes, 43 cached narration clips and 81 caption cues. Claude Opus 5.5 authored the
 plain-language narration and flow diagrams; integration incorporated user feedback
 and independent review. The AI-generated voice is OpenAI `sage`, requested through

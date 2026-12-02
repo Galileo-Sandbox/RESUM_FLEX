@@ -8,7 +8,7 @@ docs/media/framework-assets/PROVENANCE.md). The phase 03b original is preserved 
 docs/media/archive/phase03b/.
 
 Narration is an AI-generated voice (OpenAI ``gpt-4o-mini-tts``, voice ``sage``) read from
-an offline cache: a JSON manifest that maps each beat's exact narration text, with the
+an offline cache: a JSON manifest that maps each scene's exact narration text, with the
 model, voice and instructions it was synthesized with, to a local audio file. This script
 never synthesizes speech or calls a network API; a missing or mismatched clip stops the
 render. Clips are decoded unchanged (no tempo change, no trimming) and their measured
@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -532,614 +533,608 @@ def box(x, y, w, text, step=0, h=110, size=30, fill=PAPER, outline=PURPLE, **kw)
     )
 
 
-# Intro
-I_HAVE = box(160, 470, 420, "Simulations\nyou already have", step=1, h=130, fill=LAV)
-I_MODEL = box(750, 470, 420, "A model learns\nfrom them", step=1, h=130, fill=TEAL_L, outline=TEAL)
-I_NEXT = box(1340, 470, 420, "Expected rates +\nwhere to simulate next", step=2, h=130, fill=LAV)
-I_ASK = box(160, 740, 330, "You ask", step=3, fill=TEAL_L, outline=TEAL)
-I_RUN = box(600, 740, 330, "The agent runs it", step=4)
-I_SAVE = box(1040, 740, 330, "Results saved", step=4)
-I_DECIDE = box(1480, 740, 280, "You decide", step=4, fill=TEAL_L, outline=TEAL)
+@dataclass
+class Glyphs(Item):
+    """Simple physics/ML illustration primitives (schematics, never measured geometry).
 
-# Small example
-M_ASK = box(120, 420, 360, "You ask", h=130, fill=TEAL_L, outline=TEAL, until=1)
-M_RUN = box(620, 420, 420, "The agent runs\nthe demo", step=1, h=130, until=1)
-M_SAVE = box(1180, 420, 420, "Plots + numbers\nin a new folder", step=1, h=130, until=1)
-M_Q = box(120, 420, 360, "You ask what\nit found", step=5, h=130, fill=TEAL_L, outline=TEAL)
-M_READ = box(620, 420, 420, "The agent reads\nthe saved files", step=5, h=130)
-M_ANS = box(1180, 420, 420, "An answer, with\nwhere it came from", step=5, h=130)
+    ops: ("dot", x, y, r, fill) · ("ring", x, y, r, color, width) · ("line", x1, y1, x2, y2,
+    color, width) · ("rect", x1, y1, x2, y2, fill, outline) · ("arc", x1, y1, x2, y2, start,
+    end, color, width) · ("label", x, y, text, size, color, bold)
+    """
 
-# Detector example: four stages
-D = [
-    box(120, 360, 330, "You ask", fill=TEAL_L, outline=TEAL, until=2),
-    box(570, 360, 330, "Prepare\nthe data", step=1, until=2),
-    box(1020, 360, 330, "Train on cheap\nsimulations", step=1, until=2),
-    box(1470, 360, 330, "Check on precise\nsimulations", step=2, until=2),
+    ops: list = field(default_factory=list)
+
+    def draw(self, d: ImageDraw.ImageDraw, img: Image.Image) -> None:
+        for kind, *a in self.ops:
+            if kind == "dot":
+                x, y, r, fill = a
+                d.ellipse((x - r, y - r, x + r, y + r), fill=fill)
+            elif kind == "ring":
+                x, y, r, color, width = a
+                d.ellipse((x - r, y - r, x + r, y + r), outline=color, width=width)
+            elif kind == "line":
+                x1, y1, x2, y2, color, width = a
+                d.line((x1, y1, x2, y2), fill=color, width=width)
+            elif kind == "rect":
+                x1, y1, x2, y2, fill, outline = a
+                d.rectangle((x1, y1, x2, y2), fill=fill, outline=outline, width=2)
+            elif kind == "arc":
+                x1, y1, x2, y2, start, end, color, width = a
+                d.arc((x1, y1, x2, y2), start, end, fill=color, width=width)
+            elif kind == "label":
+                x, y, text, size, color, bold = a
+                d.text((x, y), text, font=font("bold" if bold else "regular", size), fill=color)
+
+
+def grid_ops(x, y, cols, rows, cell, hot):
+    """Schematic voxel grid; ``hot`` = (col, row) is highlighted."""
+    ops = [("rect", x, y, x + cols * cell, y + rows * cell, PAPER, GREY)]
+    for c in range(1, cols):
+        ops.append(("line", x + c * cell, y, x + c * cell, y + rows * cell, GREY_L, 2))
+    for r in range(1, rows):
+        ops.append(("line", x, y + r * cell, x + cols * cell, y + r * cell, GREY_L, 2))
+    hc, hr = hot
+    ops.append(
+        ("rect", x + hc * cell, y + hr * cell, x + (hc + 1) * cell, y + (hr + 1) * cell, LAV, PURPLE)
+    )
+    return ops
+
+
+def network_ops(x, y, w, h, layers, last=GREY, rest=GREY_L, node=PURPLE_D):
+    """Fully connected network glyph: columns of neurons; the final connections drawn in ``last``."""
+    cols = [
+        [(x + i * w / (len(layers) - 1), y + h * (j + 1) / (n + 1)) for j in range(n)]
+        for i, n in enumerate(layers)
+    ]
+    ops = []
+    for i, (a, b) in enumerate(zip(cols, cols[1:], strict=False)):
+        color = last if i == len(cols) - 2 else rest
+        ops += [("line", *p, *q, color, 2 if color == rest else 3) for p in a for q in b]
+    ops += [("dot", px, py, 11, node) for col in cols for px, py in col]
+    return ops
+
+
+def hist_ops(x, y, w, h, values, color, mark=None, mark_color=TEAL):
+    """Bar histogram glyph on a baseline; ``mark`` highlights one bar index."""
+    peak, bw = max(values), w / len(values)
+    ops = [("line", x, y + h, x + w, y + h, INK, 2)]
+    for i, v in enumerate(values):
+        top = y + h - h * v / peak
+        fill = mark_color if i == mark else color
+        ops.append(("rect", x + i * bw + 3, top, x + (i + 1) * bw - 3, y + h, fill, fill))
+    return ops
+
+
+def binomial(n, p, kmax):
+    return [math.comb(n, k) * p**k * (1 - p) ** (n - k) for k in range(kmax)]
+
+
+def gaussian(n, width):
+    return [math.exp(-0.5 * ((i - (n - 1) / 2) / width) ** 2) for i in range(n)]
+
+
+def photon(x, y, dx, dy, color=GREY, step=0, until=99, width=3):
+    """One emitted photon: emission point and direction arrow (schematic)."""
+    return [
+        Glyphs(step=step, until=until, ops=[("dot", x, y, 8, color)]),
+        Arrow(step=step, until=until, pts=[(x, y), (x + dx, y + dy)], color=color, width=width),
+    ]
+
+
+def lock_ops(x, y, color=MUTED):
+    return [
+        ("arc", x + 8, y, x + 40, y + 36, 180, 360, color, 5),
+        ("rect", x, y + 18, x + 48, y + 56, GREY_L, color),
+    ]
+
+
+def eq(step, y, text, defs, until=99, x=120, w=1680, size=40):
+    """One equation line plus a definitions line (symbols defined in plain words)."""
+    return [
+        Text(step=step, until=until, x=x, y=y, w=w, size=size, color=PURPLE, kind="bold",
+             align="center", max_h=70, text=text),
+        Text(step=step, until=until, x=x, y=y + 62, w=w, size=24, color=MUTED, align="center",
+             max_h=70, text=defs),
+    ]
+
+
+def scene_narration(scene: Scene) -> str:
+    """The exact text synthesized as one clip per scene (beats joined by spaces)."""
+    return " ".join(b.say or b.caption for b in scene.beats)
+
+
+# Scene 2 network position and inputs
+IN_C = box(120, 250, 330, "voxel centre c", h=80, size=28, fill=LAV)
+IN_X = box(120, 350, 330, "offset Δx", h=80, size=28, fill=LAV)
+IN_P = box(120, 450, 330, "momentum p", h=80, size=28, fill=LAV)
+NET_X, NET_Y, NET_W, NET_H = 560, 240, 330, 300
+OUT_P = box(1000, 340, 300, "detection\nprobability", step=1, h=100, size=28, fill=TEAL_L, outline=TEAL)
+AVG = box(1420, 340, 380, "average over the\nvoxel's photons", step=2, h=100, size=28)
+
+# Scene 3 warm-up flow
+W_ASK = box(120, 380, 400, "You ask", step=1, until=1, fill=TEAL_L, outline=TEAL)
+W_RUN = box(660, 380, 420, "pixi run demo", step=1, until=1)
+W_NB = box(1220, 380, 400, "saved notebook", step=1, until=1)
+W_TOY = box(120, 330, 820, "Toy: network → Gaussian process\n→ three new simulations", step=4, h=150, size=30, fill=TEAL_L, outline=TEAL)
+W_LAR = box(980, 330, 820, "LAr pilot: network + Bayesian last\nlayer · no Gaussian process", step=4, h=150, size=30, fill=GREY_L, dashed=True)
+
+# Scene 4 split flow
+SP_M = box(120, 345, 330, "Application\nmanifests", step=1, h=120, size=28)
+SP_S = box(560, 345, 430, "Reconstruct declared\nsplit (seed 42)", step=1, h=120, size=28, fill=LAV)
+SP_T = box(1110, 330, 690, "Reserved test positions\nexcluded · not downloaded", step=2, h=100, size=28, fill=GREY_L, dashed=True)
+SP_D = box(1110, 450, 690, "Fixed small development set\nselection seed 20261202", step=3, h=100, size=28, fill=TEAL_L, outline=TEAL)
+COHORT = [  # (step, label, photons, colour, value text)
+    (4, "Training · 64 × 1,500", 96000, TEAL, "96,000 photons · 123 detected"),
+    (5, "Checkpoint choice · 16 × 1,500", 24000, PURPLE, "24,000 photons"),
+    (6, "Input-only prediction · 8 × 1,500", 12000, GREY, "12,000 photons"),
+    (7, "High-fidelity check · 32 × 5,000", 160000, PURPLE_D, "160,000 photons"),
 ]
 
-# Second model: two parallel paths
-C_SRC = box(120, 380, 300, "Same data,\nsame settings", step=1, h=300, fill=LAV, until=4)
-C_A = box(530, 380, 330, "First model", step=1, until=4)
-C_AT = box(1200, 380, 300, "Train + check", step=3, until=4)
-C_B = box(530, 570, 330, "New model", step=1, fill=TEAL_L, outline=TEAL, until=4)
-C_GATE = box(930, 570, 200, "Run it", step=2, fill=TEAL_L, outline=TEAL, size=28, until=4)
-C_BT = box(1200, 570, 300, "Train + check", step=3, until=4)
+# Scene 5 lanes and donor protocol
+L1 = box(120, 220, 520, "Checkpoint choice", step=1, until=4, h=90, fill=LAV)
+L2 = box(700, 220, 520, "Development score", step=2, until=4, h=90, fill=TEAL_L, outline=TEAL)
+L3 = box(1280, 220, 520, "Final test", step=3, until=4, h=90, fill=GREY_L, dashed=True)
+L2B = box(700, 350, 520, "32 high-fidelity voxels\nobserved k/N vs prediction", step=2, until=4, h=130, size=28)
+OWN_A = box(120, 230, 360, "8 input-only\nvoxels", step=5, h=110, size=28, fill=LAV)
+OWN_B = box(560, 230, 420, "own photon inputs\n→ prediction", step=5, h=110, size=28)
+DON_A = box(120, 410, 360, "32 scored\nvoxels", step=6, h=110, size=28, fill=TEAL_L, outline=TEAL)
+DON_B = box(560, 410, 420, "declared donor-\nscoring protocol", step=6, h=110, size=28)
+DX, DY, DS = 1110, 380, 200  # donor voxel square; target square at DX + 360
 
-# Real data: four connected stages
-R = [
-    box(120, 470, 330, "You ask", fill=LAV, until=4),
-    box(570, 470, 330, "Prepare\nthe data", step=1, until=4),
-    box(1020, 470, 330, "Train and\npredict", step=3, until=4),
-    box(1470, 470, 330, "Check the\nresults", step=4, fill=TEAL_L, outline=TEAL, until=4),
+
+def donor_ops():
+    ops = [("rect", DX, DY, DX + DS, DY + DS, PAPER, GREY), ("rect", DX + 360, DY, DX + 360 + DS, DY + DS, LAV, PURPLE)]
+    ops += [("dot", DX + DS // 2, DY + DS // 2, 6, GREY), ("dot", DX + 360 + DS // 2, DY + DS // 2, 9, PURPLE)]
+    for ox, oy in [(-50, -40), (40, -60), (55, 45), (-35, 55)]:
+        ops.append(("dot", DX + DS // 2 + ox, DY + DS // 2 + oy, 7, TEAL))
+        ops.append(("dot", DX + 360 + DS // 2 + ox, DY + DS // 2 + oy, 7, TEAL))
+    ops.append(("label", DX + 10, DY + DS + 12, "donor voxel", 24, MUTED, False))
+    ops.append(("label", DX + 370, DY + DS + 12, "target keeps centre c", 24, PURPLE, True))
+    return ops
+
+
+# Scene 8 checks and synthetic follow-up
+K = [
+    box(120, 300, 360, "Recount 112\nraw files", step=1, until=3, h=120, size=28),
+    box(560, 300, 360, "Recompute likelihood\nindependently", step=1, until=3, h=120, size=28),
+    box(1000, 300, 360, "Rerun training\n+ scoring", step=1, until=3, h=120, size=28),
+    box(1440, 300, 360, "Arrays identical\n(same machine)", step=1, until=3, h=120, size=28, fill=TEAL_L, outline=TEAL),
 ]
+NEXT = box(120, 520, 820, "Next: residuals vs position\n→ one hypothesis", step=2, until=3, h=120, size=28, dashed=True)
+REALFIX = box(980, 520, 820, "Real pilot: a fixed run,\nno tuning loop", step=3, until=3, h=120, size=28, fill=GREY_L)
+SA = box(120, 400, 330, "MLP baseline", step=4, h=100, size=28, fill=LAV)
+SA_T = box(1160, 400, 300, "train + check", step=4, h=100, size=28)
+SB = box(120, 580, 330, "Fourier-position\nfield", step=5, h=100, size=28, fill=TEAL_L, outline=TEAL)
+SB_P = box(520, 580, 300, "saved proposal\n+ rationale", step=5, h=100, size=28)
+SB_E = box(880, 580, 220, "run trial,\nnew folder", step=6, h=100, size=28)
+SB_T = box(1160, 580, 300, "train + check", step=7, h=100, size=28)
 
-# Decisions
-N_RES = box(120, 460, 300, "Results saved", size=30)
-N_DEC = box(520, 445, 280, "You decide", h=140, size=34, fill=TEAL_L, outline=TEAL)
-N_MORE = box(960, 250, 380, "Try another idea", step=1)
-N_STOP = box(960, 460, 380, "Stop here", step=1)
-N_PICK = box(960, 690, 260, "Pick a model", step=2, size=28)
-N_TEST = box(1300, 690, 230, "Test once", step=2, size=28)
-N_EXP = box(1610, 690, 190, "Share a\nreport", step=4, size=28)
-N_REC = box(
-    120, 690, 300, "Recover a\nsynthetic run", step=3, fill=GREY_L, outline=PURPLE, dashed=True
-)
-
-# Get started
-G = [
-    box(120, 380, 360, "Open the project", fill=TEAL_L, outline=TEAL),
-    box(560, 380, 360, "Small example", step=1),
-    box(1000, 380, 360, "Detector example", step=1),
-    box(1440, 380, 360, "Real data", step=2, fill=GREY_L, dashed=True),
+# Scene 9 start
+G9 = [
+    box(120, 360, 380, "General toy", step=1),
+    box(540, 360, 380, "Synthetic LAr", step=1),
+    box(960, 360, 380, "Synthetic\nfollow-ups", step=2),
+    box(1380, 360, 420, "Real LAr pilot", step=3, fill=GREY_L, dashed=True),
 ]
 
 
 SCENES = [
     Scene(
-        "01-intro",
-        "Overview",
-        "",
+        "01-question",
+        "The question",
+        "What are we trying to predict?",
         [
             Beat(
-                "This is RESUM_FLEX. It helps you plan expensive physics simulations.",
-                "This is RESUM FLEX. It helps you plan expensive physics simulations.",
+                "RESUM_FLEX helps build models from expensive simulations. Here we use it for a liquid-argon optical map.",
+                "RESUM FLEX helps build models from expensive simulations. Here we use it for a liquid-argon optical map.",
             ),
             Beat(
-                "Some events are rare. Simulating enough of them takes a long time. "
-                "So a model learns from the simulations you already have."
-            ),
-            Beat("It tells you what rates to expect, and where to simulate next."),
-            Beat(
-                "You don't have to write the pipeline yourself. You ask your coding agent, in Codex or Claude Code."
+                "The question is simple. A photon starts somewhere in the argon. What's the chance any sensor sees it?"
             ),
             Beat(
-                "Here's how the work splits. You ask, and you decide. "
-                "The agent runs each step, and saves what it did."
+                "In the simulation, each emitted photon is one event. Its outcome is one if at least one channel detected it, and zero if none did."
             ),
+            Beat("A photon can leave several hit records. It still counts once."),
+            Beat("For one voxel, the observed rate is just k detected photons out of N simulated."),
+            Beat("That number carries Monte Carlo uncertainty. With few detections, it's noisy."),
         ],
         [
-            Text(
-                x=160,
-                y=210,
-                w=1600,
-                text="RESUM_FLEX",
-                size=118,
-                color=PURPLE,
-                kind="bold",
-                max_h=200,
-            ),
-            Text(
-                x=164,
-                y=360,
-                w=1600,
-                size=44,
-                color=INK,
-                max_h=80,
-                text="Plan expensive simulations by asking your coding agent",
-            ),
-            I_HAVE,
-            I_MODEL,
-            I_NEXT,
-            link(I_HAVE, I_MODEL),
-            link(I_MODEL, I_NEXT),
-            I_ASK,
-            I_RUN,
-            I_SAVE,
-            I_DECIDE,
-            link(I_ASK, I_RUN, color=TEAL),
-            link(I_RUN, I_SAVE),
-            link(I_SAVE, I_DECIDE),
-            Text(
-                step=3,
-                x=160,
-                y=890,
-                w=1600,
-                size=24,
-                color=MUTED,
-                text="Codex or Claude Code · both use the same skills from the project folder",
+            Glyphs(ops=[("rect", 120 + i * 120, 205, 200 + i * 120, 222, TEAL, TEAL) for i in range(6)]),
+            Glyphs(ops=grid_ops(120, 240, 6, 4, 110, (2, 1))),
+            Text(x=120, y=700, w=700, size=22, color=MUTED, text="Schematic voxels and sensors, not the detector geometry"),
+            *photon(395, 405, 100, 70, step=1),
+            *photon(375, 385, -110, 40, step=1),
+            *photon(410, 380, 60, 110, step=1),
+            *photon(385, 395, 25, -170, color=TEAL, step=1, width=4),
+            Glyphs(step=1, ops=[("label", 446, 188, "✓", 30, TEAL, True)]),
+            box(900, 240, 420, "1 · detected in\nany channel", step=2, h=100, size=28, fill=TEAL_L, outline=TEAL),
+            box(1380, 240, 420, "0 · no channel\ndetected it", step=2, h=100, size=28, fill=GREY_L),
+            *[box(900 + i * 110, 400, 90, "hit", step=3, h=70, size=24) for i in range(3)],
+            Arrow(step=3, pts=[(1233, 435), (1297, 435)]),
+            box(1300, 390, 500, "one photon → counts once", step=3, h=90, size=28, fill=TEAL_L, outline=TEAL),
+            *eq(4, 540, "observed fraction = k / N", "k: detected photons · N: simulated photons in the voxel", x=900, w=900),
+            Glyphs(
+                step=5,
+                ops=[
+                    ("label", 900, 700, "few detections", 24, MUTED, False),
+                    ("line", 1150, 715, 1750, 715, PURPLE, 5),
+                    ("dot", 1450, 715, 9, PURPLE),
+                    ("label", 900, 780, "many detections", 24, MUTED, False),
+                    ("line", 1370, 795, 1530, 795, PURPLE, 5),
+                    ("dot", 1450, 795, 9, PURPLE),
+                ],
             ),
         ],
-        ["CLAUDE.md (pipeline)", "docs/general-minimal-example.md (hosts and shared skills)"],
+        ["docs/lar-synthetic-training.md (photons, features and donor scoring)", "docs/lar-real-pilot.md"],
     ),
     Scene(
-        "02-small-example",
-        "First example · no detector needed",
-        "Start with a small example",
+        "02-model",
+        "The model",
+        "How the model turns photons into a rate",
         [
-            Beat("How do you start? With a small example that needs no detector at all."),
             Beat(
-                "You ask your agent to run it. It runs the demo, and saves everything in a new folder."
+                "Here's how the model works. Each photon goes in with three things: the voxel centre, where the photon starts relative to that centre, and its momentum components."
             ),
             Beat(
-                "Here's how to read the first plot. The model learned how likely an event is, "
-                "across a grid where the true answer is known."
+                "A small neural network, a multilayer perceptron, maps those inputs to one number: the probability that this photon is detected. It learns from zeros and ones. Detected or not."
             ),
-            Beat("Its average error is 0.0105. That's about one percentage point."),
+            Beat("Average that probability over a voxel's photons, and you get the voxel's predicted rate."),
             Beat(
-                "The last plot shows where three extra simulations went. "
-                "The first one went to the left edge of the range."
+                "Then compare it with counts. The scorer compares the observed count with a binomial count model at that averaged rate."
             ),
             Beat(
-                "Later, you can ask what the run found. The agent reads the saved files, and runs nothing new."
+                "Input scaling is fitted on the training voxels only. Validation and test photons do not contribute to that scaling."
             ),
         ],
         [
-            *prompt(
-                "EXAMPLE PROMPT",
-                "“Run the general minimal example and explain what it found.”",
-                y=215,
-                h=110,
-                until=1,
-            ),
-            M_ASK,
-            M_RUN,
-            M_SAVE,
-            link(M_ASK, M_RUN, color=TEAL, until=1),
-            link(M_RUN, M_SAVE, until=1),
-            under(M_RUN, "pixi run demo", until=1),
-            Picture(
-                step=2,
-                until=3,
-                x=120,
-                y=200,
-                w=1680,
-                h=600,
-                path="docs/images/s1-reconstruction.png",
-                source="docs/images/s1-reconstruction.png",
-                note="Saved plot",
-            ),
-            Stat(
-                step=3,
-                until=3,
-                x=620,
-                y=800,
-                w=680,
-                h=120,
-                vsize=40,
-                value="0.0105",
-                label="average error against the known answer",
-            ),
-            Picture(
-                step=4,
-                until=4,
-                x=120,
-                y=200,
-                w=1680,
-                h=640,
-                path="docs/images/s1-ivr.png",
-                source="docs/images/s1-ivr.png",
-                note="Saved plot",
-            ),
-            M_Q,
-            M_READ,
-            M_ANS,
-            link(M_Q, M_READ, color=TEAL),
-            link(M_READ, M_ANS),
-            under(M_READ, "Nothing new runs", step=5, color=TEAL),
+            IN_C,
+            IN_X,
+            IN_P,
+            Glyphs(step=1, ops=network_ops(NET_X, NET_Y, NET_W, NET_H, [3, 5, 5, 1])),
+            *[Arrow(step=1, pts=[(453, b.y + 40), (NET_X - 16, b.y + 40)]) for b in (IN_C, IN_X, IN_P)],
+            Text(step=1, x=NET_X - 40, y=NET_Y + NET_H + 10, w=NET_W + 80, size=24, color=MUTED, align="center", text="multilayer perceptron"),
+            Arrow(step=1, pts=[(NET_X + NET_W + 16, 390), (OUT_P.x - 3, 390)]),
+            OUT_P,
+            under(OUT_P, "trained on 0 / 1 labels"),
+            AVG,
+            link(OUT_P, AVG),
+            under(AVG, "predicted voxel rate"),
+            *eq(2, 620, "p̄ = (1/N) Σᵢ f(c, Δxᵢ, pᵢ)", "p̄: predicted voxel rate · f: network output · c: voxel centre · Δxᵢ: offset · pᵢ: momentum · N: photons", x=120, w=1000),
+            Glyphs(step=3, ops=hist_ops(1250, 600, 550, 190, binomial(5000, 0.0012, 15), LAV, mark=4)),
+            Text(step=3, x=1230, y=805, w=590, size=22, color=MUTED, align="center", text="Illustration: count model · teal: example observed k"),
+            Text(step=4, x=110, y=548, w=350, size=22, color=TEAL, kind="bold", align="center", text="scaling fitted on training voxels only"),
         ],
         [
-            f"{S1B}: grid_mae 0.0105, first_acquisition θ = −1.0, ivr_trace",
-            "docs/general-minimal-example.md (inspect-study-run skill); example prompt shortened",
+            "docs/evidence/video-natural/domain-input-facts.json (offset view: centre + offset + Cartesian momentum; scaling fitted on training)",
+            "docs/lar-real-pilot.md (training settings)",
+            "docs/lar-synthetic-training.md (synthetic absolute view)",
+        ],
+    ),
+    Scene(
+        "03-toy",
+        "General toy · no detector",
+        "A quick warm-up without a detector",
+        [
+            Beat(
+                "First, a warm-up that needs no detector. It's an analytical toy where the true probability is known."
+            ),
+            Beat(
+                "You ask your coding agent, Codex or Claude Code, to run it. It runs one command and saves a notebook."
+            ),
+            Beat("The network recovers the known probability, with an average error of about 0.01."),
+            Beat(
+                "In this toy, a Gaussian process then turns those estimates into a rate with uncertainty, and picks where three new simulations would reduce that uncertainty most. The first lands at the edge of the range."
+            ),
+            Beat(
+                "Keep that in mind. The Gaussian process runs here, in the toy. It doesn't run in the LAr pilot that follows.",
+                "Keep that in mind. The Gaussian process runs here, in the toy. It doesn't run in the liquid-argon pilot that follows.",
+            ),
+        ],
+        [
+            box(460, 360, 1000, "Analytical toy · true probability known", until=0, h=120, size=34, fill=LAV),
+            *prompt("EXAMPLE PROMPT", "“Run the general minimal example and explain the result.”", y=200, h=110, step=1, until=1),
+            W_ASK,
+            W_RUN,
+            W_NB,
+            link(W_ASK, W_RUN, color=TEAL, until=1),
+            link(W_RUN, W_NB, until=1),
+            Picture(step=2, until=2, x=120, y=190, w=1680, h=640, path="docs/images/s1-reconstruction.png", source="docs/images/s1-reconstruction.png (grid_mae 0.0105)", note="Saved plot"),
+            Picture(step=3, until=3, x=120, y=190, w=1680, h=640, path="docs/images/s1-ivr.png", source="docs/images/s1-ivr.png (first pick θ = −1)", note="Saved plot"),
+            W_TOY,
+            W_LAR,
+        ],
+        [
+            f"{S1B}: grid_mae 0.0105, first_acquisition, ivr_trace",
+            "docs/general-minimal-example.md (example prompt simplified)",
         ],
         ["pixi run demo"],
     ),
     Scene(
-        "03-detector",
-        "Second example · synthetic detector data",
-        "Train a model on simulated detector data",
+        "04-split",
+        "Real LAr pilot · data",
+        "Real LAr data: training and validation",
         [
             Beat(
-                "Next, a detector example. It uses synthetic liquid-argon data, so anyone can run it.",
-                "Next, a detector example. It uses synthetic liquid argon data, so anyone can run it.",
+                "Now the real data. This is the actual request, translated into English: assign an agent to test performance on the real data."
             ),
             Beat(
-                "You ask for a first model. The agent prepares the data, and trains on cheap simulations."
+                "The first job is the split. The agent reconstructs the declared split from the application's manifests, using the declared algorithm and seed. The original saved split receipt isn't available, so this is a reconstruction."
             ),
-            Beat("Then it checks the model on more precise simulations it never saw."),
+            Beat("Positions assigned to the test set are excluded. Their files are never downloaded."),
+            Beat("From what's left, it picked a fixed, small development set."),
             Beat(
-                "Here's how to read the result. On the left, each dot is one region of the detector. "
-                "A perfect prediction sits at zero."
+                "Sixty-four voxels for training, at fifteen hundred photons each. Ninety-six thousand photons, and a hundred twenty-three were detected."
             ),
-            Beat("Every dot sits above zero. The model predicts too high, everywhere."),
+            Beat("Sixteen more voxels decide which training checkpoint to keep."),
+            Beat("Eight voxels get predictions without labels, just to show the model's output."),
             Beat(
-                "On the right, the crosses are what was observed. "
-                "None of them falls inside the model's predicted range."
+                "And thirty-two high-fidelity voxels, with five thousand photons each in this cohort, form a held-out development check, separate from checkpoint selection."
             ),
         ],
         [
-            *prompt(
-                "EXAMPLE PROMPT",
-                "“Run the synthetic detector baseline and show me how well it does.”",
-                y=200,
-                h=110,
-                until=2,
-            ),
-            *D,
+            *prompt("ACTUAL USER REQUEST · English translation", "“Assign an agent to test performance on the real data.”", y=195, h=110, size=32, fill=LAV, outline=PURPLE),
+            SP_M,
+            SP_S,
+            link(SP_M, SP_S),
+            SP_T,
+            SP_D,
+            Arrow(step=2, pts=[(993, 380), (1107, 380)], color=GREY),
+            Arrow(step=3, pts=[(993, 430), (1107, 500)], color=TEAL),
+            Text(step=4, x=120, y=578, w=1680, size=22, color=MUTED, text="Bars drawn to scale by simulated photons"),
             *[
-                link(a, b, color=TEAL if i == 0 else PURPLE, until=2)
-                for i, (a, b) in enumerate(zip(D, D[1:], strict=False))
+                item
+                for i, (step, label, n, colour, value) in enumerate(COHORT)
+                for item in (
+                    Text(step=step, x=120, y=620 + i * 62, w=520, size=26, color=INK, text=label),
+                    Glyphs(step=step, ops=[("rect", 660, 618 + i * 62, 660 + 900 * n / 160000, 656 + i * 62, colour, colour)]),
+                    Text(step=step, x=680 + 900 * n / 160000, y=622 + i * 62, w=420, size=24, color=MUTED, text=value),
+                )
             ],
-            under(D[1], "synthetic inputs", until=2),
-            under(D[2], "cheap simulations only", until=2),
-            under(D[3], "24 regions it never saw", until=2),
-            Picture(
-                step=3,
-                x=120,
-                y=200,
-                w=1680,
-                h=650,
-                path="docs/media/framework-assets/lar-04c-mlp-diagnostics.png",
-                source=f"{LB}/diagnostics.png",
-                note="Saved plot",
+        ],
+        [
+            "docs/lar-real-pilot.md (what happens to the data)",
+            f"{PILOT_EV}/acceptance.json: cohort, original_split_seed 42, subset_seed 20261202",
+            f"{PILOT_EV}/verification.json: reserved_outcomes_read 0",
+            "docs/evidence/video-natural/domain-input-facts.json: cohort photons per voxel",
+        ],
+        ["pixi run lar-real-pilot"],
+    ),
+    Scene(
+        "05-checks",
+        "Real LAr pilot · checks",
+        "Three different checks, kept apart",
+        [
+            Beat("There are three different checks here, and it's worth keeping them apart."),
+            Beat(
+                "Training runs its full thousand steps. Every hundred steps, the sixteen checkpoint voxels are scored, and the best stored step is kept. That's model selection, not an independent test."
             ),
-            Text(
-                step=5,
-                x=120,
-                y=880,
-                w=1680,
-                size=26,
-                color=PURPLE,
-                kind="bold",
-                align="center",
-                text="Average error 0.311 · 0 of 24 regions inside the 95% range",
+            Beat("The thirty-two high-fidelity voxels provide the development score."),
+            Beat("The final test isn't opened at all."),
+            Beat(
+                "At prediction time, detection labels are never inputs. The trained model sees only photon features; the validation labels are used afterwards, for scoring."
+            ),
+            Beat("The eight input-only voxels are simply predicted from their own photons."),
+            Beat(
+                "The thirty-two scored voxels follow the application’s declared donor-scoring protocol. We follow that protocol here; we are not claiming it is superior to using own-photon inputs."
+            ),
+            Beat(
+                "Each target keeps its own voxel centre, but borrows the photon offsets and momenta from another scored voxel."
+            ),
+            Beat(
+                "That reuse only makes sense if photons are sampled the same way in every voxel. It's an assumption, and we state it."
             ),
         ],
         [
-            f"{LB}/training-report.json: diagnostics.regions, verification.mae 0.311, 0/24 inside 95%",
-            f"{EV4}/baseline.json",
-            "docs/lar-complete-example.md (section 1)",
+            L1,
+            L2,
+            L3,
+            Glyphs(
+                step=1,
+                until=4,
+                ops=[("line", 140, 400, 620, 400, INK, 3)]
+                + [("line", 140 + i * 48, 388, 140 + i * 48, 412, PURPLE, 3) for i in range(11)]
+                + [("ring", 140 + 10 * 48, 400, 16, TEAL, 4)],
+            ),
+            Text(step=1, until=4, x=120, y=430, w=520, size=24, color=MUTED, align="center", text="checks every 100 of 1,000 steps\n16 low-fidelity voxels · best stored step kept"),
+            L2B,
+            Glyphs(step=3, until=4, ops=lock_ops(1516, 360)),
+            Text(step=3, until=4, x=1280, y=440, w=520, size=24, color=MUTED, align="center", text="not opened in this pilot"),
+            box(120, 600, 1680, "At prediction time, labels are never inputs · used afterwards, for scoring", step=4, until=4, h=90, size=28, fill=TEAL_L, outline=TEAL),
+            OWN_A,
+            OWN_B,
+            link(OWN_A, OWN_B),
+            DON_A,
+            DON_B,
+            link(DON_A, DON_B),
+            Glyphs(step=7, ops=donor_ops()),
+            Arrow(step=7, pts=[(DX + DS + 5, DY + DS // 2), (DX + 357, DY + DS // 2)], color=TEAL),
+            *eq(7, 630, "target input = (c_target, Δx_donor, p_donor)", "c: voxel centre · Δx: photon offset from its centre · p: photon momentum", size=36),
+            box(120, 770, 1680, "Assumes photons are sampled the same way in every voxel", step=8, h=80, size=28, fill=PAPER, outline=TEAL, dashed=True),
         ],
         [
-            "pixi run lar-research --framework-source integrated --output-dir outputs/lar-training/phase04c-baseline"
+            "docs/lar-real-pilot.md: checkpoint every 100 of 1,000 steps, LF Bernoulli log loss; donor seed 0, no self donor (protocol setting, not a claim of independence)",
+            "docs/evidence/video-natural/domain-input-facts.json: donor_transfer (offset view: target centre + donor offsets and momenta)",
+            "pinned provider.py transfer_events: absolute-view shift is a capability not used on the real offset tensors",
         ],
     ),
     Scene(
-        "04-second-model",
-        "Second example · one change",
-        "Try a different model",
+        "06-result",
+        "Real LAr pilot · result",
+        "Reading the result",
         [
-            Beat("What would you change? You can ask the agent to suggest one next step."),
             Beat(
-                "It suggests another model and saves what will change. "
-                "The data and training settings stay the same."
+                "Here's the plot. Teal points are what the simulation observed in each validation voxel. On average, about 1.19 photons were detected per thousand."
             ),
             Beat(
-                "Here you asked for a suggestion only. You can read it, then ask for the new run."
+                "Purple bars show the model's 95-percent predictive range for an observed fraction, with a dot at its predictive mean. The grey dashed line is the simplest possible model: one constant rate, taken from the training data."
             ),
-            Beat("The new model is checked on the same data as the first one."),
-            Beat("The new model's average error is a little lower: 0.290, instead of 0.311."),
-            Beat("But look at its plot. Every region is still predicted too high."),
-            Beat("So neither model wins yet. That's worth knowing before you spend more time."),
+            Beat(
+                "The question is whether the network beats that line. It doesn't. The average error per voxel is 0.70 per thousand for the network, and 0.51 for the constant."
+            ),
+            Beat(
+                "The negative log probability of the observed counts is also lower for the constant. Lower is better, but its score leaves out uncertainty in the fitted constant rate."
+            ),
+            Beat(
+                "On the right, a good model would put points along the diagonal. These scatter. The correlation is close to zero."
+            ),
+            Beat(
+                "Keep the statistics in mind. There are only about six detected photons per voxel on average, so finite Monte Carlo statistics matter when you read each point."
+            ),
+            Beat("The network also predicted about twenty-six percent too high on average."),
         ],
         [
-            *prompt(
-                "EXAMPLE PROMPT",
-                "“Look at the saved results and suggest one next step. Don't run it yet.”",
-                y=200,
-                h=110,
-                until=0,
-            ),
-            C_SRC,
-            C_A,
-            C_B,
-            C_GATE,
-            C_AT,
-            C_BT,
-            Arrow(step=1, until=4, pts=[(423, 455), (527, 435)]),
-            Arrow(step=1, until=4, pts=[(423, 605), (527, 625)], color=TEAL),
-            link(C_B, C_GATE, color=TEAL, until=4),
-            link(C_GATE, C_BT, color=TEAL, until=4),
-            link(C_A, C_AT, until=4),
-            Stat(
-                step=4,
-                until=4,
-                x=1560,
-                y=375,
-                w=240,
-                h=120,
-                vsize=40,
-                value="0.311",
-                label="avg. error",
-            ),
-            Stat(
-                step=4,
-                until=4,
-                x=1560,
-                y=565,
-                w=240,
-                h=120,
-                vsize=40,
-                value="0.290",
-                accent=PURPLE,
-                label="avg. error",
-            ),
-            Arrow(step=4, until=4, pts=[(1503, 435), (1557, 435)]),
-            Arrow(step=4, until=4, pts=[(1503, 625), (1557, 625)], color=TEAL),
-            Text(
-                step=1,
-                until=4,
-                x=530,
-                y=760,
-                w=1270,
-                size=24,
-                color=MUTED,
-                align="center",
-                text="Average probability error (0–1 scale)",
-            ),
             Picture(
-                step=5,
                 x=120,
-                y=200,
+                y=185,
                 w=1680,
-                h=650,
-                path="docs/media/framework-assets/lar-04c-field-diagnostics.png",
-                source=f"{LT}/diagnostics.png",
-                note="Saved plot",
+                h=560,
+                path=PILOT,
+                source="",
+                note="",
             ),
-            Text(
-                step=6,
-                x=120,
-                y=880,
-                w=1680,
-                size=26,
-                color=PURPLE,
-                kind="bold",
-                align="center",
-                text="No winner yet · both predict too high · one run each",
-            ),
+            Stat(step=0, x=120, y=740, w=320, h=135, vsize=34, value="1.19 / 1,000", label="observed mean, 191 / 160,000"),
+            Stat(step=2, x=460, y=740, w=320, h=135, vsize=34, value="0.70 vs 0.51", accent=PURPLE, label="error per 1,000\nmodel vs constant"),
+            Stat(step=3, x=800, y=740, w=320, h=135, vsize=34, value="constant", accent=PURPLE, label="lower −log P(observed counts)"),
+            Stat(step=5, x=1140, y=740, w=320, h=135, vsize=34, value="≈ 6", label="detections per voxel (191 / 32)"),
+            Stat(step=6, x=1480, y=740, w=320, h=135, vsize=34, value="+26%", accent=PURPLE, label="mean prediction too high"),
         ],
         [
-            f"{EV4}/proposal.json: config_diff.model (MLP/BLL → Fourier-θ field/BLL), evidence, rationale",
-            f"{LT}/training-report.json: verification.mae 0.290, diagnostics.regions",
-            f"{EV4}/comparison.json: winner null",
-            "docs/lar-complete-example.md (section 2)",
+            f"{PILOT_EV}/verification.json: mae, constant_mae, predictive_nll, constant_count_nll, hf_hits 191, hf_photons 160000",
+            "docs/lar-real-pilot.md: mean predicted 0.150% vs 0.119% observed, correlation 0.031",
+            f"{PILOT} (per-1,000 display; provenance in docs/media/framework-assets/PROVENANCE.md)",
+        ],
+    ),
+    Scene(
+        "07-uncertainty",
+        "Real LAr pilot · uncertainty",
+        "What the uncertainty does, and doesn't, cover",
+        [
+            Beat("The network's uncertainty comes from a Bayesian last layer."),
+            Beat(
+                "Only the final layer is treated as uncertain; the earlier layers stay fixed. A Gaussian approximation is centred on the trained final weights. Its width reflects how sharply the training photon labels constrain those weights, plus a fixed prior strength."
+            ),
+            Beat("Sampling these weights gives a spread of possible rates."),
+            Beat("Each possible rate then predicts a spread of counts, from binomial noise."),
+            Beat("Together, those make the plotted predictive intervals."),
+            Beat("They cover 27 of the 32 observed voxels. At ninety-five percent you'd expect about thirty."),
+            Beat(
+                "They leave out uncertainty in the earlier layers and the finite donor sample. They do not provide a full account of model mismatch, or sensitivity to the fixed prior."
+            ),
+            Beat("So read them as conditional intervals, not a full error budget."),
         ],
         [
-            "python3 examples/lar_synthetic/trials.py BASELINE --model field --field "
-            "diagnostics.residual_y_correlation --rationale '…' --output PROPOSAL",
+            Glyphs(ops=network_ops(150, 240, 360, 260, [3, 5, 5, 1], last=PURPLE)),
+            Text(step=1, x=100, y=510, w=230, size=22, color=MUTED, align="center", text="earlier layers:\nfixed"),
+            Text(step=1, x=340, y=510, w=260, size=22, color=PURPLE, kind="bold", align="center", text="last layer: Gaussian\naround trained weights"),
+            Arrow(step=2, pts=[(560, 370), (640, 370)]),
+            Glyphs(step=2, ops=hist_ops(660, 280, 420, 170, gaussian(13, 2.0), LAV)),
+            Text(step=2, x=640, y=470, w=460, size=24, color=MUTED, align="center", text="Illustration: spread of rates\n1,024 last-layer weight draws"),
+            Arrow(step=3, pts=[(1110, 370), (1190, 370)]),
+            Glyphs(step=3, ops=hist_ops(1210, 280, 590, 170, binomial(5000, 0.0012, 16), TEAL_L)),
+            Text(step=3, x=1190, y=470, w=630, size=24, color=MUTED, align="center", text="Illustration: detected count k\nN = 5,000 photons (binomial)"),
+            Glyphs(step=4, ops=[("line", 660, 550, 1800, 550, PURPLE, 4), ("line", 660, 537, 660, 563, PURPLE, 4), ("line", 1800, 537, 1800, 563, PURPLE, 4)]),
+            Text(step=4, x=660, y=565, w=1140, size=24, color=PURPLE, kind="bold", align="center", text="together: the plotted predictive interval"),
+            *eq(4, 620, "P(k) = mean over draws of Binomial(k | N, p_draw)", "the scorer's count model · k: detected count · N: photons · p_draw: rate from one weight draw", size=34),
+            Stat(step=5, x=120, y=740, w=560, h=125, vsize=40, value="27 / 32 inside", label="nominal 95.45% · expected ≈ 30.5"),
+            box(720, 740, 1080, "Not included: earlier-layer uncertainty\nfinite donor sample · full model mismatch", step=6, h=85, size=25, fill=GREY_L, dashed=True),
+            Text(step=1, x=720, y=840, w=1080, size=23, color=MUTED, align="center", text="Prior strength fixed at 1; sensitivity not tested"),
+        ],
+        [
+            "core/last_layer.py, core/surrogates/last_layer.py (Laplace Gaussian over the final linear layer; draws)",
+            "docs/lar-real-pilot.md: prior precision 1.0, 1,024 draws, seed 0; 95.45% predictive intervals include binomial noise; coverage 27/32",
+            "docs/lar-synthetic-training.md (mixture count NLL)",
+        ],
+    ),
+    Scene(
+        "08-next",
+        "Checks and next steps",
+        "What the agent checks, and what you'd try next",
+        [
+            Beat("Before trusting any of this, the agent checks it."),
+            Beat(
+                "It recounted all hundred and twelve labeled files from the raw records. It recomputed the likelihood independently. Then it reran training and scoring from scratch, and every array matched exactly, on the same machine."
+            ),
+            Beat("What would you try next? Look at the residuals against position, and form one hypothesis."),
+            Beat("The real pilot doesn't do that loop yet. It's a fixed run."),
+            Beat("But you can see the loop on synthetic data."),
+            Beat(
+                "There, you ask the agent to propose one change, saved with its rationale. Here it's a network that sees smooth sine and cosine features of the voxel centre."
+            ),
+            Beat("You can ask for the proposal alone, or authorize the agent to run the next trial too."),
+            Beat("The trial runs in a new folder, and is checked on the same validation voxels."),
+            Beat(
+                "The average error moved from 0.311 to 0.290. Both still over-predicted everywhere. So there's no winner."
+            ),
+            Beat("And that doesn't say anything about the real data."),
+        ],
+        [
+            Text(until=3, x=120, y=210, w=1680, size=26, color=TEAL, kind="bold", text="Real LAr pilot · checks recorded in the run"),
+            *K,
+            *[link(a, b, until=3) for a, b in zip(K, K[1:], strict=False)],
+            NEXT,
+            REALFIX,
+            Text(step=4, x=120, y=200, w=1680, size=26, color=PURPLE, kind="bold", text="Synthetic research fixture · 24 validation voxels · not real data"),
+            *prompt("EXAMPLE PROMPT", "“Compare the residuals against voxel position and propose one model change with its rationale. Don't run it yet.”", y=245, h=120, step=5, size=26),
+            SA,
+            SA_T,
+            link(SA, SA_T),
+            SB,
+            SB_P,
+            SB_E,
+            SB_T,
+            link(SB, SB_P, color=TEAL),
+            link(SB_P, SB_E, color=TEAL),
+            link(SB_E, SB_T, color=TEAL),
+            Text(step=7, x=1160, y=520, w=300, size=22, color=MUTED, align="center", text="same 24 validation voxels"),
+            Stat(step=8, x=1520, y=395, w=280, h=125, vsize=40, value="0.311", label="probability error"),
+            Stat(step=8, x=1520, y=575, w=280, h=125, vsize=40, value="0.290", accent=PURPLE, label="probability error"),
+            Arrow(step=8, pts=[(1463, 450), (1517, 450)]),
+            Arrow(step=8, pts=[(1463, 630), (1517, 630)], color=TEAL),
+            box(120, 740, 900, "No winner · both over-predict everywhere", step=8, h=80, size=28, fill=PAPER, outline=PURPLE),
+            Text(step=9, x=1060, y=762, w=740, size=28, color=TEAL, kind="bold", text="Says nothing about the real data"),
+        ],
+        [
+            f"{PILOT_EV}/verification.json: raw_files_recounted 112; {PILOT_EV}/replay-verification.json (same-environment exact replay)",
+            "docs/lar-real-pilot.md (independent lgamma recomputation)",
+            f"{EV4}/proposal.json, {EV4}/comparison.json (winner null); research preset, 24 HF voxels at 512 photons",
+            "docs/lar-study-comparison.md",
+        ],
+        [
+            "python3 examples/lar_synthetic/trials.py BASELINE --model field --field diagnostics.residual_y_correlation --rationale '…' --output PROPOSAL",
             "pixi run lar-train --proposal PROPOSAL --output-dir NEW_RUN",
             "python3 examples/lar_synthetic/studies.py compare BASELINE NEW_RUN",
         ],
     ),
     Scene(
-        "05-real-data",
-        "Real data",
-        "Try it on real data",
-        [
-            Beat("Now, real data. This was the actual request, translated from Chinese."),
-            Beat(
-                "The agent follows the project's saved data settings and keeps the test data out."
-            ),
-            Beat("It downloaded only a small, fixed set of development files."),
-            Beat(
-                "It trained on sixty-four regions of cheap simulations, and made eight predictions."
-            ),
-            Beat(
-                "Then it checked thirty-two regions of more precise simulations. "
-                "It also ran everything again, and got the same numbers."
-            ),
-            Beat(
-                "Here's how to read the plot. The larger dots are what was observed. "
-                "The vertical bars show the model's predicted ranges. The dashed line is the training average."
-            ),
-            Beat(
-                "On average, about 1.19 photons were detected per 1,000 simulated.",
-                "On average, about 1.19 photons were detected per one thousand simulated.",
-            ),
-            Beat(
-                "The model's average error was 0.70 per 1,000. Just using the training average gave "
-                "0.51. So the simple average did better.",
-                "The model's average error was 0.70 per one thousand. Just using the training average "
-                "gave 0.51. So the simple average did better.",
-            ),
-            Beat(
-                "27 of the 32 observed rates fell inside the model's ranges. That is about 84%, below the 95% target.",
-                "27 of the 32 observed rates fell inside the model's ranges. That is about 84 percent, below the 95 percent target.",
-            ),
-            Beat(
-                "So this small model didn't beat the simple average. That's useful to learn early."
-            ),
-        ],
-        [
-            *prompt(
-                "ACTUAL USER REQUEST · translated from Chinese",
-                "“Assign an agent to test performance on the real data.”",
-                y=230,
-                h=120,
-                size=36,
-                fill=LAV,
-                outline=PURPLE,
-                until=4,
-            ),
-            *R,
-            *[link(a, b, until=4) for a, b in zip(R, R[1:], strict=False)],
-            under(R[1], "Test data kept out\nSmall fixed subset", step=1, until=4),
-            under(R[2], "64 training positions\n8 predictions", until=4),
-            under(R[3], "32 validation positions\nSame setup, same results", until=4),
-            Picture(
-                step=5,
-                x=120,
-                y=195,
-                w=1680,
-                h=600,
-                path=PILOT,
-                source="",
-                note="",
-            ),
-            Stat(
-                step=6,
-                x=120,
-                y=775,
-                w=540,
-                h=140,
-                vsize=36,
-                value="1.19 per 1,000",
-                label="observed detection rate",
-            ),
-            Stat(
-                step=7,
-                x=690,
-                y=775,
-                w=540,
-                h=140,
-                vsize=36,
-                value="0.70 vs 0.51",
-                accent=PURPLE,
-                label="Model / training average\nError per 1,000 (lower is better)",
-            ),
-            Stat(
-                step=8,
-                x=1260,
-                y=775,
-                w=540,
-                h=140,
-                vsize=36,
-                value="27 of 32",
-                label="inside 95.45% predicted ranges",
-            ),
-            Text(
-                step=9,
-                x=1070,
-                y=680,
-                w=600,
-                size=20,
-                color=MUTED,
-                align="center",
-                max_h=70,
-                text="Development check only; no final test.\n"
-                "Original study settings differ; results unavailable.",
-            ),
-        ],
-        [
-            f"{PILOT_EV}/verification.json: hf_voxels 32, mae, constant_mae, constant_training_rate, "
-            "raw_files_recounted, reserved_outcomes_read 0",
-            f"{PILOT_EV}/acceptance.json: cohort (64 LF train, 8 LF unlabeled, 32 HF validation), "
-            "original_split_seed, subset_seed",
-            f"{PILOT_EV}/replay-verification.json; {PILOT} (saved predictions rendered per 1000; see plot provenance)",
-            "docs/lar-real-pilot.md (coverage: 27/32 observed HF rates in nominal 95.45% predictive intervals)",
-        ],
-        ["pixi run lar-real-pilot"],
-    ),
-    Scene(
-        "06-decide",
-        "Your decisions",
-        "Check the results and choose what to do next",
-        [
-            Beat(
-                "After each step, you decide what happens next. Every run keeps its settings and results."
-            ),
-            Beat("You can try another idea, or stop here."),
-            Beat(
-                "In the synthetic example, you can also pick a model and test it once. "
-                "The test data is kept aside until you ask. The real-data check has no test step."
-            ),
-            Beat(
-                "If a synthetic run stops partway, the agent can recover it. "
-                "Finished training is kept. Training cut off midway is not resumed."
-            ),
-            Beat("And you can share a readable report of what you found."),
-        ],
-        [
-            N_RES,
-            Text(
-                x=120,
-                y=365,
-                w=300,
-                size=22,
-                color=MUTED,
-                max_h=70,
-                align="center",
-                text="Real data: fixed check only",
-            ),
-            N_DEC,
-            link(N_RES, N_DEC),
-            N_MORE,
-            N_STOP,
-            Arrow(step=1, pts=[(803, 480), (957, 310)], color=TEAL),
-            Arrow(step=1, pts=[(803, 515), (957, 515)], color=TEAL),
-            N_PICK,
-            N_TEST,
-            Arrow(step=2, pts=[(803, 550), (957, 735)], color=TEAL),
-            link(N_PICK, N_TEST),
-            Text(
-                step=2,
-                x=960,
-                y=640,
-                w=840,
-                size=24,
-                color=PURPLE,
-                kind="bold",
-                text="Synthetic example only",
-            ),
-            N_REC,
-            link(N_REC, N_RES, step=3, color=GREY),
-            N_EXP,
-            link(N_TEST, N_EXP),
-        ],
-        [
-            ".agents/skills/*/SKILL.md",
-            "docs/lar-complete-example.md (sections 3–4): recovery, selection, finalization, export",
-            "docs/study-recovery.md (no partial optimizer resume), docs/study-finalization.md",
-        ],
-        [
-            "pixi run lar-train --resume RUN",
-            "pixi run lar-select RUN --reason '…'",
-            "pixi run lar-finalize RUN",
-            "pixi run study-export lar RUN --output-dir DELIVERY",
-        ],
-    ),
-    Scene(
-        "07-start",
+        "09-start",
         "Get started",
-        "Open the project and try it",
+        "Try it yourself",
         [
-            Beat("Ready to try it? Open the project in Codex or Claude Code."),
-            Beat("Start with the small example. Then try the synthetic detector example."),
-            Beat("If you have access to the real data, you can run the real-data check too."),
-            Beat("Ask for the step you need. Read the plots. Decide what to try next."),
+            Beat("To start, open the project in Codex or Claude Code."),
+            Beat(
+                "Run the toy example first. Then the synthetic liquid-argon examples. They need no data access."
+            ),
+            Beat("On the synthetic study you can propose a change, run it, and compare."),
+            Beat(
+                "If you have NERSC access to the real simulation, you can run the same real pilot yourself. It downloads only the development files, and every run goes into a new folder."
+            ),
+            Beat(
+                "Ask for the step you need, or a complete supported workflow. Check the counts and plots. Then decide what to try next."
+            ),
         ],
         [
-            *G,
-            *[link(a, b) for a, b in zip(G, G[1:], strict=False)],
-            under(G[0], "Codex or Claude Code"),
-            under(G[1], "pixi run demo"),
-            under(G[2], "pixi run lar-research\n--framework-source integrated"),
-            under(G[3], "needs data access\npixi run lar-real-pilot"),
+            box(560, 200, 800, "Open the project in Codex or Claude Code", h=90, size=30, fill=TEAL_L, outline=TEAL),
+            *G9,
+            *[link(a, b) for a, b in zip(G9, G9[1:], strict=False)],
+            under(G9[0], "pixi run demo\ndocs/general-minimal-example.md", size=22),
+            under(G9[1], "pixi run lar-train · lar-research\ndocs/lar-complete-example.md", size=22),
+            under(G9[2], "propose → run → compare\ndocs/lar-study-comparison.md", size=22),
+            under(G9[3], "NERSC data access required\npixi run lar-real-pilot", size=22),
+            Text(step=4, x=120, y=640, w=1680, size=44, color=PURPLE, kind="bold", align="center", text="Check the counts. Read the plots. Decide what to try next."),
             Text(
-                step=3,
+                step=4,
                 x=120,
-                y=650,
-                w=1680,
-                size=46,
-                color=PURPLE,
-                kind="bold",
-                align="center",
-                text="Read the plots. Decide what comes next.",
-            ),
-            Text(
-                step=3,
-                x=120,
-                y=790,
+                y=750,
                 w=1680,
                 size=22,
                 color=MUTED,
@@ -1149,18 +1144,22 @@ SCENES = [
             ),
         ],
         [
-            "docs/general-minimal-example.md",
-            "docs/lar-complete-example.md",
-            "docs/lar-real-pilot.md",
-            "docs/media/framework-overview.md",
+            "docs/general-minimal-example.md, docs/lar-synthetic-training.md, docs/lar-complete-example.md",
+            "docs/lar-study-comparison.md, docs/lar-real-pilot.md",
+            "skills: run-study, train-lar-study, propose-study-trial, execute-study-trial, compare-study-runs, run-lar-real-pilot",
+        ],
+        [
+            "pixi run demo",
+            "pixi run lar-train",
+            "pixi run lar-research --framework-source integrated",
+            "pixi run lar-real-pilot",
         ],
     ),
 ]
 
-
 # --------------------------------------------------------------------------- render
 # Scenes whose lowest element sits near the caption band get one-line cues (limit 60 chars).
-SHORT_CUES = {"02-small-example", "03-detector", "04-second-model", "05-real-data", "07-start"}
+SHORT_CUES = {scene.sid for scene in SCENES}
 
 
 def render_still(scene: Scene, beat: int, index: int) -> Image.Image:
@@ -1189,7 +1188,7 @@ class AudioCache:
     """Offline narration clips from a JSON manifest; never synthesizes.
 
     Manifest: ``{"model", "voice", "instructions", "clips": [{"text", "file"}, ...]}``, with
-    ``file`` relative to the manifest. Voice metadata must equal ``VOICE`` and each beat's
+    ``file`` relative to the manifest. Voice metadata must equal ``VOICE`` and each scene's
     narration must match a clip's ``text`` exactly.
     """
 
@@ -1299,27 +1298,36 @@ def main() -> None:
     if absent:
         raise SystemExit(f"Picture assets not placed yet: {absent}")
     cache = AudioCache(args.audio_cache)
-    missing = cache.missing([b.say or b.caption for s in SCENES for b in s.beats])
+    missing = cache.missing([scene_narration(s) for s in SCENES])
     if missing:
         listing = "\n".join(f"  {t}" for t in missing)
         raise SystemExit(
             f"{len(missing)} narration clips missing from {cache.manifest}:\n{listing}"
         )
 
-    lead, gap, tail, blend_scene, blend_beat = 0.5, 0.38, 0.6, 14, 7
+    lead, tail, blend_scene, blend_beat = 0.5, 0.8, 14, 7
     sr = SAMPLE_RATE
     audio, timeline, cues, frame_list = bytearray(), [], [], []
     clock, prev = 0.0, None
     for si, scene in enumerate(SCENES):
         scene_start = clock
         beats_out = []
+        narration = scene_narration(scene)
+        scene_pcm = cache.pcm(narration)
+        scene_samples = len(scene_pcm) // 2
+        weights = [len(b.say or b.caption) for b in scene.beats]
+        cumulative = 0
+        boundaries = [0]
+        for weight in weights:
+            cumulative += weight
+            boundaries.append(round(scene_samples * cumulative / sum(weights)))
         for bi, beat in enumerate(scene.beats):
             still = render_still(scene, bi, si)
             still_path = work / f"s{si:02d}b{bi:02d}.jpg"
             still.save(still_path, quality=94, subsampling=0)
-            pcm = cache.pcm(beat.say or beat.caption)
+            pcm = scene_pcm[2 * boundaries[bi] : 2 * boundaries[bi + 1]]
             pre = lead if bi == 0 else 0.0
-            post = gap + (tail if bi == len(scene.beats) - 1 else 0.0)
+            post = tail if bi == len(scene.beats) - 1 else 0.0
             speech_dur = len(pcm) / 2 / sr
             audio += b"\0\0" * int(round(pre * sr)) + pcm + b"\0\0" * int(round(post * sr))
             start = clock + pre
@@ -1332,7 +1340,10 @@ def main() -> None:
                 {
                     "caption": beat.caption,
                     "narration": beat.say or beat.caption,
-                    "audio": str(cache.clips[beat.say or beat.caption]),
+                    "audio": str(cache.clips[narration]),
+                    "audio_offset_start": round(boundaries[bi] / sr, 3),
+                    "audio_offset_end": round(boundaries[bi + 1] / sr, 3),
+                    "timing": "estimated within measured scene clip, proportional to narration characters",
                     "start": round(start, 3),
                     "end": round(end, 3),
                 }
@@ -1352,6 +1363,9 @@ def main() -> None:
                 "id": scene.sid,
                 "chapter": scene.chapter,
                 "title": scene.title,
+                "narration": narration,
+                "audio": str(cache.clips[narration]),
+                "speech_duration": round(scene_samples / sr, 3),
                 "start": round(scene_start, 3),
                 "end": round(clock, 3),
                 "beats": beats_out,
@@ -1444,7 +1458,7 @@ def main() -> None:
         "# RESUM_FLEX framework overview — transcript",
         "",
         f"Authored by {AUTHOR}; {REVISION}. Narration: {VOICE_LABEL}, from cached clips. "
-        f"Times are measured narration clip times in `{STEM}.mp4`.",
+        f"Scene lengths are measured; within-scene beat/caption times are estimated from text length in `{STEM}.mp4`.",
         "",
     ]
     for scene in timeline:
@@ -1483,7 +1497,7 @@ def main() -> None:
             "disclosure": VOICE_LABEL,
             "audio_cache": str(cache.manifest),
             "audio_cache_sha256": sha256(cache.manifest),
-            "timing": "measured cached clip lengths; no tempo change or trimming",
+            "timing": "measured scene clips; character-proportional beat/caption timing inside scenes; no tempo change or trimming",
         },
         "resolution": [W, H],
         "fps": FPS,
@@ -1491,7 +1505,7 @@ def main() -> None:
         "probe": probe,
         "mp4_sha256": sha256(mp4),
         "revision": REVISION,
-        "archives": ["docs/media/archive/phase03b", "docs/media/archive/phase04c"],
+        "archives": ["docs/media/archive/phase03b", "docs/media/archive/phase04c", "docs/media/archive/generic-natural-draft"],
         "regenerate": "FRAMEWORK_FFMPEG_DIR=<ffmpeg bin> <python with Pillow> "
         "scripts/render_framework_overview.py --audio-cache <manifest.json>",
         "scenes": timeline,

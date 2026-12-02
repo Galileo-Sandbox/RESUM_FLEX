@@ -1,6 +1,35 @@
-# Natural-voice video delivery evidence
+# Natural-voice video evidence
 
-The current overview is 306.592 seconds with seven scenes, 43 cached speech clips and
+## Current particle-physics revision: 501.852 seconds
+
+The user rejected the generic natural-voice draft below for insufficient scientific detail.
+The [domain storyboard](domain-storyboard-draft.md) is based on the effective
+[real-pilot inputs and photon counts](domain-input-facts.json). Its independent
+[scientific review](domain-review-final.md) passed after the
+[initial findings](domain-review-initial.md) were addressed.
+[Review identity](domain-review-identity.json) records the separate author/reviewer sessions.
+
+[Final media verification](domain-verification.json) covers nine measured speech clips,
+63 progressive beats and 144 captions. [Audio integrity](domain-audio-validation.json)
+confirms byte-identical PCM after scheduling. [Implemented visual review](domain-visual-final.md),
+[decoded frames](domain-frames.json), and [real browser playback](domain-browser/browser-evidence.json)
+record the current media checks. The [final release review](domain-release-review.md)
+confirms the actual-player screenshots, with its listening/alignment limits stated. The browser sampled all nine scenes and five additional
+checkpoint/diagram transitions. Within-scene timings remain estimates; neither subjective
+listening nor forced word alignment is claimed.
+
+Current [authorship](domain-authorship.json) distinguishes the Opus-authored scene source
+from primary integration. Conservative voice request reservations total USD12.40, including
+the earlier draft and failures; this is not actual billing. The same cached natural voice
+is retained without speed adjustment. No new scientific runs were performed.
+
+## Superseded generic draft (99f7742)
+
+The checks below validated playback and internal consistency, but do not represent
+user acceptance of that draft. Its media is preserved in
+[the archive](../../media/archive/generic-natural-draft/README.md).
+
+The superseded overview is 306.592 seconds with seven scenes, 43 cached speech clips and
 81 caption cues. [Verification](verification.json) ties the source, cache and media to
 file hashes. It also records the full-file decode and cross-artifact consistency checks.
 
