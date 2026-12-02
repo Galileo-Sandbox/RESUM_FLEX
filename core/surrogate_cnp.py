@@ -132,7 +132,7 @@ class CnpOutput:
     ``mu_logit`` and ``log_sigma`` parameterize the Gaussian over the
     pre-sigmoid score. Use :func:`cnp_loss` for training; use
     :meth:`ConditionalNeuralProcess.predict_beta` for deterministic
-    evaluation (sigmoid of ``mu_logit``).
+    evaluation (the mean returned by ``resum_binary_moments``).
     """
 
     mu_logit: torch.Tensor  # [B, N_t]
@@ -223,7 +223,7 @@ class ConditionalNeuralProcess(nn.Module):
         ctx_batch: StandardBatch,
         target_batch: StandardBatch,
     ) -> torch.Tensor:
-        """Deterministic ``β = sigmoid(μ_logit)`` for evaluation / plotting.
+        """Deterministic mean of the RESuM binary predictive transform for evaluation.
 
         Returns the mean of the original RESuM binary predictive transform.
         """

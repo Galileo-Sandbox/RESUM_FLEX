@@ -5,10 +5,21 @@
 [Storyboard](framework-overview-storyboard.md)
 
 This walkthrough is for particle-physics researchers familiar with Monte Carlo simulation,
-without assuming knowledge of the ML implementation. A real LAr development pilot provides
-the worked example: emitted photons become binary detection labels, the network predicts
-per-photon probabilities, and averaging those probabilities gives a voxel detection rate.
+without assuming knowledge of the ML implementation. A cover and visual agenda introduce
+three parts: the complete toolkit pipeline, a real LAr development pilot, and agent operations.
+English subtitles are burned into the MP4, so downloaded copies display them without a player
+setting. The optional VTT track is off by default to avoid duplicate captions.
 
+The general example starts from binary simulation events. A conditional neural process (CNP)
+learns event probabilities from context outcomes; a three-level multi-fidelity Gaussian process
+(MFGP) combines network estimates and raw event fractions into a rate curve. Integrated variance
+reduction (IVR) chooses three new simulations while the CNP stays fixed. Actual reconstruction,
+rate and acquisition plots show what was learned. The saved 23.9% decrease is predictive
+integrated variance, not an accuracy improvement. The analytical truth is a diagnostic, not a
+training label. See the [complete minimal example](../general-minimal-example.md).
+
+The real LAr pilot then follows emitted photons through binary detection labels, per-photon
+network probabilities and averaged voxel rates. It does not run the CNP/MFGP/IVR pipeline.
 The diagrams show the actual real-pilot inputs (voxel centre, photon emission offset and
 momentum), the training/checkpoint/development/test roles, and the application's donor-input
 scoring protocol. The result plot distinguishes the predictive mean from the predictive
@@ -39,6 +50,27 @@ Example prompts are labeled; the actual real-data request is translated into Eng
 The real-pilot command is a fixed check, not an implemented autonomous real-data tuning loop.
 Users may request an individual operation or authorize a complete supported workflow.
 
+## Chapters
+
+The movie runs **12:22** (741.628 seconds). The title is visible from the first frame;
+the visual contents start at 0:19.
+
+| Time | Topic |
+| --- | --- |
+| 0:00 | Cover and three-part contents |
+| 0:37 | Minimal example: event probability and marginal rate |
+| 1:23 | CNP: context events, target prediction and reconstruction |
+| 2:25 | MFGP: three evidence levels and the rate curve |
+| 3:33 | IVR: the next simulation, three actual picks and uncertainty |
+| 4:44 | LAr: photons, detection labels and voxel rates |
+| 5:29 | Event-model inputs and averaging |
+| 6:14 | Real data: training, checkpoint and validation cohorts |
+| 7:14 | Donor-input predictions and count scoring |
+| 8:24 | Model versus training-only constant baseline |
+| 9:42 | Last-layer uncertainty and count noise |
+| 10:37 | Agent checks and a separate synthetic follow-up |
+| 11:45 | Commands and tutorials to start with |
+
 ## Voice and authorship
 
 The narration is **AI-generated**, using OpenAI `sage` with
@@ -49,8 +81,8 @@ lengths. There is no fixed video-length target, silence trimming or speed adjust
 Claude Opus 5.5 authored the narration, storyboard, flow layouts and renderer changes in
 session `664798d2-3aab-4b9a-9e63-7300e1ea89a5`. Integration incorporated the user's wording
 preferences, independent review, verified results, plot-unit conversion and the explicit
-speech-cache tool. [Authorship record](../evidence/video-natural/domain-authorship.json) ·
-[Scientific storyboard review](../evidence/video-natural/domain-review-final.md).
+speech-cache tool. [Current revision evidence](../evidence/video-readable/README.md) ·
+[Scientific storyboard review](../evidence/video-readable/science-review-final.md).
 
 The original SIDERIUS request used the model alias `gpt-4o-mini-tts`. Several alias and
 December-snapshot requests timed out here; the March snapshot returned the approved opening
@@ -67,7 +99,8 @@ timeouts. [Reference voice settings](../evidence/video-natural/voice-reference.j
   percentage plot remains unchanged.
 - Figure origins: [asset provenance](framework-assets/PROVENANCE.md).
 
-The superseded [generic natural-voice draft](archive/generic-natural-draft/README.md)
+The superseded [LAr-focused draft](archive/domain-draft/README.md) lacked a complete minimal-example
+walkthrough and burned-in captions. The superseded [generic natural-voice draft](archive/generic-natural-draft/README.md)
 was rejected by the user for insufficient scientific detail. Earlier movies remain in [phase 04c](archive/phase04c/README.md) and
 [phase 03b](archive/phase03b/README.md). They retain their original speech and historical labels.
 

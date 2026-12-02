@@ -1,0 +1,64 @@
+{
+  "mp4_sha256": "c8cee0e9af0ef4420eaf574a22922fd811d6d0fdb428fdd7702cc53af3a407b5",
+  "method": "FFmpeg decoded the MP4 directly, without HTML, VTT or any subtitle filter. Actual caption-band pixels compared with the expected rendered text; small lossy encoding differences allowed.",
+  "all_cues_layout_checked": 213,
+  "max_lines": 2,
+  "font_px": 40,
+  "two_line_stress_pass": true,
+  "frames": [
+    {
+      "scene": "00-cover",
+      "time_seconds": 2.746,
+      "cue": "This is RESUM_FLEX: from simulation events to the next run.",
+      "file": "frames/cover.png",
+      "band_rgb_mean_absolute_difference_from_expected": 1.4834334726576106,
+      "white_caption_pixels": 7923,
+      "sha256": "11c51fe1e7996b288a38148c0a6fd26378a9a480fb01ec02d28ec49cc99f3fe4"
+    },
+    {
+      "scene": "00-cover",
+      "time_seconds": 34.699,
+      "cue": "your coding agent, and check what it saved.",
+      "file": "frames/contents.png",
+      "band_rgb_mean_absolute_difference_from_expected": 1.430050505050505,
+      "white_caption_pixels": 5823,
+      "sha256": "4583972bccc708db3090ee0d9b95b852eed0233ed3d477b0f03b393e432d936d"
+    },
+    {
+      "scene": "s1-cnp",
+      "time_seconds": 106.999,
+      "cue": "probability. Theta enters through the context",
+      "file": "frames/cnp.png",
+      "band_rgb_mean_absolute_difference_from_expected": 1.3876436781609194,
+      "white_caption_pixels": 6247,
+      "sha256": "3ea73be4fc96995fd908bcfa3d9fc13933247474f8d197df6c6dc644eec01243"
+    },
+    {
+      "scene": "s1-mfgp",
+      "time_seconds": 177.569,
+      "cue": "that succeeded, at those same eight settings.",
+      "file": "frames/mfgp.png",
+      "band_rgb_mean_absolute_difference_from_expected": 1.4074422384767213,
+      "white_caption_pixels": 6285,
+      "sha256": "158a461370d55aa499e33372e60dbf711b923086a41a733aab3c235d0af3f1d1"
+    },
+    {
+      "scene": "s1-ivr",
+      "time_seconds": 262.995,
+      "cue": "0.0029 to 0.0022, about twenty-four percent.",
+      "file": "frames/ivr.png",
+      "band_rgb_mean_absolute_difference_from_expected": 1.3772030651340996,
+      "white_caption_pixels": 6118,
+      "sha256": "178a3ee9c293c43dbf1567d5318d6bbc30f8c6fed3170d3fae1e076e3b424efe"
+    },
+    {
+      "scene": "06-result",
+      "time_seconds": 579.264,
+      "cue": "twenty-six percent too high on average.",
+      "file": "frames/lar-result.png",
+      "band_rgb_mean_absolute_difference_from_expected": 1.371522698246836,
+      "white_caption_pixels": 5407,
+      "sha256": "72bfd7b1f4bc57aefc298cd9725a29b706653634716904a86b7cf5393c0c657b"
+    }
+  ]
+}

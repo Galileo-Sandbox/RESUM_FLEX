@@ -11,6 +11,63 @@ Pixi prepares the locked CPU environment. Each run gets a fresh folder under
 You can also [read the illustrated notebook](../notebooks/minimal_example.ipynb)
 before running it.
 
+## What the example learns
+
+The S1 toy has a design setting **θ** and an event condition **φ**, both in [−1, 1].
+A known smooth probability surface gives each event a binary outcome, X = 0 or 1.
+There are two prediction targets: the probability of one event, p(θ, φ), and the
+mean success rate at a design, averaged over uniformly sampled φ. The analytical
+truth lets us check predictions; it is not the training target.
+
+```mermaid
+flowchart LR
+    A[Simulated events and 0/1 outcomes] --> B[CNP: context to target probabilities]
+    B --> C[Three design-level summaries]
+    C --> D[MFGP: rate curve and uncertainty]
+    D --> E[IVR: choose the next design]
+    E --> F[Simulate 128 new events]
+    F --> C
+```
+
+The notebook executes the full chain:
+
+1. **Conditional neural process (CNP).** For each trial, labeled context events
+   (θ, φ, X) are encoded and mean-pooled into a trial summary. The decoder combines
+   that summary with each target event's φ to predict its probability; θ enters
+   through the context summary because events in a trial share one θ. The
+   target outcome is withheld from the inputs. Training uses binary outcomes,
+   even though the objective is named `theory-truth`. The default run has 500
+   training steps, 16 trials per batch, 128 events per trial, and 32–96 context
+   events. The known-probability, estimate and residual plots show what it learned.
+2. **Multi-fidelity Gaussian process (MFGP).** Fresh batches provide 80 trials of
+   64 events and eight trials of 128 events. Each is split equally into context and
+   target events. The GP combines three levels: the CNP's average prediction at
+   the 80 designs, its average prediction at the eight designs, and the observed
+   target fraction at those same eight designs (successes / 64). These are three
+   summaries from one simulator, not three independent physical simulators. The
+   GP learns relationships between levels and interpolates the design-rate curve.
+   Its plotted one-sigma band describes new noisy HF fractions, including fitted
+   observation noise, not just uncertainty in the mean rate. The full CNP
+   uncertainty is not passed in.
+3. **Integrated variance reduction (IVR).** Score candidate designs by their
+   expected reduction in integrated latent GP variance. Select one, simulate 128
+   fresh events, split them 64/64, append the CNP mean and observed fraction to the
+   two higher GP levels, and refit the GP. Repeat three times. The CNP weights stay
+   fixed; the new simulations update the GP rather than retraining the CNP.
+
+The [saved reference run](evidence/phase04a/s1-result.json) has an event-probability
+grid error of **0.01049**. That is the CNP plotting readout's error, not the GP's
+rate error: GP preparation uses the same per-event predictive transform, then
+averages over different context/target samples. The three
+IVR selections are θ = **−1.00, 0.291, −0.646**. Recorded predictive integrated
+variance falls from **0.002889 to 0.002199**, about **23.9%**. This trace includes
+fitted observation noise and refitted GP parameters, whereas the acquisition
+criterion uses expected latent variance reduction. It is not a 23.9% improvement
+in prediction accuracy or a guarantee of improvement on another problem.
+
+This complete analytical example is separate from the real LAr pilot, which
+currently runs an event-model development check without the GP/IVR stages.
+
 ## Read the result
 
 Follow one design coordinate through the example. The first heatmap shows how

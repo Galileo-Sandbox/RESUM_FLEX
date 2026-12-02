@@ -176,9 +176,41 @@ at the top of this page. Phase 04b covers external
 permissions and a real reference baseline; this release grants no Ann remote
 write authority or real-data qualification.
 
-## Current particle-physics walkthrough
+## Current complete-pipeline walkthrough
 
-The current [overview](media/framework-overview.md) is **501.852 seconds** (8:22), with
+The current [overview](media/framework-overview.md) starts with a cover and visual contents,
+then walks through the complete analytical S1 example before the real LAr pilot and agent
+operations. Thirteen measured speech clips run **741.628 seconds** (12:22), with 94 progressive beats and 213 caption cues. English captions are
+**burned into the MP4 pixels**; downloaded copies need no subtitle-track support. The optional
+VTT track is off by default. The earlier 8:22 movie below passed its technical review but the
+user requested the complete minimal example, navigation and downloaded-video subtitles.
+
+| Scenes | Content | Existing scientific evidence |
+| --- | --- | --- |
+| 1 | Cover and three-part agenda | Current supported general/LAr/agent workflows |
+| 2–3 | Binary events, event probability versus marginal rate, CNP context/target inference, actual reconstruction and grid error 0.0105 | Minimal notebook, core implementation, saved S1 results; analytical truth used for evaluation only |
+| 4 | Three MFGP levels: 80 network means, 8 richer network means, raw fractions at the same 8 settings; predictive band including fitted noise | Notebook GP preparation and actual initial-GP figure |
+| 5 | IVR → simulate → append two higher levels → refit, three actual picks, 23.9% lower integrated predictive variance | Saved S1 result; acquisition uses expected latent reduction, CNP stays fixed, no accuracy-improvement claim |
+| 6–11 | Photon labels, network inputs, real cohorts, donor inputs, negative baseline comparison and uncertainty components | Unchanged real-pilot evidence and eight exact reused LAr/agent narration clips |
+| 12–13 | Repeat-run evidence, separate synthetic follow-up, supported agent operations and commands | Real replay, synthetic comparison, current tutorials and skills |
+
+[Current evidence and review](evidence/video-readable/README.md),
+[scientific review](evidence/video-readable/science-review-final.md),
+[visual review](evidence/video-readable/visual-review-final.md),
+[audio integrity](evidence/video-readable/audio-validation.json),
+[direct MP4 caption-pixel checks](evidence/video-readable/caption-pixel-check.json) and
+[delivery verification](evidence/video-readable/verification.json) record this revision.
+No scientific model was retrained. CNP docstrings were corrected to match executable behavior;
+the executable AST matches 99776f1. The general tutorial now explains the same complete pipeline.
+
+Audio samples and natural pauses remain unchanged. Within-scene visual/caption times are
+character-based estimates, not word alignment. Actual encoded-frame checks and browser playback
+with the VTT track disabled establish that subtitles are present in the downloaded movie.
+Neither still review nor muted browser checks constitute subjective listening assessment.
+
+## Superseded LAr-focused walkthrough (ab14026)
+
+The [archived LAr-focused overview](media/archive/domain-draft/framework-overview.md) is **501.852 seconds** (8:22), with
 nine scenes, nine uninterrupted cached speech clips, 63 progressive visual beats and
 144 caption cues. It replaces the generic natural-voice draft below, whose scientific
 content the user did not accept despite passing technical checks.

@@ -1,0 +1,295 @@
+{
+  "url": "loopback player: framework-overview.html",
+  "hasVideo": true,
+  "records": [
+    {
+      "before": 30.514,
+      "after": 31.556841,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 30.514,
+      "duration": 741.628
+    },
+    {
+      "before": 78.979,
+      "after": 80.14197,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 78.979,
+      "duration": 741.628
+    },
+    {
+      "before": 137.033,
+      "after": 138.19612,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 137.033,
+      "duration": 741.628
+    },
+    {
+      "before": 198.259,
+      "after": 199.422162,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 198.259,
+      "duration": 741.628
+    },
+    {
+      "before": 268.976,
+      "after": 270.138984,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 268.976,
+      "duration": 741.628
+    },
+    {
+      "before": 322.482,
+      "after": 323.645253,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 322.482,
+      "duration": 741.628
+    },
+    {
+      "before": 366.294,
+      "after": 367.45761,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 366.294,
+      "duration": 741.628
+    },
+    {
+      "before": 423.824,
+      "after": 424.987571,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 423.824,
+      "duration": 741.628
+    },
+    {
+      "before": 495.186,
+      "after": 496.3496,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 495.186,
+      "duration": 741.628
+    },
+    {
+      "before": 575.778,
+      "after": 576.940704,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 575.778,
+      "duration": 741.628
+    },
+    {
+      "before": 631.996,
+      "after": 633.159672,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 631.996,
+      "duration": 741.628
+    },
+    {
+      "before": 700.577,
+      "after": 701.741302,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 700.577,
+      "duration": 741.628
+    },
+    {
+      "before": 732.805,
+      "after": 733.968261,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 732.805,
+      "duration": 741.628
+    },
+    {
+      "before": 0.9,
+      "after": 2.063912,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 0.9,
+      "duration": 741.628
+    },
+    {
+      "before": 21.226,
+      "after": 22.390764,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 21.226,
+      "duration": 741.628
+    },
+    {
+      "before": 93.94,
+      "after": 95.104162,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 93.94,
+      "duration": 741.628
+    },
+    {
+      "before": 156.557,
+      "after": 157.721098,
+      "paused": false,
+      "readyState": 4,
+      "width": 1920,
+      "height": 1080,
+      "error": null,
+      "tracks": [
+        {
+          "mode": "disabled",
+          "text": []
+        }
+      ],
+      "requested": 156.557,
+      "duration": 741.628
+    }
+  ]
+}
