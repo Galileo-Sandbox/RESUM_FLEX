@@ -29,6 +29,8 @@ def main() -> None:
         preset = resolve_preset(args.preset, root=ROOT)
     except ValueError as error:
         parser.error(str(error))
+    if preset["name"] != "s1":
+        parser.error("This task runs preset 's1'; use the selected preset's public command")
     try:
         import GPy  # noqa: F401
         import nbformat

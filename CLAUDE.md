@@ -346,3 +346,14 @@ This is the project's gold-standard test. The ablation without `y_CNP` got 12% /
 - **Never directly continue right after conversation compression**: stop after compression. The user will re-supply the context, docs, and code to read. Do not start blindly.
 - **Always check the detailed code** if you are not sure about something, if you cannot find the answer from the code, then ask me. don't guess, but check and ask.
 - **Always update the design doc (CLAUDE.md for this project)**, with implementation details and mark the completed bullet points. and record the test results when the tests are done. you don't need to wait until a full commit is finished. you can update more frequently once a bullet point is finished.
+
+## Bundled optical preparation example (PR 02a)
+
+`pixi run lar-demo` runs `examples/lar_synthetic/bootstrap.py` with defaults in that
+folder's `config.toml`. It fetches pinned external sources under ignored outputs,
+follows their dependency ownership, and executes the readable preparation notebook.
+The real application provider receives development roles only; disjoint test files
+and manifests remain reserved. No optical imports enter core or schemas. Shared
+host discovery uses the specialized `prepare-lar-study` skill and the `lar` preset.
+See `docs/lar-synthetic-preparation.md` and `docs/study-plugins.md`. Training and
+scoring are excluded. The general S1 task still uses its original environment.

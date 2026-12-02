@@ -89,3 +89,37 @@ def test_config_owns_defaults(checkout):
     config.write_text(config.read_text().replace('default = "s1"', 'default = "missing"'))
     with pytest.raises(ValueError, match="Unknown study preset"):
         study.resolve_preset(root=checkout)
+
+
+def test_application_preset_does_not_run_general_notebook(checkout):
+    preset = study.resolve_preset("lar", root=checkout)
+    assert preset["command"] == ["pixi", "run", "lar-demo"]
+    output = checkout / "must-not-exist"
+    run = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts/run_minimal_example.py"),
+            "--preset",
+            "lar",
+            "--output-dir",
+            str(output),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert run.returncode != 0 and "selected preset's public command" in run.stderr
+    assert not output.exists()
+
+
+def test_application_completion_record_required(checkout):
+    source = notebook(checkout, "fixture", 100)
+    target = checkout / "outputs/lar/run/lar_synthetic_preparation.executed.ipynb"
+    target.parent.mkdir(parents=True)
+    source.rename(target)
+    for payload in (None, '{"status": "prepared; notebook completion pending"}', "broken"):
+        if payload is not None:
+            (target.parent / "report.json").write_text(payload)
+        with pytest.raises(ValueError, match="No completed"):
+            study.select_result(preset="lar", root=checkout)
+    (target.parent / "report.json").write_text('{"status": "complete"}')
+    assert study.select_result(preset="lar", root=checkout) == target

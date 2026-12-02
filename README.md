@@ -752,3 +752,13 @@ pytest tests/test_mfgp_recovery.py -v   # MFGP coverage gate, ~2 min
   visualization plan, and live progress checklist.
 * The reference paper for the RED problem formulation, CNP loss derivation,
   and MFGP / IVR details: [openreview lqTILjL6lP](https://openreview.net/pdf?id=lqTILjL6lP).
+
+### Prepare a synthetic optical volume
+
+Run `pixi run lar-demo` to generate a small LAr optical dataset, prepare development
+views with the actual pinned application, and open an illustrated notebook explaining
+sparse sampling. No optical data or configuration edits are needed. Test outcomes
+stay reserved; this example does not train or score models.
+
+See the [LAr preparation tutorial](docs/lar-synthetic-preparation.md) and
+[study integration guide](docs/study-plugins.md). The general demo remains independent.

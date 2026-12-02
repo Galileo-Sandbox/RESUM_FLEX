@@ -57,3 +57,15 @@ def test_real_preparation_never_opens_reserved_files(tmp_path, monkeypatch):
         assert not role.endswith("test")
         batch, _ = provider.load(role, fidelity, labels=role != "rate_unlabeled")
         assert np.isfinite(batch.phi).all()
+
+
+def test_sampling_uses_coordinates_not_generator_region():
+    from workflow import sampling_summary
+
+    rows = [
+        dict(center_m=[-0.01, 0, 0], region="sparse", reserved=False, fidelity="lf", photons=7),
+        dict(center_m=[0.01, 0, 0], region="dense", reserved=False, fidelity="hf", photons=3),
+    ]
+    summary = sampling_summary(rows)
+    assert summary["x_negative"]["photons"] == 7
+    assert summary["x_positive"]["photons"] == 3

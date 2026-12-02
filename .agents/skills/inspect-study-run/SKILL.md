@@ -13,7 +13,9 @@ ask if multiple relevant artifacts make the choice ambiguous.
 For a request for the latest completed bundled demo, run the read-only helper
 `python3 scripts/study_presets.py latest` from the checkout root (Python 3.11+;
 use an already available interpreter). Pass `--preset NAME` if specified.
-The helper uses `study-presets.toml`, ignores failed, malformed and incompletely
+If the selected preset declares `skill`, read that specialized skill for its
+artifact meanings and data-access boundaries, while preserving the read-only
+rules here. The helper uses `study-presets.toml`, ignores failed, malformed and incompletely
 executed notebooks, and selects the unique greatest completion-file mtime.
 Report the exact selected path. Equal mtimes are ambiguous; copied files may
 have changed timestamps, so report uncertainty if other recorded evidence

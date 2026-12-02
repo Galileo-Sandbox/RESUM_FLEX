@@ -6,3 +6,11 @@ description = "Bundled synthetic S1 minimal example"
 command = ["pixi", "run", "demo"]
 output_root = "outputs/s1"
 completed_notebook = "minimal_example.executed.ipynb"
+
+[presets.lar]
+description = "Bundled synthetic optical volume and development-only preparation"
+command = ["pixi", "run", "lar-demo"]
+output_root = "outputs/lar"
+completed_notebook = "lar_synthetic_preparation.executed.ipynb"
+completion_record = "report.json"
+skill = ".agents/skills/prepare-lar-study/SKILL.md"
