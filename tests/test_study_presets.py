@@ -138,3 +138,11 @@ def test_latest_research_skips_newer_demo_profile(checkout):
         paths.append(target)
     assert study.select_result(preset="lar-research", root=checkout) == paths[0]
     assert study.select_result(preset="lar-training", root=checkout) == paths[1]
+
+
+def test_real_pilot_routes_to_its_skill_without_notebook_lookup(checkout):
+    preset = study.resolve_preset("lar-real", root=checkout)
+    assert preset["command"] == ["pixi", "run", "lar-real-pilot"]
+    assert (ROOT / preset["skill"]).is_file()
+    with pytest.raises(ValueError, match="explicit run path"):
+        study.select_result(preset="lar-real", root=checkout)

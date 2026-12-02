@@ -53,6 +53,11 @@ def select_result(
             raise ValueError(f"Artifact is not a file: {path}")
         return path
     config = resolve_preset(preset, root=root)
+    if "completed_notebook" not in config:
+        raise ValueError(
+            f"Preset {config['name']!r} does not use notebook-based latest selection; "
+            f"follow {config.get('skill', 'its application workflow')} with an explicit run path"
+        )
     candidates = [
         path
         for path in (root / config["output_root"]).glob(f"*/{config['completed_notebook']}")
