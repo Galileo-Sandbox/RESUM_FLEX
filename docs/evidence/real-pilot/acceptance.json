@@ -1,5 +1,5 @@
 {
-  "framework_commit": "85385edcb8ce593f42fd5332f37762ad1534d33b",
+  "framework_commit": "a929404ffa014d6bd98971d75dcb285606497e29",
   "framework_source_sha256": "5763c66823bda0e399f925948c0ac44c648c31493a75f3ac4754dd505fe2e829",
   "application_commit": "31ee07fbc516222dea0e49050a208daa115321de",
   "public_application_config": "configs/voxel_sets_x-800-600_y+50+250_z+400+600_5mm/data.yaml",
@@ -178,17 +178,17 @@
   "commands": [
     {
       "stage": "train",
-      "seconds": 7.374901333998423,
+      "seconds": 7.023232134990394,
       "exit_code": 0
     },
     {
       "stage": "predict",
-      "seconds": 1.4159240620210767,
+      "seconds": 1.3159424949844833,
       "exit_code": 0
     },
     {
       "stage": "score",
-      "seconds": 3.1691739080124535,
+      "seconds": 3.319008537015179,
       "exit_code": 0
     }
   ],
@@ -200,5 +200,6 @@
     "Constant LF training mean outperforms this pilot",
     "Replay is same-environment only",
     "Private paths and event-level arrays excluded from this public summary"
-  ]
+  ],
+  "verification_scope": "Executable commit a929404; later documentation and plot-only review correction do not change model or scores"
 }

@@ -27,6 +27,5 @@ Ann's recommended reference run and its saved artifacts are still needed.
 
 Independent Claude Opus 5.5 review is limited to user-authorized sanitized
 configuration/metric summaries and the derived plot. It does not inspect raw
-arrays or certify local recount implementation. The original broader call was
-rejected before execution; the narrower call was made only after explicit user
-authorization. Review conclusions will be recorded when that session returns.
+arrays or certify local recount implementation. [Review findings and dispositions](review.md) distinguish verified conclusions
+from visual approximations and suggestions outside this bounded experiment.

@@ -2,14 +2,26 @@
   "commands": [
     {
       "stage": "train",
-      "seconds": 7.024544212996261
+      "seconds": 7.024486009991961
     },
     {
       "stage": "score",
-      "seconds": 3.0186899559921585
+      "seconds": 3.1181247769854963
+    },
+    {
+      "stage": "predict",
+      "seconds": 1.3155608149827458
     }
   ],
   "checks": {
+    "unlabeled_prediction.design_point_ids": "exact equality",
+    "unlabeled_prediction.coordinates": "exact equality",
+    "unlabeled_prediction.theta": "exact equality",
+    "unlabeled_prediction.event_counts": "exact equality",
+    "unlabeled_prediction.mean_probability": "exact equality",
+    "unlabeled_prediction.probability_draws": "exact equality",
+    "unlabeled_prediction.probability_mean": "exact equality",
+    "unlabeled_prediction.probability_sd": "exact equality",
     "prediction.design_point_ids": "exact equality",
     "prediction.coordinates": "exact equality",
     "prediction.mean_probability": "exact equality",

@@ -95,14 +95,25 @@ for key in ["predictive_nll", "mae", "rmse"]:
 fig, ax = plt.subplots(1, 2, figsize=(12, 4.5))
 j = np.arange(32)
 ax[0].plot(j, k / n * 100, "o", label="Observed HF rate")
-ax[0].errorbar(j, b["mean"] * 100, yerr=b["sigma"] * 100, fmt=".", label="MLP/BLL mean ± 1 SD")
-ax[0].axhline(constant * 100, color="gray", ls="--", label="LF training mean")
+ax[0].errorbar(
+    j,
+    b["mean"] * 100,
+    yerr=np.vstack((b["mean"] - b["lower_2"], b["upper_2"] - b["mean"])) * 100,
+    fmt=".",
+    label="MLP/BLL: 95.45% predictive interval",
+)
+ax[0].axhline(
+    constant * 100,
+    color="gray",
+    ls="--",
+    label=f"Constant baseline: {sum(x['hits'] for x in train)}/{sum(x['n'] for x in train)}",
+)
 ax[0].set(
     xlabel="Validation voxel index",
     ylabel="Detection rate (%)",
     title="Real-data development pilot: 32 HF voxels",
 )
-ax[0].legend(fontsize=8)
+ax[0].legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.17))
 ax[1].scatter(k / n * 100, b["mean"] * 100)
 lim = max(max(k / n), max(b["mean"])) * 100 * 1.1
 ax[1].plot([0, lim], [0, lim], "k--")
@@ -111,6 +122,6 @@ ax[1].set(
     ylabel="Predicted HF rate (%)",
     title="Limited spatial agreement; not a qualified model",
 )
-fig.tight_layout()
+fig.tight_layout(rect=(0, 0.12, 1, 1))
 fig.savefig(r / "real-data-pilot.png", dpi=180)
 print(json.dumps(res, indent=2))

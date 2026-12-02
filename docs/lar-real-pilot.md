@@ -51,7 +51,7 @@ partially completed model.
 A suggested prompt is:
 
 > Run the real LAr development pilot, explain its results against the constant
-> baseline, and check that the run reproduces. Keep the final test data reserved.
+> baseline, and verify the counts and metrics, then replay it identically. Keep the final test data reserved.
 
 The agent runs `pixi run lar-real-pilot`, reads `verification.json`,
 `score/score.json` and `replay-verification.json`, and explains
@@ -117,7 +117,11 @@ counts against provider labels and scored outputs. A scalar `lgamma` binomial
 calculation recomputes the mixture NLL without calling the production scorer.
 The constant baseline is estimated from LF training counts alone. Its NLL is a
 plug-in count probability mass; the MLP/BLL NLL mixes count masses over its draws.
-Both are evaluated on identical HF outcomes, but their uncertainty models differ.
+Both are evaluated on identical HF outcomes, but their uncertainty models differ. The constant includes binomial count noise;
+it does not account for uncertainty in its fitted rate.
+
+The plot shows 95.45% predictive intervals, which include binomial count noise
+and model uncertainty. They are not intervals for the underlying rate alone.
 
 ![Real LAr pilot: observed and predicted validation rates](evidence/real-pilot/real-data-pilot.png)
 
@@ -125,7 +129,8 @@ Both are evaluated on identical HF outcomes, but their uncertainty models differ
 
 Initial execution at integrated framework `6531bbe` gave MAE 0.000701129 and
 mixture NLL 2.957307. The LF constant baseline gave MAE 0.000506641 and NLL 2.545731.
-The small MLP did not improve on this baseline. Its predicted/observed correlation
+The small MLP did not improve on this baseline. Its mean predicted rate was
+0.150%, versus 0.119% observed: approximately 26% too high. Its predicted/observed correlation
 was 0.031; nominal 95.45% predictive coverage was 27/32 = 84.375%.
 These are limited development measurements, not detector qualification.
 The point is that a user can inspect and reproduce the result, including a result
