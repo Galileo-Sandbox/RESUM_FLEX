@@ -21,12 +21,12 @@ The last plot shows where three extra simulations were spent.
 For the exact numbers, find **Saved inspection result**. Its
 `initial_posterior` records the GP prediction before active learning;
 `first_acquisition` identifies the first design selected. The run also saves
-its configuration, kernel and package versions.
+its configuration, Python interpreter and package versions.
 
-## Ask Codex
+## Inspect a saved result
 
 > Inspect my latest completed S1 demo in outputs/s1. Which design did IVR pick
-> first, and what was the initial GP prediction at the recorded query point?
+> first, and what was the initial GP prediction at θ ≈ 0.0101?
 > Cite the notebook and fields you used.
 
 The [inspection skill](../.agents/skills/inspect-study-run/SKILL.md) can answer
