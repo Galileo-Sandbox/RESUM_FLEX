@@ -1,0 +1,31 @@
+"""Frozen premerge numerical evidence; run separately in each original source tree."""
+import sys,json,hashlib
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()))
+import numpy as np
+import torch
+from core.surrogate_cnp import CnpOutput,theory_truth_loss,practice_truth_loss,split_context_target,build_cnp,resum_binary_moments
+from schemas.config import EncoderConfig
+from data import for_scenario
+from core.surrogate_mfgp import MultiFidelityGP
+from core.optimizer import BoxBounds,IvrAcquisition
+record={'source':sys.argv[1],'numpy':np.__version__,'torch':torch.__version__}
+for dtype in [torch.float32,torch.float64]:
+ for eps in [1e-6,.01]:
+  mu=torch.tensor([[-100.,-15.,-2.,0.,2.,15.,100.]],dtype=dtype,requires_grad=True)
+  out=CnpOutput(mu,torch.zeros_like(mu));y=torch.tensor([[1.,1.,0.,1.,1.,0.,0.]],dtype=dtype)
+  loss=theory_truth_loss(out,y,eps=eps);loss.backward()
+  record[f'loss_{dtype}_{eps}']={'value':loss.item(),'gradient':mu.grad.tolist(),'practice':practice_truth_loss(out,y).item()}
+for scenario in ['S1','S5','S7']:
+ torch.manual_seed(17);gen=for_scenario(scenario,seed=3)
+ batch=gen.generate(n_trials=3,n_events=12,seed=9)
+ ctx,tgt=split_context_target(batch,4,seed=11)
+ cnp=build_cnp(EncoderConfig(type='mlp',latent_dim=4,hidden_dims=[8]),gen.dim_theta,gen.dim_phi)
+ out=cnp(ctx,tgt)
+ record[scenario]={'context':ctx.labels.tolist(),'target':tgt.labels.tolist(),'mean':resum_binary_moments(out)[0].detach().tolist()}
+np.random.seed(17)
+x=np.linspace(-1,1,9)[:,None];xs=[x,x[::2],x[::4]];ys=[.2+.05*z**2+.01*k for k,z in enumerate(xs)]
+gp=MultiFidelityGP(3,1).fit(xs,ys,n_restarts=0)
+q=np.linspace(-.9,.9,7)[:,None];m,v=gp.predict(q)
+record['gp']={'parameters':gp.model.param_array.tolist(),'mean':m.tolist(),'variance':v.tolist(),'ivr':IvrAcquisition(gp,BoxBounds(np.array([-1.]),np.array([1.])),n_mc_samples=20,seed=4).score(q).tolist()}
+Path(sys.argv[2]).write_text(json.dumps(record,indent=2)+'\n')

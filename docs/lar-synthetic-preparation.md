@@ -1,5 +1,11 @@
 # Where is the optical volume sparsely sampled?
 
+For new runs against the integrated framework, append `--framework-source integrated`
+to `lar-demo`, `lar-train` or `lar-research` (recommended). Existing commands below
+retain the historical pinned mode used by the saved figures and overview video.
+Trials inherit their baseline's source; recovery and finalization use saved identity.
+See [runtime source modes](framework-integration.md).
+
 From a fresh checkout, with Git and [Pixi](https://pixi.sh/) installed, run:
 
 ```bash
@@ -32,7 +38,7 @@ read its [transcript](media/lar-preparation-overview.md), or download the
 and verified run figures, inspired by the question-to-evidence presentation at
 [SIDERIUS](https://siderius.scitra.org/). Narration is local synthetic speech;
 this is an intermediate phase 02a overview, not a screen recording or training
-demonstration. The broader video will be updated after phase 03.
+demonstration. The completed framework overview is linked in [release verification](release-verification.md).
 
 The optional maintainer renderer is
 `examples/lar_synthetic/render_overview.py REPORT_JSON NEW_VIDEO_DIRECTORY`.

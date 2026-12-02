@@ -121,7 +121,11 @@ def compatibility(run, report):
         "normalization": view["normalization"],
         "pools": [report[k] for k in ("training_pool", "selection_pool", "scoring_pool")],
         "sources": {
-            k: report["identity"]["sources"][k]["observed_commit"]
+            k: {
+                "commit": report["identity"]["sources"][k]["observed_commit"],
+                "mode": report["identity"]["sources"][k].get("mode", "pinned"),
+                "source_sha256": report["identity"]["sources"][k].get("source_sha256"),
+            }
             for k in ("framework", "application")
         },
         "implementation": report["identity"]["sources"]["example"]["files_sha256"],

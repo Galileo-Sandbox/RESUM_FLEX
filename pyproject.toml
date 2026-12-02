@@ -17,12 +17,16 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+bdt = ["scikit-learn>=1.5,<2"]
 gp = ["GPy>=1.14.2", "emukit>=0.5.1"]
 gp-numpy1 = [
     "numpy>=1.24,<2",
     "scipy>=1.10,<=1.12",
     "GPy>=1.13.2,<1.14",
     "emukit>=0.5.1",
+]
+lgbm = [
+    "lightgbm>=4.3,<5",
 ]
 
 [dependency-groups]
@@ -72,6 +76,8 @@ exclude = ["tests*"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Notebooks: plotting idioms (semicolons, late imports); not linted.
+extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
@@ -79,6 +85,10 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra -q"
+markers = [
+    "slow: tests of 15 s or more; quick check: pytest -m 'not slow'",
+    "smoke: end-to-end CLI pipeline check (scripts/smoke.py, ~30 s); skip with -m 'not smoke'",
+]
 filterwarnings = [
     # GPy / paramz ship LaTeX docstrings that trip Python 3.12's stricter
     # SyntaxWarning. Not our problem.

@@ -76,8 +76,8 @@ class ContextPointEncoder(nn.Module):
     def forward(
         self,
         z_theta_per_event: torch.Tensor,  # [B, N, Z]
-        z_phi: torch.Tensor,              # [B, N, Z]
-        x: torch.Tensor,                  # [B, N]
+        z_phi: torch.Tensor,  # [B, N, Z]
+        x: torch.Tensor,  # [B, N]
     ) -> torch.Tensor:
         x_in = x.unsqueeze(-1)  # [B, N, 1]
         cat = torch.cat([z_theta_per_event, z_phi, x_in], dim=-1)
@@ -110,8 +110,8 @@ class CnpDecoder(nn.Module):
 
     def forward(
         self,
-        r_trial: torch.Tensor,            # [B, agg]
-        z_phi_target: torch.Tensor,       # [B, N_t, Z]
+        r_trial: torch.Tensor,  # [B, agg]
+        z_phi_target: torch.Tensor,  # [B, N_t, Z]
     ) -> tuple[torch.Tensor, torch.Tensor]:
         N_t = z_phi_target.size(1)
         r_expanded = r_trial.unsqueeze(1).expand(-1, N_t, -1)
@@ -135,8 +135,15 @@ class CnpOutput:
     evaluation (sigmoid of ``mu_logit``).
     """
 
-    mu_logit: torch.Tensor   # [B, N_t]
+    mu_logit: torch.Tensor  # [B, N_t]
     log_sigma: torch.Tensor  # [B, N_t]
+
+
+def resum_binary_logits(out: CnpOutput) -> torch.Tensor:
+    """Effective logit whose sigmoid is the existing predictive mean."""
+    bounded_sigma = 0.1 + 0.9 * F.softplus(out.log_sigma)
+    divisor = torch.sqrt(1.0 + 3.0 / (np.pi**2) * bounded_sigma**2)
+    return out.mu_logit / torch.clamp(divisor, min=1e-4)
 
 
 def resum_binary_moments(out: CnpOutput) -> tuple[torch.Tensor, torch.Tensor]:
@@ -169,11 +176,9 @@ class ConditionalNeuralProcess(nn.Module):
         self.context_encoder = context_encoder
         self.decoder = decoder
 
-    def _encode_per_event(
-        self, batch: StandardBatch
-    ) -> tuple[torch.Tensor, torch.Tensor]:
+    def _encode_per_event(self, batch: StandardBatch) -> tuple[torch.Tensor, torch.Tensor]:
         """Run the universal encoder and broadcast ``z_θ`` to per-event."""
-        z_theta, z_phi = self.encoder(batch)            # [B, Z], [B, N, Z]
+        z_theta, z_phi = self.encoder(batch)  # [B, Z], [B, N, Z]
         N = z_phi.size(1)
         z_theta_per_event = z_theta.unsqueeze(1).expand(-1, N, -1)  # [B, N, Z]
         return z_theta_per_event, z_phi
@@ -182,16 +187,13 @@ class ConditionalNeuralProcess(nn.Module):
         """Encode the context and return the per-trial summary ``r_trial``."""
         B = ctx_batch.batch_size
         z_theta_pe, z_phi = self._encode_per_event(ctx_batch)
-        x_ctx = torch.as_tensor(
-            ctx_batch.labels, dtype=z_phi.dtype, device=z_phi.device
-        )
+        x_ctx = torch.as_tensor(ctx_batch.labels, dtype=z_phi.dtype, device=z_phi.device)
         r_per_event = self.context_encoder(z_theta_pe, z_phi, x_ctx)  # [B, N_ctx, agg]
-        r_trial = r_per_event.mean(dim=1)                              # [B, agg]
+        r_trial = r_per_event.mean(dim=1)  # [B, agg]
         # Hard guard against reducing the wrong axis. If this ever fires,
         # the loss will still go down but predictions will be garbage.
         assert r_trial.shape[0] == B, (
-            f"aggregator collapsed wrong axis: got {tuple(r_trial.shape)}, "
-            f"expected (B={B}, *)"
+            f"aggregator collapsed wrong axis: got {tuple(r_trial.shape)}, expected (B={B}, *)"
         )
         return r_trial
 
@@ -207,16 +209,12 @@ class ConditionalNeuralProcess(nn.Module):
         events into context vs target.
         """
         if ctx_batch.batch_size != target_batch.batch_size:
-            raise ValueError(
-                f"ctx B={ctx_batch.batch_size} != target B={target_batch.batch_size}"
-            )
+            raise ValueError(f"ctx B={ctx_batch.batch_size} != target B={target_batch.batch_size}")
         if ctx_batch.mode is not target_batch.mode:
-            raise ValueError(
-                f"ctx mode {ctx_batch.mode} != target mode {target_batch.mode}"
-            )
+            raise ValueError(f"ctx mode {ctx_batch.mode} != target mode {target_batch.mode}")
 
-        r_trial = self.aggregate(ctx_batch)                   # [B, agg]
-        _, z_phi_tgt = self._encode_per_event(target_batch)   # [B, N_t, Z]
+        r_trial = self.aggregate(ctx_batch)  # [B, agg]
+        _, z_phi_tgt = self._encode_per_event(target_batch)  # [B, N_t, Z]
         mu_logit, log_sigma = self.decoder(r_trial, z_phi_tgt)
         return CnpOutput(mu_logit=mu_logit, log_sigma=log_sigma)
 
@@ -245,19 +243,31 @@ def cnp_loss(
     *,
     eps: float = 1e-6,
     objective: CnpObjective = "theory-truth",
+    focal_gamma: float = 0.0,
+    stable_logits: bool = False,
+    weights: torch.Tensor | None = None,  # [B, N_t]
 ) -> torch.Tensor:
     """Dispatch to one of the two documented RESuM truth objectives.
 
     Both objectives are analytic and do not require Monte Carlo sampling.
+    Historical unweighted defaults retain probability clamping. ``stable_logits``
+    explicitly selects the stable formulation; focal/weighted losses also use logits.
+    Optional per-event importance weights (e.g. target-sampling corrections)
+    multiply the per-event loss before the ordinary event mean.
     """
     if objective == "theory-truth":
-        return theory_truth_loss(out, x_target, eps=eps)
+        if not stable_logits and focal_gamma == 0 and weights is None:
+            return theory_truth_loss(out, x_target, eps=eps)
+        from core.binary_losses import binary_focal_loss_with_logits
+
+        return binary_focal_loss_with_logits(
+            resum_binary_logits(out), x_target, gamma=focal_gamma, weights=weights
+        )
     if objective == "practice-truth":
-        return practice_truth_loss(out, x_target)
-    raise ValueError(
-        "objective must be 'theory-truth' or 'practice-truth'; "
-        f"got {objective!r}"
-    )
+        if focal_gamma != 0:
+            raise ValueError("focal_gamma is only supported for theory-truth")
+        return practice_truth_loss(out, x_target, weights=weights)
+    raise ValueError(f"objective must be 'theory-truth' or 'practice-truth'; got {objective!r}")
 
 
 def theory_truth_loss(
@@ -277,11 +287,24 @@ def theory_truth_loss(
     This is the probability-theory interpretation and the recommended default.
     """
     mean, _ = resum_binary_moments(out)
-    mean = mean.clamp(eps, 1.0 - eps)
-    return F.binary_cross_entropy(mean, x_target)
+    return F.binary_cross_entropy(mean.clamp(eps, 1.0 - eps), x_target)
 
 
-def practice_truth_loss(out: CnpOutput, x_target: torch.Tensor) -> torch.Tensor:
+def theory_truth_logit_loss(out: CnpOutput, x_target: torch.Tensor) -> torch.Tensor:
+    """Stable Bernoulli NLL retaining gradients for saturated wrong predictions.
+
+    The historical theory_truth_loss retains its probability clamp and eps contract.
+    The generic surrogate toolkit uses this logit formulation explicitly.
+    """
+    return F.binary_cross_entropy_with_logits(resum_binary_logits(out), x_target)
+
+
+def practice_truth_loss(
+    out: CnpOutput,
+    x_target: torch.Tensor,
+    *,
+    weights: torch.Tensor | None = None,  # [B, N_t]
+) -> torch.Tensor:
     """Literal negative log likelihood executed by the legacy RESuM code.
 
     The old implementation treats binary ``X`` as observations of a Normal
@@ -289,7 +312,10 @@ def practice_truth_loss(out: CnpOutput, x_target: torch.Tensor) -> torch.Tensor:
     retained for reproducibility even though it is not a Bernoulli likelihood.
     """
     mean, scale = resum_binary_moments(out)
-    return -torch.distributions.Normal(mean, scale).log_prob(x_target).mean()
+    loss = -torch.distributions.Normal(mean, scale).log_prob(x_target)
+    if weights is not None:
+        loss = loss * torch.as_tensor(weights, dtype=loss.dtype, device=loss.device)
+    return loss.mean()
 
 
 # ---------------------------------------------------------------------------
@@ -347,44 +373,71 @@ def split_context_target(
     n_context: int,
     *,
     seed: int | None = None,
+    n_pool: int | None = None,
 ) -> tuple[StandardBatch, StandardBatch]:
-    """Per-trial random partition of ``N`` events into context and target.
+    """Per-trial random partition of each trial's events into context and target.
 
-    Each trial in the input batch has ``N`` events; this function permutes
-    them independently per trial and splits at ``n_context``. Both returned
-    batches share the same ``θ`` (it's a trial-level parameter) but disjoint
-    ``φ`` and ``labels`` slices.
+    Each trial's valid events are permuted independently and split at
+    ``n_context``. Both returned batches share the same ``θ`` (it's a
+    trial-level parameter) but disjoint ``φ`` and ``labels`` slices.
 
-    ``n_context`` must lie in ``[1, N - 1]`` so both sets are non-empty.
+    The context always has exactly ``n_context`` events per trial. With unequal
+    event counts (``batch.event_counts``) the target holds each trial's
+    remaining events, zero-padded, with its own ``event_counts``.
+
+    ``n_context`` must lie in ``[1, min_count - 1]`` so both sets are non-empty.
+
+    ``n_pool`` (evaluation layout): the targets are the events after the first
+    ``n_pool`` of each permutation and the context is the first ``n_context``
+    of them. With the same seed, every ``n_context <= n_pool`` scores the same
+    targets and the contexts are nested.
     """
     B, N = batch.batch_size, batch.n_events
-    if not 1 <= n_context <= N - 1:
+    counts = batch.events_per_design_point  # [B]
+    if not 1 <= n_context <= int(counts.min()) - 1:
         raise ValueError(
-            f"n_context must be in [1, N-1] = [1, {N - 1}]; got {n_context}"
+            f"n_context must be in [1, N-1] = [1, {int(counts.min()) - 1}]; got {n_context}"
+        )
+    n_pool = n_context if n_pool is None else n_pool
+    if not n_context <= n_pool <= int(counts.min()) - 1:
+        raise ValueError(
+            f"n_pool must be in [n_context, N-1] = [{n_context}, {int(counts.min()) - 1}]; "
+            f"got {n_pool}"
         )
 
     rng = np.random.default_rng(seed)
-    perm = np.stack([rng.permutation(N) for _ in range(B)], axis=0)  # [B, N]
-    ctx_idx = perm[:, :n_context]
-    tgt_idx = perm[:, n_context:]
+    perms = [rng.permutation(int(n)) for n in counts]
+    ctx_idx = np.stack([p[:n_context] for p in perms], axis=0)  # [B, n_context]
+    tgt_idx = np.zeros((B, N - n_pool), dtype=np.int64)  # [B, N - n_pool]
+    for b, p in enumerate(perms):
+        tgt_idx[b, : len(p) - n_pool] = p[n_pool:]
+    tgt_counts = counts - n_pool
+    tgt_valid = np.arange(N - n_pool)[None, :] < tgt_counts[:, None]
 
-    def _gather(arr: np.ndarray, idx: np.ndarray) -> np.ndarray:
+    def _gather(arr: np.ndarray, idx: np.ndarray, valid=None) -> np.ndarray:
         # arr: [B, N] or [B, N, D]; idx: [B, k]
         if arr.ndim == 2:
-            return np.take_along_axis(arr, idx, axis=1)
-        if arr.ndim == 3:
-            return np.take_along_axis(arr, idx[..., None], axis=1)
-        raise ValueError(f"unexpected arr.ndim={arr.ndim}")
+            out = np.take_along_axis(arr, idx, axis=1)
+        elif arr.ndim == 3:
+            out = np.take_along_axis(arr, idx[..., None], axis=1)
+        else:
+            raise ValueError(f"unexpected arr.ndim={arr.ndim}")
+        if valid is not None:
+            out[~valid] = 0
+        return out
 
+    ragged = batch.is_ragged
     phi_ctx = _gather(batch.phi, ctx_idx) if batch.phi is not None else None
-    phi_tgt = _gather(batch.phi, tgt_idx) if batch.phi is not None else None
+    phi_tgt = _gather(batch.phi, tgt_idx, tgt_valid) if batch.phi is not None else None
     labels_ctx = _gather(batch.labels, ctx_idx)
-    labels_tgt = _gather(batch.labels, tgt_idx)
+    labels_tgt = _gather(batch.labels, tgt_idx, tgt_valid)
 
-    ctx = StandardBatch(
-        mode=batch.mode, theta=batch.theta, phi=phi_ctx, labels=labels_ctx
-    )
+    ctx = StandardBatch(mode=batch.mode, theta=batch.theta, phi=phi_ctx, labels=labels_ctx)
     tgt = StandardBatch(
-        mode=batch.mode, theta=batch.theta, phi=phi_tgt, labels=labels_tgt
+        mode=batch.mode,
+        theta=batch.theta,
+        phi=phi_tgt,
+        labels=labels_tgt,
+        event_counts=tgt_counts if ragged else None,
     )
     return ctx, tgt

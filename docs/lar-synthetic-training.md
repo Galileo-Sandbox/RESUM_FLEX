@@ -1,5 +1,11 @@
 # Train a synthetic LAr model and check its validation score
 
+For new runs against the integrated framework, append `--framework-source integrated`
+to `lar-demo`, `lar-train` or `lar-research` (recommended). Existing commands below
+retain the historical pinned mode used by the saved figures and overview video.
+Trials inherit their baseline's source; recovery and finalization use saved identity.
+See [runtime source modes](framework-integration.md).
+
 Run a small CPU model through Ann's pinned framework and optical application:
 
 ```bash

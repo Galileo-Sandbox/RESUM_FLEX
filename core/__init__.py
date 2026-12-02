@@ -1,8 +1,9 @@
 from core.networks import MLPEncoder, UniversalEncoder, build_encoder
+from core.scaling import MinMaxScaler
 from core.surrogate_cnp import (
     CnpDecoder,
-    CnpOutput,
     CnpObjective,
+    CnpOutput,
     ConditionalNeuralProcess,
     ContextPointEncoder,
     build_cnp,
@@ -10,9 +11,19 @@ from core.surrogate_cnp import (
     practice_truth_loss,
     resum_binary_moments,
     split_context_target,
+    theory_truth_logit_loss,
     theory_truth_loss,
 )
-from core.scaling import MinMaxScaler
+from core.surrogates import (
+    Episode,
+    EventPrediction,
+    EventSurrogate,
+    build_surrogate,
+    evaluate_surrogate,
+    fit_surrogate,
+    load_surrogate,
+    save_surrogate,
+)
 from core.training import (
     TrainingHistory,
     cnp_trial_predictive,
@@ -23,6 +34,12 @@ from core.training import (
 )
 
 _LAZY_GP_EXPORTS = {
+    "fit_mfgp_three_fidelity": ("core.mfgp_pipeline", "fit_mfgp_three_fidelity"),
+    "prepare_mfgp_datasets": ("core.mfgp_pipeline", "prepare_mfgp_datasets"),
+    "prepare_mfgp_datasets_from_batches": (
+        "core.mfgp_pipeline",
+        "prepare_mfgp_datasets_from_batches",
+    ),
     "ActiveLearningLoop": ("core.optimizer", "ActiveLearningLoop"),
     "ActiveLearningStep": ("core.optimizer", "ActiveLearningStep"),
     "BoxBounds": ("core.optimizer", "BoxBounds"),
@@ -43,15 +60,15 @@ _LAZY_GP_EXPORTS = {
         "core.mfgp_pipeline",
         "evaluate_mfgp_coverage_from_batch",
     ),
-    "fit_mfgp_three_fidelity": ("core.mfgp_pipeline", "fit_mfgp_three_fidelity"),
+    "BatchLevel": ("core.mfgp_pipeline", "BatchLevel"),
+    "fit_mfgp": ("core.mfgp_pipeline", "fit_mfgp"),
+    "levels_from_batches": ("core.mfgp_pipeline", "levels_from_batches"),
+    "model_mean": ("core.mfgp_pipeline", "model_mean"),
+    "observed_fraction": ("core.mfgp_pipeline", "observed_fraction"),
+    "synthetic_levels": ("core.mfgp_pipeline", "synthetic_levels"),
     "integrated_variance": ("core.optimizer", "integrated_variance"),
     "load_mfgp": ("core.surrogate_mfgp", "load_mfgp"),
     "posterior_covariance": ("core.optimizer", "posterior_covariance"),
-    "prepare_mfgp_datasets": ("core.mfgp_pipeline", "prepare_mfgp_datasets"),
-    "prepare_mfgp_datasets_from_batches": (
-        "core.mfgp_pipeline",
-        "prepare_mfgp_datasets_from_batches",
-    ),
     "save_mfgp": ("core.surrogate_mfgp", "save_mfgp"),
     "simulate_at_theta": ("core.optimizer", "simulate_at_theta"),
 }
@@ -76,6 +93,7 @@ def __getattr__(name: str):
         raise
     globals()[name] = value
     return value
+
 
 __all__ = [
     "ActiveLearningLoop",
@@ -105,17 +123,38 @@ __all__ = [
     "evaluate_mae",
     "evaluate_mfgp_coverage",
     "evaluate_mfgp_coverage_from_batch",
-    "fit_mfgp_three_fidelity",
+    "BatchLevel",
+    "fit_mfgp",
+    "levels_from_batches",
+    "model_mean",
+    "observed_fraction",
+    "synthetic_levels",
     "integrated_variance",
     "load_checkpoint",
     "load_mfgp",
     "posterior_covariance",
-    "prepare_mfgp_datasets",
-    "prepare_mfgp_datasets_from_batches",
     "save_checkpoint",
     "save_mfgp",
     "simulate_at_theta",
     "split_context_target",
     "theory_truth_loss",
+    "theory_truth_logit_loss",
     "train_cnp",
+]
+
+__all__ += [
+    "Episode",
+    "EventPrediction",
+    "EventSurrogate",
+    "build_surrogate",
+    "evaluate_surrogate",
+    "fit_surrogate",
+    "load_surrogate",
+    "save_surrogate",
+]
+
+__all__ += [
+    "fit_mfgp_three_fidelity",
+    "prepare_mfgp_datasets",
+    "prepare_mfgp_datasets_from_batches",
 ]

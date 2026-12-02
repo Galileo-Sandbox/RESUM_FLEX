@@ -1,0 +1,9 @@
+{
+  "numeric-upstream.json": "37587747ed86599e7fe247aaba9fdea3b22f8c0371ba2436a691c62a0ac3c068",
+  "numeric-ann.json": "4baef642829ef4b332070581d9ae0b884f24378deb911f1d8f9d166ffc1f9530",
+  "training-upstream.json": "5164fa92180e6c0d6f90ddd01d2f488f27f3290d74e015279da56f40aab74915",
+  "capture_numeric.py": "e82df338559d50461a12aa444c52b12fbdb5895e1250ba946f9be5ac9397df4a",
+  "capture_training.py": "299b38f9b012ef20bea9eb38dda0a21218dbd26090d8310e7a1685904436394f",
+  "conflict-manifest.json": "5a2b3b137776b2c7454fce10e73a4b72a02f0c39f510e43490034c3cc30c936c",
+  "import-ownership.json": "4c57cd360e3aea8a7c42585970af5b920d24bd94af059a8a2c17cf95b2b63d70"
+}

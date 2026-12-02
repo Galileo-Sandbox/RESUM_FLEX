@@ -30,6 +30,9 @@ COLORS = {
 def source_identity(output: Path) -> dict:
     import legend_optical_map_ml
 
+    import core
+    import core.surrogates
+    import data
     import schemas.data_models
 
     runtime = json.loads((output / "runtime.json").read_text())
@@ -40,9 +43,24 @@ def source_identity(output: Path) -> dict:
     for name, path in modules.items():
         if not path.is_relative_to(Path(runtime[name]["path"]).resolve()):
             raise RuntimeError(f"Wrong {name} import: {path}")
+    for module in (core, core.surrogates, data):
+        if (
+            not Path(module.__file__)
+            .resolve()
+            .is_relative_to(Path(runtime["framework"]["path"]).resolve())
+        ):
+            raise RuntimeError(f"Wrong framework import: {module.__file__}")
+    if "environment" in runtime and Path(sys.prefix) != Path(runtime["environment"]["path"]):
+        raise RuntimeError("Wrong runtime environment prefix")
     return {
         "sources": runtime,
-        "module_paths": {k: str(v) for k, v in modules.items()},
+        "module_paths": {
+            **{k: str(v) for k, v in modules.items()},
+            "core": str(Path(core.__file__).resolve()),
+            "surrogates": str(Path(core.surrogates.__file__).resolve()),
+            "data": str(Path(data.__file__).resolve()),
+        },
+        "sys_prefix": sys.prefix,
         "python": sys.executable,
         "packages": {
             name: importlib.metadata.version(name)
