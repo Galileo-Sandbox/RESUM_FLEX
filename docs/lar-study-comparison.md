@@ -6,7 +6,7 @@ Use the setup in [the training tutorial](lar-synthetic-training.md). From the
 checkout root, one command prepares and trains a comparison baseline:
 
 ```bash
-pixi run lar-research --output-dir outputs/lar-training/baseline
+pixi run lar-research --framework-source integrated --output-dir outputs/lar-training/baseline
 ```
 
 The explicit `lar-research` preset uses generation seed 20261203 and 24 disjoint
@@ -81,6 +81,8 @@ detect accidental edits; they are not signatures against deliberate tampering.
 The conservative source check includes notebook files and their embedded snapshots:
 refreshing one invalidates old proposals for execution, even if the scientific
 code is unchanged. Saved comparisons still use each run’s recorded fingerprints.
+Old proposals and frozen selections require their original source checkout for
+execution/finalization; adding model choice does not migrate historical identities.
 
 ## Propose first; execute only when requested
 
@@ -101,11 +103,33 @@ The helper saves the baseline/report hash, cited field and value, rationale,
 and before/after config diff. It does not choose a trial or launch training.
 Proposals must be outside run directories; existing files are never overwritten.
 Supported changes are training seed (0..2³¹−1), learning rate (0.0001..0.01),
-steps (10..300, a multiple of the fixed evaluation interval), or one/two MLP
-hidden layers of 1..64 units. A different model family is currently unsupported
-by this application adapter; the generic proposal capability is not restricted
-to MLPs. Scoring seeds/draws, data roles, validation selection and test access
+steps (10..300, a multiple of the fixed evaluation interval), or one/two hidden
+layers of 1..64 units. Model choices are `mlp` and `field`, both with BLL. The field
+adds fixed sinusoidal features of voxel position theta while retaining raw theta
+and every photon input. Model switches retain widths, dropout and BLL settings;
+simultaneous hyperparameter changes are rejected. Scoring seeds/draws, data roles, validation selection and test access
 cannot be changed. Trial chaining is not supported here.
+
+To ask the host to choose a model, use: “Inspect the baseline's development evidence.
+Choose a supported alternative model and explain what question it tests. Save the
+proposal, without executing it.” For an MLP baseline the alternate choice is:
+
+```bash
+python3 examples/lar_synthetic/trials.py outputs/lar-training/baseline \
+  --model field --field diagnostics.regions \
+  --rationale 'Test whether sinusoidal voxel-position features change the observed regional residuals under the same LF exposure; this validation-guided comparison is exploratory.' \
+  --output outputs/proposals/lar-field.json
+```
+
+`--field` names the evidence path; `--model field` chooses the neural field. The
+helper checks the complete model diff against the baseline's installed native schema
+without training or installing dependencies. Model-switch proposal creation needs
+that recorded runtime; read-only saved diagnosis/comparison stays standard-library-only.
+Use `lar-train --proposal outputs/proposals/lar-field.json --output-dir NEW_RUN`
+only after an execution request. No user config editing is required.
+The same native train/predict/score/benchmark commands serve both models. Direct GP
+rate models and other unqualified families are rejected; see
+[the supported boundaries](framework-integration.md#supported-study-choices).
 
 Then explicitly request: “Execute `outputs/proposals/lar-seed1.json` into a fresh
 trial directory and compare it with the baseline.” The authorized command is:

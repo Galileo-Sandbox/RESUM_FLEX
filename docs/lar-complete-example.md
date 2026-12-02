@@ -16,7 +16,7 @@ Run one mutating LAr command at a time in a checkout.
 ## 1. Run and inspect a baseline
 
 ```bash
-pixi run lar-research --output-dir outputs/lar-training/baseline
+pixi run lar-research --framework-source integrated --output-dir outputs/lar-training/baseline
 ```
 
 Open the printed executed notebook. The run generates synthetic LH5 inputs,
@@ -68,7 +68,7 @@ voxel/count identities, donors, normalization, scoring draws, source and runtime
 compatibility. It reports descriptive differences, never a quality winner.
 Validation used to choose a follow-up is exploratory, not independent confirmation.
 
-### The actual development trial shown in the overview
+### Historical hyperparameter example
 
 The recorded baseline was still improving on LF validation at its 30-step budget.
 The demonstrated proposal tested a longer training budget; it did not use final
@@ -83,10 +83,17 @@ python3 examples/lar_synthetic/trials.py outputs/lar-training/baseline \
 pixi run lar-train --proposal outputs/proposals/lar-steps300.json --output-dir outputs/lar-training/trial
 ```
 
-Choose one proposal for the fresh `trial` path. The video shows the actual
-30→300-step development run; its result is not a promise for other studies.
+Choose one proposal for the fresh `trial` path. This historical example records
+the actual 30→300-step development run; its result is not a promise for other studies.
 The [saved proposal and source evidence](evidence/phase03b/lar-proposal.json)
 retain the original `delivery-baseline` and `delivery-trial` names.
+
+For model choice, ask the host to choose between MLP/BLL and Fourier-field/BLL from
+the saved evidence, or use `trials.py BASELINE --model field` with the required
+evidence/rationale/output arguments in the [comparison tutorial](lar-study-comparison.md).
+Both use the same LF exposure and HF donor protocol. The proposal records the full
+model diff; explicit execution needs no YAML editing. Unsupported direct rate-model
+families are not silently substituted.
 
 ## 3. Recover completed work if interrupted
 

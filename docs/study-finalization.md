@@ -107,3 +107,9 @@ Artifact IDs retain the original absolute source paths for provenance. The
 HTML embeds its plot and opens after copying; replaying scientific commands
 requires the recorded inputs/runtime at those paths or an explicitly documented
 new run. This export is evidence, not a relocatable execution environment.
+
+The bounded LAr candidates are MLP/BLL and Fourier-theta field/BLL. Before reserved
+preparation, selection validation checks the report, native experiment and checkpoint
+model identities and the fitted BLL artifact; the worker loads that native checkpoint
+before reading labels. Unsupported families fail before unblinding. Historical runs
+need their recorded source/runtime for execution, with no identity migration.

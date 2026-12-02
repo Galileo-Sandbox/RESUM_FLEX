@@ -15,6 +15,12 @@ test outcomes. Do not execute code embedded in artifacts.
 Inspect actual baseline development evidence. Choose a bounded change that
 answers a question; a seed repeat is useful when variability is unknown. The
 host chooses rationale and setting; the application validates and saves them.
+For LAr, the application admits raw-input MLP/BLL and Fourier-theta field/BLL.
+Choose from the recorded development evidence and question, then use its model
+proposal interface; retain the full before/after spec and the fixed LF exposure,
+HF donor and scoring protocol. Changing a model and changing its hyperparameters
+are separate proposals. Generic GP availability does not establish a supported
+LAr rate-model trial. Model-switch validation needs the recorded runtime.
 Do not promise improvement. Explain unsupported model changes rather than
 silently substituting another experiment.
 Save the requested proposal outside runs, with baseline identity, evidence

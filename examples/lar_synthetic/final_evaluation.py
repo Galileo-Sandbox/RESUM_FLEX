@@ -50,6 +50,10 @@ def main(source):
     selection, development = validate_selection(source)
     run = Path(selection["run"])
     source_identity(run)  # Verify interpreter/import roots before opening reserved labels.
+    from core.surrogates.checkpoints import load_surrogate
+
+    model = load_surrogate(run / "model/checkpoints/best")
+    require(model.last_layer is not None, "Selected checkpoint lacks fitted BLL")
     output = source / "finalization"
     state = read(output / "attempt.json")
     require(state["status"] == "started", "Final worker requires a fresh started attempt")

@@ -242,7 +242,7 @@ def prepare_training(output):
         proposal = validate_proposal(output / "proposal.json")
         parent = Path(proposal["baseline"])
         config = apply_diff(
-            yaml.safe_load((parent / "train.yaml").read_text()), proposal["config_diff"]
+            read_json(parent / "training-report.json")["resolved_training"], proposal["config_diff"]
         )
         config.update(
             data_directory=str(source / "prepared/views/absolute"),
@@ -265,6 +265,7 @@ def prepare_training(output):
             "config_diff": proposal["config_diff"],
             "validation_use": proposal["validation_use"],
         }
+    benchmark["models"][0]["label"] = f"Small LF support {config['model']['kind']} / BLL"
     for name, value in (("train", config), ("score", score), ("benchmark", benchmark)):
         path = output / f"{name}.yaml"
         path.write_text(yaml.safe_dump(value, sort_keys=False))

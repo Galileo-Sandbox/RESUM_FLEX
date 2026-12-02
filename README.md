@@ -68,9 +68,13 @@ pixi run lar-research --framework-source integrated
 Only the application is fetched at its historical pin in this mode. Existing
 commands without the flag retain their pinned runtime, as shown in the overview
 video. See [source modes and compatibility](docs/framework-integration.md).
-The bundled LAr study currently supports **MLP with a Bayesian last layer**;
-its trial controls are seed, steps, learning rate and hidden widths. Generic GP
-availability does not imply GP selection or finalization in that study.
+The bundled LAr study supports **MLP/BLL and Fourier-field/BLL** model choices,
+plus seed, steps, learning rate and hidden-width trials. The field adds sinusoidal
+features of voxel position; photon inputs remain raw. Both use the same LF training
+exposure and HF donor validation. Ask the host to propose a model from saved evidence,
+then explicitly execute its proposal; no YAML editing is needed. See the
+[model-choice tutorial](docs/lar-study-comparison.md). GP rate models remain outside
+this support-model selection/finalization contract.
 
 ## Install
 

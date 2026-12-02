@@ -20,6 +20,10 @@ files/manifests must not be read or hashed. State selected/excluded test counts
 from metadata and preserve the original roles. Other applications must declare
 their own selection protocol; S1 has no LAr-style final HF selection operation.
 
+For LAr, supported candidates are MLP/BLL and Fourier-theta field/BLL. The
+application checks native experiment/checkpoint identity and fitted posterior
+before reserved-data preparation. Do not infer direct GP finalization support.
+
 Return the selection path and its scope. Selection is not authorization to
 finalize; use a separate explicit finalization request or already applicable
 session authorization.

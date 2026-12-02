@@ -227,6 +227,9 @@ def test_fingerprint_prunes_reserved_before_traversal(tmp_path, monkeypatch):
         ("donor", "donor_protocol"),
         ("draw", "draw_protocol"),
         ("unknown", "Unknown scoring protocol"),
+        ("exposure", "fixed_training_protocol"),
+        ("bll", "fixed_training_protocol"),
+        ("normalization", "normalization"),
     ],
 )
 def test_real_compatibility_field_mapping(tmp_path, monkeypatch, mutation, reason):
@@ -270,7 +273,11 @@ def test_real_compatibility_field_mapping(tmp_path, monkeypatch, mutation, reaso
             "prepared_source": str(source),
             "resolved_training": {
                 "training": {"seed": 0, "n_steps": 30, "learning_rate": 0.001},
-                "model": {"architecture": {"hidden_dims": [16]}},
+                "model": {
+                    "kind": "mlp",
+                    "architecture": {"hidden_dims": [16], "dropout": 0.0},
+                    "last_layer": {"prior_precision": 1.0, "draws": 1024, "seed": 0},
+                },
             },
             "runtime_provenance": {"cpu": True},
             "preparation_report_sha256": "same",
@@ -297,10 +304,24 @@ def test_real_compatibility_field_mapping(tmp_path, monkeypatch, mutation, reaso
     monkeypatch.setattr(studies, "load_run", lambda p: records[str(p)])
     a, b = tmp_path / "a", tmp_path / "b"
     assert studies.compare(a, b)["compatible"]
+    from model_options import switch_model
+
+    records[str(b)]["resolved_training"]["model"] = switch_model(
+        records[str(b)]["resolved_training"]["model"], "field"
+    )
+    assert studies.compare(a, b)["compatible"]
     if mutation == "volume":
         (b / "preparation/generation-config.json").write_text('{"volume":{"x_extent":0.2}}')
     elif mutation == "split":
         records[str(b)]["prepared_fingerprint"]["split"] = "changed"
+    elif mutation == "exposure":
+        records[str(b)]["resolved_training"]["train_sets"] = [
+            {"partition": "rate_train", "fidelity": "hf"}
+        ]
+    elif mutation == "bll":
+        records[str(b)]["resolved_training"]["model"]["last_layer"]["draws"] = 2048
+    elif mutation == "normalization":
+        (b / "scoring-view/view.json").write_text(json.dumps({"normalization": {"changed": True}}))
     else:
         path = b / "score/score.json"
         data = json.loads(path.read_text())

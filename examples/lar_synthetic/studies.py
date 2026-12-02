@@ -97,7 +97,9 @@ def compatibility(run, report):
         protocol.pop(key, None)
     for key in ("seed", "n_steps", "learning_rate"):
         protocol["training"].pop(key, None)
-    protocol["model"]["architecture"].pop("hidden_dims", None)
+    from model_options import model_protocol
+
+    protocol["model"] = model_protocol(protocol["model"])
     return {
         "volume_and_generation": generation,
         "fixed_training_protocol": protocol,
@@ -183,6 +185,10 @@ def compare(left, right):
         "left": str(Path(left).resolve()),
         "right": str(Path(right).resolve()),
         "compatible": True,
+        "models": {
+            "left": a["resolved_training"]["model"],
+            "right": b["resolved_training"]["model"],
+        },
         "validation_voxels": len(a["per_voxel"]),
         "difference_right_minus_left": {
             key: b["verification"][key] - a["verification"][key]

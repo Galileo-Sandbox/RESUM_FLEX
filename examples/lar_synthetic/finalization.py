@@ -64,6 +64,9 @@ def validate_selection(source):
     verify(run, selection["checkpoint_sha256"])
     require(test_protocol(source) == selection["test_protocol"], "Frozen test protocol changed")
     verify(ROOT, r["identity"]["sources"]["example"]["files_sha256"])
+    from model_options import preflight_model
+
+    preflight_model(run, r)
     return selection, r
 
 
@@ -85,6 +88,9 @@ def select(run, reason):
 
             compare(r["proposal"]["baseline"], run)
         verify(ROOT, r["identity"]["sources"]["example"]["files_sha256"])
+        from model_options import preflight_model
+
+        preflight_model(run, r)
         selection = {
             "version": 1,
             "run": str(run),
