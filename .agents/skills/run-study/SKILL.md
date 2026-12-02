@@ -9,7 +9,9 @@ Read `study-presets.toml` at the checkout root. Resolve the requested preset
 against its entries; use its `default` only when none was specified. Report
 unknown names and available presets before launching anything. The config owns
 study defaults; scientific settings remain in the existing notebook and YAML.
-This checkout supports the bundled S1 example, not an external application.
+If the preset declares `skill`, read that checkout-relative skill and follow its
+application workflow. That skill owns its scientific boundaries and artifacts;
+do not apply the S1 notebook assumptions below to it.
 
 From the checkout root, execute the preset's public command (`pixi run demo`
 for S1). Use `--preset NAME` for an explicitly selected preset. For an explicit

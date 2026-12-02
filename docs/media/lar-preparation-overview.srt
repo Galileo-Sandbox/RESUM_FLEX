@@ -1,0 +1,173 @@
+1
+00:00:00,000 --> 00:00:05,477
+Before fitting a model, we need to understand where the data are thin. This
+
+2
+00:00:05,477 --> 00:00:10,954
+small liquid argon optical example generates a synthetic volume, prepares
+it with a real
+
+3
+00:00:10,954 --> 00:00:16,431
+application, and checks the resulting rows. We will follow one question:
+which half of
+
+4
+00:00:16,431 --> 00:00:21,908
+the volume is sparsely sampled, and what evidence supports that answer?
+
+5
+00:00:23,908 --> 00:00:28,926
+Start in a fresh checkout with Git and Pixi installed. Run pixi run lar
+
+6
+00:00:28,926 --> 00:00:33,943
+demo. The first run downloads pinned source code and a CPU Python
+environment. You
+
+7
+00:00:33,943 --> 00:00:38,961
+do not need optical data or configuration edits. Each run gets a new output
+
+8
+00:00:38,961 --> 00:00:43,979
+folder, and the command prints the exact executed notebook and report
+paths. Later runs
+
+9
+00:00:43,979 --> 00:00:48,996
+reuse the runtime.
+
+10
+00:00:50,996 --> 00:00:56,132
+A voxel is a small region of space. Each event is one emitted photon,
+
+11
+00:00:56,132 --> 00:01:01,267
+with a position and momentum. Its outcome is binary: detected by any
+channel, or
+
+12
+00:01:01,267 --> 00:01:06,402
+not detected. Several detector records can refer to the same photon. We
+count unique
+
+13
+00:01:06,402 --> 00:01:11,537
+detected photons, not detector records. Low and high fidelity here mean
+fewer and more
+
+14
+00:01:11,537 --> 00:01:16,672
+photons per voxel.
+
+15
+00:01:18,672 --> 00:01:24,495
+Roles are assigned before preparation. Development data supplies the
+prepared views. Four high fidelity
+
+16
+00:01:24,495 --> 00:01:30,318
+positions intentionally share low fidelity input positions. All other voxel
+volumes are separate. Twelve
+
+17
+00:01:30,318 --> 00:01:36,141
+test files remain reserved. Their positions can appear in this metadata
+plot, but their
+
+18
+00:01:36,141 --> 00:01:41,963
+outcomes never enter the provider. This matters because the pinned provider
+automatically reports outcomes
+
+19
+00:01:41,963 --> 00:01:47,786
+during preparation.
+
+20
+00:01:49,786 --> 00:01:57,213
+The actual application builds a shared event cache and two views: offsets
+from each
+
+21
+00:01:57,213 --> 00:02:04,641
+voxel centre, and absolute positions. We independently match event IDs,
+recount photons and detections,
+
+22
+00:02:04,641 --> 00:02:12,068
+and reverse normalization to check features. One sample file has 128
+photons, 73 detector
+
+23
+00:02:12,068 --> 00:02:19,495
+records, and 35 distinct detected photons. Every development file is
+checked.
+
+24
+00:02:21,495 --> 00:02:28,699
+The two halves have equal volume. Negative x has 24 unique sampled
+positions and
+
+25
+00:02:28,699 --> 00:02:35,903
+5376 photons. Positive x has only 6 positions and 416 photons. Count
+positions separately
+
+26
+00:02:35,903 --> 00:02:43,107
+from files, because nested low and high fidelity files share positions. The
+positive half
+
+27
+00:02:43,107 --> 00:02:50,311
+has both larger spatial gaps and fewer photons per position.
+
+28
+00:02:52,311 --> 00:02:57,254
+Sparse sampling tells us where we have less information. It does not prove
+that
+
+29
+00:02:57,254 --> 00:03:02,196
+the detector responds less often there, and it is not a model quality
+score.
+
+30
+00:03:02,196 --> 00:03:07,139
+The detection field in this example is illustrative, not calibrated
+physics. A later model
+
+31
+00:03:07,139 --> 00:03:12,082
+study could check validation performance by region. This preparation
+example stops before any training
+
+32
+00:03:12,082 --> 00:03:17,024
+or scoring.
+
+33
+00:03:19,024 --> 00:03:25,088
+Ask Codex or Claude Code to generate and prepare the synthetic liquid argon
+example,
+
+34
+00:03:25,088 --> 00:03:31,151
+then explain which region is sparsely sampled and cite the saved counts.
+Both hosts
+
+35
+00:03:31,151 --> 00:03:37,215
+share the same skill. For an existing result, ask for inspection only. The
+report
+
+36
+00:03:37,215 --> 00:03:43,279
+records source revisions, settings, counts and exact output paths. Test
+outcomes remain reserved. Now
+
+37
+00:03:43,279 --> 00:03:49,342
+open the notebook and follow the evidence yourself.

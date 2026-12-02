@@ -21,3 +21,7 @@ test-numpy1 = { cmd = "uv run --no-active --frozen --extra gp-numpy1 --no-defaul
 test-numpy2 = { cmd = "uv run --no-active --frozen --extra gp --group numpy2 pytest -q", env = { UV_PROJECT_ENVIRONMENT = ".venv-numpy2", OPENBLAS_NUM_THREADS = "1", OMP_NUM_THREADS = "1", MKL_NUM_THREADS = "1" } }
 test-all = { depends-on = ["test-numpy1", "test-numpy2"] }
 numpy2-check = { cmd = "uv run --no-active --frozen --group numpy2 ruff check . --select NPY201", env = { UV_PROJECT_ENVIRONMENT = ".venv-numpy2" } }
+
+# Optional application: isolated pinned runtime, no LAr dependency in the core environment.
+[tasks.lar-demo]
+cmd = "uv run --no-project --python 3.11 python examples/lar_synthetic/bootstrap.py"

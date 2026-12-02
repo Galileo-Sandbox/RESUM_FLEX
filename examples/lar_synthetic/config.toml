@@ -1,0 +1,74 @@
+# Bundled demonstration defaults; no detector-data access is required.
+seed = 20261202
+output_root = "outputs/lar"
+cache_root = "outputs/lar-runtime"
+
+[sources.framework]
+url = "https://github.com/annkasch/RESUM_FLEX.git"
+commit = "b185b97dceb8158513a74b1c1b17fe7821f3cfed"
+
+[sources.application]
+url = "https://github.com/annkasch/legend-optical-map-ml.git"
+commit = "31ee07fbc516222dea0e49050a208daa115321de"
+
+[volume]
+# Equal-volume x halves. Coordinates and vertex offsets are in metres.
+x_extent = 0.1
+y_extent = 0.08
+z_extent = 0.05
+voxel_half_width = 0.002
+lf_photons = 128
+hf_photons = 512
+sparse_photon_divisor = 4
+momentum_mev = 0.0000097
+wavelength_nm = 128.0
+hit_probability_floor = 0.08
+hit_probability_amplitude = 0.22
+# An illustrative smooth field, not a calibrated LEGEND detector simulation.
+
+[roles.evt_train]
+fidelity = "lf"
+dense = 12
+sparse = 2
+[roles.evt_validation]
+fidelity = "lf"
+dense = 4
+sparse = 1
+[roles.rate_unlabeled]
+fidelity = "lf"
+dense = 6
+sparse = 2
+[roles.rate_train]
+fidelity = "hf"
+nested_from = "rate_unlabeled"
+dense = 3
+sparse = 1
+[roles.rate_validation]
+fidelity = "hf"
+dense = 2
+sparse = 1
+[roles.evt_test]
+fidelity = "lf"
+dense = 3
+sparse = 3
+reserved = true
+[roles.rate_test]
+fidelity = "hf"
+dense = 3
+sparse = 3
+reserved = true
+
+[preparation.theta]
+coordinates = "cartesian"
+center_source = "filename"
+[preparation.phi.vertex]
+representation = "offset"
+[preparation.phi.momentum]
+representation = "components"
+[preparation.target]
+kind = "any_channel"
+[preparation.normalization]
+method = "standard"
+fit_on = "training"
+[preparation.views.absolute.phi.vertex]
+representation = "absolute"
