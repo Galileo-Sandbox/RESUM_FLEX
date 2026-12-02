@@ -100,10 +100,16 @@ def test_worker_failure_cannot_publish_success_or_retry(tmp_path, monkeypatch):
     import bootstrap
 
     run, prep = final_fixture(tmp_path, monkeypatch)
-    monkeypatch.setattr(bootstrap, "checkout", lambda *a: None)
+    environment = tmp_path / "outputs/lar-runtime/environment-integrated"
+    python = environment / "bin/python"
+    atomic_json(
+        run / "runtime.json", {"environment": {"path": str(environment), "python": str(python)}}
+    )
+    monkeypatch.setattr(bootstrap, "verify_runtime", lambda *a: None)
     monkeypatch.setattr(finalization.subprocess, "check_output", lambda *a: b"fixed environment")
 
     def fail(*a, **kw):
+        assert a[0][0] == str(python)
         out = prep / "finalization"
         assert finalization.read(out / "attempt.json")["status"] == "started"
         (out / "report.html").write_text("partial report")

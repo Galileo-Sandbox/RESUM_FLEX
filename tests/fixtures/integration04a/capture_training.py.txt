@@ -1,0 +1,16 @@
+import sys,json
+from pathlib import Path
+sys.path.insert(0,str(Path.cwd()))
+import numpy as np,torch
+from core import build_cnp,train_cnp
+from core.surrogate_cnp import split_context_target,resum_binary_moments
+from schemas.config import EncoderConfig,CNPConfig,TrainingConfig
+from data import for_scenario
+result={}
+for objective in ['theory-truth','practice-truth']:
+ torch.manual_seed(19);np.random.seed(19);gen=for_scenario('S1',seed=3)
+ model=build_cnp(EncoderConfig(type='mlp',latent_dim=4,hidden_dims=[8]),gen.dim_theta,gen.dim_phi)
+ history=train_cnp(model,gen,cnp_config=CNPConfig(n_context_min=3,n_context_max=5,objective=objective),training_config=TrainingConfig(n_steps=20,batch_size=3,n_events_per_trial=12,eval_every=0,seed=7))
+ ctx,tgt=split_context_target(gen.generate(n_trials=3,n_events=12,seed=9),4,seed=11)
+ result[objective]={'loss':history['loss'],'parameters':{k:v.tolist() for k,v in model.state_dict().items()},'mean':resum_binary_moments(model(ctx,tgt))[0].detach().tolist()}
+Path(sys.argv[1]).write_text(json.dumps(result,indent=2)+'\n')

@@ -1,0 +1,837 @@
+{
+  ".python-version": {
+    "upstream": {
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    "ann": {
+      "sha256": "49a506dd32096b010d75205acf3430c9ae6c40351888129499e5a5e487126c93"
+    }
+  },
+  "CLAUDE.md": {
+    "upstream": {
+      "sha256": "d5f900e3c6f1a2dcb1e665886f49ebd524723dcfded413bb4ae9c5ffc417df6d"
+    },
+    "ann": {
+      "sha256": "f9ebe0c175b9287a2eb7ab3e656f17dbf8680bd9cdb4b99a18f0d819c604124a"
+    }
+  },
+  "README.md": {
+    "upstream": {
+      "sha256": "062b1af3e7fb1b160f34a8c6ad72c3010b79338808c0ae0e3f80b3b323b8922f"
+    },
+    "ann": {
+      "sha256": "12b1c00f9150b2be08f8c9e7bcbe1e043c7a7e37d05b84f039a3832f93fb9f99"
+    }
+  },
+  "core/__init__.py": {
+    "upstream": {
+      "sha256": "689ba5907d34853fd00a2c5d8c2dfa1af8c9e60ad8895f4987e42f820b8e6815",
+      "symbols": [
+        "__getattr__"
+      ]
+    },
+    "ann": {
+      "sha256": "f538500bbdecd5741e29b5aa24a7e83b22affc5c5c608f4306a49aeb0443a074",
+      "symbols": [
+        "__getattr__"
+      ]
+    }
+  },
+  "core/mfgp_pipeline.py": {
+    "upstream": {
+      "sha256": "8446be2f13f8881a0564399d67ee877ca5d2675aa36e9c77dbf9656e1b2f2056",
+      "symbols": [
+        "prepare_mfgp_datasets_from_batches",
+        "evaluate_mfgp_coverage_from_batch",
+        "fit_mfgp_three_fidelity",
+        "prepare_mfgp_datasets",
+        "evaluate_mfgp_coverage",
+        "_reject_event_only"
+      ]
+    },
+    "ann": {
+      "sha256": "71bb0307ff3dd664372b2b0b4505549a6634ebd078005986fb9fff13622ee86a",
+      "symbols": [
+        "model_mean",
+        "observed_fraction",
+        "BatchLevel",
+        "levels_from_batches",
+        "fit_targets",
+        "binomial_log_moments",
+        "log_target_offset",
+        "resolve_max_refits",
+        "CorrectedFit",
+        "_inside",
+        "count_noise",
+        "fit_mfgp_corrected",
+        "fit_mfgp",
+        "evaluate_mfgp_coverage_from_batch",
+        "synthetic_levels",
+        "evaluate_mfgp_coverage",
+        "_reject_event_only"
+      ]
+    }
+  },
+  "core/optimizer.py": {
+    "upstream": {
+      "sha256": "2d6a90d3823adc80b87aaf57fa9770b6e71bc7747f67237a7625a20a95ae6c18",
+      "symbols": [
+        "posterior_covariance",
+        "BoxBounds",
+        "IvrAcquisition",
+        "ExpectedImprovementAcquisition",
+        "integrated_variance",
+        "simulate_at_theta",
+        "HighFidelityObservation",
+        "ObservationProvider",
+        "SyntheticObservationProvider",
+        "ActiveLearningStep",
+        "ActiveLearningLoop"
+      ]
+    },
+    "ann": {
+      "sha256": "efc08f8728503d599b5fc93672ef0d243041835f6219e69e9e15ed90daaa88bc",
+      "symbols": [
+        "posterior_covariance",
+        "BoxBounds",
+        "IvrAcquisition",
+        "ExpectedImprovementAcquisition",
+        "integrated_variance",
+        "simulate_at_theta",
+        "HighFidelityObservation",
+        "ObservationProvider",
+        "SyntheticObservationProvider",
+        "ActiveLearningStep",
+        "ActiveLearningLoop"
+      ]
+    }
+  },
+  "core/scaling.py": {
+    "upstream": {
+      "sha256": "90392ab8f666c45192206e577ae331ff1ec9f2713c26ed8399769f9bab88c1ff",
+      "symbols": [
+        "MinMaxScaler"
+      ]
+    },
+    "ann": {
+      "sha256": "da73955a300a932584f7485a6558ce5566da97b10dddee6b705cb39701d6f2c8",
+      "symbols": [
+        "MinMaxScaler"
+      ]
+    }
+  },
+  "core/surrogate_cnp.py": {
+    "upstream": {
+      "sha256": "bc9cf6956404f59c1eb68c9068e80eb00ba98495b05be62690db13f5f9364701",
+      "symbols": [
+        "ContextPointEncoder",
+        "CnpDecoder",
+        "CnpOutput",
+        "resum_binary_moments",
+        "ConditionalNeuralProcess",
+        "cnp_loss",
+        "theory_truth_loss",
+        "practice_truth_loss",
+        "build_cnp",
+        "split_context_target"
+      ]
+    },
+    "ann": {
+      "sha256": "5c31c10a6c2903367a2cbd51166934cc2bd718a70a534ac7b32b87df88af2045",
+      "symbols": [
+        "ContextPointEncoder",
+        "CnpDecoder",
+        "CnpOutput",
+        "resum_binary_logits",
+        "resum_binary_moments",
+        "ConditionalNeuralProcess",
+        "cnp_loss",
+        "theory_truth_loss",
+        "practice_truth_loss",
+        "build_cnp",
+        "split_context_target"
+      ]
+    }
+  },
+  "core/surrogate_mfgp.py": {
+    "upstream": {
+      "sha256": "ef3e38048d0954afd1f3159063c227b1e58840a42a0c4e411c46c534b7ee8817",
+      "symbols": [
+        "MultiFidelityGP",
+        "save_mfgp",
+        "load_mfgp"
+      ]
+    },
+    "ann": {
+      "sha256": "4ada192812535b272919600ba21909597e408142f5e763733910f01b85c0e150",
+      "symbols": [
+        "LevelPlusPointNoise",
+        "_check_noise",
+        "MultiFidelityGP",
+        "save_mfgp",
+        "load_mfgp"
+      ]
+    }
+  },
+  "core/training.py": {
+    "upstream": {
+      "sha256": "a526391c9eeaa3b157e20539417fab9f87e1914603fe9c3fb55b10f2bc55cc1e",
+      "symbols": [
+        "TrainingHistory",
+        "train_cnp",
+        "evaluate_mae",
+        "cnp_trial_predictive",
+        "_truth_at_targets",
+        "save_checkpoint",
+        "load_checkpoint"
+      ]
+    },
+    "ann": {
+      "sha256": "5e908e3c625a0b75b149b8508613d3d54350fa0cecd4f217bb659051acb560cf",
+      "symbols": [
+        "TrainingHistory",
+        "train_cnp",
+        "evaluate_mae",
+        "cnp_trial_predictive",
+        "_truth_at_targets",
+        "save_checkpoint",
+        "load_checkpoint"
+      ]
+    }
+  },
+  "data/__init__.py": {
+    "upstream": {
+      "sha256": "c90f93050843a9c33ecb466a45747c780fa1f159d5646f79e57e98f4d51f9b53",
+      "symbols": []
+    },
+    "ann": {
+      "sha256": "197751248d9b8a7f73e3b6cf274f3758da5c90ed9a1912b2f527d6a1d942cdc5",
+      "symbols": []
+    }
+  },
+  "data/batch_source.py": {
+    "upstream": {
+      "sha256": "5d4ca5137b8d07005c111aba3d776d19240e3cb435d589bd3855bc7bfda3f0f5",
+      "symbols": [
+        "BatchSource",
+        "FixedBatchSource"
+      ]
+    },
+    "ann": {
+      "sha256": "3bfb07195742c1a31b53edb10f33d44a513b37890ada2c129b70fba6ffbd5a43",
+      "symbols": [
+        "BatchSource",
+        "FixedBatchSource"
+      ]
+    }
+  },
+  "notebooks/minimal_example.ipynb": {
+    "upstream": {
+      "sha256": "d8dff0c59ad73376988b9bf5eeef25b5edfb4d02b416934d4d93d7dedec2f535"
+    },
+    "ann": {
+      "sha256": "f8887ffb66c34949d5db883ea09418c107b63ed579417fe197ed063e4076e217"
+    }
+  },
+  "pixi.toml": {
+    "upstream": {
+      "sha256": "fe88cc614001ddfb09b1ba4b201c457e61095bafb239f704c57ddb36ceadbad1"
+    },
+    "ann": {
+      "sha256": "fa091fd5e968099cd9ee757b22e63ddb630cfaa6ae2322d91b1bbe9c9ef89076"
+    }
+  },
+  "pyproject.toml": {
+    "upstream": {
+      "sha256": "77298de99f84da2d01090ada29501d5d4df08efc0cb607b42243944a0a501066"
+    },
+    "ann": {
+      "sha256": "b79556cd67b14b843743f38ba64a6f63b2e08843657e433f37134292369449a3"
+    }
+  },
+  "schemas/config.py": {
+    "upstream": {
+      "sha256": "1e241e48e98680938fa4f1ca0f4dd3d8a684415f4133860a19411d0bf6a859b6",
+      "symbols": [
+        "StrictConfigModel",
+        "EncoderConfig",
+        "CNPConfig",
+        "MFGPConfig",
+        "IVRConfig",
+        "TrainingConfig",
+        "ScenarioThresholds",
+        "Config",
+        "load_config"
+      ]
+    },
+    "ann": {
+      "sha256": "568261eb4e2327f4005717ef8e8b9881ec01f030a6a984ac2a20b2dfa5c44029",
+      "symbols": [
+        "StrictConfigModel",
+        "EncoderConfig",
+        "CNPConfig",
+        "MFGPConfig",
+        "IVRConfig",
+        "TrainingConfig",
+        "ScenarioThresholds",
+        "Config",
+        "load_config"
+      ]
+    }
+  },
+  "schemas/data_models.py": {
+    "upstream": {
+      "sha256": "11f005c9cf6467cf1e204bf724119594d26873a5b94943ca2853000395b3bdda",
+      "symbols": [
+        "ScaleImbalanceWarning",
+        "InputMode",
+        "_coerce_ndarray",
+        "DesignPoint",
+        "EventBatch",
+        "StandardBatch",
+        "ModelPrediction",
+        "_check_binary"
+      ]
+    },
+    "ann": {
+      "sha256": "0e66a4df878291e293027750ccf93ad2b0ef6b6fbc473ebf8368c88765bf6a0b",
+      "symbols": [
+        "ScaleImbalanceWarning",
+        "InputMode",
+        "_coerce_ndarray",
+        "DesignPoint",
+        "EventBatch",
+        "StandardBatch",
+        "ModelPrediction",
+        "concatenate_batches",
+        "valid_event_mask",
+        "_check_binary"
+      ]
+    }
+  },
+  "scripts/phase3_plot_reconstruction.py": {
+    "upstream": {
+      "sha256": "42cd6271736fa033176f7096c24bd778fb8e59362122f6bb70917ac52c4219f1",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "_train",
+        "_grid_1d",
+        "_grid_2d",
+        "_build_context_FULL",
+        "_build_context_EVENT_ONLY",
+        "_build_context_DESIGN_ONLY",
+        "_predict_at",
+        "plot_S5",
+        "plot_S7",
+        "plot_S1",
+        "plot_S6",
+        "plot_S8",
+        "plot_S2",
+        "plot_S3",
+        "plot_S4",
+        "_theta_marginal_predicted",
+        "_plot_theta_1d_full",
+        "_coverage_test",
+        "main"
+      ]
+    },
+    "ann": {
+      "sha256": "48fc68f5b307cdbef89fa2d6ffb8ec7290f741a7391f9421cd421342a5afbff3",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "_train",
+        "_grid_1d",
+        "_grid_2d",
+        "_build_context_FULL",
+        "_build_context_EVENT_ONLY",
+        "_build_context_DESIGN_ONLY",
+        "_predict_at",
+        "plot_S5",
+        "plot_S7",
+        "plot_S1",
+        "plot_S6",
+        "plot_S8",
+        "plot_S2",
+        "plot_S3",
+        "plot_S4",
+        "_theta_marginal_predicted",
+        "_plot_theta_1d_full",
+        "_coverage_test",
+        "main"
+      ]
+    }
+  },
+  "scripts/phase4_plot_mfgp.py": {
+    "upstream": {
+      "sha256": "a8e17f091a76071d6fe72ca36568a5b6e61f1aaf7151f3cda9f0c7b5c694284f",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "_train_pipeline",
+        "_grid_1d",
+        "_grid_2d",
+        "plot_posterior_1d",
+        "plot_posterior_2d",
+        "plot_coverage",
+        "plot_qq",
+        "main"
+      ]
+    },
+    "ann": {
+      "sha256": "24a2d7e7d3be29b5b6ff7a42c9250ab408f0288be9e7e5b7452c87c7dd16bc09",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "_train_pipeline",
+        "_grid_1d",
+        "_grid_2d",
+        "plot_posterior_1d",
+        "plot_posterior_2d",
+        "plot_coverage",
+        "plot_qq",
+        "main"
+      ]
+    }
+  },
+  "scripts/phase5_plot_optimizer.py": {
+    "upstream": {
+      "sha256": "61e18387f0cdb3492d1ebba4dbe0825a5546dae954a842309ace3f9b0acf9457",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "_train_pipeline",
+        "_truth_curve_1d",
+        "_truth_grid_2d",
+        "_arg_target",
+        "_plot_step_1d",
+        "_plot_step_2d",
+        "_plot_iv_trace",
+        "_plot_trajectory_1d",
+        "_plot_trajectory_2d",
+        "_plot_metrics_trajectory",
+        "_predict_on_grid_axes",
+        "_eval_grid",
+        "_gap_and_mae",
+        "_run_scenario",
+        "main"
+      ]
+    },
+    "ann": {
+      "sha256": "10cb9bf777cf89df422f6a8b43cb6d82a4452ac6f312a5daf91394939002b186",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "_train_pipeline",
+        "_truth_curve_1d",
+        "_truth_grid_2d",
+        "_arg_target",
+        "_plot_step_1d",
+        "_plot_step_2d",
+        "_plot_iv_trace",
+        "_plot_trajectory_1d",
+        "_plot_trajectory_2d",
+        "_plot_metrics_trajectory",
+        "_predict_on_grid_axes",
+        "_eval_grid",
+        "_gap_and_mae",
+        "_run_scenario",
+        "main"
+      ]
+    }
+  },
+  "tests/test_cnp.py": {
+    "upstream": {
+      "sha256": "8501e10cceef77163d061e877fe1a8aa8f89976fc8aec78fa81cd8376025d34d",
+      "symbols": [
+        "_config",
+        "test_forward_shapes",
+        "test_predict_beta_in_unit_interval",
+        "test_aggregator_collapses_event_axis_not_batch",
+        "test_ctx_target_batch_size_mismatch_raises",
+        "test_ctx_target_mode_mismatch_raises",
+        "test_binary_moments_match_original_resum_formula",
+        "test_practice_truth_matches_original_resum_normal_log_prob",
+        "test_theory_truth_is_marginalized_bernoulli_nll",
+        "test_truth_objectives_have_different_probability_meanings",
+        "test_unknown_truth_objective_raises",
+        "test_loss_finite_for_random_init",
+        "test_grad_flows_through_full_model",
+        "test_grad_flows_to_null_token_in_event_only_mode",
+        "test_loss_decreases_on_overfit_batch"
+      ]
+    },
+    "ann": {
+      "sha256": "6a3f1fa3a1149813803defe71705d182324cb2b0cb85ff1a375800677eb35199",
+      "symbols": [
+        "_config",
+        "test_forward_shapes",
+        "test_predict_beta_in_unit_interval",
+        "test_aggregator_collapses_event_axis_not_batch",
+        "test_ctx_target_batch_size_mismatch_raises",
+        "test_ctx_target_mode_mismatch_raises",
+        "test_binary_moments_match_original_resum_formula",
+        "test_practice_truth_matches_original_resum_normal_log_prob",
+        "test_theory_truth_is_marginalized_bernoulli_nll",
+        "test_truth_objectives_have_different_probability_meanings",
+        "test_unknown_truth_objective_raises",
+        "test_loss_finite_for_random_init",
+        "test_grad_flows_through_full_model",
+        "test_grad_flows_to_null_token_in_event_only_mode",
+        "test_loss_decreases_on_overfit_batch"
+      ]
+    }
+  },
+  "tests/test_cnp_recovery.py": {
+    "upstream": {
+      "sha256": "5ac94534cce2d555082d851ec52ca0ce04e0a06396e161c56cb49630653119ab",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "test_cnp_mae_under_threshold"
+      ]
+    },
+    "ann": {
+      "sha256": "f7c16830386866adbfb3d5a24f80cb959939bd0e5c581bf298ed00eb170988c2",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "test_cnp_mae_under_threshold"
+      ]
+    }
+  },
+  "tests/test_mfgp.py": {
+    "upstream": {
+      "sha256": "78047030464d3c4691fb06ea72e48f8fc3fb24911c4a8eef3498e7b02e545ff7",
+      "symbols": [
+        "test_invalid_n_fidelities_raises",
+        "test_invalid_kernel_raises",
+        "test_invalid_dim_theta_raises",
+        "test_predict_before_fit_raises",
+        "_toy_two_fidelity_data",
+        "test_fit_and_predict_shapes",
+        "test_predict_at_lf_and_hf_differ",
+        "test_predict_at_invalid_fidelity_raises",
+        "test_predict_dim_mismatch_raises",
+        "test_fit_dim_or_count_mismatch_raises",
+        "test_predict_interpolates_hf_training_points",
+        "test_predict_as_model_prediction_returns_schema",
+        "test_fit_and_predict_2d_theta",
+        "test_save_load_roundtrip_predicts_identically",
+        "test_save_unfitted_raises",
+        "test_load_wrong_type_raises"
+      ]
+    },
+    "ann": {
+      "sha256": "7fd6d1298829b702dadfb148f32204fca86c7ec6b54a6cf9ec65bf2340a73309",
+      "symbols": [
+        "test_invalid_n_fidelities_raises",
+        "test_invalid_kernel_raises",
+        "test_invalid_dim_theta_raises",
+        "test_predict_before_fit_raises",
+        "_toy_two_fidelity_data",
+        "test_fit_and_predict_shapes",
+        "test_predict_at_lf_and_hf_differ",
+        "test_predict_at_invalid_fidelity_raises",
+        "test_predict_dim_mismatch_raises",
+        "test_fit_dim_or_count_mismatch_raises",
+        "test_predict_interpolates_hf_training_points",
+        "test_predict_as_model_prediction_returns_schema",
+        "test_fit_and_predict_2d_theta",
+        "test_save_load_roundtrip_predicts_identically",
+        "test_save_unfitted_raises",
+        "test_load_wrong_type_raises"
+      ]
+    }
+  },
+  "tests/test_mfgp_pipeline.py": {
+    "upstream": {
+      "sha256": "a150a18cb066568c87f2797607d2bc93931f2a068e391554bfd9151b11e7e0d4",
+      "symbols": [
+        "test_fit_accepts_typed_mfgp_config",
+        "test_fit_rejects_config_and_kernel_together",
+        "_quick_cnp",
+        "test_prepare_from_batches_shapes",
+        "test_prepare_from_batches_rejects_event_only",
+        "test_evaluate_coverage_from_batch_shapes_and_keys",
+        "test_evaluate_coverage_from_batch_rejects_event_only",
+        "test_generator_wrapper_parity_with_batches"
+      ]
+    },
+    "ann": {
+      "sha256": "293276f98aed39c12614cd651f7430b43492cbb21d1fec6732c5552b4bd2dccc",
+      "symbols": [
+        "test_fit_any_number_of_levels",
+        "_quick_cnp",
+        "test_levels_from_batches_shapes_and_shared_targets",
+        "test_batch_levels_reject_event_only_and_unknown_source",
+        "_paper_mfgp",
+        "test_evaluate_coverage_from_batch_shapes_and_keys",
+        "test_evaluate_coverage_from_batch_rejects_event_only",
+        "test_synthetic_wrapper_parity_with_batches"
+      ]
+    }
+  },
+  "tests/test_mfgp_recovery.py": {
+    "upstream": {
+      "sha256": "8f85cef65fd4bd3ef6863ba25dd63375b0bfe81db580bfcc6cf2e966ee4ffcad",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "test_mfgp_coverage"
+      ]
+    },
+    "ann": {
+      "sha256": "cc801bc04d70d5c958fe3c09cda0795a21c62da879edbeeee94b18fe6eabbffa",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "test_mfgp_coverage"
+      ]
+    }
+  },
+  "tests/test_optimizer.py": {
+    "upstream": {
+      "sha256": "7d3da0516d58035f1e7e371a059329c8d2bdc6f84272636014d54a5cca7e92a4",
+      "symbols": [
+        "_toy_mfgp_1d",
+        "_toy_mfgp_2d",
+        "test_box_bounds_basic",
+        "test_box_bounds_rejects_bad_shapes",
+        "test_box_bounds_grid_helpers",
+        "test_posterior_covariance_diag_matches_predict_variance",
+        "test_posterior_covariance_rejects_dim_mismatch",
+        "test_posterior_covariance_unfit_model_raises",
+        "test_ivr_score_non_negative_and_zero_outside_box",
+        "test_ivr_best_picks_argmax",
+        "test_ivr_feasibility_function_zeros_out_candidates",
+        "test_ivr_2d_acquisition_runs",
+        "test_ivr_dim_mismatch_raises",
+        "test_ei_score_non_negative_and_zero_at_incumbent",
+        "test_ei_max_picks_high_mu_region",
+        "test_ei_min_picks_low_mu_region",
+        "test_ei_invalid_target_raises",
+        "test_simulate_at_theta_returns_in_unit_interval",
+        "test_simulate_at_theta_rejects_event_only",
+        "test_active_loop_accepts_real_observation_provider",
+        "test_active_loop_rejects_invalid_provider_rates",
+        "test_active_learning_loop_shrinks_integrated_variance"
+      ]
+    },
+    "ann": {
+      "sha256": "04fb56a2058ef95b0df3de0c134aa847efe94ebf6035c69ee79ea0c39aab8703",
+      "symbols": [
+        "_toy_mfgp_1d",
+        "_toy_mfgp_2d",
+        "test_box_bounds_basic",
+        "test_box_bounds_rejects_bad_shapes",
+        "test_box_bounds_grid_helpers",
+        "test_posterior_covariance_diag_matches_predict_variance",
+        "test_posterior_covariance_rejects_dim_mismatch",
+        "test_posterior_covariance_unfit_model_raises",
+        "test_ivr_score_non_negative_and_zero_outside_box",
+        "test_ivr_best_picks_argmax",
+        "test_ivr_feasibility_function_zeros_out_candidates",
+        "test_ivr_2d_acquisition_runs",
+        "test_ivr_dim_mismatch_raises",
+        "test_ei_score_non_negative_and_zero_at_incumbent",
+        "test_ei_max_picks_high_mu_region",
+        "test_ei_min_picks_low_mu_region",
+        "test_ei_invalid_target_raises",
+        "test_simulate_at_theta_returns_in_unit_interval",
+        "test_simulate_at_theta_rejects_event_only",
+        "test_active_loop_accepts_real_observation_provider",
+        "test_active_loop_rejects_invalid_provider_rates",
+        "test_active_learning_loop_shrinks_integrated_variance"
+      ]
+    }
+  },
+  "tests/test_optional_imports.py": {
+    "upstream": {
+      "sha256": "96b8a566f4f9230c51a55d1658b7dd45365ac07e1efc91f965c7ac478228ab4f",
+      "symbols": [
+        "test_core_non_gp_exports_work_when_gpy_is_blocked",
+        "test_gp_export_has_actionable_error_when_gpy_is_blocked"
+      ]
+    },
+    "ann": {
+      "sha256": "c6011923e66d22f45010aa2d6caab5da656bd4073accf97a70e92f9c257c6f12",
+      "symbols": [
+        "test_core_non_gp_exports_work_when_gpy_is_blocked",
+        "test_gp_export_has_actionable_error_when_gpy_is_blocked"
+      ]
+    }
+  },
+  "tests/test_scaling.py": {
+    "upstream": {
+      "sha256": "ae47411003c1c3159d8a31e8611959b0c55cc50c70fc343a96cae8671820b5e2",
+      "symbols": [
+        "test_from_bounds_forward_and_inverse_roundtrip",
+        "test_fit_2d_recovers_targets",
+        "test_fit_3d_phi_reduces_over_leading_axes",
+        "test_constant_feature_maps_to_midpoint_and_inverts",
+        "test_custom_target_interval",
+        "test_invalid_bounds_raise",
+        "test_dim_mismatch_raises",
+        "_binary_labels",
+        "test_warns_on_imbalanced_theta",
+        "test_warns_on_imbalanced_phi",
+        "test_no_warning_on_normalized_inputs",
+        "test_no_warning_for_single_feature",
+        "test_no_warning_when_ranges_are_close"
+      ]
+    },
+    "ann": {
+      "sha256": "60f2940b92833f151cbac093bfbb4998453080b6f5011e06578d381187c84953",
+      "symbols": [
+        "test_from_bounds_forward_and_inverse_roundtrip",
+        "test_fit_2d_recovers_targets",
+        "test_fit_3d_phi_reduces_over_leading_axes",
+        "test_constant_feature_maps_to_midpoint_and_inverts",
+        "test_custom_target_interval",
+        "test_invalid_bounds_raise",
+        "test_dim_mismatch_raises",
+        "_binary_labels",
+        "test_warns_on_imbalanced_theta",
+        "test_warns_on_imbalanced_phi",
+        "test_no_warning_on_normalized_inputs",
+        "test_no_warning_for_single_feature",
+        "test_no_warning_when_ranges_are_close"
+      ]
+    }
+  },
+  "tests/test_schemas.py": {
+    "upstream": {
+      "sha256": "329415f4c2e40c4b456805078864c9a260329c6d88cdf4958bc5f87988bc0381",
+      "symbols": [
+        "_binary_labels",
+        "test_s1_full_mode_arbitrary_dims",
+        "test_s5_event_only",
+        "test_s7_design_only",
+        "test_full_mode_requires_both",
+        "test_event_only_rejects_theta",
+        "test_design_only_rejects_phi",
+        "test_batch_dim_mismatch_raises",
+        "test_event_count_mismatch_raises",
+        "test_non_binary_labels_raises",
+        "test_beta_out_of_range_raises",
+        "test_beta_in_range_ok",
+        "test_design_point_arbitrary_dim",
+        "test_design_point_rejects_2d",
+        "test_event_batch_n_consistency",
+        "test_model_prediction_ok",
+        "test_model_prediction_rejects_negative_variance",
+        "test_list_coercion",
+        "test_config_loads",
+        "test_retired_or_unknown_config_fields_are_rejected"
+      ]
+    },
+    "ann": {
+      "sha256": "60d7539d3183ac4ab5af1b0f361cd219f4f1197e021c799023bd6bac029e0f06",
+      "symbols": [
+        "_binary_labels",
+        "test_s1_full_mode_arbitrary_dims",
+        "test_s5_event_only",
+        "test_s7_design_only",
+        "test_full_mode_requires_both",
+        "test_event_only_rejects_theta",
+        "test_design_only_rejects_phi",
+        "test_batch_dim_mismatch_raises",
+        "test_event_count_mismatch_raises",
+        "test_non_binary_labels_raises",
+        "test_beta_out_of_range_raises",
+        "test_beta_in_range_ok",
+        "test_design_point_arbitrary_dim",
+        "test_design_point_rejects_2d",
+        "test_event_batch_n_consistency",
+        "test_model_prediction_ok",
+        "test_model_prediction_rejects_negative_variance",
+        "test_list_coercion",
+        "test_config_loads",
+        "test_retired_or_unknown_config_fields_are_rejected",
+        "test_every_config_field_is_documented"
+      ]
+    }
+  },
+  "tests/test_training.py": {
+    "upstream": {
+      "sha256": "8fb2c6bb4b5c197faa08efdaaebd8ac12a520810871cba8f8cae84a1d92337fc",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "test_train_cnp_returns_history_with_expected_keys",
+        "test_train_cnp_records_eval_history",
+        "test_progress_callback_invoked",
+        "test_train_cnp_routes_configured_truth_objective",
+        "test_train_cnp_decreases_loss",
+        "test_invalid_n_context_range_raises",
+        "test_evaluate_mae_returns_finite_scalar",
+        "test_evaluate_mae_drops_after_training",
+        "test_save_load_round_trip",
+        "test_load_checkpoint_predicts_identically"
+      ]
+    },
+    "ann": {
+      "sha256": "bdd65b996dbe19e3b9e961b3ab3abac0fa0a6b2c34b0f1a0fe791e82b918eab1",
+      "symbols": [
+        "_enc_cfg",
+        "_cnp_cfg",
+        "_train_cfg",
+        "test_train_cnp_returns_history_with_expected_keys",
+        "test_train_cnp_records_eval_history",
+        "test_progress_callback_invoked",
+        "test_train_cnp_routes_configured_truth_objective",
+        "test_train_cnp_decreases_loss",
+        "test_invalid_n_context_range_raises",
+        "test_evaluate_mae_returns_finite_scalar",
+        "test_evaluate_mae_drops_after_training",
+        "test_save_load_round_trip",
+        "test_load_checkpoint_predicts_identically"
+      ]
+    }
+  },
+  "uv.lock": {
+    "upstream": {
+      "sha256": "5c3177b5742d8ff9463bdf4a4cd808d29217ec5c460578ac70b4b8513d771f64"
+    },
+    "ann": {
+      "sha256": "039af8d4efb692b2758f070518610bfe48cee68e234131bd27ac2139fb677c0e"
+    }
+  },
+  "viz/dispatch.py": {
+    "upstream": {
+      "sha256": "13b63045d48d1fb0a865283f11957254a2f3bffb330bac73b77ad9e00c309d5a",
+      "symbols": [
+        "plot_field",
+        "_plot_1d",
+        "plot_comparison_1d",
+        "plot_comparison_2d",
+        "plot_coverage_test",
+        "_plot_2d"
+      ]
+    },
+    "ann": {
+      "sha256": "271d13a6fcabd4559a31cd945cc447d611ebda48f7ff2cfd085627cb1034d295",
+      "symbols": [
+        "plot_field",
+        "_plot_1d",
+        "plot_comparison_1d",
+        "plot_comparison_2d",
+        "plot_coverage_test",
+        "_plot_2d"
+      ]
+    }
+  }
+}

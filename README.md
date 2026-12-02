@@ -49,6 +49,29 @@ stages; partial optimizer-state resume is unsupported. LAr test inputs remain
 excluded until an explicit finalization request after model selection.
 These examples demonstrate synthetic workflows, not real-detector qualification.
 
+## Generic surrogate toolkit
+
+The same framework also provides event CNP, MLP, neural field, transformer and BDT
+models, Bayesian last-layer uncertainty, event-stream training, configurable-level
+MFGP, binomial count GP, residual diagnostics and spatial projections. See the
+[toolkit index](docs/index.md), [Python API](docs/python-api.md),
+[GP API](docs/gp-api.md) and [configuration reference](docs/configs.md).
+Optional `bdt` and `lgbm` extras install the tree and residual-test dependencies.
+The existing CNP → three-fidelity GP → IVR APIs and notebook remain supported.
+
+For a new LAr run using this integrated framework, the recommended command is:
+
+```bash
+pixi run lar-research --framework-source integrated
+```
+
+Only the application is fetched at its historical pin in this mode. Existing
+commands without the flag retain their pinned runtime, as shown in the overview
+video. See [source modes and compatibility](docs/framework-integration.md).
+The bundled LAr study currently supports **MLP with a Bayesian last layer**;
+its trial controls are seed, steps, learning rate and hidden widths. Generic GP
+availability does not imply GP selection or finalization in that study.
+
 ## Install
 
 ```bash

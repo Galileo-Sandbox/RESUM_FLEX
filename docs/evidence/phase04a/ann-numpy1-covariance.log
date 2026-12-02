@@ -1,0 +1,54 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+__ test_transformer_features_are_joined_over_inference_chunks[transformer_ft] __
+
+kind = 'transformer_ft'
+
+    @pytest.mark.parametrize("kind", ["transformer", "transformer_ft"])
+    def test_transformer_features_are_joined_over_inference_chunks(kind):
+        """Chunked evaluation gives the same final-layer features and fit as one chunk."""
+        batch = _batch()  # 4 design points x 40 events per pass, chunks of 7 events
+        model = build_surrogate(_spec(kind, prior_precision=1.0), 1, 1, seed=3)
+        whole = build_surrogate(_spec(kind, prior_precision=1.0), 1, 1, seed=3)
+        whole.module.config = whole.module.config.model_copy(update={"inference_chunk_size": 10**6})
+        # One generator at a time: interleaved ones would nest their no_grad contexts out of order.
+        chunked_features = list(feature_chunks(model, batch))
+        single_features = list(feature_chunks(whole, batch))
+        for chunked, single in zip(chunked_features, single_features, strict=True):
+            np.testing.assert_allclose(chunked[2], single[2], rtol=1e-5, atol=1e-6)
+        # The features reproduce the logits, so they are in the events' order.
+        features = np.concatenate([f for *_, f, _ in feature_chunks(model, batch)])
+        logits = features @ last_layer_weights(model)  # [B, N]
+        np.testing.assert_allclose(logits, model.predict(batch).logits, rtol=1e-4, atol=1e-5)
+>       np.testing.assert_allclose(
+            fit_last_layer(model, batch).covariance, fit_last_layer(whole, batch).covariance, rtol=1e-4
+        )
+
+tests/test_last_layer.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<function assert_allclose.<locals>.compare at 0x7f16e9cc77e0>, array([[ 1.00000000e+00,  0.00000000e+00,  0.00000000e...       -2.81988098e-01,  1.34705492e-16, -1.58847662e-28,
+        -1.63203600e-01,  0.00000000e+00,  8.18722169e-01]]))
+kwds = {'err_msg': '', 'verbose': True, 'header': 'Not equal to tolerance rtol=0.0001, atol=0', 'equal_nan': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E           AssertionError: 
+E           Not equal to tolerance rtol=0.0001, atol=0
+E           
+E           Mismatched elements: 30 / 81 (37%)
+E           Max absolute difference: 1.72394488e-08
+E           Max relative difference: 1071.04887726
+E            x: array([[ 1.000000e+00,  0.000000e+00,  0.000000e+00,  0.000000e+00,
+E                    0.000000e+00,  0.000000e+00,  0.000000e+00,  0.000000e+00,
+E                    0.000000e+00],...
+E            y: array([[ 1.000000e+00,  0.000000e+00,  0.000000e+00,  0.000000e+00,
+E                    0.000000e+00,  0.000000e+00,  0.000000e+00,  0.000000e+00,
+E                    0.000000e+00],...
+
+/home/yuema137/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_last_layer.py::test_transformer_features_are_joined_over_inference_chunks[transformer_ft]

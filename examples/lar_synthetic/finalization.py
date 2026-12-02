@@ -136,13 +136,13 @@ def finalize(run):
                 )
                 verify(output, state["artifacts"])
                 return output / "report.html"
-            from bootstrap import checkout
+            from bootstrap import runtime_python, verify_runtime
 
             config = tomllib.loads((HERE / "config.toml").read_text())
             cache = ROOT / config["cache_root"]
-            for name, spec in config["sources"].items():
-                checkout(cache, name, spec)
-            python = cache / "environment/bin/python"
+            identity = read(run / "runtime.json")
+            verify_runtime(identity, cache)
+            python = runtime_python(identity, cache)
             installed = subprocess.check_output(["uv", "pip", "freeze", "--python", str(python)])
             require(
                 installed == (run / "installed-requirements.txt").read_bytes(),
@@ -170,7 +170,6 @@ def finalize(run):
                 OMP_NUM_THREADS="1",
                 MKL_NUM_THREADS="1",
             )
-            python = ROOT / "outputs/lar-runtime/environment/bin/python"
             try:
                 with (output / "finalize.log").open("w") as log:
                     subprocess.run(
@@ -183,6 +182,7 @@ def finalize(run):
                         check=True,
                         timeout=540,
                     )
+                verify_runtime(identity, cache)
             except BaseException:
                 state = read(output / "attempt.json")
                 state["status"] = "failed"

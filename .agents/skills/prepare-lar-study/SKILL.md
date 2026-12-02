@@ -10,6 +10,14 @@ Read `docs/lar-synthetic-preparation.md` for its public command and artifact mea
 Defaults and pinned source commits live in `examples/lar_synthetic/config.toml`.
 Do not install a different application revision or move domain defaults into generic skills.
 
+For new runs, recommend the integrated framework with `--framework-source integrated`;
+read `docs/framework-integration.md` for source identity and limits. The application
+stays pinned. Commands without this flag preserve the historical pinned mode shown
+in the overview. A reused preparation or trial inherits its recorded source; never
+substitute today's source when recovering or inspecting a historical run.
+The bundled LAr selection path supports MLP with a Bayesian last layer only. Generic
+GP/model-family availability does not expand the supported trial or finalization protocol.
+
 For a request to generate or prepare a new example, run `pixi run lar-demo` from
 this checkout's root. Pixi installs the isolated pinned runtime and creates a fresh
 output folder. Allow up to ten minutes for first-run setup and notebook execution;

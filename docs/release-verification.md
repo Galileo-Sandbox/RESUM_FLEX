@@ -3,9 +3,56 @@
 This page records executed evidence and the limits of the software acceptance checks.
 The general S1 example and LAr adapter retain their own scientific protocols.
 Neither is real-detector qualification. No GPU, NERSC job or separately billed API
-was used. The LAr runtime remains pinned; upstream integration is a later audit.
+was used. The external LAr application remains pinned; framework source can now be
+selected explicitly with `--framework-source integrated`. Existing no-flag commands
+retain the historical pinned route. See [integration contracts](framework-integration.md).
 
-## Real development evidence
+## Phase 04a integration evidence
+
+The ancestry-preserving integration commit `f1f93cb743325acecb3448a0208074e98eb5cf69`
+combines upstream `6e34efe` and Ann `b185b97`, retaining both public API families.
+[Saved evidence](evidence/phase04a/) records the actual installed integrated checkout,
+external application `31ee07f`, and exact environment/module paths. The same interpreter
+completed the original S1 CNP→MFGP→IVR notebook and synthetic LAr research lifecycle.
+
+- [S1 result](evidence/phase04a/s1-result.json): original 500-step tutorial and actual IVR.
+- [LAr training](evidence/phase04a/lar-training.json): 30-step MLP/BLL, best step 30,
+  24 HF validation voxels and eight unlabeled predictions. Validation MAE 0.3111
+  is poor; completion establishes software operation, not a useful trained detector model.
+- [Final delivery](evidence/phase04a/delivery/report.html): explicit frozen selection,
+  three selected 512-photon HF voxels, independently checked MAE 0.24584 and
+  RMSE 0.24777, with excluded sparse voxels and unused event-test outcomes. No
+  post-test selection or model changes were made.
+- Original and integrated paper notebook outputs agree at rtol 1e-7 / atol 1e-9
+  for predictions, coverage and all seven fitted GP parameter vectors. Both used
+  the existing one-restart CPU setting; this is original-algorithm parity, not a
+  claim to reproduce a published optimization optimum. Frozen premerge tests also
+  check loss tails/gradients, epsilon behavior, both 20-step CNP states and GP/IVR.
+
+The full pinned application suite has 146 failing node IDs also present against Ann;
+none is unique to integration. The observed causes are unsupported `lr_schedule`
+/ `weight_decay` fields. [Failure-set evidence](evidence/phase04a/application-comparison.json)
+preserves both runs. The bundled supported lifecycle and its 67 adapter tests
+pass in the installed integrated runtime. Broad application configuration support
+and GP-family model selection remain explicit followups; the current trial knobs
+are seed, steps, learning rate and MLP hidden widths.
+
+Independent [design](evidence/phase04a/opus-design-network.md) and
+[usable](evidence/phase04a/opus-usable.md) reviews used exact Opus 5.5 through the
+existing subscription. The usable review caught a pinned-interpreter overwrite
+in finalization; the fix verifies recorded interpreter, import roots and source
+snapshot before reserved-data scoring and after execution. Its other compatibility
+findings were fixed and tested. The [acceptance record](evidence/phase04a/acceptance.json)
+reports complete composite coverage: NumPy 2 has 689 passing cases; NumPy 1 has
+687 passing cases and two notebook-dependency skips. Each full suite ran once;
+initial failures and affected-case reruns are preserved. Two NumPy 2 notebook tests
+needed local socket access. Four sum-roundoff tests and one NumPy 1 near-zero
+covariance test reproduced against Ann and received precision-aware test corrections,
+with no model changes. No remote CI success is inferred from local tests. The independent
+[closeout review](evidence/phase04a/opus-closeout.md) passed after inspecting these
+corrections and evidence; its coverage limits remain explicit.
+
+## Phase 03b historical development evidence
 
 [Recorded evidence](evidence/phase03b/) includes baseline/trial reports, proposals,
 source fingerprints and actual figure provenance. The
@@ -42,7 +89,7 @@ Recovery, model selection, explicit final test and export are independent calls.
 See [failure semantics](study-finalization.md): at most one final attempt per
 preparation directory; new seeded data are not independent confirmation.
 
-## Release acceptance ledger
+## Phase 03b historical release acceptance ledger
 
 Clean checkout `b7a88c4cee26cef7b457a48a0c4bf067c9bc7fb2` includes executable
 milestone `bc8b2ae`. Codex executed S1 baseline→proposal→trial→compare→export in
@@ -80,7 +127,8 @@ coverage and dispositions are linked below. Exact published-head CI and merge
 identities are recorded in the PR and canonical phase03b execution ledger;
 absence of CI is never represented as a passing workflow.
 
-The remaining phase 04a is the upstream merge audit. Phase 04b covers external
+The historical phase 03b evidence above predates the phase 04a integration recorded
+at the top of this page. Phase 04b covers external
 permissions and a real reference baseline; this release grants no Ann remote
 write authority or real-data qualification.
 
@@ -105,6 +153,11 @@ saved artifacts and current public commands; no missing measurement was invented
 | 10 Freeze/finalize once | `pixi run lar-select … --reason …`; `pixi run lar-finalize …` | [Clean final record](evidence/phase03b/clean-delivery/final-report.json), 3 × 512 selected / 3 × 128 excluded, best 270; duplicate preserves score mtimes |
 | 11 Map/report/limits | `pixi run study-export lar … --output-dir …` | [HTML](evidence/phase03b/clean-delivery/report.html), [CSV](evidence/phase03b/clean-delivery/map.csv), 8 sampled positions, configurations/revisions/paths |
 | 12 Reproducible independent calls | Both English tutorials | Clean host records above; no real-data qualification claim |
+
+Scenes 06–11 retain the no-flag pinned framework route and historical phase03b
+artifacts deliberately. New runs should use the explicit integrated-source option
+in [the current guide](framework-integration.md); that additional route does not
+change the video commands or relabel their historical results.
 
 The video rounds two-sigma nominal 95.45% intervals to 95%; current CSV names are
 precise. NLL remains draw-sensitive. The 3-voxel final cohort provides no sparse

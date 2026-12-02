@@ -1,0 +1,11 @@
+run: /tmp/resum-flex-04a/outputs/lar-training/phase04a-integrated/model
+checkpoints:
+- best
+sets:
+- rate_test/hf
+donors: scored
+seed: 0
+threads: 1
+unblind_test: true
+data_directory: /tmp/resum-flex-04a/outputs/lar-training/phase04a-integrated/preparation/finalization/prepared/views/absolute
+output_directory: /tmp/resum-flex-04a/outputs/lar-training/phase04a-integrated/preparation/finalization/score

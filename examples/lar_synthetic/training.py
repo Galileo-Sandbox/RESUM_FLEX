@@ -62,6 +62,14 @@ def validate_prepared(source, *, internal=False):
     require(report["stage"] == "prepared-development-only", "Wrong preparation stage")
     runtime = read_json(source / "runtime.json")
     for name, spec in defaults()["sources"].items():
+        if name == "framework" and runtime[name].get("mode") == "integrated":
+            from bootstrap import integrated_source
+
+            require(
+                integrated_source(Path(runtime[name]["path"])) == runtime[name],
+                "Prepared integrated framework source changed",
+            )
+            continue
         require(
             runtime[name]["observed_commit"] == spec["commit"],
             f"Prepared source uses a different {name} revision",

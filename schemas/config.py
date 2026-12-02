@@ -1,6 +1,6 @@
 """Static configuration schema for RESUM_FLEX.
 
-Loads ``config.yaml`` into a typed pydantic tree so hyperparameters,
+Loads a legacy YAML configuration into a typed pydantic tree so hyperparameters,
 kernel choices, and per-scenario MAE thresholds are validated up-front
 rather than raising deep inside training. Each subsection corresponds to
 one phase of the pipeline.
@@ -36,6 +36,7 @@ class EncoderConfig(StrictConfigModel):
 
 
 class CNPConfig(StrictConfigModel):
+    focal_gamma: float = Field(ge=0, allow_inf_nan=False, default=0.0)
     n_context_min: int = Field(gt=0)
     n_context_max: int = Field(gt=0)
     objective: Literal["theory-truth", "practice-truth"] = "theory-truth"
@@ -50,8 +51,8 @@ class CNPConfig(StrictConfigModel):
 
 
 class MFGPConfig(StrictConfigModel):
-    kernel: Literal["rbf", "matern52"] = "rbf"
     n_fidelities: Literal[3] = 3
+    kernel: Literal["rbf", "matern52"] = "rbf"
 
 
 class IVRConfig(StrictConfigModel):
@@ -65,6 +66,8 @@ class TrainingConfig(StrictConfigModel):
     stays separate from optimization choices.
     """
 
+    mixup_context: bool = True  # False keeps real contexts with class-aware target mixup.
+    mixup_alpha: float = Field(ge=0, allow_inf_nan=False, default=0.0)
     n_steps: int = Field(gt=0, default=1500)
     learning_rate: float = Field(gt=0.0, default=1.0e-3)
     batch_size: int = Field(gt=0, default=16)

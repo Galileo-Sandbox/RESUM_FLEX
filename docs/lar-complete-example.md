@@ -1,9 +1,14 @@
 # A complete synthetic LAr study
 
+For new runs against the integrated framework, append `--framework-source integrated`
+to `lar-demo`, `lar-train` or `lar-research` (recommended). Existing commands below
+retain the historical pinned mode used by the saved figures and overview video.
+Trials inherit their baseline's source; recovery and finalization use saved identity.
+See [runtime source modes](framework-integration.md).
+
 Start in this Git checkout on Linux or macOS with Pixi installed. No detector-data access, GPU,
 cluster account or config editing is required. The isolated runtime fetches
-Ann's pinned framework and application; this does not merge those sources into
-the upstream framework. Allow up to ten minutes per CPU command on first setup.
+Ann's historical pinned framework and application when no source flag is given. Allow up to ten minutes per CPU command on first setup.
 Run one mutating LAr command at a time in a checkout.
 
 ![LAr operations and boundaries](figures/lar-lifecycle.svg)

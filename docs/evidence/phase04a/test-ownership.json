@@ -1,0 +1,205 @@
+{
+  "test_training.py": {
+    "unchanged": [
+      "_cnp_cfg",
+      "_enc_cfg",
+      "_train_cfg",
+      "test_evaluate_mae_drops_after_training",
+      "test_evaluate_mae_returns_finite_scalar",
+      "test_invalid_n_context_range_raises",
+      "test_load_checkpoint_predicts_identically",
+      "test_progress_callback_invoked",
+      "test_save_load_round_trip",
+      "test_train_cnp_decreases_loss",
+      "test_train_cnp_records_eval_history",
+      "test_train_cnp_returns_history_with_expected_keys"
+    ],
+    "changed": [
+      "test_train_cnp_routes_configured_truth_objective"
+    ],
+    "upstream_only": [],
+    "ann_only": []
+  },
+  "test_scaling.py": {
+    "unchanged": [
+      "_binary_labels",
+      "test_constant_feature_maps_to_midpoint_and_inverts",
+      "test_custom_target_interval",
+      "test_dim_mismatch_raises",
+      "test_fit_2d_recovers_targets",
+      "test_fit_3d_phi_reduces_over_leading_axes",
+      "test_from_bounds_forward_and_inverse_roundtrip",
+      "test_invalid_bounds_raise",
+      "test_no_warning_for_single_feature",
+      "test_no_warning_on_normalized_inputs",
+      "test_no_warning_when_ranges_are_close",
+      "test_warns_on_imbalanced_phi",
+      "test_warns_on_imbalanced_theta"
+    ],
+    "changed": [],
+    "upstream_only": [],
+    "ann_only": []
+  },
+  "test_schemas.py": {
+    "unchanged": [
+      "_binary_labels",
+      "test_batch_dim_mismatch_raises",
+      "test_beta_in_range_ok",
+      "test_beta_out_of_range_raises",
+      "test_design_only_rejects_phi",
+      "test_design_point_arbitrary_dim",
+      "test_design_point_rejects_2d",
+      "test_event_batch_n_consistency",
+      "test_event_count_mismatch_raises",
+      "test_event_only_rejects_theta",
+      "test_full_mode_requires_both",
+      "test_list_coercion",
+      "test_model_prediction_ok",
+      "test_model_prediction_rejects_negative_variance",
+      "test_non_binary_labels_raises",
+      "test_s1_full_mode_arbitrary_dims",
+      "test_s5_event_only",
+      "test_s7_design_only"
+    ],
+    "changed": [
+      "test_config_loads",
+      "test_retired_or_unknown_config_fields_are_rejected"
+    ],
+    "upstream_only": [],
+    "ann_only": [
+      "test_every_config_field_is_documented"
+    ]
+  },
+  "test_mfgp_recovery.py": {
+    "unchanged": [
+      "_cnp_cfg",
+      "_enc_cfg",
+      "_train_cfg"
+    ],
+    "changed": [
+      "test_mfgp_coverage"
+    ],
+    "upstream_only": [],
+    "ann_only": []
+  },
+  "test_mfgp.py": {
+    "unchanged": [
+      "_toy_two_fidelity_data",
+      "test_fit_and_predict_2d_theta",
+      "test_fit_and_predict_shapes",
+      "test_fit_dim_or_count_mismatch_raises",
+      "test_invalid_dim_theta_raises",
+      "test_invalid_kernel_raises",
+      "test_invalid_n_fidelities_raises",
+      "test_load_wrong_type_raises",
+      "test_predict_as_model_prediction_returns_schema",
+      "test_predict_at_invalid_fidelity_raises",
+      "test_predict_at_lf_and_hf_differ",
+      "test_predict_before_fit_raises",
+      "test_predict_dim_mismatch_raises",
+      "test_predict_interpolates_hf_training_points",
+      "test_save_load_roundtrip_predicts_identically",
+      "test_save_unfitted_raises"
+    ],
+    "changed": [],
+    "upstream_only": [],
+    "ann_only": []
+  },
+  "test_mfgp_pipeline.py": {
+    "unchanged": [
+      "_quick_cnp"
+    ],
+    "changed": [
+      "test_evaluate_coverage_from_batch_rejects_event_only",
+      "test_evaluate_coverage_from_batch_shapes_and_keys"
+    ],
+    "upstream_only": [
+      "test_fit_accepts_typed_mfgp_config",
+      "test_fit_rejects_config_and_kernel_together",
+      "test_generator_wrapper_parity_with_batches",
+      "test_prepare_from_batches_rejects_event_only",
+      "test_prepare_from_batches_shapes"
+    ],
+    "ann_only": [
+      "_paper_mfgp",
+      "test_batch_levels_reject_event_only_and_unknown_source",
+      "test_fit_any_number_of_levels",
+      "test_levels_from_batches_shapes_and_shared_targets",
+      "test_synthetic_wrapper_parity_with_batches"
+    ]
+  },
+  "test_optional_imports.py": {
+    "unchanged": [],
+    "changed": [
+      "test_core_non_gp_exports_work_when_gpy_is_blocked",
+      "test_gp_export_has_actionable_error_when_gpy_is_blocked"
+    ],
+    "upstream_only": [],
+    "ann_only": []
+  },
+  "test_cnp.py": {
+    "unchanged": [
+      "_config",
+      "test_aggregator_collapses_event_axis_not_batch",
+      "test_ctx_target_batch_size_mismatch_raises",
+      "test_ctx_target_mode_mismatch_raises",
+      "test_forward_shapes",
+      "test_grad_flows_through_full_model",
+      "test_grad_flows_to_null_token_in_event_only_mode",
+      "test_loss_decreases_on_overfit_batch",
+      "test_loss_finite_for_random_init",
+      "test_practice_truth_matches_original_resum_normal_log_prob",
+      "test_predict_beta_in_unit_interval",
+      "test_theory_truth_is_marginalized_bernoulli_nll",
+      "test_truth_objectives_have_different_probability_meanings",
+      "test_unknown_truth_objective_raises"
+    ],
+    "changed": [
+      "test_binary_moments_match_original_resum_formula"
+    ],
+    "upstream_only": [],
+    "ann_only": []
+  },
+  "test_optimizer.py": {
+    "unchanged": [
+      "_toy_mfgp_1d",
+      "_toy_mfgp_2d",
+      "test_box_bounds_basic",
+      "test_box_bounds_grid_helpers",
+      "test_box_bounds_rejects_bad_shapes",
+      "test_ei_invalid_target_raises",
+      "test_ei_max_picks_high_mu_region",
+      "test_ei_min_picks_low_mu_region",
+      "test_ei_score_non_negative_and_zero_at_incumbent",
+      "test_ivr_2d_acquisition_runs",
+      "test_ivr_best_picks_argmax",
+      "test_ivr_dim_mismatch_raises",
+      "test_ivr_feasibility_function_zeros_out_candidates",
+      "test_ivr_score_non_negative_and_zero_outside_box",
+      "test_posterior_covariance_diag_matches_predict_variance",
+      "test_posterior_covariance_rejects_dim_mismatch",
+      "test_posterior_covariance_unfit_model_raises",
+      "test_simulate_at_theta_rejects_event_only",
+      "test_simulate_at_theta_returns_in_unit_interval"
+    ],
+    "changed": [
+      "test_active_learning_loop_shrinks_integrated_variance",
+      "test_active_loop_accepts_real_observation_provider",
+      "test_active_loop_rejects_invalid_provider_rates"
+    ],
+    "upstream_only": [],
+    "ann_only": []
+  },
+  "test_cnp_recovery.py": {
+    "unchanged": [
+      "_cnp_cfg",
+      "_enc_cfg",
+      "_train_cfg"
+    ],
+    "changed": [
+      "test_cnp_mae_under_threshold"
+    ],
+    "upstream_only": [],
+    "ann_only": []
+  }
+}

@@ -8,5 +8,3 @@ __all__ = [
     "PseudoDataGenerator",
     "for_scenario",
 ]
-
-__all__ = ["GaussianBumpTruth", "PseudoDataGenerator", "for_scenario"]

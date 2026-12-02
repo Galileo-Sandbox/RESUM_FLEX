@@ -26,7 +26,6 @@ from typing import Annotated, Any
 import numpy as np
 from pydantic import BaseModel, BeforeValidator, ConfigDict, model_validator
 
-
 # Per-feature range ratio above which we emit a scale-imbalance warning.
 # Empirically — see CLAUDE.md / README §Scaling — the CNP encoder goes
 # scale-blind around 10× and is severely degraded by ~100×.
@@ -45,7 +44,7 @@ class ScaleImbalanceWarning(UserWarning):
     """
 
 
-class InputMode(str, Enum):
+class InputMode(str, Enum):  # noqa: UP042 (StrEnum changes str() of members)
     """The three input modalities the pipeline must support."""
 
     FULL = "full"
@@ -81,9 +80,7 @@ class DesignPoint(BaseModel):
     @model_validator(mode="after")
     def _check_shape(self) -> DesignPoint:
         if self.theta.ndim != 1:
-            raise ValueError(
-                f"DesignPoint.theta must be 1D [D_θ], got shape {self.theta.shape}"
-            )
+            raise ValueError(f"DesignPoint.theta must be 1D [D_θ], got shape {self.theta.shape}")
         return self
 
 
@@ -132,6 +129,10 @@ class StandardBatch(BaseModel):
     labels : ``[B, N]``       (binary X — always present)
     beta   : ``[B, N]``       (CNP-reconstructed continuous score in [0, 1];
                                 populated in Phase 3, ``None`` before that)
+    event_counts : ``[B]``    (optional; valid events per design point. Design point ``b``
+                                uses positions ``[:event_counts[b]]``; the
+                                remaining positions are zero padding. ``None``
+                                means every design point has all ``N`` events.)
 
     The ``mode`` field declares which modality this batch represents and is
     cross-checked against the presence of ``theta`` / ``phi`` so a malformed
@@ -145,6 +146,7 @@ class StandardBatch(BaseModel):
     theta: OptionalNDArray = None
     phi: OptionalNDArray = None
     beta: OptionalNDArray = None
+    event_counts: OptionalNDArray = None
 
     @property
     def mask_theta(self) -> bool:
@@ -160,14 +162,63 @@ class StandardBatch(BaseModel):
 
     @property
     def n_events(self) -> int:
+        """Padded event axis length; per-design-point counts are ``events_per_design_point``."""
         return int(self.labels.shape[1])
+
+    @property
+    def is_ragged(self) -> bool:
+        return self.event_counts is not None
+
+    @property
+    def events_per_design_point(self) -> np.ndarray:
+        """Valid events per design point ``[B]``, also for rectangular batches."""
+        if self.event_counts is None:
+            return np.full(self.batch_size, self.n_events, dtype=np.int64)
+        return self.event_counts
+
+    @property
+    def event_mask(self) -> np.ndarray:
+        """Boolean ``[B, N]`` mask of valid (non-padding) events."""
+        return valid_event_mask(self.event_counts, self.labels.shape)
+
+    def design_point_mean(self, values: np.ndarray) -> np.ndarray:
+        """Mean of ``[B, N]`` per-event values over each design point's valid events."""
+        values = np.asarray(values, dtype=float)
+        if values.shape != self.labels.shape:
+            raise ValueError(f"values shape {values.shape} must match labels {self.labels.shape}")
+        if self.event_counts is None:
+            return values.mean(axis=1)
+        return np.where(self.event_mask, values, 0.0).sum(axis=1) / self.event_counts
+
+    def take(self, index: np.ndarray) -> StandardBatch:
+        """Design point subset ``[B']`` keeping each design point's events, padding and counts."""
+        index = np.asarray(index)
+        if index.ndim != 1 or not np.issubdtype(index.dtype, np.integer):
+            raise ValueError("take expects a 1-D integer design point index")
+
+        def pick(a):
+            return None if a is None else a[index]
+
+        return StandardBatch(
+            mode=self.mode,
+            labels=self.labels[index],
+            theta=pick(self.theta),
+            phi=pick(self.phi),
+            beta=pick(self.beta),
+            event_counts=pick(self.event_counts),
+        )
+
+    def require_rectangular(self, where: str) -> None:
+        if self.is_ragged:
+            raise ValueError(f"{where} requires equal event counts per design point")
 
     @model_validator(mode="after")
     def _check_consistency(self) -> StandardBatch:
         if self.labels.ndim != 2:
             raise ValueError(f"labels must be [B, N], got shape {self.labels.shape}")
         B, N = self.labels.shape
-        _check_binary(self.labels)
+        self._check_labels()
+        self._check_event_counts(B, N)
 
         # Modality / presence cross-check.
         if self.mode is InputMode.FULL:
@@ -189,9 +240,7 @@ class StandardBatch(BaseModel):
             if self.theta.ndim != 2:
                 raise ValueError(f"theta must be [B, D_θ], got shape {self.theta.shape}")
             if self.theta.shape[0] != B:
-                raise ValueError(
-                    f"theta B={self.theta.shape[0]} does not match labels B={B}"
-                )
+                raise ValueError(f"theta B={self.theta.shape[0]} does not match labels B={B}")
         if self.phi is not None:
             if self.phi.ndim != 3:
                 raise ValueError(f"phi must be [B, N, D_φ], got shape {self.phi.shape}")
@@ -201,14 +250,32 @@ class StandardBatch(BaseModel):
                 )
         if self.beta is not None:
             if self.beta.shape != (B, N):
-                raise ValueError(
-                    f"beta must have shape (B, N) = {(B, N)}, got {self.beta.shape}"
-                )
+                raise ValueError(f"beta must have shape (B, N) = {(B, N)}, got {self.beta.shape}")
             if np.any((self.beta < 0.0) | (self.beta > 1.0)):
                 raise ValueError("beta values must lie in [0, 1].")
 
         self._warn_on_scale_imbalance()
         return self
+
+    def _check_labels(self) -> None:
+        _check_binary(self.labels)
+
+    def _check_event_counts(self, B: int, N: int) -> None:
+        if self.event_counts is None:
+            return
+        counts = self.event_counts
+        if counts.shape != (B,) or not np.issubdtype(counts.dtype, np.integer):
+            raise ValueError(f"event_counts must be an integer [B={B}] array, got {counts.shape}")
+        if np.any(counts < 1) or np.any(counts > N):
+            raise ValueError(f"event_counts must lie in [1, N={N}]")
+        if np.all(counts == N):
+            # Canonical form: full design points are stored without counts.
+            object.__setattr__(self, "event_counts", None)
+            return
+        object.__setattr__(self, "event_counts", counts.astype(np.int64))
+        padding = ~self.event_mask
+        if np.any(self.labels[padding] != 0):
+            raise ValueError("Padded events beyond event_counts must have zero labels")
 
     def _warn_on_scale_imbalance(self) -> None:
         """Emit :class:`ScaleImbalanceWarning` when per-feature ranges
@@ -274,9 +341,7 @@ class ModelPrediction(BaseModel):
                 f"variance shape {self.variance.shape} != mean shape {self.mean.shape}"
             )
         if self.theta_query.ndim != 2:
-            raise ValueError(
-                f"theta_query must be [B, D_θ], got shape {self.theta_query.shape}"
-            )
+            raise ValueError(f"theta_query must be [B, D_θ], got shape {self.theta_query.shape}")
         if self.theta_query.shape[0] != self.mean.shape[0]:
             raise ValueError(
                 f"theta_query B={self.theta_query.shape[0]} != mean B={self.mean.shape[0]}"
@@ -284,6 +349,55 @@ class ModelPrediction(BaseModel):
         if np.any(self.variance < 0):
             raise ValueError("variance must be non-negative.")
         return self
+
+
+def concatenate_batches(batches: list[StandardBatch]) -> StandardBatch:
+    """All design points of ``batches`` in one batch ``[sum B, max N]``, in the given order.
+
+    Shorter event axes are zero-padded (inputs and labels) and the result carries per-design-point
+    ``event_counts``, so the padding never counts as events. Mode, feature dimensions and the
+    presence of ``beta`` must agree.
+    """
+    if not batches:
+        raise ValueError("concatenate_batches needs at least one batch")
+    first = batches[0]
+    for batch in batches[1:]:
+        if batch.mode is not first.mode:
+            raise ValueError(f"Batches mix input modes {first.mode} and {batch.mode}")
+        for name in ("theta", "phi"):
+            a, b = getattr(first, name), getattr(batch, name)
+            if a is not None and a.shape[-1] != b.shape[-1]:
+                raise ValueError(f"{name} dimensions differ: {a.shape[-1]} and {b.shape[-1]}")
+        if (first.beta is None) != (batch.beta is None):
+            raise ValueError("Either all batches carry beta or none")
+    n = max(b.n_events for b in batches)
+
+    def padded(name):  # [B, n, ...] per batch, zero beyond its own N
+        if getattr(first, name) is None:
+            return None
+        parts = []
+        for batch in batches:
+            a = getattr(batch, name)
+            width = [(0, 0)] * a.ndim
+            width[1] = (0, n - a.shape[1])
+            parts.append(np.pad(a, width))
+        return np.concatenate(parts)
+
+    return StandardBatch(
+        mode=first.mode,
+        labels=padded("labels"),
+        theta=None if first.theta is None else np.concatenate([b.theta for b in batches]),
+        phi=padded("phi"),
+        beta=padded("beta"),
+        event_counts=np.concatenate([b.events_per_design_point for b in batches]),
+    )
+
+
+def valid_event_mask(counts: np.ndarray | None, shape: tuple[int, int]) -> np.ndarray:
+    """``[B, N]`` mask of real events for padded per-design-point arrays (all True if ``None``)."""
+    if counts is None:
+        return np.ones(shape, dtype=bool)
+    return np.arange(shape[1])[None, :] < np.asarray(counts)[:, None]
 
 
 def _check_binary(labels: np.ndarray) -> None:

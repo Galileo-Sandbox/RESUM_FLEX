@@ -38,17 +38,15 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from typing import Protocol
 
 import numpy as np
-import torch
 
 from core.surrogate_cnp import ConditionalNeuralProcess, split_context_target
 from core.surrogate_mfgp import MultiFidelityGP
 from core.training import cnp_trial_predictive
 from data.pseudo_generator import PseudoDataGenerator
 from schemas.data_models import InputMode, StandardBatch
-
 
 # ---------------------------------------------------------------------------
 # Posterior covariance helper.
@@ -81,12 +79,8 @@ def posterior_covariance(
         raise ValueError(f"X2.shape={X2.shape}; expected (n, {mfgp.dim_theta})")
     f = mfgp._resolve_fidelity(fidelity)
 
-    X1_aug = np.concatenate(
-        [X1, np.full((X1.shape[0], 1), f, dtype=float)], axis=1
-    )
-    X2_aug = np.concatenate(
-        [X2, np.full((X2.shape[0], 1), f, dtype=float)], axis=1
-    )
+    X1_aug = np.concatenate([X1, np.full((X1.shape[0], 1), f, dtype=float)], axis=1)
+    X2_aug = np.concatenate([X2, np.full((X2.shape[0], 1), f, dtype=float)], axis=1)
     gp = mfgp.model
     K12 = gp.kern.K(X1_aug, X2_aug)
     K1X = gp.kern.K(X1_aug, gp.X)
@@ -118,9 +112,7 @@ class BoxBounds:
         low = np.asarray(self.low, dtype=float)
         high = np.asarray(self.high, dtype=float)
         if low.shape != high.shape or low.ndim != 1:
-            raise ValueError(
-                f"low/high must be 1-D and same shape; got {low.shape} / {high.shape}"
-            )
+            raise ValueError(f"low/high must be 1-D and same shape; got {low.shape} / {high.shape}")
         if not np.all(low < high):
             raise ValueError(f"need low < high element-wise; got {low} / {high}")
         # Replace via object.__setattr__ since frozen.
@@ -137,9 +129,7 @@ class BoxBounds:
 
     def contains(self, theta: np.ndarray) -> np.ndarray:
         if theta.ndim != 2 or theta.shape[1] != self.dim:
-            raise ValueError(
-                f"theta.shape={theta.shape}; expected (n, {self.dim})"
-            )
+            raise ValueError(f"theta.shape={theta.shape}; expected (n, {self.dim})")
         return ((theta >= self.low) & (theta <= self.high)).all(axis=1)
 
     def sample_uniform(self, n: int, rng: np.random.Generator) -> np.ndarray:
@@ -199,6 +189,8 @@ class IvrAcquisition:
     _mc_points: np.ndarray = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
+        if getattr(self.mfgp, "output_transform", "identity") != "identity":
+            raise ValueError("Active learning currently requires an identity-space MFGP")
         if self.bounds.dim != self.mfgp.dim_theta:
             raise ValueError(
                 f"bounds.dim={self.bounds.dim} != mfgp.dim_theta={self.mfgp.dim_theta}"
@@ -217,8 +209,7 @@ class IvrAcquisition:
         """
         if theta_candidates.ndim != 2 or theta_candidates.shape[1] != self.bounds.dim:
             raise ValueError(
-                f"theta_candidates.shape={theta_candidates.shape}; "
-                f"expected (n, {self.bounds.dim})"
+                f"theta_candidates.shape={theta_candidates.shape}; expected (n, {self.bounds.dim})"
             )
         n = theta_candidates.shape[0]
 
@@ -234,20 +225,24 @@ class IvrAcquisition:
         # K_post[m, c] = posterior covariance between MC point m and
         # candidate c at the chosen fidelity.
         K_mc_cand = posterior_covariance(
-            self.mfgp, self._mc_points, feasible_theta, fidelity=self.fidelity,
-        )                                                        # [M, C]
+            self.mfgp,
+            self._mc_points,
+            feasible_theta,
+            fidelity=self.fidelity,
+        )  # [M, C]
         _, var_cand = self.mfgp.predict(feasible_theta, fidelity=self.fidelity)
         # σ² can be vanishingly small near training points; clamp to avoid
         # divide-by-zero blowing up acquisition there.
         var_cand = np.clip(var_cand, 1e-12, None)
-        red = (K_mc_cand**2).sum(axis=0) / var_cand              # [C]
+        red = (K_mc_cand**2).sum(axis=0) / var_cand  # [C]
 
         out = np.zeros(n)
         out[feasible_idx] = red
         return out
 
     def best(
-        self, theta_candidates: np.ndarray,
+        self,
+        theta_candidates: np.ndarray,
     ) -> tuple[np.ndarray, float, np.ndarray]:
         """Return ``(theta_next, best_score, all_scores)``."""
         scores = self.score(theta_candidates)
@@ -316,6 +311,8 @@ class ExpectedImprovementAcquisition:
     feasibility_fn: Callable[[np.ndarray], np.ndarray] | None = None
 
     def __post_init__(self) -> None:
+        if getattr(self.mfgp, "output_transform", "identity") != "identity":
+            raise ValueError("Active learning currently requires an identity-space MFGP")
         if self.bounds.dim != self.mfgp.dim_theta:
             raise ValueError(
                 f"bounds.dim={self.bounds.dim} != mfgp.dim_theta={self.mfgp.dim_theta}"
@@ -332,8 +329,7 @@ class ExpectedImprovementAcquisition:
         """
         if theta_candidates.ndim != 2 or theta_candidates.shape[1] != self.bounds.dim:
             raise ValueError(
-                f"theta_candidates.shape={theta_candidates.shape}; "
-                f"expected (n, {self.bounds.dim})"
+                f"theta_candidates.shape={theta_candidates.shape}; expected (n, {self.bounds.dim})"
             )
         n = theta_candidates.shape[0]
         feas = self.bounds.contains(theta_candidates)
@@ -361,7 +357,9 @@ class ExpectedImprovementAcquisition:
         positive_sigma = sigma > 1.0e-12
         z = np.where(positive_sigma, improvement / np.where(positive_sigma, sigma, 1.0), 0.0)
         # Standard-normal CDF / PDF without scipy dependency at call site.
-        from math import erf, sqrt as _sqrt
+        from math import erf
+        from math import sqrt as _sqrt
+
         phi = np.exp(-0.5 * z * z) / _sqrt(2.0 * np.pi)
         cdf = 0.5 * (1.0 + np.vectorize(erf)(z / _sqrt(2.0)))
         ei_pos = improvement * cdf + sigma * phi
@@ -373,7 +371,8 @@ class ExpectedImprovementAcquisition:
         return out
 
     def best(
-        self, theta_candidates: np.ndarray,
+        self,
+        theta_candidates: np.ndarray,
     ) -> tuple[np.ndarray, float, np.ndarray]:
         """Return ``(theta_next, best_score, all_scores)``."""
         scores = self.score(theta_candidates)
@@ -422,19 +421,15 @@ def simulate_at_theta(
     the CNP-aggregated continuous score; ``y_raw = m/N`` is the raw
     Bernoulli rate. Both are computed over the trial's *target* events
     (50/50 context/target split) — same convention as
-    :func:`prepare_mfgp_datasets`, so the new HF observation is on the
-    same scale as the existing dataset.
+    :func:`core.mfgp_pipeline.synthetic_levels`, so the new HF observation is on
+    the same scale as the existing levels.
 
     EVENT_ONLY scenarios are rejected: there is no θ to fix.
     """
     if generator.mode is InputMode.EVENT_ONLY:
-        raise ValueError(
-            "simulate_at_theta needs a θ; generator mode=EVENT_ONLY has no θ."
-        )
+        raise ValueError("simulate_at_theta needs a θ; generator mode=EVENT_ONLY has no θ.")
     if theta.ndim != 1 or theta.shape[0] != (generator.dim_theta or 0):
-        raise ValueError(
-            f"theta.shape={theta.shape}; expected ({generator.dim_theta},)"
-        )
+        raise ValueError(f"theta.shape={theta.shape}; expected ({generator.dim_theta},)")
 
     truth = generator.truth
     rng = np.random.default_rng(seed)
@@ -442,16 +437,19 @@ def simulate_at_theta(
 
     if truth.mode is InputMode.FULL:
         phi = rng.uniform(-1.0, 1.0, size=(1, n_events, truth.dim_phi))
-        p = truth.evaluate(theta=theta_row[:, None, :], phi=phi)         # [1, N]
+        p = truth.evaluate(theta=theta_row[:, None, :], phi=phi)  # [1, N]
         labels = (rng.uniform(size=(1, n_events)) < p).astype(np.int8)
         batch = StandardBatch(mode=InputMode.FULL, theta=theta_row, phi=phi, labels=labels)
     else:  # DESIGN_ONLY
         phi = None
-        p_per_trial = truth.evaluate(theta=theta_row, phi=None)          # [1]
+        p_per_trial = truth.evaluate(theta=theta_row, phi=None)  # [1]
         p = np.broadcast_to(p_per_trial[:, None], (1, n_events))
         labels = (rng.uniform(size=(1, n_events)) < p).astype(np.int8)
         batch = StandardBatch(
-            mode=InputMode.DESIGN_ONLY, theta=theta_row, phi=phi, labels=labels,
+            mode=InputMode.DESIGN_ONLY,
+            theta=theta_row,
+            phi=phi,
+            labels=labels,
         )
 
     ctx, tgt = split_context_target(batch, n_context=n_events // 2, seed=seed + 1)
@@ -461,12 +459,32 @@ def simulate_at_theta(
     return beta_bar, y_raw
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class HighFidelityObservation:
-    """One evaluated design point, ready to append to the MFGP datasets."""
+    """One evaluated design point: its model mean and observed fraction (level sources)."""
 
-    beta_bar: float
-    y_raw: float
+    model_mean: float
+    observed_fraction: float
+
+    def __init__(self, beta_bar=None, y_raw=None, *, model_mean=None, observed_fraction=None):
+        for old, new, label in (
+            (beta_bar, model_mean, "model_mean"),
+            (y_raw, observed_fraction, "observed_fraction"),
+        ):
+            if old is not None and new is not None and old != new:
+                raise ValueError(f"Conflicting observation values for {label}")
+            value = new if new is not None else old
+            if value is None:
+                raise TypeError(f"Missing observation value: {label}")
+            object.__setattr__(self, label, value)
+
+    @property
+    def beta_bar(self):
+        return self.model_mean
+
+    @property
+    def y_raw(self):
+        return self.observed_fraction
 
 
 class ObservationProvider(Protocol):
@@ -485,9 +503,7 @@ class SyntheticObservationProvider:
     cnp: ConditionalNeuralProcess
     n_mc_samples: int = 50
 
-    def __call__(
-        self, theta: np.ndarray, *, n_events: int, seed: int
-    ) -> HighFidelityObservation:
+    def __call__(self, theta: np.ndarray, *, n_events: int, seed: int) -> HighFidelityObservation:
         beta_bar, y_raw = simulate_at_theta(
             self.generator,
             self.cnp,
@@ -496,7 +512,7 @@ class SyntheticObservationProvider:
             seed=seed,
             n_mc_samples=self.n_mc_samples,
         )
-        return HighFidelityObservation(beta_bar=beta_bar, y_raw=y_raw)
+        return HighFidelityObservation(model_mean=beta_bar, observed_fraction=y_raw)
 
 
 # ---------------------------------------------------------------------------
@@ -525,8 +541,23 @@ class ActiveLearningStep:
     sigma: np.ndarray | None
     integrated_variance_before: float
     integrated_variance_after: float
-    beta_bar_obs: float
-    y_raw_obs: float
+    beta_bar_obs: float | None = None
+    y_raw_obs: float | None = None
+    observation: HighFidelityObservation | None = field(default=None, kw_only=True)
+
+    def __post_init__(self):
+        if self.observation is None:
+            self.observation = HighFidelityObservation(self.beta_bar_obs, self.y_raw_obs)
+        else:
+            # Validate duplicate vocabularies rather than silently choosing one.
+            HighFidelityObservation(
+                self.beta_bar_obs,
+                self.y_raw_obs,
+                model_mean=self.observation.model_mean,
+                observed_fraction=self.observation.observed_fraction,
+            )
+        self.beta_bar_obs = self.observation.model_mean
+        self.y_raw_obs = self.observation.observed_fraction
 
 
 @dataclass
@@ -541,24 +572,27 @@ class ActiveLearningLoop:
     * ``acquisition='ei'`` — Expected Improvement, exploitation-leaning.
       The ``target`` flag (``'max'`` or ``'min'``) controls the
       direction of optimization; the incumbent for EI is the running
-      best of ``Y_hf_raw`` in the appropriate direction.
+      best of the top level's Y in the appropriate direction.
 
     Each step:
 
     1. Score the chosen acquisition over a candidate set (grid for dim
        ≤ 2, uniform sample for higher-dim).
     2. Ask the configured observation provider for one fresh HF trial.
-    3. Append ``β̄`` and ``y_raw`` to the MFGP's HF datasets and refit.
+    3. Append its values to the levels in ``observed_levels`` and refit.
     4. Record an :class:`ActiveLearningStep` with the surfaces & metrics.
 
-    LF data stays fixed across steps — active learning only spends HF
-    "budget", which matches the paper's framing where HF events are the
-    expensive thing.
+    ``X_list``/``Y_list`` are the GP levels, lowest fidelity first (as for
+    :func:`core.mfgp_pipeline.fit_mfgp`). ``observed_levels`` maps level index ->
+    ``"model_mean"`` or ``"observed_fraction"``: the new trial's value appended there.
+    Other levels stay fixed — active learning spends only the new simulations.
+    Historical ``data`` dictionaries and the original positional constructor remain
+    supported; new level arguments are keyword-only. Do not mix the two forms.
     """
 
     mfgp: MultiFidelityGP
     bounds: BoxBounds
-    data: dict[str, np.ndarray]
+    data: dict[str, np.ndarray] | None = None
     observation_provider: ObservationProvider | None = None
     generator: PseudoDataGenerator | None = None
     cnp: ConditionalNeuralProcess | None = None
@@ -570,28 +604,54 @@ class ActiveLearningLoop:
     acquisition: str = "ivr"
     target: str = "max"
     ei_xi: float = 0.0
+    X_list: list[np.ndarray] | None = field(default=None, kw_only=True)
+    Y_list: list[np.ndarray] | None = field(default=None, kw_only=True)
+    observed_levels: dict[int, str] | None = field(default=None, kw_only=True)
+    _legacy_data: bool = field(init=False, default=False)
     _step: int = field(init=False, default=0)
 
     def __post_init__(self) -> None:
+        if getattr(self.mfgp, "output_transform", "identity") != "identity":
+            raise ValueError("Active learning currently requires an identity-space MFGP")
         if self.bounds.dim != self.mfgp.dim_theta:
             raise ValueError(
                 f"bounds.dim={self.bounds.dim} != mfgp.dim_theta={self.mfgp.dim_theta}"
             )
         if self.acquisition not in ("ivr", "ei"):
-            raise ValueError(
-                f"acquisition must be 'ivr' or 'ei', got {self.acquisition!r}"
-            )
+            raise ValueError(f"acquisition must be 'ivr' or 'ei', got {self.acquisition!r}")
         if self.target not in ("max", "min"):
             raise ValueError(f"target must be 'max' or 'min', got {self.target!r}")
+        if self.mfgp.model is None:
+            raise ValueError("Active learning requires a fitted MFGP")
+        if "point_noise" in self.mfgp.model.Y_metadata:
+            raise ValueError("Active learning cannot refit a GP with fixed point_noise")
+        self._legacy_data = self.data is not None
+        if self._legacy_data:
+            if any(v is not None for v in (self.X_list, self.Y_list, self.observed_levels)):
+                raise ValueError("Pass either data or X_list/Y_list/observed_levels")
+            self.X_list = [self.data["X_lf"], self.data["X_hf"], self.data["X_hf"]]
+            self.Y_list = [self.data["Y_lf_cnp"], self.data["Y_hf_cnp"], self.data["Y_hf_raw"]]
+            self.observed_levels = {1: "model_mean", 2: "observed_fraction"}
+        if self.X_list is None or self.Y_list is None:
+            raise ValueError("Provide data or X_list/Y_list/observed_levels")
+        n = self.mfgp.n_fidelities
+        if len(self.X_list) != n or len(self.Y_list) != n:
+            raise ValueError(f"Need X/Y for all {n} GP levels")
+        if not self.observed_levels or any(
+            not 0 <= k < n or source not in ("model_mean", "observed_fraction")
+            for k, source in self.observed_levels.items()
+        ):
+            raise ValueError(
+                "observed_levels must map GP level indices to 'model_mean' or 'observed_fraction'"
+            )
+        self.X_list, self.Y_list = list(self.X_list), list(self.Y_list)
         if self.observation_provider is None:
             if self.generator is None or self.cnp is None:
                 raise ValueError(
                     "pass observation_provider, or both generator and cnp for "
                     "the synthetic workflow"
                 )
-            self.observation_provider = SyntheticObservationProvider(
-                self.generator, self.cnp
-            )
+            self.observation_provider = SyntheticObservationProvider(self.generator, self.cnp)
 
     def _make_candidates(
         self,
@@ -608,36 +668,49 @@ class ActiveLearningLoop:
             return cands, [cands[:, 0]], (self.n_candidates_per_axis,)
         if d == 2:
             ax0, ax1, flat = self.bounds.grid_2d(self.n_candidates_per_axis)
-            return flat, [ax0, ax1], (
-                self.n_candidates_per_axis, self.n_candidates_per_axis,
+            return (
+                flat,
+                [ax0, ax1],
+                (
+                    self.n_candidates_per_axis,
+                    self.n_candidates_per_axis,
+                ),
             )
         rng = np.random.default_rng(self.seed + self._step + 1)
-        n = self.n_candidates_per_axis ** 2
+        n = self.n_candidates_per_axis**2
         return self.bounds.sample_uniform(n, rng), None, None
 
     def _build_acquisition(self):
         """Build a fresh acquisition instance over the current MFGP."""
         if self.acquisition == "ivr":
             return IvrAcquisition(
-                self.mfgp, self.bounds,
-                n_mc_samples=self.n_mc_samples, fidelity=None,
+                self.mfgp,
+                self.bounds,
+                n_mc_samples=self.n_mc_samples,
+                fidelity=None,
                 seed=self.seed + self._step,
             )
-        # EI — incumbent is the current best of Y_hf_raw in the target's
-        # direction (this is the y-space the GP predicts at the highest
-        # fidelity, which matches what we'd compare against).
-        y_hf = self.data["Y_hf_raw"].ravel()
-        incumbent = float(y_hf.min() if self.target == "min" else y_hf.max())
+        # EI — incumbent is the current best of the top level in the target's
+        # direction (the y-space the GP predicts at the highest fidelity).
+        y_top = self.Y_list[-1].ravel()
+        incumbent = float(y_top.min() if self.target == "min" else y_top.max())
         return ExpectedImprovementAcquisition(
-            self.mfgp, self.bounds, incumbent=incumbent,
-            target=self.target, xi=self.ei_xi, fidelity=None,
+            self.mfgp,
+            self.bounds,
+            incumbent=incumbent,
+            target=self.target,
+            xi=self.ei_xi,
+            fidelity=None,
         )
 
     def step(self) -> ActiveLearningStep:
         """Run one acquire → query → refit cycle."""
         iv_before = integrated_variance(
-            self.mfgp, self.bounds,
-            n_mc_samples=2000, fidelity=None, seed=self.seed,
+            self.mfgp,
+            self.bounds,
+            n_mc_samples=2000,
+            fidelity=None,
+            seed=self.seed,
         )
         cands, axes, shape = self._make_candidates()
         acq = self._build_acquisition()
@@ -651,47 +724,60 @@ class ActiveLearningLoop:
             n_events=self.n_hf_events,
             seed=self.seed + 1000 + self._step,
         )
-        beta_bar = float(observation.beta_bar)
-        y_raw = float(observation.y_raw)
-        if not np.isfinite([beta_bar, y_raw]).all():
+        if not isinstance(observation, HighFidelityObservation):
+            observation = HighFidelityObservation(
+                model_mean=getattr(
+                    observation, "model_mean", getattr(observation, "beta_bar", None)
+                ),
+                observed_fraction=getattr(
+                    observation, "observed_fraction", getattr(observation, "y_raw", None)
+                ),
+            )
+        values = {
+            "model_mean": float(observation.model_mean),
+            "observed_fraction": float(observation.observed_fraction),
+        }
+        if not np.isfinite(list(values.values())).all():
             raise ValueError("observation_provider returned non-finite values")
-        if not 0.0 <= beta_bar <= 1.0 or not 0.0 <= y_raw <= 1.0:
+        if not all(0.0 <= v <= 1.0 for v in values.values()):
             raise ValueError("observation_provider rates must lie in [0, 1]")
 
         new_theta = theta_next.reshape(1, -1)
-        self.data = {
-            "X_lf": self.data["X_lf"],
-            "Y_lf_cnp": self.data["Y_lf_cnp"],
-            "X_hf": np.vstack([self.data["X_hf"], new_theta]),
-            "Y_hf_cnp": np.vstack([self.data["Y_hf_cnp"], [[beta_bar]]]),
-            "Y_hf_raw": np.vstack([self.data["Y_hf_raw"], [[y_raw]]]),
-        }
+        for k, source in self.observed_levels.items():
+            self.X_list[k] = np.vstack([self.X_list[k], new_theta])
+            self.Y_list[k] = np.vstack([self.Y_list[k], [[values[source]]]])
+        if self._legacy_data:
+            self.data = {
+                "X_lf": self.X_list[0],
+                "Y_lf_cnp": self.Y_list[0],
+                "X_hf": self.X_list[1],
+                "Y_hf_cnp": self.Y_list[1],
+                "Y_hf_raw": self.Y_list[2],
+            }
         self.mfgp = MultiFidelityGP(
             n_fidelities=self.mfgp.n_fidelities,
             dim_theta=self.mfgp.dim_theta,
             kernel=self.mfgp.kernel_name,
             ard=self.mfgp.ard,
-        ).fit(
-            [self.data["X_lf"], self.data["X_hf"], self.data["X_hf"]],
-            [self.data["Y_lf_cnp"], self.data["Y_hf_cnp"], self.data["Y_hf_raw"]],
-            n_restarts=self.refit_n_restarts,
-        )
+        ).fit(self.X_list, self.Y_list, n_restarts=self.refit_n_restarts)
         iv_after = integrated_variance(
-            self.mfgp, self.bounds,
-            n_mc_samples=2000, fidelity=None, seed=self.seed,
+            self.mfgp,
+            self.bounds,
+            n_mc_samples=2000,
+            fidelity=None,
+            seed=self.seed,
         )
 
         record = ActiveLearningStep(
             step=self._step,
             theta_next=theta_next,
-            sampled_theta=self.data["X_hf"].copy(),
+            sampled_theta=self.X_list[max(self.observed_levels)].copy(),
             grid_axes=axes,
             acquisition=scores.reshape(shape) if shape is not None else None,
             sigma=sigma_cand.reshape(shape) if shape is not None else None,
             integrated_variance_before=iv_before,
             integrated_variance_after=iv_after,
-            beta_bar_obs=beta_bar,
-            y_raw_obs=y_raw,
+            observation=HighFidelityObservation(**values),
         )
         self._step += 1
         return record

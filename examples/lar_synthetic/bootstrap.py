@@ -49,9 +49,87 @@ def checkout(parent: Path, name: str, source: dict) -> Path:
     return target
 
 
+def integrated_source(path: Path) -> dict:
+    """Fingerprint only framework source, never application data or saved outcomes."""
+    path = path.resolve()
+    folders = ("core", "schemas", "data", "viz")
+    untracked = git(path, "ls-files", "--others", "--", *folders)
+    if any(name.endswith(".py") for name in untracked.splitlines()):
+        raise ValueError("Untracked framework Python source; commit it before integrated execution")
+    names = git(path, "ls-files", "--", *folders, "pyproject.toml", "uv.lock").splitlines()
+    names = [
+        name for name in names if name.endswith(".py") or name in ("pyproject.toml", "uv.lock")
+    ]
+    if not names or not (path / "core/surrogates/__init__.py").is_file():
+        raise ValueError("Integrated checkout lacks the generic surrogate toolkit")
+    hashes = {name: sha(path / name) for name in sorted(set(names))}
+    commit = git(path, "rev-parse", "HEAD")
+    return {
+        "mode": "integrated",
+        "path": str(path),
+        "commit": commit,
+        "observed_commit": commit,
+        "tree": git(path, "rev-parse", "HEAD^{tree}"),
+        "dirty": bool(
+            git(path, "status", "--porcelain", "--", *folders, "pyproject.toml", "uv.lock")
+        ),
+        "files_sha256": hashes,
+        "source_sha256": hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest(),
+    }
+
+
+def verify_runtime(identity: dict, cache: Path) -> None:
+    """Verify saved source identities without substituting today's configured pins."""
+    for name in ("framework", "application"):
+        spec = identity[name]
+        if spec.get("mode", "pinned") == "integrated":
+            if name != "framework" or integrated_source(Path(spec["path"])) != spec:
+                raise ValueError("Integrated framework source changed since the recorded run")
+        else:
+            expected = Path(spec["path"]).resolve()
+            if checkout(expected.parent, name, spec).resolve() != expected:
+                raise ValueError(f"Recorded {name} source path does not match its revision")
+
+
+def runtime_python(identity: dict, cache: Path) -> Path:
+    """Old receipts use their historical cache; new receipts name the exact environment."""
+    if "environment" not in identity:
+        return cache / "environment/bin/python"
+    record = identity["environment"]
+    environment = Path(record["path"])
+    python = Path(record["python"])
+    if python.parent.parent != environment or not environment.is_relative_to(cache.resolve()):
+        raise ValueError("Recorded runtime environment is outside its cache")
+    return python
+
+
+def resolve_mode(requested_mode: str | None, prepared_run: Path | None, cache: Path):
+    """Inherit saved source identity; reject an explicit substitution before execution."""
+    inherited_runtime = None
+    if prepared_run is not None:
+        inherited_runtime = json.loads((prepared_run.resolve() / "runtime.json").read_text())
+        inherited_mode = inherited_runtime["framework"].get("mode", "pinned")
+        if requested_mode is not None and requested_mode != inherited_mode:
+            raise ValueError("Prepared runs/trials retain their recorded framework source")
+        requested_mode = inherited_mode
+        verify_runtime(inherited_runtime, cache)
+    mode = requested_mode or "pinned"
+    framework_identity = integrated_source(ROOT) if mode == "integrated" else None
+    if inherited_runtime is not None and framework_identity is not None:
+        if framework_identity != inherited_runtime["framework"]:
+            raise ValueError("Prepared run uses a different integrated framework snapshot")
+    return mode, framework_identity
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument(
+        "--framework-source",
+        choices=("integrated", "pinned"),
+        help="Use this integrated checkout (recommended) or the historical pin; "
+        "existing commands default to pinned, saved trials inherit their source",
+    )
     parser.add_argument(
         "--resume",
         type=Path,
@@ -76,6 +154,7 @@ def main() -> None:
             or args.profile
             or args.preset
             or args.stop_after
+            or args.framework_source
         ):
             parser.error("--resume takes the saved run only; settings cannot be overridden")
         resume_run(args.resume.resolve())
@@ -113,8 +192,14 @@ def main() -> None:
     config = tomllib.loads((HERE / "config.toml").read_text())
     cache = ROOT / config["cache_root"]
     cache.mkdir(parents=True, exist_ok=True)
-    sources = {name: checkout(cache, name, spec) for name, spec in config["sources"].items()}
-    environment = cache / "environment"
+    mode, framework_identity = resolve_mode(args.framework_source, args.prepared_run, cache)
+    sources = {"application": checkout(cache, "application", config["sources"]["application"])}
+    sources["framework"] = (
+        ROOT
+        if mode == "integrated"
+        else checkout(cache, "framework", config["sources"]["framework"])
+    )
+    environment = cache / ("environment-integrated" if mode == "integrated" else "environment")
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
     env.pop("PYTHONHOME", None)
@@ -124,7 +209,15 @@ def main() -> None:
         env[key] = "1"
     # The framework owns its lock. The app documents installation into this environment.
     run(
-        ["uv", "sync", "--no-active", "--frozen", "--group", "notebook"],
+        [
+            "uv",
+            "sync",
+            "--no-active",
+            "--frozen",
+            "--group",
+            "notebook",
+            *(["--extra", "gp"] if mode == "integrated" else []),
+        ],
         cwd=sources["framework"],
         env=env,
     )
@@ -138,6 +231,7 @@ def main() -> None:
                 "--frozen",
                 "--group",
                 "notebook",
+                *(["--extra", "gp"] if mode == "integrated" else []),
                 "--no-emit-project",
                 "--no-hashes",
                 "--format",
@@ -180,6 +274,9 @@ def main() -> None:
         }
         for name, path in sources.items()
     }
+    if framework_identity is not None:
+        identity["framework"] = framework_identity
+    identity["environment"] = {"path": str(environment.resolve()), "python": str(python.absolute())}
     authored = [
         *sorted(HERE.glob("*.py")),
         *sorted(HERE.glob("*.toml")),
@@ -247,7 +344,7 @@ def main() -> None:
                 },
             },
         )
-    # This workspace core/schemas must not shadow the pinned fork; use the fresh output cwd.
+    # Use the fresh output cwd so imports resolve from the recorded installed framework.
     try:
         run(
             [str(python), str(HERE / "run_notebook.py"), str(output), args.stage],
@@ -263,8 +360,7 @@ def main() -> None:
 
 
 def publish_run(output, stage, identity, config, cache, proposal=None):
-    for name, spec in config["sources"].items():
-        checkout(cache, name, spec)  # Detect source changes made during execution too.
+    verify_runtime(identity, cache)  # Detect source changes during execution too.
     if git(ROOT, "rev-parse", "HEAD") != identity["example"]["commit"]:
         raise ValueError("Example revision changed during execution")
     for name, expected in identity["example"]["files_sha256"].items():
@@ -317,9 +413,8 @@ def resume_run(output):
         raise ValueError("Resume requires the original Git revision; no stages executed")
     config = tomllib.loads((HERE / "config.toml").read_text())
     cache = ROOT / config["cache_root"]
-    for name, spec in config["sources"].items():
-        checkout(cache, name, spec)
-    python = cache / "environment/bin/python"
+    verify_runtime(identity, cache)
+    python = runtime_python(identity, cache)
     installed = subprocess.check_output(["uv", "pip", "freeze", "--python", str(python)])
     if installed != (output / "installed-requirements.txt").read_bytes():
         raise ValueError("Installed runtime changed; recovery stopped")

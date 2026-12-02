@@ -22,7 +22,7 @@ from legend_optical_map_ml.pipeline import prepare_optical_data
 from legend_optical_map_ml.provider import OpticalDataset
 from lifecycle import atomic_json, hashes, inherited_fds, read, sha
 from training import independent_scores
-from workflow import require
+from workflow import require, source_identity
 
 
 def execute(output, command, name):
@@ -49,6 +49,7 @@ def write_csv(path, rows):
 def main(source):
     selection, development = validate_selection(source)
     run = Path(selection["run"])
+    source_identity(run)  # Verify interpreter/import roots before opening reserved labels.
     output = source / "finalization"
     state = read(output / "attempt.json")
     require(state["status"] == "started", "Final worker requires a fresh started attempt")
