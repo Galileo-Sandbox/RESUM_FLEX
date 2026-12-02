@@ -1,0 +1,13 @@
+{
+  "author_model": "claude-opus-5-5",
+  "author_session": "664798d2-3aab-4b9a-9e63-7300e1ea89a5",
+  "authored_deliverables": [
+    "English narration",
+    "request/action/result storyboard",
+    "scene layouts",
+    "offline cached audio renderer"
+  ],
+  "integration_work": "Parent/worker integrated the author deliverables, enlarged the real-result plot, applied reviewed display labels, and added explicit synthesis/cache tooling.",
+  "reference_repositories_modified": false,
+  "original_ann_run_reproduced": false
+}

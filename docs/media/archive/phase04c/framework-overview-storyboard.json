@@ -1,0 +1,1017 @@
+{
+  "title": "RESUM_FLEX framework overview",
+  "author": "Claude Opus 5.5 (claude-opus-5-5)",
+  "renderer": "scripts/render_framework_overview.py",
+  "narration": "local libespeak-ng, en-us",
+  "rate_wpm": 225,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "duration": 290.091,
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000"
+      }
+    ],
+    "format": {
+      "duration": "290.091000"
+    }
+  },
+  "mp4_sha256": "31366393f246d03ae5f801113f271201d1203ed6276e68715e1b11379eaf2903",
+  "revision": "phase 04c revision: Claude Opus 5.5 (claude-opus-5-5), separate session",
+  "archive": "docs/media/archive/phase03b",
+  "regenerate": "FRAMEWORK_FFMPEG_DIR=<ffmpeg bin> <python with Pillow> scripts/render_framework_overview.py",
+  "scenes": [
+    {
+      "id": "01-title",
+      "chapter": "Overview",
+      "title": "",
+      "start": 0.0,
+      "end": 21.279,
+      "beats": [
+        {
+          "caption": "This is a short tour of RESUM_FLEX, a modular framework for rare-event design in physics simulations.",
+          "narration": "This is a short tour of RESUM FLEX, a modular framework for rare event design in physics simulations.",
+          "start": 0.5,
+          "end": 5.037
+        },
+        {
+          "caption": "A conditional neural process denoises binary event outcomes, a multi-fidelity Gaussian process fuses cheap and expensive evidence, and integrated variance reduction suggests the next design.",
+          "narration": "A conditional neural process denoises binary event outcomes, a multi-fidelity Gaussian process fuses cheap and expensive evidence, and integrated variance reduction suggests the next design.",
+          "start": 5.417,
+          "end": 14.01
+        },
+        {
+          "caption": "Every number and plot comes from saved runs: current phase 04c runs, and clearly labeled historical examples.",
+          "narration": "Every number and plot comes from saved runs: current phase zero four C runs, and clearly labeled historical examples.",
+          "start": 14.39,
+          "end": 20.299
+        }
+      ],
+      "commands": [],
+      "evidence": [
+        "CLAUDE.md (pipeline)",
+        "docs/media/framework-assets/PROVENANCE.md"
+      ],
+      "visuals": [
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Arrow",
+          "step": 1
+        },
+        {
+          "type": "Arrow",
+          "step": 1
+        },
+        {
+          "type": "Text",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "02-architecture",
+      "chapter": "Architecture",
+      "title": "A small core, application adapters at the edge",
+      "start": 21.279,
+      "end": 40.916,
+      "beats": [
+        {
+          "caption": "The core owns the schemas, the universal encoder, the CNP, the Gaussian process and the optimizer.",
+          "narration": "The core owns the schemas, the universal encoder, the CNP, the Gaussian process and the optimizer.",
+          "start": 21.779,
+          "end": 26.285
+        },
+        {
+          "caption": "Applications connect through adapters and presets, and keep their own science, formats and defaults.",
+          "narration": "Applications connect through adapters and presets, and keep their own science, formats and defaults.",
+          "start": 26.665,
+          "end": 31.4
+        },
+        {
+          "caption": "The core never imports optical code, so the LAr example is a concrete integration, not a universal plugin API.",
+          "narration": "The core never imports optical code, so the lar example is a concrete integration, not a universal plugin A P I.",
+          "start": 31.78,
+          "end": 36.981
+        },
+        {
+          "caption": "Codex and Claude Code both read the same checkout skills.",
+          "narration": "Codex and Claude Code both read the same checkout skills.",
+          "start": 37.361,
+          "end": 39.936
+        }
+      ],
+      "commands": [],
+      "evidence": [
+        "docs/study-plugins.md",
+        "CLAUDE.md (module layout, decoupling rules)"
+      ],
+      "visuals": [
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Arrow",
+          "step": 1
+        },
+        {
+          "type": "Arrow",
+          "step": 2
+        },
+        {
+          "type": "Text",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Node",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "03-operations",
+      "chapter": "Independent operations",
+      "title": "Every operation is explicit",
+      "start": 40.916,
+      "end": 60.054,
+      "beats": [
+        {
+          "caption": "Each operation is independent, and is only performed when you explicitly ask for it.",
+          "narration": "Each operation is independent, and is only performed when you explicitly ask for it.",
+          "start": 41.416,
+          "end": 45.036
+        },
+        {
+          "caption": "Inspection, diagnosis and comparison read saved evidence, and never launch missing runs.",
+          "narration": "Inspection, diagnosis and comparison read saved evidence, and never launch missing runs.",
+          "start": 45.416,
+          "end": 49.533
+        },
+        {
+          "caption": "A proposal is saved data, not a job; executing it writes a fresh output and preserves the baseline.",
+          "narration": "A proposal is saved data, not a job; executing it writes a fresh output and preserves the baseline.",
+          "start": 49.913,
+          "end": 54.536
+        },
+        {
+          "caption": "Dashed arrows are optional: you can stop after any run, and recovery is only for interruptions.",
+          "narration": "Dashed arrows are optional: you can stop after any run, and recovery is only for interruptions.",
+          "start": 54.916,
+          "end": 59.074
+        }
+      ],
+      "commands": [],
+      "evidence": [
+        ".agents/skills/*/SKILL.md",
+        "docs/lar-complete-example.md"
+      ],
+      "visuals": [
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Text",
+          "step": 1
+        },
+        {
+          "type": "Text",
+          "step": 2
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Text",
+          "step": 3
+        },
+        {
+          "type": "Arrow",
+          "step": 3
+        },
+        {
+          "type": "Text",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "04-general-demo",
+      "chapter": "General minimal example",
+      "title": "S1: where should the simulator run next?",
+      "start": 60.054,
+      "end": 89.251,
+      "beats": [
+        {
+          "caption": "The general minimal example needs no LAr application. From the checkout, run pixi run demo.",
+          "narration": "The general minimal example needs no lar application. From the checkout, run pixie run demo.",
+          "start": 60.554,
+          "end": 64.732
+        },
+        {
+          "caption": "The CNP reconstructs event probability on the S1 analytical grid; the saved baseline recorded a mean absolute error of 0.0105.",
+          "narration": "The C N P reconstructs event probability on the S1 analytical grid; the saved baseline recorded a mean absolute error of 0.0105.",
+          "start": 65.112,
+          "end": 72.064
+        },
+        {
+          "caption": "Before active learning, the GP predicted 0.183 at θ ≈ 0.0101, with predictive variance 0.0014.",
+          "narration": "Before active learning, the G P predicted 0.183 at theta near 0.0101, with predictive variance 0.0014.",
+          "start": 72.444,
+          "end": 79.849
+        },
+        {
+          "caption": "IVR then spent three extra simulations, first at θ = −1, and integrated variance fell from 0.0029 to 0.0022.",
+          "narration": "I V R then spent three extra simulations, first at theta equals minus one, and integrated variance fell from 0.0029 to 0.0022.",
+          "start": 80.229,
+          "end": 88.271
+        }
+      ],
+      "commands": [
+        "pixi run demo"
+      ],
+      "evidence": [
+        "outputs/s1/delivery-baseline/study-result.json: grid_mae, initial_posterior, first_acquisition, ivr_trace",
+        "docs/general-minimal-example.md"
+      ],
+      "visuals": [
+        {
+          "type": "Command",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Stat",
+          "step": 1
+        },
+        {
+          "type": "Stat",
+          "step": 2
+        },
+        {
+          "type": "Stat",
+          "step": 3
+        },
+        {
+          "type": "Picture",
+          "step": 0,
+          "asset": "docs/images/s1-reconstruction.png",
+          "source": "docs/images/s1-reconstruction.png"
+        },
+        {
+          "type": "Picture",
+          "step": 2,
+          "asset": "docs/images/s1-initial-gp.png",
+          "source": "docs/images/s1-initial-gp.png"
+        },
+        {
+          "type": "Picture",
+          "step": 3,
+          "asset": "docs/images/s1-ivr.png",
+          "source": "docs/images/s1-ivr.png"
+        }
+      ]
+    },
+    {
+      "id": "05-general-trial",
+      "chapter": "General explicit trial",
+      "title": "One saved proposal: a seed sensitivity check",
+      "start": 89.251,
+      "end": 104.22,
+      "beats": [
+        {
+          "caption": "A saved proposal changed only the CNP training sampling seed, from zero to one.",
+          "narration": "A saved proposal changed only the C N P training sampling seed, from zero to one.",
+          "start": 89.751,
+          "end": 93.625
+        },
+        {
+          "caption": "The repeat recorded a grid error of 0.0138, against 0.0105 for the baseline.",
+          "narration": "The repeat recorded a grid error of 0.0138, against 0.0105 for the baseline.",
+          "start": 94.005,
+          "end": 99.098
+        },
+        {
+          "caption": "That is a sensitivity signal, not a ranking; the analytical grid guided this trial.",
+          "narration": "That is a sensitivity signal, not a ranking; the analytical grid guided this trial.",
+          "start": 99.478,
+          "end": 103.24
+        }
+      ],
+      "commands": [
+        "pixi run demo --proposal outputs/proposals/s1-seed1.json --output-dir outputs/s1/trial"
+      ],
+      "evidence": [
+        "outputs/s1/delivery-baseline/study-result.json: grid_mae",
+        "outputs/s1/delivery-trial/study-result.json: grid_mae, proposal",
+        "outputs/proposals/s1-delivery.json: config_diff"
+      ],
+      "visuals": [
+        {
+          "type": "Command",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Bars",
+          "step": 1
+        },
+        {
+          "type": "Text",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "06-lar-preparation",
+      "chapter": "LAr application · preparation",
+      "title": "Synthetic optical inputs with fixed roles",
+      "start": 104.22,
+      "end": 119.331,
+      "beats": [
+        {
+          "caption": "The LAr example is a synthetic optical study built from pinned framework and application sources.",
+          "narration": "The lar example is a synthetic optical study built from pinned framework and application sources.",
+          "start": 104.72,
+          "end": 109.02
+        },
+        {
+          "caption": "Preparation follows repeated photon records to one binary outcome per photon, and assigns roles.",
+          "narration": "Preparation follows repeated photon records to one binary outcome per photon, and assigns roles.",
+          "start": 109.4,
+          "end": 113.746
+        },
+        {
+          "caption": "Only development roles reach the provider; reserved test files and manifests are held back.",
+          "narration": "Only development roles reach the provider; reserved test files and manifests are held back.",
+          "start": 114.126,
+          "end": 118.351
+        }
+      ],
+      "commands": [
+        "pixi run lar-demo"
+      ],
+      "evidence": [
+        "docs/lar-synthetic-preparation.md",
+        "docs/images/lar-roles.png"
+      ],
+      "visuals": [
+        {
+          "type": "Command",
+          "step": 0
+        },
+        {
+          "type": "Bullets",
+          "step": 0
+        },
+        {
+          "type": "Picture",
+          "step": 0,
+          "asset": "docs/images/lar-roles.png",
+          "source": "docs/images/lar-roles.png"
+        }
+      ]
+    },
+    {
+      "id": "07-lar-baseline",
+      "chapter": "LAr application · phase 04c baseline (current)",
+      "title": "Baseline: MLP with a Bayesian last layer",
+      "start": 119.331,
+      "end": 145.082,
+      "beats": [
+        {
+          "caption": "On the integrated source, the research baseline trains a small MLP with a Bayesian last layer on LF events only, predicts eight unlabeled positions, and scores twenty-four HF validation voxels.",
+          "narration": "On the integrated source, the research baseline trains a small M L P with a Bayesian last layer on L F events only, predicts eight unlabeled positions, and scores twenty-four H F validation voxels.",
+          "start": 119.831,
+          "end": 128.759
+        },
+        {
+          "caption": "Sixteen are dense negative-x voxels and eight are sparse positive-x voxels, each with 512 photons.",
+          "narration": "Sixteen are dense negative x voxels and eight are sparse positive x voxels, each with 512 photons.",
+          "start": 129.139,
+          "end": 134.587
+        },
+        {
+          "caption": "It over-predicted every voxel: mean absolute error 0.311, none inside its 95% interval, and residuals tracked voxel y with correlation −0.973.",
+          "narration": "It over predicted every voxel: mean absolute error 0.311, none inside its 95 percent interval, and residuals tracked voxel y with correlation minus 0.973.",
+          "start": 134.967,
+          "end": 144.102
+        }
+      ],
+      "commands": [
+        "pixi run lar-research --framework-source integrated --output-dir outputs/lar-training/phase04c-baseline"
+      ],
+      "evidence": [
+        "outputs/lar-training/phase04c-baseline/training-report.json: resolved_training, diagnostics.regions, diagnostics.residual_y_correlation, verification.mae, identity.sources",
+        "docs/evidence/phase04c/baseline.json",
+        "docs/evidence/phase04c/independent-oracle.json: baseline.scores",
+        "docs/lar-study-comparison.md"
+      ],
+      "visuals": [
+        {
+          "type": "Command",
+          "step": 0
+        },
+        {
+          "type": "Picture",
+          "step": 0,
+          "asset": "docs/media/framework-assets/lar-04c-mlp-diagnostics.png",
+          "source": "outputs/lar-training/phase04c-baseline/diagnostics.png"
+        },
+        {
+          "type": "Stat",
+          "step": 0
+        },
+        {
+          "type": "Stat",
+          "step": 1
+        },
+        {
+          "type": "Stat",
+          "step": 2
+        },
+        {
+          "type": "Stat",
+          "step": 2
+        },
+        {
+          "type": "Text",
+          "step": 0
+        }
+      ]
+    },
+    {
+      "id": "08-lar-model-choice",
+      "chapter": "LAr application · phase 04c model choice (current)",
+      "title": "One model switch, fixed protocol, no winner",
+      "start": 145.082,
+      "end": 198.668,
+      "beats": [
+        {
+          "caption": "From that saved evidence, the host chose the other supported model: a neural field with the same Bayesian last layer, to test whether the position-aligned residuals change.",
+          "narration": "From that saved evidence, the host chose the other supported model: a neural field with the same Bayesian last layer, to test whether the position-aligned residuals change.",
+          "start": 145.582,
+          "end": 152.724
+        },
+        {
+          "caption": "It adds sine and cosine features of voxel position, four frequencies up to two cycles per unit, and keeps raw position and every photon input; photon positions are not encoded.",
+          "narration": "It adds sine and cosine features of voxel position, four frequencies up to two cycles per unit, and keeps raw position and every photon input; photon positions are not encoded.",
+          "start": 153.104,
+          "end": 161.383
+        },
+        {
+          "caption": "Hyperparameters were kept, so only the model changes. The proposal saves the full before-and-after model, evidence and rationale; no config is edited.",
+          "narration": "Hyperparameters were kept, so only the model changes. The proposal saves the full before-and-after model, evidence and rationale; no config is edited.",
+          "start": 161.763,
+          "end": 168.797
+        },
+        {
+          "caption": "On explicit request it ran in a fresh folder, with the same preparation, LF training and selection, HF voxels and donors. Mean absolute error was 0.311 for the MLP and 0.290 for the field.",
+          "narration": "On explicit request it ran in a fresh folder, with the same preparation, L F training and selection, H F voxels and donors. Mean absolute error was 0.311 for the M L P and 0.290 for the field.",
+          "start": 169.177,
+          "end": 179.883
+        },
+        {
+          "caption": "Both still over-predicted every voxel and covered none; the y trend stayed, at −0.973 and −0.964. Mixed NLL was unstable in all voxels, so that conclusion is withheld.",
+          "narration": "Both still over predicted every voxel and covered none; the y trend stayed, at minus 0.973 and minus 0.964. Mixed N L L was unstable in all voxels, so that conclusion is withheld.",
+          "start": 180.263,
+          "end": 190.811
+        },
+        {
+          "caption": "The comparison declares no winner: one seed each, a fixture that guided the proposal, and both stopped at their last step, possibly undertrained.",
+          "narration": "The comparison declares no winner: one seed each, a fixture that guided the proposal, and both stopped at their last step, possibly undertrained.",
+          "start": 191.191,
+          "end": 197.688
+        }
+      ],
+      "commands": [
+        "python3 examples/lar_synthetic/trials.py outputs/lar-training/phase04c-baseline --model field --field diagnostics.residual_y_correlation --rationale '…' --output outputs/proposals/phase04c-model.json",
+        "pixi run lar-train --proposal outputs/proposals/phase04c-model.json --output-dir outputs/lar-training/phase04c-field",
+        "python3 examples/lar_synthetic/studies.py compare outputs/lar-training/phase04c-baseline outputs/lar-training/phase04c-field"
+      ],
+      "evidence": [
+        "outputs/proposals/phase04c-model.json: config_diff.model, evidence, rationale",
+        "docs/evidence/phase04c/proposal.json, docs/evidence/phase04c/host-result.md",
+        "outputs/lar-training/phase04c-field/training-report.json: resolved_training, diagnostics.regions, residual_y_correlation, best_step",
+        "docs/evidence/phase04c/comparison.json: difference_right_minus_left, unstable_nll_voxels, winner null",
+        "docs/evidence/phase04c/independent-oracle.json: field.scores",
+        "docs/framework-integration.md#supported-study-choices (other families not offered)"
+      ],
+      "visuals": [
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Text",
+          "step": 2
+        },
+        {
+          "type": "Command",
+          "step": 2
+        },
+        {
+          "type": "Command",
+          "step": 3
+        },
+        {
+          "type": "Picture",
+          "step": 3,
+          "asset": "docs/media/framework-assets/lar-04c-field-diagnostics.png",
+          "source": "outputs/lar-training/phase04c-field/diagnostics.png"
+        },
+        {
+          "type": "Table",
+          "step": 3
+        },
+        {
+          "type": "Table",
+          "step": 4
+        },
+        {
+          "type": "Node",
+          "step": 5
+        }
+      ]
+    },
+    {
+      "id": "09-recovery",
+      "chapter": "LAr application · recovery",
+      "title": "Stage recovery is not optimizer resume",
+      "start": 198.668,
+      "end": 216.482,
+      "beats": [
+        {
+          "caption": "If a run is interrupted, pixi run lar-train with --resume performs stage recovery.",
+          "narration": "If a run is interrupted, pixie run lar train with resume performs stage recovery.",
+          "start": 199.168,
+          "end": 202.892
+        },
+        {
+          "caption": "It verifies saved receipts, skips completed training, and retries later stages, keeping at most three archived retries per stage.",
+          "narration": "It verifies saved receipts, skips completed training, and retries later stages, keeping at most three archived retries per stage.",
+          "start": 203.272,
+          "end": 209.333
+        },
+        {
+          "caption": "It is not optimizer resume: no optimizer or random state is saved, so ambiguous interrupted training fails explicitly.",
+          "narration": "It is not optimizer resume: no optimizer or random state is saved, so ambiguous interrupted training fails explicitly.",
+          "start": 209.713,
+          "end": 215.502
+        }
+      ],
+      "commands": [
+        "pixi run lar-train --resume outputs/lar-training/trial"
+      ],
+      "evidence": [
+        "docs/study-recovery.md",
+        ".agents/skills/recover-study-run/SKILL.md"
+      ],
+      "visuals": [
+        {
+          "type": "Command",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 2
+        }
+      ]
+    },
+    {
+      "id": "10-select-finalize",
+      "chapter": "LAr application · select and test once",
+      "title": "Freeze first, then open the test once",
+      "start": 216.482,
+      "end": 248.888,
+      "beats": [
+        {
+          "caption": "Neither phase 04c model has been selected or finalized; their test outcomes remain reserved.",
+          "narration": "Neither phase zero four C model has been selected or finalized; their test outcomes remain reserved.",
+          "start": 216.982,
+          "end": 221.553
+        },
+        {
+          "caption": "A separate archived phase 03b example, a 300-step MLP run, shows the protocol: selection froze step 270 from development evidence alone.",
+          "narration": "A separate archived phase zero three B example, a 300 step M L P run, shows the protocol: selection froze step 270 from development evidence alone.",
+          "start": 221.933,
+          "end": 230.196
+        },
+        {
+          "caption": "Its finalization scored three 512-photon negative-x voxels, excluded three 128-photon positive-x voxels, and left evt_test unused.",
+          "narration": "Its finalization scored three 512 photon negative x voxels, excluded three 128 photon positive x voxels, and left the event test split unused.",
+          "start": 230.576,
+          "end": 239.301
+        },
+        {
+          "caption": "All three fell inside conditional 95% intervals, with mean absolute error 0.033. That is not a field-model result, and it makes no sparse-region claim.",
+          "narration": "All three fell inside conditional 95 percent intervals, with mean absolute error 0.033. That is not a field model result, and it makes no sparse region claim.",
+          "start": 239.681,
+          "end": 247.908
+        }
+      ],
+      "commands": [
+        "pixi run lar-select RUN --reason 'DEVELOPMENT RATIONALE'",
+        "pixi run lar-finalize RUN"
+      ],
+      "evidence": [
+        "docs/evidence/phase04c/final-preflight.json: selected false, finalized false, reserved outcomes not opened",
+        "docs/evidence/phase03b/development-delivery/final-report.json (historical 03b): selection.best_step, verification.mae",
+        "docs/evidence/phase03b/development-delivery/test-predictions.csv (historical 03b)",
+        "docs/study-finalization.md"
+      ],
+      "visuals": [
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Command",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 1
+        },
+        {
+          "type": "Command",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Text",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Text",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Picture",
+          "step": 3,
+          "asset": "docs/media/framework-assets/lar-map-and-test.png",
+          "source": "phase 03b outputs/lar-delivery/map-and-test.png"
+        },
+        {
+          "type": "Table",
+          "step": 3
+        },
+        {
+          "type": "Text",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "11-export-caveats",
+      "chapter": "LAr application · export and limits",
+      "title": "A readable delivery with explicit limits",
+      "start": 248.888,
+      "end": 276.579,
+      "beats": [
+        {
+          "caption": "In that archived 03b example, export wrote an HTML report, an eight-position map, and verified provenance.",
+          "narration": "In that archived zero three B example, export wrote an H T M L report, an eight position map, and verified provenance.",
+          "start": 249.388,
+          "end": 255.074
+        },
+        {
+          "caption": "Both studies use synthetic LF support models: not detector qualification, and not a fair comparison to rate models trained on LF2 plus HF.",
+          "narration": "Both studies use synthetic L F support models: not detector qualification, and not a fair comparison to rate models trained on L F 2 plus H F.",
+          "start": 255.454,
+          "end": 262.272
+        },
+        {
+          "caption": "Intervals are conditional; they exclude donor Monte Carlo error, training variability and misspecification, and mixed NLL depends on posterior draws.",
+          "narration": "Intervals are conditional; they exclude donor Monte Carlo error, training variability and misspecification, and mixed N L L depends on posterior draws.",
+          "start": 262.652,
+          "end": 269.564
+        },
+        {
+          "caption": "Test results never steer this study. Any test-informed idea needs a newly documented study with independent confirmation data.",
+          "narration": "Test results never steer this study. Any test-informed idea needs a newly documented study with independent confirmation data.",
+          "start": 269.944,
+          "end": 275.599
+        }
+      ],
+      "commands": [
+        "pixi run study-export lar outputs/lar-training/trial --output-dir outputs/lar-delivery"
+      ],
+      "evidence": [
+        "docs/evidence/phase03b/development-delivery/final-report.json (historical 03b): scope, uncertainty",
+        "docs/evidence/phase03b/development-delivery/map.csv, report.html (historical 03b)",
+        "outputs/lar-training/phase04c-baseline/training-report.json: diagnostics.interpretation, donor_monte_carlo_error"
+      ],
+      "visuals": [
+        {
+          "type": "Command",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 0
+        },
+        {
+          "type": "Arrow",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 1
+        },
+        {
+          "type": "Node",
+          "step": 2
+        },
+        {
+          "type": "Node",
+          "step": 3
+        }
+      ]
+    },
+    {
+      "id": "12-close",
+      "chapter": "Recap",
+      "title": "Explicit steps, traceable claims",
+      "start": 276.579,
+      "end": 290.091,
+      "beats": [
+        {
+          "caption": "Run, inspect, propose, execute, recover, select, finalize once, and export: each step explicit, each claim traceable to saved evidence.",
+          "narration": "Run, inspect, propose, execute, recover, select, finalize once, and export: each step explicit, each claim traceable to saved evidence.",
+          "start": 277.079,
+          "end": 284.618
+        },
+        {
+          "caption": "Start with the general minimal example, then follow the complete LAr guide on the integrated source.",
+          "narration": "Start with the general minimal example, then follow the complete lar guide on the integrated source.",
+          "start": 284.998,
+          "end": 289.111
+        }
+      ],
+      "commands": [],
+      "evidence": [
+        "docs/general-minimal-example.md",
+        "docs/lar-complete-example.md"
+      ],
+      "visuals": [
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Node",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 0
+        },
+        {
+          "type": "Bullets",
+          "step": 0
+        },
+        {
+          "type": "Text",
+          "step": 1
+        }
+      ]
+    }
+  ]
+}

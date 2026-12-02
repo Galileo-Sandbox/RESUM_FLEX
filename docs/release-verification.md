@@ -47,8 +47,8 @@ works; execution/finalization still require their original source identity.
 Targeted validation: 84 adapter cases (7.70 s in the final run), 13 native field/scorer
 cases, required generic CLI smoke 10.1 s, Ruff and three shared skill validators.
 No full core matrix was repeated because native algorithms were unchanged.
-The revised video is independently Opus-authored; render/playback evidence and the
-current scene mapping follow below. Exact publication checks are recorded in the PR
+The phase 04c video was independently Opus-authored and is now archived; the current
+walkthrough and historical scene mappings follow below. Exact publication checks are recorded in the PR
 and canonical execution ledger, not inferred from these local tests.
 
 ## Phase 04a integration evidence
@@ -176,9 +176,73 @@ at the top of this page. Phase 04b covers external
 permissions and a real reference baseline; this release grants no Ann remote
 write authority or real-data qualification.
 
-## Current 04c video scene → claim → executed evidence
+## Current particle-physics walkthrough
 
-The revised overview runs 290.091 s, generated from the independent exact
+The current [overview](media/framework-overview.md) is **501.852 seconds** (8:22), with
+nine scenes, nine uninterrupted cached speech clips, 63 progressive visual beats and
+144 caption cues. It replaces the generic natural-voice draft below, whose scientific
+content the user did not accept despite passing technical checks.
+
+| Scenes | Scientific content | Existing evidence |
+| --- | --- | --- |
+| 1–2 | One photon → binary detection → event probability → averaged voxel rate; actual centre, offset and momentum inputs | Pinned optical provider; effective real configuration in `evidence/video-natural/domain-input-facts.json` |
+| 3 | Separate analytical S1 reconstruction and GP/IVR example | General tutorial and preserved S1 plots; no GP stage claimed for the LAr pilot |
+| 4–5 | Actual request, four data cohorts, best checkpoint at step 1000, development score, reserved test and declared donor-input protocol | Real-pilot acceptance; runtime best-checkpoint metadata; 64/16/8 LF voxels at 1,500 photons and 32 HF voxels at 5,000 photons |
+| 6 | Observed fractions, model predictive means/intervals, training-only constant and negative result | Same saved real-pilot counts and predictions; 191/160,000 validation detections; model error 0.70 vs constant 0.51 per 1,000 |
+| 7 | Conditional last-layer uncertainty plus binomial count noise, with missing uncertainty stated | Core Laplace/last-layer and scorer implementation; coverage 27/32 at nominal 95.45%; illustrative distributions labeled |
+| 8–9 | Arithmetic/replay checks, separate synthetic model follow-up, supported commands | Real replay; 04c synthetic 24-voxel comparison with no winner; current tutorial and skill entries |
+
+[Authorship](evidence/video-natural/domain-authorship.json),
+[scientific storyboard review](evidence/video-natural/domain-review-final.md),
+[implemented visual/transcript review](evidence/video-natural/domain-visual-final.md),
+[final player review](evidence/video-natural/domain-release-review.md),
+[audio integrity](evidence/video-natural/domain-audio-validation.json) and
+[final media verification](evidence/video-natural/domain-verification.json) record this version.
+No additional scientific run or Ann-reference reproduction was performed.
+
+Scene durations are measured from the cached sage audio. Within-scene visual and caption
+boundaries are estimated from narration text length, not forced word alignment. Rejoining
+the scheduled PCM slices reproduces each original decoded scene clip byte for byte: no
+words, samples or natural pauses are removed, and no speed adjustment is applied.
+Browser checks establish actual video/caption playback and diagram clearance. They do not
+constitute a subjective listening or word-alignment assessment.
+
+## Superseded generic natural-voice draft (99f7742)
+
+The [superseded generic draft](media/archive/generic-natural-draft/README.md) is 306.592 seconds, with seven
+scenes, 43 cached narration clips and 81 caption cues. Claude Opus 5.5 authored the
+plain-language narration and flow diagrams; integration incorporated user feedback
+and independent review. The AI-generated voice is OpenAI `sage`, requested through
+`gpt-4o-mini-tts-2025-03-20`. Audio controls the timing without a duration cap, trimming
+or speed adjustment. The checked-in cache supports an offline rebuild.
+
+| Scene | User action / result shown | Existing evidence |
+| --- | --- | --- |
+| 1 Overview | Ask Codex or Claude Code to run study steps and save results | Shared skills and toolkit documentation |
+| 2 Small example | Run the demo, read its plots, inspect without a new run | Saved S1 plots; general minimal tutorial; preserved 03b/04a measurements |
+| 3 Synthetic detector | Train and inspect the baseline's mistakes | `evidence/phase04c/baseline.json` and copied diagnostic plot |
+| 4 Another model | Read a suggestion, run it, compare on the same data | 04c proposal, field run and comparison; average probability errors 0.311 and 0.290; no winner |
+| 5 Real-data check | Actual translated request, fixed development cohort, repeat the run | `evidence/real-pilot/`: 64 training positions, 8 predictions, 32 validation positions; model error 0.70 versus training average 0.51 per 1,000 |
+| 6 Next decision | Synthetic-only recovery, selection, one test and export | Existing synthetic lifecycle evidence and guides; real pilot remains a fixed check |
+| 7 Start | Open the project and use the general, synthetic or access-controlled real example | Current documented commands and shared skills |
+
+The real plot is redrawn from the same saved prediction arrays in per-1,000 units;
+the tutorial's percentage plot is preserved. [Conversion provenance](media/framework-assets/lar-real-pilot.provenance.json).
+No new scientific experiment or Ann-reference comparison is claimed by the video.
+
+[Authorship](evidence/video-natural/authorship.json),
+[independent pre-render review](evidence/video-natural/review-pre-render.md),
+[final media checks](evidence/video-natural/verification.json) and
+[browser playback](evidence/video-natural/browser.json) record the delivery checks.
+The renderer generates the MP4, captions, transcript and storyboard from the same
+scene text and measured clips. Caption boundaries inside a spoken beat are approximate.
+A playback check found a collision with the real-result footnote; the note was moved
+into the plot's unused right-hand space and checked again in the player.
+
+## Archived phase 04c video scene → claim → executed evidence
+
+The [archived phase 04c overview](media/archive/phase04c/framework-overview.html) runs
+290.091 s, generated from the independent exact
 [Opus author's source and handoff](evidence/phase04c/video-author.md). The primary
 agent rendered that source; it supplied no replacement narration. The original
 [277-second overview](media/archive/phase03b/framework-overview.html) and its
@@ -235,7 +299,7 @@ saved artifacts and current public commands; no missing measurement was invented
 In the archived phase03b overview, scenes06–11 retain the no-flag pinned route and historical phase03b
 artifacts deliberately. New runs should use the explicit integrated-source option
 in [the current guide](framework-integration.md); that additional route does not
-relabel those historical results. The04c revised overview uses its own scene mapping.
+relabel those historical results. The archived 04c overview keeps its own scene mapping.
 
 The video rounds two-sigma nominal 95.45% intervals to 95%; current CSV names are
 precise. NLL remains draw-sensitive. The 3-voxel final cohort provides no sparse

@@ -1,0 +1,222 @@
+{
+  "model": "gpt-4o-mini-tts-2025-03-20",
+  "voice": "sage",
+  "instructions": "Warm, confident, conversational narrator for a product explainer aimed at scientists. Speak at a brisk, lively pace, noticeably quicker than a typical documentary narrator, with natural short pauses at commas and full stops. Clear articulation; friendly, never salesy.",
+  "clips": [
+    {
+      "text": "This is RESUM FLEX. It helps you plan expensive physics simulations.",
+      "file": "23a7d875679a820093066a472772b7b14129dc1eb2cbf82ad439f3c0d3720cd4.mp3",
+      "sha256": "cdd9291b35018cda9a89b20bec292a1522c5fb94ba68684fe87576bf64b57f4e"
+    },
+    {
+      "text": "Some events are rare. Simulating enough of them takes a long time. So a model learns from the simulations you already have.",
+      "file": "3cecf7774afa5d8b25d45eb128da814b5531f6bdc1cc608c0da41d1d0d4cee05.mp3",
+      "sha256": "17115e0c8de9a671f63b1e80f8952e27f103678482949686f564c4803d75b03d"
+    },
+    {
+      "text": "It tells you what rates to expect, and where to simulate next.",
+      "file": "d87a11018a5b4999fa22c55a386c377e24e90a87193d242b3286ca9e190a2eaa.mp3",
+      "sha256": "bd1835e3d9b028f557413084cd48f57f0388167951f5b68e02cfb64393c12009"
+    },
+    {
+      "text": "You don't have to write the pipeline yourself. You ask your coding agent, in Codex or Claude Code.",
+      "file": "af32480705a647c35da821bf15b6bf9eb03765c31e7ad73d3881ee800e30bf02.mp3",
+      "sha256": "da6f6c5263bdcd994e81f8446a017b4221f249f9277af5657d2e7736b19d020b"
+    },
+    {
+      "text": "Here's how the work splits. You ask, and you decide. The agent runs each step, and saves what it did.",
+      "file": "865cde57b5d79cbee4f6e84c01f93096ddc7b03d5663cbfdacdc0f73a1fd6fc4.mp3",
+      "sha256": "8d7db9ac2e470519d8ff711a3466d120e71df1749595c19823d7df479df3f382"
+    },
+    {
+      "text": "How do you start? With a small example that needs no detector at all.",
+      "file": "21c4d6078385d9940e284bd66de4e9e6803894d12ff1c49f5ae928f58b645450.mp3",
+      "sha256": "b73caab39253b57a91cd09a156edebbf2a463946fd816db28c724f6ae21fc90d"
+    },
+    {
+      "text": "You ask your agent to run it. It runs the demo, and saves everything in a new folder.",
+      "file": "3101a57630ddab2f1ca766607a7732782d60b404609135fe1477f5dde5eb8ada.mp3",
+      "sha256": "ebdd45c1bb6d03564c6e91317d2631d5efae60cd66f363379099b1302357c326"
+    },
+    {
+      "text": "Here's how to read the first plot. The model learned how likely an event is, across a grid where the true answer is known.",
+      "file": "44600c43222b21b75470b9360bc16d5273bbcee64a78a1874e0297b2614fe5a5.mp3",
+      "sha256": "f0e39cc32b89a07b017ea7a5238eccf0beff85487ee2aca2025ad50d06fb4691"
+    },
+    {
+      "text": "Its average error is 0.0105. That's about one percentage point.",
+      "file": "0f51ff6f2fce5b5c153074c0bcc0e4dc186b5cf3db9ab74a63b0b634f4540328.mp3",
+      "sha256": "0d1c6059cc620af3f85b7e6235a0bccd21b821daf6b633679f1f8c0a48655662"
+    },
+    {
+      "text": "The last plot shows where three extra simulations went. The first one went to the left edge of the range.",
+      "file": "15a997b0eb72c34e9cccb96e050a1a8635d782be74940c25acf42074b6522903.mp3",
+      "sha256": "d57ed5bda457c31e2259fd3e062df5a08c970f8a717d54e37ba9bdd584c8a3d6"
+    },
+    {
+      "text": "Later, you can ask what the run found. The agent reads the saved files, and runs nothing new.",
+      "file": "274b18b62e0f73308f56185b6fd247a78912105f633994047c52e7a91e27e82c.mp3",
+      "sha256": "5e98dce688ca0ec0a8f5c83228f750b4df141e2cd6348f5698ca9b698e146945"
+    },
+    {
+      "text": "Next, a detector example. It uses synthetic liquid argon data, so anyone can run it.",
+      "file": "40adb5d78b5889636abe23c5572899679e6ade6c4c659a3df4c2674e78cd3179.mp3",
+      "sha256": "57914eb25f351a5806870d3a9ea495fb8165657fc77311b29958736f417bfc06"
+    },
+    {
+      "text": "You ask for a first model. The agent prepares the data, and trains on cheap simulations.",
+      "file": "952f7a8ebaef1c1b109062f7905b4261a77368e51b5f36135660107f2035b353.mp3",
+      "sha256": "21ee248f586330832884ffbfd77eab13921a6e368550de5b491d3dc27fd0d444"
+    },
+    {
+      "text": "Then it checks the model on more precise simulations it never saw.",
+      "file": "7b80c178f93001bff131369984a1d76b39a4f1b574d09fb30e13b8e269612d7b.mp3",
+      "sha256": "1ec54d166c2e8c4edaeac5041e69def09bb791808d6b3e546b4e3463fe46962d"
+    },
+    {
+      "text": "Here's how to read the result. On the left, each dot is one region of the detector. A perfect prediction sits at zero.",
+      "file": "d19efcf3add2f7d52be196310c8cff1fe6d69ad649f63eb0d59e71a448b331f3.mp3",
+      "sha256": "74405d2f440b85aa572e6c2d2d27c9befb7302698a4d17d35b888fd3f12cab1a"
+    },
+    {
+      "text": "Every dot sits above zero. The model predicts too high, everywhere.",
+      "file": "1a30b6205efa7270a2437a87504660af92a326d57bc833148ba5520a84182ded.mp3",
+      "sha256": "47efeef85041af538b6bec703077a06e28d1ba38dbf13b174c2f53137080840d"
+    },
+    {
+      "text": "On the right, the crosses are what was observed. None of them falls inside the model's predicted range.",
+      "file": "48ee629c1e8c256e5a0ba43879b5ca0536436599a36eed8684e9cec3955abbfc.mp3",
+      "sha256": "3f4219c2b736bce2fa22b2b7f7194a67b8fcc87204ce97b200916a8d4acbea5f"
+    },
+    {
+      "text": "What would you change? You can ask the agent to suggest one next step.",
+      "file": "63386c1b0e02c73eb8a90f04d3a69b94676341441be2ca804d44ed82fc827977.mp3",
+      "sha256": "e1d45f9bed4fac25facf89c2b06403cf8e1829b8911d3c7ceddc24bad923fb67"
+    },
+    {
+      "text": "It suggests another model and saves what will change. The data and training settings stay the same.",
+      "file": "4c7b213428bcd1126263fab458c135fb4761fb9dca4423ced8f29ab9e062577a.mp3",
+      "sha256": "b57ae0ef3da04ce69c902d2568c56fff8ac3a03234a90286960d05434ec9f83a"
+    },
+    {
+      "text": "Here you asked for a suggestion only. You can read it, then ask for the new run.",
+      "file": "4000860084d12842c53b0dc7312e20d54ee3e4df533450ac17f1ab9371281b28.mp3",
+      "sha256": "2f7944c5fc0f1467af62a27a3ee947eefdb9559e8277ae16945d720f60d3b625"
+    },
+    {
+      "text": "The new model is checked on the same data as the first one.",
+      "file": "1a64e2571fe3f12a16dd978d1634859bb967aeae89bcbe280a72f26066a9d1cd.mp3",
+      "sha256": "e91c1b404d12e2f372e44e2869b76e231a2081d375a1a1ce8ccd862b6c1779c3"
+    },
+    {
+      "text": "The new model's average error is a little lower: 0.290, instead of 0.311.",
+      "file": "a0f3ed6090f088981b1413be8f97e0462dd601253f9c86173154741a4128c31f.mp3",
+      "sha256": "e6cc60976331feca70ffe383d683863b163d3faa794d4896f7224e27741d8d21"
+    },
+    {
+      "text": "But look at its plot. Every region is still predicted too high.",
+      "file": "140e969b40e0a91eb437cac8d34d15425ed2df0b3653284c4efdfd27504d71dc.mp3",
+      "sha256": "a9a0cfad78f532f4c37cb01987cdda706f9ad9c0b1fb2072cbba9ce538625d14"
+    },
+    {
+      "text": "So neither model wins yet. That's worth knowing before you spend more time.",
+      "file": "efa61b21de442c822d03c64efb659037269daf85a801ed1e50157757ecc4852e.mp3",
+      "sha256": "41e4ff0ab08527dc9e6c226fd3f48f9ae6174fec6cbda53d1f5c4bdfda77dfa3"
+    },
+    {
+      "text": "Now, real data. This was the actual request, translated from Chinese.",
+      "file": "40e08d0f1d75c9c3ae5a1ada144459b90b72b316e865c7e4dfa5ba66e08330f8.mp3",
+      "sha256": "e1473446f0e50c61cbe6bb96a460bc8d7a1ef5325c7fbea79c0c18c7fe303c3f"
+    },
+    {
+      "text": "The agent follows the project's saved data settings and keeps the test data out.",
+      "file": "77e266a7e588123f30b10d14d560fdc762355c1f10cf75b0b77a5f1675a51935.mp3",
+      "sha256": "5c2f23b36c4cc555afaadc78f5d24bf4182cec8e11ccfefc316db17784d78d34"
+    },
+    {
+      "text": "It downloaded only a small, fixed set of development files.",
+      "file": "952f12b10dc307e8de964df48b6070f4f4668dd0c8e2029eb217941b4531e36a.mp3",
+      "sha256": "8dd854dde038c72106ae6e7f5275d11ce7a342c5746c9faf760e79917ce8ddda"
+    },
+    {
+      "text": "It trained on sixty-four regions of cheap simulations, and made eight predictions.",
+      "file": "581922c89b4860f61228efbd45fd238d017723bc90088fc62fb4b9282a7e9cf4.mp3",
+      "sha256": "8943ad674a079b05df40cd0be0c3338c8cf967a36f749e5b2c574c1cc139b262"
+    },
+    {
+      "text": "Then it checked thirty-two regions of more precise simulations. It also ran everything again, and got the same numbers.",
+      "file": "b4cb81323c43d6d503550dfc1fb6567906b354755521581175db7b5a9eb58694.mp3",
+      "sha256": "290468e6905f4c1a2be08d14f4c19c0805bbc801b75024b283fa1161eefc5410"
+    },
+    {
+      "text": "Here's how to read the plot. The larger dots are what was observed. The vertical bars show the model's predicted ranges. The dashed line is the training average.",
+      "file": "072d4588b6db1c19760a56c3e9dddb9bf34c94bb8c506d0eaeb2a00d7551fbdc.mp3",
+      "sha256": "d35c8ca397b2936793fbb6f67425dd185fa617a5ffbeb8ba11beb61738734d35"
+    },
+    {
+      "text": "On average, about 1.19 photons were detected per one thousand simulated.",
+      "file": "74cb67093b5b6efca5ca81bd89a890b31f874f7c63232954aed7df6ac0ee1444.mp3",
+      "sha256": "b34d1445bfc381d3cd48706ea55f698a324ab371edc274518ff5c20755fbc7f8"
+    },
+    {
+      "text": "The model's average error was 0.70 per one thousand. Just using the training average gave 0.51. So the simple average did better.",
+      "file": "2fa547fb08b36bc6cabd5106544aae9acb65824ef9982d4404c674f60d7f8a3b.mp3",
+      "sha256": "9a5710346291be32626519f3db2e3a73bf5fd579f6525dfea8e2be74b354e1c9"
+    },
+    {
+      "text": "27 of the 32 observed rates fell inside the model's ranges. That is about 84 percent, below the 95 percent target.",
+      "file": "706c4919d71e7e8c8e0aeb193da2346beed61a41db7ba4eac0078a0254bc219e.mp3",
+      "sha256": "0c9855bd9a5c3ab8e913c92a25ec6c865a8fd8cdfe584d82d7a1e8e2aebce7d9"
+    },
+    {
+      "text": "So this small model didn't beat the simple average. That's useful to learn early.",
+      "file": "0441acbd636f6c415885378ab9ca1594684fca5db49a3ad106b31185ad94948c.mp3",
+      "sha256": "2a245c9ff91c8e86a41a72ce7b5fc98f027700ebe0b0e7e31d432d6a81bb15be"
+    },
+    {
+      "text": "After each step, you decide what happens next. Every run keeps its settings and results.",
+      "file": "31983206c299cec0894c2ec30b855bee238cbdc341a35605362b648be82405bf.mp3",
+      "sha256": "b8b62af6615d5e1f4a47607d90b381e0b3f544483a48f3033fe31d70d09a366a"
+    },
+    {
+      "text": "You can try another idea, or stop here.",
+      "file": "03483c3ec92221964434dc215d795da854a3207cddc1f8df818ddef597bcc275.mp3",
+      "sha256": "e4c9ef3e84612f4f26ccaed7654834ba9371656ecb55f25cc9db2de70b7c4c65"
+    },
+    {
+      "text": "In the synthetic example, you can also pick a model and test it once. The test data is kept aside until you ask. The real-data check has no test step.",
+      "file": "a6661cba4b7567e35649470207643aed56830923668aa4d277f871655fe850e4.mp3",
+      "sha256": "298d82121b738e257bfec091641cd2e9371116618802e277379dd01f9be4394b"
+    },
+    {
+      "text": "If a synthetic run stops partway, the agent can recover it. Finished training is kept. Training cut off midway is not resumed.",
+      "file": "3646c0e05416e58254d3495fc2a66563325aceb8c52f2106d1579e050418aa9c.mp3",
+      "sha256": "dea927bf0050ba7891cbb1e728745773c13576195c261617c849279dbde5b08e"
+    },
+    {
+      "text": "And you can share a readable report of what you found.",
+      "file": "066cfed2f90da789b57de2c237591c8d622e1652b9d2906edf54b7af323f72c0.mp3",
+      "sha256": "34752e9ee820da7ca6ccab2b5f258457afe8d4a9e0bc3756cfbbd59b5a9ac8b8"
+    },
+    {
+      "text": "Ready to try it? Open the project in Codex or Claude Code.",
+      "file": "75524a7a0bd8765b1f9d94c41a9d50a8784fe6485867afb709cbb6fcb4c22c34.mp3",
+      "sha256": "c953a014301a03195a0f76872f16685809ff767044ee0b0949f7f229814cd15e"
+    },
+    {
+      "text": "Start with the small example. Then try the synthetic detector example.",
+      "file": "4fc36e5c8a4a303abd90dc58ba812fc0f82e290e6d469acdfbc24df8bf584830.mp3",
+      "sha256": "710576a9dff9095fd98a231119e5ef3dc29b3f77847d3b3327453dceee1399ef"
+    },
+    {
+      "text": "If you have access to the real data, you can run the real-data check too.",
+      "file": "5d9ca13b987c2622b62d0af202210cddb952165c08b19deb58b978d636fab012.mp3",
+      "sha256": "ee9d083b30f76929f118286e32d7cb1fa82e5a3401ab2d50e8288c13fbb5eb44"
+    },
+    {
+      "text": "Ask for the step you need. Read the plots. Decide what to try next.",
+      "file": "8931189d41dfa5daa528d00a42f27b82524de4eff910aab42171ac362ae3430a.mp3",
+      "sha256": "91e436a5986687de76175ec07d10ccd25d58393ebfb7f92d7a69abdf37592a63"
+    }
+  ]
+}

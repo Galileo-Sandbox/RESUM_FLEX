@@ -1,0 +1,68 @@
+{
+  "evidence": "Effective prepared/view.json and training.yaml from the accepted real pilot; only configuration and aggregate counts extracted.",
+  "training_view": "prepared root (offset view), not synthetic prepared/views/absolute",
+  "theta": {
+    "model_input": true,
+    "coordinates": "cartesian",
+    "center_source": "filename",
+    "cylindrical": {
+      "include_azimuth": true,
+      "angle_encoding": "sin_cos",
+      "rotational_symmetry": 1,
+      "angle_weighting": "none"
+    }
+  },
+  "phi": {
+    "vertex": {
+      "representation": "offset",
+      "coordinates": "cartesian"
+    },
+    "momentum": {
+      "representation": "components",
+      "coordinates": "cartesian"
+    }
+  },
+  "target": {
+    "kind": "any_channel",
+    "detector_id": null
+  },
+  "normalization": {
+    "method": "standard",
+    "fit_on": "training",
+    "fit_fidelities": null
+  },
+  "cohort": [
+    {
+      "role": "evt_train",
+      "photons_per_voxel": 1500,
+      "voxels": 64
+    },
+    {
+      "role": "evt_validation",
+      "photons_per_voxel": 1500,
+      "voxels": 16
+    },
+    {
+      "role": "rate_unlabeled",
+      "photons_per_voxel": 1500,
+      "voxels": 8
+    },
+    {
+      "role": "rate_validation",
+      "photons_per_voxel": 5000,
+      "voxels": 32
+    }
+  ],
+  "application_commit": "31ee07fbc516222dea0e49050a208daa115321de",
+  "feature_comparison": {
+    "real_pilot": "voxel centre + photon emission offset from centre + Cartesian momentum components",
+    "synthetic_training": "voxel centre + absolute photon emission position + Cartesian momentum components"
+  },
+  "donor_transfer": "Real offset view reuses donor offsets and momenta with target centre. Absolute view shifts emission positions by target centre minus donor centre.",
+  "best_checkpoint": {
+    "step": 1000,
+    "checkpoint_policy": "best LF validation",
+    "selection_split": "validation/lf",
+    "source": "model/checkpoints/best/model.json metadata"
+  }
+}

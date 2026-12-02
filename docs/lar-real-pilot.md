@@ -86,6 +86,16 @@ coordinate overlap. Selection seed 20261202 chooses 64 LF training voxels,
 validation voxels. No reserved raw file is downloaded or evaluated. Ann's saved
 split receipt is not available; this reconstructs the declared split algorithm.
 
+The effective real-pilot view uses Cartesian voxel-centre coordinates, photon
+emission offsets from that centre, and Cartesian momentum components. This is the
+prepared root view; the synthetic training example instead uses an absolute-position
+view. Features are standardized using training data only. When scoring a target
+voxel, the provider reuses another voxel's emission offsets and momenta with the
+target centre; target detection labels are used only to score the prediction.
+In this selected cohort, each LF voxel contains 1,500 simulated photons and each
+HF validation voxel contains 5,000. These counts describe this pilot, not a universal
+meaning of the LF and HF labels.
+
 Training uses [32,32] hidden widths, 1000 steps, learning rate 0.001, batch size 8,
 256 sampled photons per voxel, and seed 0. The checkpoint is selected every 100
 steps using LF validation Bernoulli log loss. The Bayesian last layer uses fixed
@@ -130,6 +140,12 @@ and model uncertainty. They are not intervals for the underlying rate alone.
 ![Real LAr pilot: observed and predicted validation rates](evidence/real-pilot/real-data-pilot.png)
 
 [Recorded acceptance and independent arithmetic](evidence/real-pilot/README.md).
+
+The first manual execution recorded repository `6531bbe`; the curated runner acceptance
+records `a929404`, followed by clean entry-point validation at `7551c2b`. The model, data
+and dependency sources were unchanged across these checkpoints; their recorded scientific
+source SHA-256 is `5763c66823bda0e399f925948c0ac44c648c31493a75f3ac4754dd505fe2e829`.
+The original execution receipts retain their own repository identities.
 
 Initial execution at integrated framework `6531bbe` gave MAE 0.000701129 and
 mixture NLL 2.957307. The LF constant baseline gave MAE 0.000506641 and NLL 2.545731.

@@ -1,89 +1,109 @@
-# RESUM_FLEX framework overview video
+# RESUM_FLEX framework overview
 
 [Play with captions](framework-overview.html) · [MP4](framework-overview.mp4) ·
-[WebVTT captions](framework-overview.vtt) · [Transcript](framework-overview-transcript.md) ·
-[Storyboard](framework-overview-storyboard.md) ([JSON](framework-overview-storyboard.json))
+[Transcript](framework-overview-transcript.md) · [Captions](framework-overview.vtt) ·
+[Storyboard](framework-overview-storyboard.md)
 
-A narrated overview (290.091 s, rendered from measured narration at 225 wpm; 1920×1080, H.264
-yuv420p + AAC, faststart) of the framework and both bundled examples. The phase 03b original
-(277 s) is preserved unchanged in [archive/phase03b](archive/phase03b/README.md).
+This walkthrough is for particle-physics researchers familiar with Monte Carlo simulation,
+without assuming knowledge of the ML implementation. A real LAr development pilot provides
+the worked example: emitted photons become binary detection labels, the network predicts
+per-photon probabilities, and averaging those probabilities gives a voxel detection rate.
 
-1. Pipeline CNP → MFGP → IVR; architecture; independent operations (unchanged).
-2. General S1 example and seed-repeat trial (historical 03b runs; the integrated 04a S1 run
-   recorded identical grid MAE, GP posterior and IVR trace).
-3. LAr, current phase 04c: integrated-source preparation and MLP/BLL baseline
-   (`--framework-source integrated`, clean framework `4d8eef3`, application `31ee07f`), then the
-   host's model choice: Fourier-θ field/BLL with every hyperparameter retained, a canonical
-   before/after proposal, explicit execution and read-only comparison.
-4. Stage recovery; selection, one final test and export shown as a **separate, labeled
-   historical 03b example** (300-step MLP). No 04c model has been selected or finalized; 04c
-   test outcomes remain reserved.
+The diagrams show the actual real-pilot inputs (voxel centre, photon emission offset and
+momentum), the training/checkpoint/development/test roles, and the application's donor-input
+scoring protocol. The result plot distinguishes the predictive mean from the predictive
+interval; a separate diagram explains last-layer uncertainty and binomial count noise.
+The latter is the scorer's count approximation, not an exact likelihood for heterogeneous
+photon-specific probabilities. Earlier-layer uncertainty, finite donor Monte Carlo error and
+model mismatch are not a complete part of that error budget.
 
-## Authorship
+The worked cohort has 64 training voxels and 16 checkpoint-validation voxels, each with
+1,500 photons. Eight further voxels receive input-only predictions. Held-out development scoring uses 32 HF voxels with 5,000 photons each; it is not the final test.
+There were 191 detected photons among those 160,000 validation photons. A constant fitted
+from training alone (123 detections / 96,000 photons) beat the small network: average errors
+were 0.51 versus 0.70 detected photons per 1,000 simulated photons. The model's predictive
+intervals covered 27/32 observed fractions, against a nominal 95.45%. This result neither
+qualifies a detector model nor reproduces Ann's unavailable benchmark.
 
-Original script, narration, storyboard, layout and renderer: **Claude Opus 5.5
-(`claude-opus-5-5`)**, phase 03b. Phase 04c revision (the model-choice scene, current/historical wording and labels,
-04c assets and this page): **Claude Opus 5.5
-(`claude-opus-5-5`)** in a separate author session. The primary agent supplied no script or
-narration. Narration is synthesized locally with libespeak-ng (`en-us`); no network or speech API.
+Two separate examples show additional supported work:
 
-## Evidence
+- The [general minimal example](../general-minimal-example.md) demonstrates GP reconstruction
+  and IVR acquisition on an analytical toy. Those stages do not run in the LAr support-model pilot.
+- The [synthetic LAr research example](../lar-study-comparison.md) demonstrates a saved model
+  proposal, execution and paired comparison. Its 24-voxel development result is synthetic;
+  it is not evidence that changing the model improves the real optical map.
 
-Current 04c numbers: `outputs/lar-training/phase04c-{baseline,field}/training-report.json`, shipped
-as `docs/evidence/phase04c/{baseline,field,comparison,independent-oracle,proposal}.json`.
-Historical numbers: `docs/evidence/phase03b/`. Plot copies and hashes:
-[framework-assets/PROVENANCE.md](framework-assets/PROVENANCE.md). Storyboard `evidence` columns
-name the field for every scene.
+Start with the [synthetic tutorial](../lar-complete-example.md) without collaborator-data
+access, or run the [real pilot](../lar-real-pilot.md) with the required NERSC access.
+Example prompts are labeled; the actual real-data request is translated into English.
+The real-pilot command is a fixed check, not an implemented autonomous real-data tuning loop.
+Users may request an individual operation or authorize a complete supported workflow.
 
-Claims and limits stated in the video:
+## Voice and authorship
 
-- 04c baseline MLP/BLL, 30 steps: MAE 0.311, bias +0.309 dense / +0.315 sparse, 0/24 inside 95%,
-  residual–y r −0.973.
-- 04c field/BLL, same hyperparameters, LF training/selection, 24 HF voxels and donors: MAE 0.290,
-  bias +0.294 / +0.281, 0/24 inside, r −0.964; mixed NLL unstable 24/24 in both, conclusion
-  withheld; best step 30 = last step in both (possibly undertrained); `winner: null`. One seed;
-  validation guided the proposal; exploratory. Not a photon-position encoding, not a GP rate
-  model, not proof of superiority. Other families: `docs/framework-integration.md`.
-- Historical 03b final test (separate archived example, not a 04c result): step 270, 3 × 512-photon
-  voxels, 3/3 inside conditional 95% intervals, MAE 0.033; 3 × 128-photon voxels excluded;
-  `evt_test` unused; no sparse-region claim.
-- Synthetic LF support models: no detector qualification, no fair comparison to LF2 + HF rate
-  models. Intervals exclude donor Monte Carlo error, training variability and misspecification;
-  mixed NLL is draw-sensitive. Test results never steer a study.
+The narration is **AI-generated**, using OpenAI `sage` with
+`gpt-4o-mini-tts-2025-03-20`. Its conversational voice instructions come from the original
+SIDERIUS video. Speech stays at its natural speed; the measured audio controls the scene
+lengths. There is no fixed video-length target, silence trimming or speed adjustment.
 
-## Regenerate
+Claude Opus 5.5 authored the narration, storyboard, flow layouts and renderer changes in
+session `664798d2-3aab-4b9a-9e63-7300e1ea89a5`. Integration incorporated the user's wording
+preferences, independent review, verified results, plot-unit conversion and the explicit
+speech-cache tool. [Authorship record](../evidence/video-natural/domain-authorship.json) ·
+[Scientific storyboard review](../evidence/video-natural/domain-review-final.md).
 
-Maintainer tool; requires Pillow, FFmpeg/FFprobe and the local libespeak-ng library.
+The original SIDERIUS request used the model alias `gpt-4o-mini-tts`. Several alias and
+December-snapshot requests timed out here; the March snapshot returned the approved opening
+successfully. This records the configuration used, without asserting the cause of the earlier
+timeouts. [Reference voice settings](../evidence/video-natural/voice-reference.json).
+
+## Saved evidence
+
+- General plots: `docs/images/s1-*.png` and the saved general-example records.
+- Synthetic model comparison: [recorded results](../evidence/phase04c/).
+- Real pilot: [cohort, arithmetic and repeat-run checks](../evidence/real-pilot/).
+- Video plot units: [conversion record](framework-assets/lar-real-pilot.provenance.json).
+  Its rates and saved predictive bounds are shown per 1,000 photons. The tutorial's original
+  percentage plot remains unchanged.
+- Figure origins: [asset provenance](framework-assets/PROVENANCE.md).
+
+The superseded [generic natural-voice draft](archive/generic-natural-draft/README.md)
+was rejected by the user for insufficient scientific detail. Earlier movies remain in [phase 04c](archive/phase04c/README.md) and
+[phase 03b](archive/phase03b/README.md). They retain their original speech and historical labels.
+
+## Rebuild the video
+
+This is a maintainer operation; watching the video requires no development tools.
+Rendering needs Python with Pillow and FFmpeg/FFprobe. The checked-in audio cache allows an
+**offline** rebuild without credentials or new API calls:
 
 ```bash
-FRAMEWORK_FFMPEG_DIR=/path/to/ffmpeg/bin outputs/lar-runtime/environment-integrated/bin/python \
-  scripts/render_framework_overview.py
+FRAMEWORK_FFMPEG_DIR=/path/to/ffmpeg/bin python scripts/render_framework_overview.py \
+  --audio-cache docs/media/framework-audio/manifest.json
 ```
 
-Edit scenes, narration (`Beat.caption`; `Beat.say` overrides pronunciation only) and layout in
-`SCENES` inside `scripts/render_framework_overview.py`. `--stills-only` writes one preview PNG per
-beat to a temporary folder without encoding. The renderer measures each synthesized narration
-segment and derives slide timing, WebVTT cues, transcript times and storyboard times from those
-actual durations; it refuses totals outside 180–300 s (`--rate` changes the speech rate, default
-225; the 03b original used 205). Output depends on the installed espeak-ng and font versions, so byte-identical output across
-machines is not expected.
+`--stills-only` renders one preview image per narrated beat without audio or FFmpeg.
+Edit `SCENES` in `scripts/render_framework_overview.py`; exact narration text, voice settings
+and clip checksums must match the manifest. A mismatch stops the render rather than spending
+money or substituting a voice. [Cached audio](framework-audio/manifest.json).
 
-## Interval naming
+When narration changes, first inspect the synthesis dry run:
 
-The video, its captions and the historical source plots say "95%" for the final-test and
-validation intervals. That label rounds the nominal two-sigma probability, 95.45%. Shipped
-final CSVs that name these columns `lower_2sigma` / `upper_2sigma` use the precise label. The
-historical artifacts shown here are retained unchanged. That includes
-`outputs/lar-delivery/test-predictions.csv`, which still names the columns `lower_95` / `upper_95`.
+```bash
+python scripts/synthesize_framework_narration.py
+```
 
-## Known limitations
+New synthesis requires `curl`, `OPENAI_API_KEY` and explicit spending authorization. Add
+`--synthesize --budget-usd 20` only within that authorization. The key is passed to curl on
+standard input, not in its command arguments or logs. Clips are reused by content hash, and
+failed requests are not retried automatically. The [cost ledger](framework-audio/cost-ledger.json)
+contains conservative request reservations, including timeouts; these are not provider bills.
 
-- The recovery scene abbreviates later-stage handling: prediction, score and
-  benchmark subprocess retries archive partial outputs (at most 3); notebook/report
-  verification is re-executed from verified stage evidence.
+The speech model is scheduled to retire on January 6, 2027. Existing cached clips and offline
+rendering remain usable; new synthesis will need a reviewed replacement after that date.
+[OpenAI speech API reference](https://developers.openai.com/api/reference/python/resources/audio/subresources/speech/methods/create).
 
-- Speech is synthesized locally; some terms use spelled-out pronunciations. No independent
-  subjective listening assessment is claimed.
-- Motion is limited to cross-fades and progressive reveals between static slides.
-- Long captions are split by character count, so intra-sentence cue boundaries are approximate;
-  sentence boundaries match measured audio.
+Each scene has one uninterrupted cached speech clip. Scene lengths are measured from audio;
+progressive visual beats and short caption cues within scenes use approximate character-based
+timing. They are not word-aligned transcripts, and playback checks assess their readability. Byte-identical
+video output across different font and FFmpeg versions is not promised.

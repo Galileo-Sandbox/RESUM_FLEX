@@ -1,0 +1,325 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:06.356
+This is RESUM_FLEX. It helps you plan expensive physics simulations.
+
+2
+00:00:06.736 --> 00:00:11.292
+Some events are rare. Simulating enough of them takes a long
+
+3
+00:00:11.292 --> 00:00:16.000
+time. So a model learns from the simulations you already have.
+
+4
+00:00:16.380 --> 00:00:20.940
+It tells you what rates to expect, and where to simulate next.
+
+5
+00:00:21.320 --> 00:00:24.313
+You don't have to write the pipeline yourself.
+
+6
+00:00:24.313 --> 00:00:27.632
+You ask your coding agent, in Codex or Claude Code.
+
+7
+00:00:28.012 --> 00:00:31.497
+Here's how the work splits. You ask, and you
+
+8
+00:00:31.497 --> 00:00:35.932
+decide. The agent runs each step, and saves what it did.
+
+9
+00:00:37.412 --> 00:00:39.847
+How do you start? With a small
+
+10
+00:00:39.847 --> 00:00:42.932
+example that needs no detector at all.
+
+11
+00:00:43.312 --> 00:00:46.241
+You ask your agent to run it. It runs the
+
+12
+00:00:46.241 --> 00:00:49.312
+demo, and saves everything in a new folder.
+
+13
+00:00:49.692 --> 00:00:52.306
+Here's how to read the first plot. The
+
+14
+00:00:52.306 --> 00:00:54.852
+model learned how likely an event is,
+
+15
+00:00:54.852 --> 00:00:57.948
+across a grid where the true answer is known.
+
+16
+00:00:58.328 --> 00:01:01.179
+Its average error is 0.0105.
+
+17
+00:01:01.179 --> 00:01:04.640
+That's about one percentage point.
+
+18
+00:01:05.020 --> 00:01:08.695
+The last plot shows where three extra simulations
+
+19
+00:01:08.695 --> 00:01:12.820
+went. The first one went to the left edge of the range.
+
+20
+00:01:13.200 --> 00:01:16.399
+Later, you can ask what the run found. The
+
+21
+00:01:16.399 --> 00:01:20.208
+agent reads the saved files, and runs nothing new.
+
+22
+00:01:21.688 --> 00:01:24.293
+Next, a detector example. It uses
+
+23
+00:01:24.293 --> 00:01:28.240
+synthetic liquid-argon data, so anyone can run it.
+
+24
+00:01:28.620 --> 00:01:31.669
+You ask for a first model. The agent
+
+25
+00:01:31.669 --> 00:01:35.988
+prepares the data, and trains on cheap simulations.
+
+26
+00:01:36.368 --> 00:01:38.637
+Then it checks the model on more
+
+27
+00:01:38.637 --> 00:01:40.976
+precise simulations it never saw.
+
+28
+00:01:41.356 --> 00:01:45.398
+Here's how to read the result. On the left, each dot is one
+
+29
+00:01:45.398 --> 00:01:49.372
+region of the detector. A perfect prediction sits at zero.
+
+30
+00:01:49.752 --> 00:01:52.392
+Every dot sits above zero. The
+
+31
+00:01:52.392 --> 00:01:55.560
+model predicts too high, everywhere.
+
+32
+00:01:55.940 --> 00:01:59.611
+On the right, the crosses are what was observed.
+
+33
+00:01:59.611 --> 00:02:03.740
+None of them falls inside the model's predicted range.
+
+34
+00:02:05.220 --> 00:02:07.313
+What would you change? You can ask
+
+35
+00:02:07.313 --> 00:02:09.468
+the agent to suggest one next step.
+
+36
+00:02:09.848 --> 00:02:12.934
+It suggests another model and saves what will
+
+37
+00:02:12.934 --> 00:02:16.568
+change. The data and training settings stay the same.
+
+38
+00:02:16.948 --> 00:02:19.455
+Here you asked for a suggestion only.
+
+39
+00:02:19.455 --> 00:02:22.300
+You can read it, then ask for the new run.
+
+40
+00:02:22.680 --> 00:02:27.048
+The new model is checked on the same data as the first one.
+
+41
+00:02:27.428 --> 00:02:30.669
+The new model's average error is a
+
+42
+00:02:30.669 --> 00:02:34.292
+little lower: 0.290, instead of 0.311.
+
+43
+00:02:34.672 --> 00:02:36.741
+But look at its plot. Every
+
+44
+00:02:36.741 --> 00:02:39.424
+region is still predicted too high.
+
+45
+00:02:39.804 --> 00:02:42.308
+So neither model wins yet. That's
+
+46
+00:02:42.308 --> 00:02:45.420
+worth knowing before you spend more time.
+
+47
+00:02:46.900 --> 00:02:49.193
+Now, real data. This was the
+
+48
+00:02:49.193 --> 00:02:52.468
+actual request, translated from Chinese.
+
+49
+00:02:52.848 --> 00:02:55.400
+The agent follows the project's saved
+
+50
+00:02:55.400 --> 00:02:58.296
+data settings and keeps the test data out.
+
+51
+00:02:58.676 --> 00:03:03.596
+It downloaded only a small, fixed set of development files.
+
+52
+00:03:03.976 --> 00:03:07.171
+It trained on sixty-four regions of cheap
+
+53
+00:03:07.171 --> 00:03:10.288
+simulations, and made eight predictions.
+
+54
+00:03:10.668 --> 00:03:14.380
+Then it checked thirty-two regions of more precise
+
+55
+00:03:14.380 --> 00:03:19.428
+simulations. It also ran everything again, and got the same numbers.
+
+56
+00:03:19.808 --> 00:03:23.408
+Here's how to read the plot. The larger dots are what
+
+57
+00:03:23.408 --> 00:03:26.668
+was observed. The vertical bars show the model's
+
+58
+00:03:26.668 --> 00:03:30.608
+predicted ranges. The dashed line is the training average.
+
+59
+00:03:30.988 --> 00:03:34.206
+On average, about 1.19 photons
+
+60
+00:03:34.206 --> 00:03:37.852
+were detected per 1,000 simulated.
+
+61
+00:03:38.232 --> 00:03:42.146
+The model's average error was 0.70 per
+
+62
+00:03:42.146 --> 00:03:46.060
+1,000. Just using the training average
+
+63
+00:03:46.060 --> 00:03:50.592
+gave 0.51. So the simple average did better.
+
+64
+00:03:50.972 --> 00:03:55.423
+27 of the 32 observed rates fell inside the
+
+65
+00:03:55.423 --> 00:04:01.220
+model's ranges. That is about 84%, below the 95% target.
+
+66
+00:04:01.600 --> 00:04:03.899
+So this small model didn't beat the
+
+67
+00:04:03.899 --> 00:04:06.856
+simple average. That's useful to learn early.
+
+68
+00:04:08.336 --> 00:04:14.744
+After each step, you decide what happens next. Every run keeps its settings and results.
+
+69
+00:04:15.124 --> 00:04:18.484
+You can try another idea, or stop here.
+
+70
+00:04:18.864 --> 00:04:24.155
+In the synthetic example, you can also pick a model and test it once. The
+
+71
+00:04:24.155 --> 00:04:29.664
+test data is kept aside until you ask. The real-data check has no test step.
+
+72
+00:04:30.044 --> 00:04:34.813
+If a synthetic run stops partway, the agent can recover it.
+
+73
+00:04:34.813 --> 00:04:40.148
+Finished training is kept. Training cut off midway is not resumed.
+
+74
+00:04:40.528 --> 00:04:44.080
+And you can share a readable report of what you found.
+
+75
+00:04:45.560 --> 00:04:50.072 line:82%
+<c.closing>Ready to try it? Open the project in Codex or Claude Code.</c>
+
+76
+00:04:50.452 --> 00:04:52.522 line:82%
+<c.closing>Start with the small example. Then</c>
+
+77
+00:04:52.522 --> 00:04:54.652 line:82%
+<c.closing>try the synthetic detector example.</c>
+
+78
+00:04:55.032 --> 00:04:57.756 line:82%
+<c.closing>If you have access to the real data,</c>
+
+79
+00:04:57.756 --> 00:05:00.480 line:82%
+<c.closing>you can run the real-data check too.</c>
+
+80
+00:05:00.860 --> 00:05:03.092 line:82%
+<c.closing>Ask for the step you need. Read</c>
+
+81
+00:05:03.092 --> 00:05:05.612 line:82%
+<c.closing>the plots. Decide what to try next.</c>
