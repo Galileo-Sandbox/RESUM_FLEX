@@ -38,3 +38,13 @@ content. They do not add a new listening assessment or a new scientific measurem
   source and output AAC packets are identical. No new TTS request was made.
 - Public tutorial and overview links still resolve to the series index; its filenames,
   hash table and explicit four-file SCP template match the current render receipts.
+
+## Playback of the corrected delivery
+
+The actual Opus producer ran the existing local HTML5 check on all four titled files
+and inspected the resulting player screenshots. Firefox 161 loaded, played and sought
+each file with an audio track and visible burned-in captions, without a media error.
+Codex independently checked that every file and SHA in
+[browser-playback.json](../../../media/series/browser-playback.json) matches the current
+render receipt and that the aggregate result passes. Playback was muted; the known
+Chromium build without H.264/AAC support is recorded separately and not counted.
