@@ -1,0 +1,93 @@
+{
+  "identity": {
+    "model": "claude-opus-5-5",
+    "session_id": "b261f53d-6e8d-4120-9cd0-e2cfc53e5019",
+    "source_revision": "b1a38e3",
+    "host": "Claude Code CLI",
+    "scenario": "Actual demonstration prompts; not historical owner messages"
+  },
+  "comparison": {
+    "compatible": true,
+    "grid_mae_left": 0.010492767600452532,
+    "grid_mae_right": 0.013768344527559045,
+    "difference_right_minus_left": 0.0032755769271065136,
+    "winner": null,
+    "interpretation": "Exploratory synthetic analytical grid; one seed pair cannot establish generalization. IVR design-point acquisition is distinct from this model-training follow-up."
+  },
+  "proposal": {
+    "application": "s1",
+    "baseline": "<checkout>/outputs/video-demo/baseline",
+    "baseline_sha256": "55acafd586e8bd1703cc14a8b0fbaa793e8bba0ecdd1e94bf69e5895caaf2bc6",
+    "evidence": {
+      "path": "<checkout>/outputs/video-demo/baseline/study-result.json",
+      "sha256": "55acafd586e8bd1703cc14a8b0fbaa793e8bba0ecdd1e94bf69e5895caaf2bc6",
+      "field": "grid_mae",
+      "value": 0.010492767600452532
+    },
+    "rationale": "Baseline analytical-grid residual (study-result.json grid_residual, grid_mae=0.01049) shows a structured, mostly negative pattern: all 183 cells with |r|>0.03 are underestimates in theta [-0.458,-0.153], minimum -0.0392 at theta=-0.288, phi=-0.051, with overestimates up to +0.024 for theta>0.36 at negative phi. Repeat CNP training sampling with seed 1, keeping initialization, grid context (123), GP data and IVR seeds fixed, to check whether this residual pattern and grid MAE are sensitive to training sampling. One repeat cannot establish robustness or a seed distribution. Coverage-test results were not used.",
+    "config_diff": {
+      "training.seed": {
+        "before": 0,
+        "after": 1
+      }
+    },
+    "interpretation": "CNP training sampling seed only; initialization and evaluation seeds fixed. Analytical grid used to guide this trial."
+  },
+  "plots": [
+    "baseline-reconstruction.png",
+    "trial-reconstruction.png"
+  ],
+  "turns": [
+    {
+      "id": "01",
+      "exact_demonstration_user_prompt": "Run the complete general minimal example in this checkout, using the default configuration and a fresh output directory outputs/video-demo/baseline. Explain what the CNP, MFGP and IVR stages produced, and point me to the plots. Do not change source code or launch any additional scientific run.\n",
+      "successful_commands": [
+        "pixi run demo --output-dir \"outputs/video-demo/baseline\""
+      ],
+      "invoked_skills": [
+        "run-study"
+      ]
+    },
+    {
+      "id": "02",
+      "exact_demonstration_user_prompt": "Inspect that saved run only. Explain the analytical-grid reconstruction error and what the IVR uncertainty trace does and does not establish. Do not train, acquire new points, install packages, or fill in missing measurements. For this development discussion, use only the analytical-grid and IVR evidence; do not use coverage-test results to propose or choose a follow-up.\n",
+      "successful_commands": [
+        "python3 scripts/s1_studies.py diagnose outputs/video-demo/baseline"
+      ],
+      "invoked_skills": [
+        "diagnose-study"
+      ]
+    },
+    {
+      "id": "03",
+      "exact_demonstration_user_prompt": "Propose one CNP training sampling-seed repeat using the saved analytical-grid evidence. Keep the grid, GP data and IVR settings fixed. Save the proposal at outputs/video-demo/sampling-seed-proposal.json, but do not execute it. Do not use coverage-test results to choose the follow-up. Explain the exact change, what question it tests, and what one repeat cannot establish.\n",
+      "successful_commands": [
+        "python3 scripts/s1_studies.py propose outputs/video-demo/baseline --seed 1 --rationale 'Baseline analytical-grid residual (study-result.json grid_residual, grid_mae=0.01049) shows a structured, mostly negative pattern: all 183 cells with |r|>0.03 are underestimates in theta [-0.458,-0.153], minimum -0.0392 at theta=-0.288, phi=-0.051, with overestimates up to +0.024 for theta>0.36 at negative phi. Repeat CNP training sampling with seed 1, keeping initialization, grid context (123), GP data and IVR seeds fixed, to check whether this residual pattern and grid MAE are sensitive to training sampling. One repeat cannot establish robustness or a seed distribution. Coverage-test results were not used.' --output outputs/video-demo/sampling-seed-proposal.json"
+      ],
+      "invoked_skills": [
+        "propose-study-trial"
+      ]
+    },
+    {
+      "id": "04",
+      "exact_demonstration_user_prompt": "Run the saved proposal in outputs/video-demo/trial, then compare it with the baseline. Explain the measured difference and the limits of this one repeat. You may carry out both execution and comparison without asking me to approve each internal stage. Do not change source code, run any additional experiment, or use coverage-test results to choose a winner.\n",
+      "successful_commands": [
+        "pixi run demo --proposal outputs/video-demo/sampling-seed-proposal.json --output-dir \"outputs/video-demo/trial\"",
+        "python3 scripts/s1_studies.py compare outputs/video-demo/baseline outputs/video-demo/trial"
+      ],
+      "invoked_skills": [
+        "execute-study-trial"
+      ]
+    }
+  ],
+  "notes": [
+    "These are real demonstration prompts, not owner historical messages. Edited excerpts must be labeled.",
+    "The recorder initially blocked read-only JSON analysis; the same session completed it after correcting the allowlist without a scientific rerun. Do not teach per-JSON approval.",
+    "Inspection-only turns launched no scientific run. Proposal-only turn saved one file. Turn4 authorized execution and comparison together.",
+    "Host originally called the IVR trace an average; corrected to integrated predictive variance. Use verified terminology.",
+    "Trial grid MAE is higher, not an improvement. Comparison compatible=true winner=null. One repeat does not establish robustness or an architecture winner.",
+    "Only training.seed0->1 changes; init0, grid context123, GP data0, IVR0 remain. GP outputs can still change with new CNP predictions.",
+    "Do not use coverage diagnostics as follow-up evidence.",
+    "Actual full sanitized trace and responses retained in session.json; this authored-input subset excludes coverage and unverified interpretations."
+  ]
+}

@@ -1,0 +1,1108 @@
+{
+ "format": 1,
+ "series": "RESUM_FLEX",
+ "authored_by": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",
+ "rule": "One whole clip per scene; clip text = beats' say (or caption) joined by single spaces. Reuse only exact request hashes; no estimated mid-clip cuts.",
+ "budget": {
+  "voice": {
+   "model": "gpt-4o-mini-tts-2025-03-20",
+   "voice": "sage"
+  },
+  "instructions_sha256": "1c349290a98e8fed11aebbcac885a43c4747c73cf069a5dbd26f1f35d45cacc5",
+  "reserved_before_usd": 13.4,
+  "new_requests": 21,
+  "new_characters": 11798,
+  "reservation_per_request_usd": 0.2,
+  "projected_reserved_usd": 17.6,
+  "authorized_total_usd": 20.0,
+  "headroom_after_usd": 2.4,
+  "note": "Dry run only; no request has been sent. Conservative reservations, not provider billing."
+ },
+ "episodes": [
+  {
+   "n": 1,
+   "title": "Surrogate Modelling and Optimization",
+   "subtitle": "CNP → MFGP → Active Learning",
+   "scenes": [
+    {
+     "id": "e1-cover",
+     "title": "RESUM_FLEX: Surrogate Modelling and Optimization",
+     "source": "new (audit opening)",
+     "beats": [
+      {
+       "caption": "This is RESUM_FLEX: surrogate modelling and optimization.",
+       "say": "This is RESUM FLEX: surrogate modelling and optimization."
+      },
+      {
+       "caption": "Rare outcomes need many expensive simulations.",
+       "say": null
+      },
+      {
+       "caption": "A surrogate learns from simulated outcomes to predict probabilities or rates.",
+       "say": null
+      },
+      {
+       "caption": "In this first episode, we follow the small example all the way through: event probabilities, a rate curve with uncertainty, and the next simulation to run.",
+       "say": null
+      },
+      {
+       "caption": "Here, we choose that next simulation to reduce uncertainty.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "This is RESUM FLEX: surrogate modelling and optimization. Rare outcomes need many expensive simulations. A surrogate learns from simulated outcomes to predict probabilities or rates. In this first episode, we follow the small example all the way through: event probabilities, a rate curve with uncertainty, and the next simulation to run. Here, we choose that next simulation to reduce uncertainty.",
+      "characters": 398,
+      "request_sha256": "c3956713640eb3494d2914f1720c4ae695559a40ae97c617e1d4d671dd2b3e48",
+      "file": "c3956713640eb3494d2914f1720c4ae695559a40ae97c617e1d4d671dd2b3e48.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e1-events",
+     "title": "A known problem: events and rates",
+     "source": "old:s1-question",
+     "beats": [
+      {
+       "caption": "Start with a toy where the truth is known.",
+       "say": null
+      },
+      {
+       "caption": "Each simulation trial has a design setting, theta. Each event inside it has its own condition, phi. Both run from minus one to one.",
+       "say": null
+      },
+      {
+       "caption": "The chance that an event succeeds is a smooth bump. It peaks at forty percent, near theta 0.2 and phi minus 0.2.",
+       "say": null
+      },
+      {
+       "caption": "Each event's outcome is a coin flip with that probability: one or zero.",
+       "say": null
+      },
+      {
+       "caption": "Two quantities matter here. The event probability depends on theta and phi.",
+       "say": null
+      },
+      {
+       "caption": "The rate of a design averages over uniformly sampled event conditions, so it depends on theta alone.",
+       "say": null
+      },
+      {
+       "caption": "That rate is what a design decision needs.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Start with a toy where the truth is known. Each simulation trial has a design setting, theta. Each event inside it has its own condition, phi. Both run from minus one to one. The chance that an event succeeds is a smooth bump. It peaks at forty percent, near theta 0.2 and phi minus 0.2. Each event's outcome is a coin flip with that probability: one or zero. Two quantities matter here. The event probability depends on theta and phi. The rate of a design averages over uniformly sampled event conditions, so it depends on theta alone. That rate is what a design decision needs.",
+      "characters": 579,
+      "request_sha256": "c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803",
+      "file": "c41fcd3a722935fd6d5f7c71807a651e56c48a4ce8349a82cc4b2b0a6a315803.mp3",
+      "status": "reuse",
+      "location": "repo:docs/media/framework-audio",
+      "duration_s": 44.16,
+      "identical_to_old_scene": "s1-question"
+     }
+    },
+    {
+     "id": "e1-cnp",
+     "title": "Learning event probabilities: the CNP",
+     "source": "edit:s1-cnp",
+     "beats": [
+      {
+       "caption": "The first model is a conditional neural process, or CNP.",
+       "say": "The first model is a conditional neural process, or C N P."
+      },
+      {
+       "caption": "For one trial, it sees a context set: some events with their theta, phi and outcome.",
+       "say": null
+      },
+      {
+       "caption": "It encodes each one, and averages them into a summary of that trial.",
+       "say": null
+      },
+      {
+       "caption": "Then, for a new target event, it combines that summary with the event's phi and predicts its probability. Theta enters through the context summary; every event in a trial shares that theta.",
+       "say": null
+      },
+      {
+       "caption": "Training runs five hundred steps, sixteen trials at a time, a hundred and twenty-eight events each, with thirty-two to ninety-six of them as context.",
+       "say": null
+      },
+      {
+       "caption": "It learns from the zero and one outcomes. Training does not use the true probability.",
+       "say": null
+      },
+      {
+       "caption": "Note one difference from the real liquid-argon network later. Here, context outcomes are inputs.",
+       "say": null
+      },
+      {
+       "caption": "Because the truth is known, we can check the result.",
+       "say": null
+      },
+      {
+       "caption": "The grid error, the average absolute difference between predicted and known event probability, is 0.0105.",
+       "say": null
+      },
+      {
+       "caption": "The residual is prediction minus truth.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "The first model is a conditional neural process, or C N P. For one trial, it sees a context set: some events with their theta, phi and outcome. It encodes each one, and averages them into a summary of that trial. Then, for a new target event, it combines that summary with the event's phi and predicts its probability. Theta enters through the context summary; every event in a trial shares that theta. Training runs five hundred steps, sixteen trials at a time, a hundred and twenty-eight events each, with thirty-two to ninety-six of them as context. It learns from the zero and one outcomes. Training does not use the true probability. Note one difference from the real liquid-argon network later. Here, context outcomes are inputs. Because the truth is known, we can check the result. The grid error, the average absolute difference between predicted and known event probability, is 0.0105. The residual is prediction minus truth.",
+      "characters": 934,
+      "request_sha256": "8f7de6f6e5903791bd46809449a128ea6184926e24c268c7eb0dad44642bc9d4",
+      "file": "8f7de6f6e5903791bd46809449a128ea6184926e24c268c7eb0dad44642bc9d4.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e1-mfgp",
+     "title": "Three levels, one rate curve: MFGP",
+     "source": "old:s1-mfgp",
+     "beats": [
+      {
+       "caption": "Next, a multi-fidelity Gaussian process, or M F G P, turns those predictions into a rate curve, with uncertainty.",
+       "say": null
+      },
+      {
+       "caption": "It gets three levels of evidence.",
+       "say": null
+      },
+      {
+       "caption": "First, the network's averaged prediction at eighty cheap settings of theta, using sixty-four events each, half of them as context.",
+       "say": null
+      },
+      {
+       "caption": "Second, its averaged prediction at eight richer settings, with a hundred and twenty-eight events each.",
+       "say": null
+      },
+      {
+       "caption": "Third, the raw fraction of target events that succeeded, at those same eight settings.",
+       "say": null
+      },
+      {
+       "caption": "These are three views of one simulator, not three different simulators. The Gaussian process learns how the levels relate, and interpolates the mean rate across theta.",
+       "say": null
+      },
+      {
+       "caption": "In the plot, you see the known rate, the model's mean and its band, and the raw fractions.",
+       "say": null
+      },
+      {
+       "caption": "The one-sigma band describes new noisy high-fidelity fractions, including fitted observation noise. It is not just uncertainty in the mean rate. The network's own uncertainty is not passed in.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Next, a multi-fidelity Gaussian process, or M F G P, turns those predictions into a rate curve, with uncertainty. It gets three levels of evidence. First, the network's averaged prediction at eighty cheap settings of theta, using sixty-four events each, half of them as context. Second, its averaged prediction at eight richer settings, with a hundred and twenty-eight events each. Third, the raw fraction of target events that succeeded, at those same eight settings. These are three views of one simulator, not three different simulators. The Gaussian process learns how the levels relate, and interpolates the mean rate across theta. In the plot, you see the known rate, the model's mean and its band, and the raw fractions. The one-sigma band describes new noisy high-fidelity fractions, including fitted observation noise. It is not just uncertainty in the mean rate. The network's own uncertainty is not passed in.",
+      "characters": 920,
+      "request_sha256": "ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416",
+      "file": "ecb8e725ba453dd31b8f4b5f97ea9a33470d34c6d00e5ae60a2941678bc24416.mp3",
+      "status": "reuse",
+      "location": "repo:docs/media/framework-audio",
+      "duration_s": 66.216,
+      "identical_to_old_scene": "s1-mfgp"
+     }
+    },
+    {
+     "id": "e1-ivr",
+     "title": "Choosing the next simulation: active learning with IVR",
+     "source": "edit:s1-ivr",
+     "beats": [
+      {
+       "caption": "Where should the next simulation go?",
+       "say": null
+      },
+      {
+       "caption": "This is active learning: the current model chooses what to simulate next.",
+       "say": null
+      },
+      {
+       "caption": "Here the criterion is integrated variance reduction, or IVR.",
+       "say": "Here the criterion is integrated variance reduction, or I V R."
+      },
+      {
+       "caption": "For each candidate theta, it asks: if we simulated here, how much would the uncertainty in the mean rate, across all of theta, shrink? It picks the largest expected reduction.",
+       "say": null
+      },
+      {
+       "caption": "Then it simulates a hundred and twenty-eight new events there. It adds the network's prediction and the raw fraction, refits the Gaussian process, and repeats. The network itself is not retrained.",
+       "say": null
+      },
+      {
+       "caption": "Three picks: theta minus one, then 0.29, then minus 0.65.",
+       "say": null
+      },
+      {
+       "caption": "The first pick lies at the boundary. It was chosen for its expected uncertainty reduction, not because the true curve was known to be wrong.",
+       "say": null
+      },
+      {
+       "caption": "The saved trace tracks a related but different quantity: the predictive variance integrated over theta, which also includes fitted observation noise and changes as the model is refit.",
+       "say": null
+      },
+      {
+       "caption": "It fell from 0.0029 to 0.0022, about twenty-four percent. That's less uncertainty, not a proven gain in accuracy.",
+       "say": null
+      },
+      {
+       "caption": "The toolkit is general, and liquid argon is one application. In the real pilot that follows, only the data, event-model and validation parts run. There's no Gaussian process or active learning there yet.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Where should the next simulation go? This is active learning: the current model chooses what to simulate next. Here the criterion is integrated variance reduction, or I V R. For each candidate theta, it asks: if we simulated here, how much would the uncertainty in the mean rate, across all of theta, shrink? It picks the largest expected reduction. Then it simulates a hundred and twenty-eight new events there. It adds the network's prediction and the raw fraction, refits the Gaussian process, and repeats. The network itself is not retrained. Three picks: theta minus one, then 0.29, then minus 0.65. The first pick lies at the boundary. It was chosen for its expected uncertainty reduction, not because the true curve was known to be wrong. The saved trace tracks a related but different quantity: the predictive variance integrated over theta, which also includes fitted observation noise and changes as the model is refit. It fell from 0.0029 to 0.0022, about twenty-four percent. That's less uncertainty, not a proven gain in accuracy. The toolkit is general, and liquid argon is one application. In the real pilot that follows, only the data, event-model and validation parts run. There's no Gaussian process or active learning there yet.",
+      "characters": 1247,
+      "request_sha256": "456552d252f507a853d0e2090f418bdd827887a97a0b924e7a3f2842e08772bb",
+      "file": "456552d252f507a853d0e2090f418bdd827887a97a0b924e7a3f2842e08772bb.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The Liquid-Argon Optical Map",
+   "subtitle": "Photons → detection labels → a checked pilot",
+   "scenes": [
+    {
+     "id": "e2-cover",
+     "title": "Episode 2: the liquid-argon optical map",
+     "source": "new",
+     "beats": [
+      {
+       "caption": "Episode two: the liquid-argon optical map.",
+       "say": null
+      },
+      {
+       "caption": "We follow one fixed development pilot on real simulation data: from photons to detection labels, a small network, and how its predictions score.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Episode two: the liquid-argon optical map. We follow one fixed development pilot on real simulation data: from photons to detection labels, a small network, and how its predictions score.",
+      "characters": 187,
+      "request_sha256": "0a2a8fb0032f6444e52448f5a4d934a7ffa9c4b53ce6985e5ef45e1ec989078a",
+      "file": "0a2a8fb0032f6444e52448f5a4d934a7ffa9c4b53ce6985e5ef45e1ec989078a.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e2-question",
+     "title": "What are we trying to predict?",
+     "source": "old:01-question",
+     "beats": [
+      {
+       "caption": "RESUM_FLEX helps build models from expensive simulations. Here we use it for a liquid-argon optical map.",
+       "say": "RESUM FLEX helps build models from expensive simulations. Here we use it for a liquid-argon optical map."
+      },
+      {
+       "caption": "The question is simple. A photon starts somewhere in the argon. What's the chance any sensor sees it?",
+       "say": null
+      },
+      {
+       "caption": "In the simulation, each emitted photon is one event. Its outcome is one if at least one channel detected it, and zero if none did.",
+       "say": null
+      },
+      {
+       "caption": "A photon can leave several hit records. It still counts once.",
+       "say": null
+      },
+      {
+       "caption": "For one voxel, the observed rate is just k detected photons out of N simulated.",
+       "say": null
+      },
+      {
+       "caption": "That number carries Monte Carlo uncertainty. With few detections, it's noisy.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "RESUM FLEX helps build models from expensive simulations. Here we use it for a liquid-argon optical map. The question is simple. A photon starts somewhere in the argon. What's the chance any sensor sees it? In the simulation, each emitted photon is one event. Its outcome is one if at least one channel detected it, and zero if none did. A photon can leave several hit records. It still counts once. For one voxel, the observed rate is just k detected photons out of N simulated. That number carries Monte Carlo uncertainty. With few detections, it's noisy.",
+      "characters": 557,
+      "request_sha256": "65bdee59f0bcf5d1d4cf5a72a2047bc4f1b9d9183fdbc11d27127553094b3e82",
+      "file": "65bdee59f0bcf5d1d4cf5a72a2047bc4f1b9d9183fdbc11d27127553094b3e82.mp3",
+      "status": "reuse",
+      "location": "repo:docs/media/framework-audio",
+      "duration_s": 43.8,
+      "identical_to_old_scene": "01-question"
+     }
+    },
+    {
+     "id": "e2-count",
+     "title": "Hit records versus detected photons",
+     "source": "e34:episode-2 count insert",
+     "beats": [
+      {
+       "caption": "Here's a small illustration.",
+       "say": null
+      },
+      {
+       "caption": "Three simulated photons leave two, zero and one optical-hit records.",
+       "say": null
+      },
+      {
+       "caption": "That's three records, but two detected photons. The labels are one, zero, one.",
+       "say": null
+      },
+      {
+       "caption": "So k is two, N is three, and the observed fraction is two thirds.",
+       "say": null
+      },
+      {
+       "caption": "In the pinned application, a label records whether a photon has any optical-hit record.",
+       "say": null
+      },
+      {
+       "caption": "Building that label adds no photoelectron or electronics model.",
+       "say": null
+      },
+      {
+       "caption": "Which detector effects the upstream simulation already includes depends on its campaign configuration.",
+       "say": null
+      },
+      {
+       "caption": "A separate, newer test tool in the upstream application also counts successes, k out of R, for repeated runs of one fixed photon. It is not part of this pilot.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Here's a small illustration. Three simulated photons leave two, zero and one optical-hit records. That's three records, but two detected photons. The labels are one, zero, one. So k is two, N is three, and the observed fraction is two thirds. In the pinned application, a label records whether a photon has any optical-hit record. Building that label adds no photoelectron or electronics model. Which detector effects the upstream simulation already includes depends on its campaign configuration. A separate, newer test tool in the upstream application also counts successes, k out of R, for repeated runs of one fixed photon. It is not part of this pilot.",
+      "characters": 657,
+      "request_sha256": "18bc02111d95fea36d9265ccd94e70aaa9613086e68cc6b006434f80c77bafd6",
+      "file": "18bc02111d95fea36d9265ccd94e70aaa9613086e68cc6b006434f80c77bafd6.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e2-model",
+     "title": "How the model turns photons into a rate",
+     "source": "edit:02-model",
+     "beats": [
+      {
+       "caption": "Here's how the model works. Each photon goes in with three things: the voxel centre, where the photon starts relative to that centre, and its momentum components.",
+       "say": null
+      },
+      {
+       "caption": "A small neural network, a multilayer perceptron, or MLP, maps those inputs to one number: the probability that this photon is detected. It learns from zeros and ones. Detected or not. Unlike the CNP in episode one, it gets no labelled examples when it predicts.",
+       "say": "A small neural network, a multilayer perceptron, or M L P, maps those inputs to one number: the probability that this photon is detected. It learns from zeros and ones. Detected or not. Unlike the C N P in episode one, it gets no labelled examples when it predicts."
+      },
+      {
+       "caption": "Average that probability over a voxel's photons, and you get the voxel's predicted rate.",
+       "say": null
+      },
+      {
+       "caption": "Then compare it with counts. For scoring, we approximate the count distribution with a binomial model at that averaged probability.",
+       "say": null
+      },
+      {
+       "caption": "Input scaling is fitted on the training voxels only. Validation and test photons do not contribute to that scaling.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Here's how the model works. Each photon goes in with three things: the voxel centre, where the photon starts relative to that centre, and its momentum components. A small neural network, a multilayer perceptron, or M L P, maps those inputs to one number: the probability that this photon is detected. It learns from zeros and ones. Detected or not. Unlike the C N P in episode one, it gets no labelled examples when it predicts. Average that probability over a voxel's photons, and you get the voxel's predicted rate. Then compare it with counts. For scoring, we approximate the count distribution with a binomial model at that averaged probability. Input scaling is fitted on the training voxels only. Validation and test photons do not contribute to that scaling.",
+      "characters": 765,
+      "request_sha256": "b3ae5614c234cebeca8d9d50eac99f0d32955423f9b63938cdb17aeebbac0f08",
+      "file": "b3ae5614c234cebeca8d9d50eac99f0d32955423f9b63938cdb17aeebbac0f08.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e2-data",
+     "title": "Real LAr data: training and validation",
+     "source": "old:04-split",
+     "beats": [
+      {
+       "caption": "Now the real data. This is the actual request, translated into English: assign an agent to test performance on the real data.",
+       "say": null
+      },
+      {
+       "caption": "The first job is the split. The agent reconstructs the declared split from the application's manifests, using the declared algorithm and seed. The original saved split receipt isn't available, so this is a reconstruction.",
+       "say": null
+      },
+      {
+       "caption": "Positions assigned to the test set are excluded. Their files are never downloaded.",
+       "say": null
+      },
+      {
+       "caption": "From what's left, it picked a fixed, small development set.",
+       "say": null
+      },
+      {
+       "caption": "Sixty-four voxels for training, at fifteen hundred photons each. Ninety-six thousand photons, and a hundred twenty-three were detected.",
+       "say": null
+      },
+      {
+       "caption": "Sixteen more voxels decide which training checkpoint to keep.",
+       "say": null
+      },
+      {
+       "caption": "Eight voxels get predictions without labels, just to show the model's output.",
+       "say": null
+      },
+      {
+       "caption": "And thirty-two high-fidelity voxels, with five thousand photons each in this cohort, form a held-out development check, separate from checkpoint selection.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Now the real data. This is the actual request, translated into English: assign an agent to test performance on the real data. The first job is the split. The agent reconstructs the declared split from the application's manifests, using the declared algorithm and seed. The original saved split receipt isn't available, so this is a reconstruction. Positions assigned to the test set are excluded. Their files are never downloaded. From what's left, it picked a fixed, small development set. Sixty-four voxels for training, at fifteen hundred photons each. Ninety-six thousand photons, and a hundred twenty-three were detected. Sixteen more voxels decide which training checkpoint to keep. Eight voxels get predictions without labels, just to show the model's output. And thirty-two high-fidelity voxels, with five thousand photons each in this cohort, form a held-out development check, separate from checkpoint selection.",
+      "characters": 922,
+      "request_sha256": "9a833a66b32cfef1abe48134b530614f6b606a5710f4f82ed607963b2778a91b",
+      "file": "9a833a66b32cfef1abe48134b530614f6b606a5710f4f82ed607963b2778a91b.mp3",
+      "status": "reuse",
+      "location": "repo:docs/media/framework-audio",
+      "duration_s": 58.416,
+      "identical_to_old_scene": "04-split"
+     }
+    },
+    {
+     "id": "e2-checks",
+     "title": "Three different checks, kept apart",
+     "source": "old:05-checks",
+     "beats": [
+      {
+       "caption": "There are three different checks here, and it's worth keeping them apart.",
+       "say": null
+      },
+      {
+       "caption": "Training runs its full thousand steps. Every hundred steps, the sixteen checkpoint voxels are scored, and the best stored step is kept. That's model selection, not an independent test.",
+       "say": null
+      },
+      {
+       "caption": "The thirty-two high-fidelity voxels provide the development score.",
+       "say": null
+      },
+      {
+       "caption": "The final test isn't opened at all.",
+       "say": null
+      },
+      {
+       "caption": "At prediction time, detection labels are never inputs. The trained model sees only photon features; the validation labels are used afterwards, for scoring.",
+       "say": null
+      },
+      {
+       "caption": "The eight input-only voxels are simply predicted from their own photons.",
+       "say": null
+      },
+      {
+       "caption": "The thirty-two scored voxels follow the application’s declared donor-scoring protocol. We follow that protocol here; we are not claiming it is superior to using own-photon inputs.",
+       "say": null
+      },
+      {
+       "caption": "Each target keeps its own voxel centre, but borrows the photon offsets and momenta from another scored voxel.",
+       "say": null
+      },
+      {
+       "caption": "That reuse only makes sense if photons are sampled the same way in every voxel. It's an assumption, and we state it.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "There are three different checks here, and it's worth keeping them apart. Training runs its full thousand steps. Every hundred steps, the sixteen checkpoint voxels are scored, and the best stored step is kept. That's model selection, not an independent test. The thirty-two high-fidelity voxels provide the development score. The final test isn't opened at all. At prediction time, detection labels are never inputs. The trained model sees only photon features; the validation labels are used afterwards, for scoring. The eight input-only voxels are simply predicted from their own photons. The thirty-two scored voxels follow the application’s declared donor-scoring protocol. We follow that protocol here; we are not claiming it is superior to using own-photon inputs. Each target keeps its own voxel centre, but borrows the photon offsets and momenta from another scored voxel. That reuse only makes sense if photons are sampled the same way in every voxel. It's an assumption, and we state it.",
+      "characters": 997,
+      "request_sha256": "d08a06e27e4af87c108d978bd2f6f369911d1cb8f96aa23e4a33592bed304826",
+      "file": "d08a06e27e4af87c108d978bd2f6f369911d1cb8f96aa23e4a33592bed304826.mp3",
+      "status": "reuse",
+      "location": "repo:docs/media/framework-audio",
+      "duration_s": 68.16,
+      "identical_to_old_scene": "05-checks"
+     }
+    },
+    {
+     "id": "e2-result",
+     "title": "Reading the result",
+     "source": "edit:06-result",
+     "beats": [
+      {
+       "caption": "Here's the plot. Teal points are what the simulation observed in each validation voxel. On average, about 1.19 photons were detected per thousand.",
+       "say": null
+      },
+      {
+       "caption": "Purple bars show the model's predictive range, about 95 percent, for an observed fraction, with a dot at its predictive mean. The grey dashed line is the simplest possible model: one constant rate, taken from the training data.",
+       "say": null
+      },
+      {
+       "caption": "The question is whether the network beats that line. It doesn't. The average error per voxel is 0.70 per thousand for the network, and 0.51 for the constant.",
+       "say": null
+      },
+      {
+       "caption": "The negative log probability of the observed counts is also lower for the constant. Lower is better, but its score leaves out uncertainty in the fitted constant rate.",
+       "say": null
+      },
+      {
+       "caption": "On the right, a good model would put points along the diagonal. These scatter. The correlation is close to zero.",
+       "say": null
+      },
+      {
+       "caption": "Keep the statistics in mind. There are only about six detected photons per voxel on average, so finite Monte Carlo statistics matter when you read each point.",
+       "say": null
+      },
+      {
+       "caption": "The network also predicted about twenty-six percent too high on average.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Here's the plot. Teal points are what the simulation observed in each validation voxel. On average, about 1.19 photons were detected per thousand. Purple bars show the model's predictive range, about 95 percent, for an observed fraction, with a dot at its predictive mean. The grey dashed line is the simplest possible model: one constant rate, taken from the training data. The question is whether the network beats that line. It doesn't. The average error per voxel is 0.70 per thousand for the network, and 0.51 for the constant. The negative log probability of the observed counts is also lower for the constant. Lower is better, but its score leaves out uncertainty in the fitted constant rate. On the right, a good model would put points along the diagonal. These scatter. The correlation is close to zero. Keep the statistics in mind. There are only about six detected photons per voxel on average, so finite Monte Carlo statistics matter when you read each point. The network also predicted about twenty-six percent too high on average.",
+      "characters": 1044,
+      "request_sha256": "fc3cdf55091857fcb81050e95c1aa78c58b4505c7b6e9c2544d2c988dc3940bb",
+      "file": "fc3cdf55091857fcb81050e95c1aa78c58b4505c7b6e9c2544d2c988dc3940bb.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e2-uncertainty",
+     "title": "What the uncertainty does, and doesn't, cover",
+     "source": "edit:07-uncertainty",
+     "beats": [
+      {
+       "caption": "The network's uncertainty comes from a Bayesian last layer.",
+       "say": null
+      },
+      {
+       "caption": "Only the final layer is treated as uncertain; the earlier layers stay fixed. A Gaussian approximation is centred on the trained final weights. Its width reflects how sharply the training photon labels constrain those weights, plus a fixed prior strength.",
+       "say": null
+      },
+      {
+       "caption": "Sampling these weights gives a spread of possible rates.",
+       "say": null
+      },
+      {
+       "caption": "Each possible rate then predicts a spread of counts, from that binomial approximation.",
+       "say": null
+      },
+      {
+       "caption": "Together, those make the plotted predictive intervals.",
+       "say": null
+      },
+      {
+       "caption": "They cover 27 of the 32 observed voxels. At about ninety-five percent, you'd expect about thirty.",
+       "say": null
+      },
+      {
+       "caption": "They leave out uncertainty in the earlier layers and the finite donor sample. They do not provide a full account of model mismatch, or sensitivity to the fixed prior.",
+       "say": null
+      },
+      {
+       "caption": "So read them as conditional intervals, not a full error budget.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "The network's uncertainty comes from a Bayesian last layer. Only the final layer is treated as uncertain; the earlier layers stay fixed. A Gaussian approximation is centred on the trained final weights. Its width reflects how sharply the training photon labels constrain those weights, plus a fixed prior strength. Sampling these weights gives a spread of possible rates. Each possible rate then predicts a spread of counts, from that binomial approximation. Together, those make the plotted predictive intervals. They cover 27 of the 32 observed voxels. At about ninety-five percent, you'd expect about thirty. They leave out uncertainty in the earlier layers and the finite donor sample. They do not provide a full account of model mismatch, or sensitivity to the fixed prior. So read them as conditional intervals, not a full error budget.",
+      "characters": 842,
+      "request_sha256": "86631f1bc19e39dc8c7cebd573267bf61c10ff37edae10c9eb17717cf56117dd",
+      "file": "86631f1bc19e39dc8c7cebd573267bf61c10ff37edae10c9eb17717cf56117dd.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e2-close",
+     "title": "What the agent checked, and what this is not",
+     "source": "edit:08-next",
+     "beats": [
+      {
+       "caption": "Before trusting any of this, the agent checks it.",
+       "say": null
+      },
+      {
+       "caption": "It recounted all hundred and twelve labeled files from the raw records. It recomputed the likelihood independently. Then it reran training and scoring from scratch, and every array matched exactly, on the same machine.",
+       "say": null
+      },
+      {
+       "caption": "What would you try next? Look at the residuals against position, and form one hypothesis.",
+       "say": null
+      },
+      {
+       "caption": "The real pilot doesn't do that loop yet. It's a fixed run.",
+       "say": null
+      },
+      {
+       "caption": "This checks our fixed development pilot.",
+       "say": null
+      },
+      {
+       "caption": "Ann's completed benchmark outputs were not available, and our pilot settings also differ, so this is not a reproduction of her full benchmark.",
+       "say": null
+      },
+      {
+       "caption": "Next, in episode three, we go back to the small example and read its saved results.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Before trusting any of this, the agent checks it. It recounted all hundred and twelve labeled files from the raw records. It recomputed the likelihood independently. Then it reran training and scoring from scratch, and every array matched exactly, on the same machine. What would you try next? Look at the residuals against position, and form one hypothesis. The real pilot doesn't do that loop yet. It's a fixed run. This checks our fixed development pilot. Ann's completed benchmark outputs were not available, and our pilot settings also differ, so this is not a reproduction of her full benchmark. Next, in episode three, we go back to the small example and read its saved results.",
+      "characters": 685,
+      "request_sha256": "8ea06f85bc9dc03862dbab1d78761d805ad4ffdff9e272223dcfd978b9625cdc",
+      "file": "8ea06f85bc9dc03862dbab1d78761d805ad4ffdff9e272223dcfd978b9625cdc.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Read the Results, Decide What to Try Next",
+   "subtitle": "One saved run → one change → a fair comparison",
+   "scenes": [
+    {
+     "id": "e3-cover",
+     "title": "Episode 3: read the results, decide what to try next",
+     "source": "new",
+     "beats": [
+      {
+       "caption": "Episode three: read the results, and decide what to try next.",
+       "say": null
+      },
+      {
+       "caption": "We inspect one saved run, change one thing, and compare fairly.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Episode three: read the results, and decide what to try next. We inspect one saved run, change one thing, and compare fairly.",
+      "characters": 125,
+      "request_sha256": "f899efafe1fba282c18f22846270be1097e1e7455eaf5f62af8d9a2845b42c8d",
+      "file": "f899efafe1fba282c18f22846270be1097e1e7455eaf5f62af8d9a2845b42c8d.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e3-baseline",
+     "title": "What the baseline shows",
+     "source": "e34:3.1 + audit",
+     "beats": [
+      {
+       "caption": "Start from a saved run of the small example from episode one, where the true probability is known.",
+       "say": null
+      },
+      {
+       "caption": "The left panel is the truth. The middle panel is the network's estimate. The right panel is their difference, the residual.",
+       "say": null
+      },
+      {
+       "caption": "Its grid error is 0.0105.",
+       "say": null
+      },
+      {
+       "caption": "But the error has structure. Blue means the estimate is too low.",
+       "say": null
+      },
+      {
+       "caption": "The strongest underestimates sit at negative theta, around minus 0.3. At large theta and negative phi, it runs slightly high.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Start from a saved run of the small example from episode one, where the true probability is known. The left panel is the truth. The middle panel is the network's estimate. The right panel is their difference, the residual. Its grid error is 0.0105. But the error has structure. Blue means the estimate is too low. The strongest underestimates sit at negative theta, around minus 0.3. At large theta and negative phi, it runs slightly high.",
+      "characters": 439,
+      "request_sha256": "c5e5922195a43e7720001fe69c046b99ed9fbd28aa111031c1d79341eb25c2df",
+      "file": "c5e5922195a43e7720001fe69c046b99ed9fbd28aa111031c1d79341eb25c2df.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e3-one-change",
+     "title": "One question, one change",
+     "source": "e34:3.2 + audit",
+     "beats": [
+      {
+       "caption": "Is that pattern a property of the model, or of which training events it happened to see?",
+       "say": null
+      },
+      {
+       "caption": "To ask that, change one thing only: the training sampling seed, which controls which simulation trials and events training sees.",
+       "say": null
+      },
+      {
+       "caption": "Initialization, the evaluation grid, the Gaussian-process data sampling seed and the next-point selection seed stay fixed.",
+       "say": null
+      },
+      {
+       "caption": "The fitted Gaussian process and its chosen points may still change, because the trained network changed.",
+       "say": null
+      },
+      {
+       "caption": "The proposal is saved as a file, with that one-line change and its reason. It runs nothing by itself.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Is that pattern a property of the model, or of which training events it happened to see? To ask that, change one thing only: the training sampling seed, which controls which simulation trials and events training sees. Initialization, the evaluation grid, the Gaussian-process data sampling seed and the next-point selection seed stay fixed. The fitted Gaussian process and its chosen points may still change, because the trained network changed. The proposal is saved as a file, with that one-line change and its reason. It runs nothing by itself.",
+      "characters": 547,
+      "request_sha256": "b60ee22e053f8504721e75f47e5faeedc0b1bbafd49d6b3e8a6e1073bb80eafc",
+      "file": "b60ee22e053f8504721e75f47e5faeedc0b1bbafd49d6b3e8a6e1073bb80eafc.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e3-trial",
+     "title": "The follow-up run and a fair comparison",
+     "source": "e34:3.3 + ledger",
+     "beats": [
+      {
+       "caption": "The follow-up run trains again in a fresh folder. The baseline is untouched.",
+       "say": null
+      },
+      {
+       "caption": "Before comparing, the tool checks that both runs share the same grid, configuration and source, apart from the declared seed. Here they do.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "The follow-up run trains again in a fresh folder. The baseline is untouched. Before comparing, the tool checks that both runs share the same grid, configuration and source, apart from the declared seed. Here they do.",
+      "characters": 216,
+      "request_sha256": "1c4fa74b0b65ce6c090d901587629f0fde5ba3ae4c5d9c1c2fe4804b02fce5ae",
+      "file": "1c4fa74b0b65ce6c090d901587629f0fde5ba3ae4c5d9c1c2fe4804b02fce5ae.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e3-outcome",
+     "title": "What changed, and what it means",
+     "source": "e34:3.4 + audit",
+     "beats": [
+      {
+       "caption": "With seed one, the grid error is 0.0138, higher than 0.0105.",
+       "say": null
+      },
+      {
+       "caption": "The residual map changes too. The follow-up run underestimates in two places, including near the peak.",
+       "say": null
+      },
+      {
+       "caption": "So training sampling alone moves this error noticeably.",
+       "say": null
+      },
+      {
+       "caption": "This repeat has higher grid error. One seed pair cannot establish which approach is reliably better.",
+       "say": null
+      },
+      {
+       "caption": "It checks sensitivity to training sampling; it does not select a better architecture.",
+       "say": null
+      },
+      {
+       "caption": "Estimating typical seed-to-seed variation would need more seeds, declared in advance.",
+       "say": null
+      },
+      {
+       "caption": "This is synthetic, exploratory evidence on a known-truth grid. It's not a detector test.",
+       "say": null
+      },
+      {
+       "caption": "Next, in episode four: how you ask the agent for each of these steps.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "With seed one, the grid error is 0.0138, higher than 0.0105. The residual map changes too. The follow-up run underestimates in two places, including near the peak. So training sampling alone moves this error noticeably. This repeat has higher grid error. One seed pair cannot establish which approach is reliably better. It checks sensitivity to training sampling; it does not select a better architecture. Estimating typical seed-to-seed variation would need more seeds, declared in advance. This is synthetic, exploratory evidence on a known-truth grid. It's not a detector test. Next, in episode four: how you ask the agent for each of these steps.",
+      "characters": 651,
+      "request_sha256": "2e39169233a33a68ab9af6107f2021491bf4344dde87d306cc86c9c8089c71d7",
+      "file": "2e39169233a33a68ab9af6107f2021491bf4344dde87d306cc86c9c8089c71d7.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Work with the Research Agent",
+   "subtitle": "Recorded requests → supported skills → saved files",
+   "scenes": [
+    {
+     "id": "e4-cover",
+     "title": "Episode 4: work with the research agent",
+     "source": "new",
+     "beats": [
+      {
+       "caption": "Episode four: work with the research agent.",
+       "say": null
+      },
+      {
+       "caption": "We replay a recorded session, then map what you can ask for, and who decides what.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Episode four: work with the research agent. We replay a recorded session, then map what you can ask for, and who decides what.",
+      "characters": 126,
+      "request_sha256": "20f1ac14fbbab29c19567d96e518e08098d302cc2a81db0639cb7e5348223c0d",
+      "file": "20f1ac14fbbab29c19567d96e518e08098d302cc2a81db0639cb7e5348223c0d.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e4-ask",
+     "title": "Open the project and ask",
+     "source": "e34:4.1 + audit",
+     "beats": [
+      {
+       "caption": "This episode shows a recorded session. The prompts were written for this demonstration, and we show edited excerpts.",
+       "say": null
+      },
+      {
+       "caption": "We open the project in Claude Code and ask for the small example, with default settings and a fresh output folder.",
+       "say": null
+      },
+      {
+       "caption": "The agent follows run-study, the project's instructions for this operation.",
+       "say": null
+      },
+      {
+       "caption": "It resolves the S1 default configuration and runs the project's own command. We don't have to remember flags.",
+       "say": "It resolves the S one default configuration and runs the project's own command. We don't have to remember flags."
+      },
+      {
+       "caption": "It saves an executed notebook and its plots, and points us to them.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "This episode shows a recorded session. The prompts were written for this demonstration, and we show edited excerpts. We open the project in Claude Code and ask for the small example, with default settings and a fresh output folder. The agent follows run-study, the project's instructions for this operation. It resolves the S one default configuration and runs the project's own command. We don't have to remember flags. It saves an executed notebook and its plots, and points us to them.",
+      "characters": 488,
+      "request_sha256": "9d6a69ad79720aad96866b6aa866275281c205683003accd720e1d019d7f7da8",
+      "file": "9d6a69ad79720aad96866b6aa866275281c205683003accd720e1d019d7f7da8.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e4-inspect",
+     "title": "Inspect only",
+     "source": "e34:4.2 + audit",
+     "beats": [
+      {
+       "caption": "Next we ask only to inspect that run.",
+       "say": null
+      },
+      {
+       "caption": "The agent uses the diagnose-study skill, which reads the saved result and launches nothing.",
+       "say": null
+      },
+      {
+       "caption": "It explains the grid error and the saved integrated predictive-variance trace from episode one.",
+       "say": null
+      },
+      {
+       "caption": "The saved integrated predictive variance fell; that does not establish better accuracy.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Next we ask only to inspect that run. The agent uses the diagnose-study skill, which reads the saved result and launches nothing. It explains the grid error and the saved integrated predictive-variance trace from episode one. The saved integrated predictive variance fell; that does not establish better accuracy.",
+      "characters": 313,
+      "request_sha256": "40af4b500df04397aea11489f08b81af4f5ce8ac5e4bc2c501628b0c5e1f6f3d",
+      "file": "40af4b500df04397aea11489f08b81af4f5ce8ac5e4bc2c501628b0c5e1f6f3d.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e4-propose",
+     "title": "Propose, but don't run",
+     "source": "e34:4.3 + audit",
+     "beats": [
+      {
+       "caption": "Then we ask for one proposal, without running it.",
+       "say": null
+      },
+      {
+       "caption": "The agent quotes the residual pattern as its reason, and saves the proposal file.",
+       "say": null
+      },
+      {
+       "caption": "It records a fingerprint identifying the baseline file, the single change of training sampling seed from zero to one, and why.",
+       "say": null
+      },
+      {
+       "caption": "Nothing has run yet.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Then we ask for one proposal, without running it. The agent quotes the residual pattern as its reason, and saves the proposal file. It records a fingerprint identifying the baseline file, the single change of training sampling seed from zero to one, and why. Nothing has run yet.",
+      "characters": 279,
+      "request_sha256": "5d4de4d21ae0fde1435e2723e9c7c963c699668ff9adc1621b2508be4c5c88b3",
+      "file": "5d4de4d21ae0fde1435e2723e9c7c963c699668ff9adc1621b2508be4c5c88b3.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e4-authorize",
+     "title": "One request, two steps",
+     "source": "e34:4.4 + audit",
+     "beats": [
+      {
+       "caption": "Finally, one request authorizes both the follow-up run and the comparison.",
+       "say": null
+      },
+      {
+       "caption": "The agent runs the proposal in a new folder, then compares. It doesn't stop to ask again between stages, because that one request already covered both.",
+       "say": null
+      },
+      {
+       "caption": "The result is the same higher-error repeat from episode three: compatible runs, and no claim that either setting is reliably better.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Finally, one request authorizes both the follow-up run and the comparison. The agent runs the proposal in a new folder, then compares. It doesn't stop to ask again between stages, because that one request already covered both. The result is the same higher-error repeat from episode three: compatible runs, and no claim that either setting is reliably better.",
+      "characters": 359,
+      "request_sha256": "394125da738384b848eadf9ceba3649115d3d8729eecc7e8574a53d1fb388fb1",
+      "file": "394125da738384b848eadf9ceba3649115d3d8729eecc7e8574a53d1fb388fb1.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e4-capabilities",
+     "title": "What you can ask the agent to do",
+     "source": "e34:4.5 + audit",
+     "beats": [
+      {
+       "caption": "Each skill is a set of instructions for one supported study operation.",
+       "say": null
+      },
+      {
+       "caption": "They are independent: you can start at any one whose inputs exist.",
+       "say": null
+      },
+      {
+       "caption": "Inspection reads existing results; execution writes new results to files you can open.",
+       "say": null
+      },
+      {
+       "caption": "In S1, one run command contains the whole CNP, Gaussian-process and IVR example; they are not separate skills.",
+       "say": "In S one, one run command contains the whole C N P, Gaussian-process and I V R example; they are not separate skills."
+      },
+      {
+       "caption": "For example, the proposal skill takes a saved S1 run, a seed and a reason, and returns a proposal file with the baseline's fingerprint and the exact configuration change.",
+       "say": "For example, the proposal skill takes a saved S one run, a seed and a reason, and returns a proposal file with the baseline's fingerprint and the exact configuration change."
+      },
+      {
+       "caption": "These are documented inputs and outputs; each command performs its own checks.",
+       "say": null
+      },
+      {
+       "caption": "The operations are shared, but support depends on the application. Each application supplies its defaults, commands and result readers.",
+       "say": null
+      },
+      {
+       "caption": "For S1, follow-ups change the training sampling seed.",
+       "say": "For S one, follow-ups change the training sampling seed."
+      },
+      {
+       "caption": "The synthetic liquid-argon study supports the documented MLP or a field model, which first turns the voxel coordinates into sine and cosine features, plus bounded settings.",
+       "say": "The synthetic liquid-argon study supports the documented M L P or a field model, which first turns the voxel coordinates into sine and cosine features, plus bounded settings."
+      },
+      {
+       "caption": "The real-data integration runs its fixed pilot or reads saved results.",
+       "say": null
+      },
+      {
+       "caption": "The documentation lists the input and output fields for each skill.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "Each skill is a set of instructions for one supported study operation. They are independent: you can start at any one whose inputs exist. Inspection reads existing results; execution writes new results to files you can open. In S one, one run command contains the whole C N P, Gaussian-process and I V R example; they are not separate skills. For example, the proposal skill takes a saved S one run, a seed and a reason, and returns a proposal file with the baseline's fingerprint and the exact configuration change. These are documented inputs and outputs; each command performs its own checks. The operations are shared, but support depends on the application. Each application supplies its defaults, commands and result readers. For S one, follow-ups change the training sampling seed. The synthetic liquid-argon study supports the documented M L P or a field model, which first turns the voxel coordinates into sine and cosine features, plus bounded settings. The real-data integration runs its fixed pilot or reads saved results. The documentation lists the input and output fields for each skill.",
+      "characters": 1102,
+      "request_sha256": "a489b29f89f02c5ee44924dffec160eafe55bd5a746b63fef90d196c3398e949",
+      "file": "a489b29f89f02c5ee44924dffec160eafe55bd5a746b63fef90d196c3398e949.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e4-roles",
+     "title": "Who decides what",
+     "source": "e34:4.6",
+     "beats": [
+      {
+       "caption": "So who decides what?",
+       "say": null
+      },
+      {
+       "caption": "You choose the physics question, the target, the data split, the resources, and what counts as a fair evaluation.",
+       "say": null
+      },
+      {
+       "caption": "The agent finds the supported command, runs it within the scope you set, checks the evidence, and proposes a change with a reason.",
+       "say": null
+      },
+      {
+       "caption": "Whether that change is scientifically worth it is still your call. A command that succeeds is not proof that the model is right.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "So who decides what? You choose the physics question, the target, the data split, the resources, and what counts as a fair evaluation. The agent finds the supported command, runs it within the scope you set, checks the evidence, and proposes a change with a reason. Whether that change is scientifically worth it is still your call. A command that succeeds is not proof that the model is right.",
+      "characters": 394,
+      "request_sha256": "b7ba42584561f18c2e716a90256c73f100bd867912f946e6f709850654eccbc7",
+      "file": "b7ba42584561f18c2e716a90256c73f100bd867912f946e6f709850654eccbc7.mp3",
+      "status": "missing",
+      "location": "media_root:series-audio"
+     }
+    },
+    {
+     "id": "e4-start",
+     "title": "Try it yourself",
+     "source": "old:09-start",
+     "beats": [
+      {
+       "caption": "To start, open the project in Codex or Claude Code.",
+       "say": null
+      },
+      {
+       "caption": "Run the toy example first. Then the synthetic liquid-argon examples. They need no data access.",
+       "say": null
+      },
+      {
+       "caption": "On the synthetic study you can propose a change, run it, and compare.",
+       "say": null
+      },
+      {
+       "caption": "If you have NERSC access to the real simulation, you can run the same real pilot yourself. It downloads only the development files, and every run goes into a new folder.",
+       "say": null
+      },
+      {
+       "caption": "Ask for the step you need, or a complete supported workflow. Check the counts and plots. Then decide what to try next.",
+       "say": null
+      }
+     ],
+     "clip": {
+      "text": "To start, open the project in Codex or Claude Code. Run the toy example first. Then the synthetic liquid-argon examples. They need no data access. On the synthetic study you can propose a change, run it, and compare. If you have NERSC access to the real simulation, you can run the same real pilot yourself. It downloads only the development files, and every run goes into a new folder. Ask for the step you need, or a complete supported workflow. Check the counts and plots. Then decide what to try next.",
+      "characters": 505,
+      "request_sha256": "db6987df392e4d1ded9274312585ff86f917c355d46825e16753bd2d34226d03",
+      "file": "db6987df392e4d1ded9274312585ff86f917c355d46825e16753bd2d34226d03.mp3",
+      "status": "reuse",
+      "location": "repo:docs/media/framework-audio",
+      "duration_s": 35.76,
+      "identical_to_old_scene": "09-start"
+     }
+    }
+   ]
+  }
+ ]
+}

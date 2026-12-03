@@ -16,3 +16,7 @@ neato -n2 -Tpng docs/figures/lar-lifecycle.dot -o docs/figures/lar-lifecycle.png
 
 LAr uses fixed node positions to keep the optional recovery branch legible.
 Node dimensions are derived from rendered text plus padding.
+
+`study-capability-map.svg` is exported from the video series' capability scene by
+`python scripts/video_series/export_svg.py` (support dots generated from
+`docs/contracts/study-capabilities.json`); edit `scripts/video_series/capabilities.py`, not the SVG.

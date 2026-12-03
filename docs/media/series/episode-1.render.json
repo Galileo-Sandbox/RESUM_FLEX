@@ -1,0 +1,39 @@
+{
+ "episode": 1,
+ "file": "media_root/series/episode-1-PREVIEW.mp4",
+ "preview": true,
+ "length_s": 310.8,
+ "chapters": [
+  {
+   "id": "e1-cover",
+   "title": "RESUM_FLEX: Surrogate Modelling and Optimization",
+   "start_s": 0.0,
+   "pending": true
+  },
+  {
+   "id": "e1-events",
+   "title": "A known problem: events and rates",
+   "start_s": 32.067,
+   "pending": false
+  },
+  {
+   "id": "e1-cnp",
+   "title": "Learning event probabilities: the CNP",
+   "start_s": 77.933,
+   "pending": true
+  },
+  {
+   "id": "e1-mfgp",
+   "title": "Three levels, one rate curve: MFGP",
+   "start_s": 148.833,
+   "pending": false
+  },
+  {
+   "id": "e1-ivr",
+   "title": "Choosing the next simulation: active learning with IVR",
+   "start_s": 216.733,
+   "pending": true
+  }
+ ],
+ "sha256": "dce2e0e1b166229b2635c9e12b27554acae84e34869d24f173913857be0ee9c3"
+}
