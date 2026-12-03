@@ -66,7 +66,7 @@ code. Missing evidence produces an explained limitation, never implicit training
 | Evaluate the frozen candidate | finalize-study | Held-out cohort scores and reproducibility report | One explicit test attempt; failed attempts terminal |
 | Deliver saved results | export-study | New HTML/Markdown report and actual plot/data copies | No new training or scoring |
 
-![Capability map](figures/capabilities.png)
+![Framework and study skills](figures/capabilities.png)
 
 ![LAr lifecycle](figures/lar-lifecycle.png)
 
