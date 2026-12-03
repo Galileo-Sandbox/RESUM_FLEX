@@ -1,4 +1,4 @@
-"""Final-AAC pause contract and limiter deadband on synthetic frame-exact signals (no audio files)."""
+"""Final-AAC pause contract and limiter deadband on synthetic frame-exact signals."""
 
 import sys
 from pathlib import Path
