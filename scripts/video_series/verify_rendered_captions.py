@@ -22,6 +22,30 @@ def active_card(captions, t):
     return next((i for i, (a, b, _) in enumerate(captions) if a <= t < b), None)
 
 
+def check_pause_count_evidence(final_aac, clips):
+    """A raw count difference is diagnostic only when every narrow exception is proved."""
+    if final_aac.get("raw_pause_counts_equal") is not False:
+        return
+    required = (
+        "pause_counts_equal_or_near_minimum",
+        "pauses_within_tolerance_or_gate_marginal",
+        "speech_frames_complete",
+    )
+    if any(final_aac["checks"].get(key) is not True for key in required):
+        raise ValueError("Unaccepted AAC pause-count difference")
+    changes = []
+    for clip in clips:
+        proof = clip["final_aac_pause_contract"]
+        rows = proof.get("pause_count_changes", [])
+        if proof["pause_count_equal"] is False and (not rows or proof["accepted"] is not True):
+            raise ValueError("Missing per-clip pause-count proof")
+        changes.extend(rows)
+    if not changes or len(changes) != final_aac.get("accepted_near_minimum_pause_changes"):
+        raise ValueError("AAC pause-count evidence is incomplete")
+    if any(row.get("near_minimum_gate_marginal") is not True for row in changes):
+        raise ValueError("An AAC pause-count change was not accepted")
+
+
 def check_capture_plan(captions, plan, frame_count, fps=30):
     frames = [int(round(t * fps)) for t, _ in plan]
     if not frames or frames[0] != 0 or frames != sorted(set(frames)):
@@ -57,6 +81,7 @@ def audit_episode(n, root, media_root, cache_root):
         value is False for value in audio["final_aac"]["checks"].values()
     ):
         raise ValueError("Final encoded speech has not passed its completeness/timing checks")
+    check_pause_count_evidence(audio["final_aac"], audio["clips"])
     video = media_root / "series" / Path(render["file"]).name
     if file_sha256(video) != render["sha256"] or audio["media_sha256"] != render["sha256"]:
         raise ValueError("Video and producer receipts do not match")

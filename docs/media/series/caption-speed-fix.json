@@ -1,0 +1,152 @@
+{
+ "change": "word-aligned captions (verified forced alignment of the original clips) and 1.1x pitch-preserving playback; caption frame sampling fixed; frame-exact video assembly",
+ "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",
+ "fixes": {
+  "caption_frame_sampling": "episode.first_frame_at/caption_frames: card [a,b) first shown at the first frame i/30 >= a; on the released timelines 39 of 178 cards were never shown and 19,319 held frames had the wrong caption; now 0/0",
+  "video_assembly": "30 fps image sequence (one entry per output frame) instead of the concat demuxer, which put every PNG on a 1/25 s grid (state changes up to one frame early/late, 30 fps reveals resampled from 25 fps)",
+  "timebase": "global frame grid: source boundaries F = published 1.0x frames (archived receipt); final G_k = round(F_k/1.1); every time maps t -> (F_k/30 + t)/1.1 - G_k/30; audio placed by the same map in (G[k+1]-G[k])*800-sample slots",
+  "audio": "ffmpeg atempo=1.1 per whole clip (audio_master.tempo_clip), verified against the measured accelerated audio (caption_alignment.validate_processed_audio) before mastering; -20 LUFS, true peak <= -1.5 dBTP",
+  "review_guards": "1 processed WAV bound to verification.json; 2 final --audio-from also uses verified alignment; 3 source layout anchored to the archived 1.0x receipt (source_frames if present, else tempo-1 output_frames)",
+  "parallel_export_race": "verify_segments used one shared temp WAV; now per process (an E4 attempt failed on it and was rerun)"
+ },
+ "pending_independent_review": {
+  "what": "audio_master near-minimum pause count contract (explain_pause_moves match_pauses / near_min_pause_change; gate pause_counts_equal_or_near_minimum)",
+  "why": "E2 e2-result: 25-frame (0.25 s) pause at 13.78-14.03 s (1.1x clip time); AAC raises its first frame from -0.00 to +0.23 dB vs the gate, leaving a 24-frame quiet run, so the pause is no longer counted. Speech complete (max change 0.37 dB), zero lag. Raw result kept (raw_pause_counts_equal false).",
+  "controls_tried": "accepted: unchanged; E2-like marginal first frame. refused: speech inserted into a pause; 40-frame pause split by marginal frames; pause filled 3 dB above gate; new pause cut into speech; marginal change plus a cut elsewhere",
+  "status": "E2 was exported under this rule; it must not be published before independent review of the rule; Codex owns the tests"
+ },
+ "producing_versions_note": "E1 and E3 were exported before the near-minimum rule and per-process temp change (equal pause counts, rule not needed); E2 and E4 after. Each render receipt records its own producing_source_sha256.",
+ "archives": {
+  "released_before_this_fix": "media_root/series/history-before-caption-alignment/ (+SHA256SUMS); docs/media/series/history/before-caption-alignment/",
+  "superseded_concat_exports": "media_root/series/history-caption-alignment-concat25/ (+SHA256SUMS); docs/media/series/history/caption-alignment-concat25/"
+ },
+ "proof_frames": "proofs_root/series-caption-speed/eN-frame0.png (complete covers); proofs_root/series-caption-coverage/eN/ (previously missing cues e1-cover#1, e1-mfgp#9, e1-ivr#13, e3-cover#1 at start/mid/end)",
+ "not_established": [
+  "no listening judgement of speed, pitch or naturalness",
+  "browser playback of the new files not re-run here"
+ ],
+ "current_source_sha256": {
+  "audio_master.py": "3e0526dec0b6de7369612f4ca8a9d6195d5c587d119e68729c318677c4b005ce",
+  "caption_coverage_check.py": "f42cf47dab8b6e40982ef6921bcfd0f5ead67d3aa34bb3e3aa1cfc609a9bef95",
+  "episode.py": "9fa77723be3f5924c801a00174cfbd30eca049f635d12a0b92b3a5d0154fb082",
+  "timeline.py": "61257d6cc55b43bb6e39f780731d96e22f325e435c9a98d80bb45e67388b240c"
+ },
+ "episodes": [
+  {
+   "episode": 1,
+   "file": "media_root/series/episode-1-surrogate-modelling-and-optimization.mp4",
+   "sha256": "14ac3349ff1376826370f813f9e0716931f572e740962493d0a612956613f0fd",
+   "length_s": 319.267,
+   "tempo": 1.1,
+   "video_assembly": "30 fps image sequence, one entry per output frame (-framerate 30)",
+   "caption_timing": [
+    "word_alignment"
+   ],
+   "caption_alignment_sha256": "3e3c7e0f7e3190b120bfefe3c3fc503dc87f63c527b6bcb054f6c4348c592dec",
+   "final_aac": {
+    "I": -20.1,
+    "LRA": 4.8,
+    "TP": -1.9
+   },
+   "audio_final": true,
+   "accepted_gate_marginal_moves": 0,
+   "raw_pause_counts_equal": null,
+   "accepted_near_minimum_pause_changes": null,
+   "processed_audio_proofs": 5,
+   "caption_cards_visible_start_mid_end": "47/47",
+   "producing_source_sha256": {
+    "episode.py": "1007a92000f5c34d3832b6f99e041dc9ec874ee6016388c298eb2d5c35d54793",
+    "audio_master.py": "2956fb77a150cb74fe4416ea9f993d5273c00728f4c19f84547d3006573b54a5",
+    "timeline.py": "61257d6cc55b43bb6e39f780731d96e22f325e435c9a98d80bb45e67388b240c",
+    "caption_alignment.py": "ed8971789fe8fa0a4b88574ba09bb6a5610e416a59d6a6a144fc99296da93890"
+   }
+  },
+  {
+   "episode": 2,
+   "file": "media_root/series/episode-2-liquid-argon-optical-map.mp4",
+   "sha256": "ed3fec5cac12750134b03c73f41c0c23794bf87b2652977a7853ca6fa6efacef",
+   "length_s": 485.667,
+   "tempo": 1.1,
+   "video_assembly": "30 fps image sequence, one entry per output frame (-framerate 30)",
+   "caption_timing": [
+    "word_alignment"
+   ],
+   "caption_alignment_sha256": "3e3c7e0f7e3190b120bfefe3c3fc503dc87f63c527b6bcb054f6c4348c592dec",
+   "final_aac": {
+    "I": -20.1,
+    "LRA": 4.7,
+    "TP": -1.9
+   },
+   "audio_final": true,
+   "accepted_gate_marginal_moves": 0,
+   "raw_pause_counts_equal": false,
+   "accepted_near_minimum_pause_changes": 1,
+   "processed_audio_proofs": 9,
+   "caption_cards_visible_start_mid_end": "68/68",
+   "producing_source_sha256": {
+    "episode.py": "1007a92000f5c34d3832b6f99e041dc9ec874ee6016388c298eb2d5c35d54793",
+    "audio_master.py": "3e0526dec0b6de7369612f4ca8a9d6195d5c587d119e68729c318677c4b005ce",
+    "timeline.py": "61257d6cc55b43bb6e39f780731d96e22f325e435c9a98d80bb45e67388b240c",
+    "caption_alignment.py": "ed8971789fe8fa0a4b88574ba09bb6a5610e416a59d6a6a144fc99296da93890"
+   }
+  },
+  {
+   "episode": 3,
+   "file": "media_root/series/episode-3-read-the-results-decide-what-to-try-next.mp4",
+   "sha256": "f81653d842695ab8666d65d351cf04a874e86f36f2efdb537a5ccfdff3022d3f",
+   "length_s": 159.6,
+   "tempo": 1.1,
+   "video_assembly": "30 fps image sequence, one entry per output frame (-framerate 30)",
+   "caption_timing": [
+    "word_alignment"
+   ],
+   "caption_alignment_sha256": "3e3c7e0f7e3190b120bfefe3c3fc503dc87f63c527b6bcb054f6c4348c592dec",
+   "final_aac": {
+    "I": -20.1,
+    "LRA": 4.8,
+    "TP": -1.9
+   },
+   "audio_final": true,
+   "accepted_gate_marginal_moves": 0,
+   "raw_pause_counts_equal": null,
+   "accepted_near_minimum_pause_changes": null,
+   "processed_audio_proofs": 5,
+   "caption_cards_visible_start_mid_end": "22/22",
+   "producing_source_sha256": {
+    "episode.py": "1007a92000f5c34d3832b6f99e041dc9ec874ee6016388c298eb2d5c35d54793",
+    "audio_master.py": "2956fb77a150cb74fe4416ea9f993d5273c00728f4c19f84547d3006573b54a5",
+    "timeline.py": "61257d6cc55b43bb6e39f780731d96e22f325e435c9a98d80bb45e67388b240c",
+    "caption_alignment.py": "ed8971789fe8fa0a4b88574ba09bb6a5610e416a59d6a6a144fc99296da93890"
+   }
+  },
+  {
+   "episode": 4,
+   "file": "media_root/series/episode-4-work-with-the-research-agent.mp4",
+   "sha256": "b3c85e45c761e75809ae420b41f73d9ff7242e29c05ac74ef5302ac67b8e2f50",
+   "length_s": 276.633,
+   "tempo": 1.1,
+   "video_assembly": "30 fps image sequence, one entry per output frame (-framerate 30)",
+   "caption_timing": [
+    "word_alignment"
+   ],
+   "caption_alignment_sha256": "3e3c7e0f7e3190b120bfefe3c3fc503dc87f63c527b6bcb054f6c4348c592dec",
+   "final_aac": {
+    "I": -20.1,
+    "LRA": 4.1,
+    "TP": -1.9
+   },
+   "audio_final": true,
+   "accepted_gate_marginal_moves": 0,
+   "raw_pause_counts_equal": true,
+   "accepted_near_minimum_pause_changes": 0,
+   "processed_audio_proofs": 8,
+   "caption_cards_visible_start_mid_end": "41/41",
+   "producing_source_sha256": {
+    "episode.py": "1007a92000f5c34d3832b6f99e041dc9ec874ee6016388c298eb2d5c35d54793",
+    "audio_master.py": "3e0526dec0b6de7369612f4ca8a9d6195d5c587d119e68729c318677c4b005ce",
+    "timeline.py": "61257d6cc55b43bb6e39f780731d96e22f325e435c9a98d80bb45e67388b240c",
+    "caption_alignment.py": "ed8971789fe8fa0a4b88574ba09bb6a5610e416a59d6a6a144fc99296da93890"
+   }
+  }
+ ]
+}

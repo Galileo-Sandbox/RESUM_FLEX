@@ -50,9 +50,27 @@ check the subtitle shown on every output frame, not merely that boundary frames
 appear in a capture list. Negative tests reject early subtitle removal, late display,
 stale audio, omitted words and shifted accelerated speech.
 
-Final MP4 assembly and browser checks are a separate producer step. They must bind
-the actual audio placement offsets and show the four previously missing cards in
-decoded final frames. This document alone does not claim that rendering step passed.
+The four final 1.1x MP4s have also passed the independent assembly checks.
+`rendered-coverage.json` binds each media hash and replays every frame of its actual
+capture plan. The independently measured accelerated words use the actual final
+audio offsets, not a sum of estimated scene durations. All words are covered; all
+178 cards also retain coverage under a conservative one-frame boundary shift.
+The final producer uses an explicit 30 fps image sequence, avoiding the concat
+demuxer's earlier one-frame boundary quantization.
+
+`decoded-caption-samples.json` checks one actual decoded MP4 frame at the midpoint
+of every card. All 178 subtitle-band samples match their captured source, including
+the four previously missing cards. This is pixel comparison, not OCR or inspection
+of every encoded frame. It does not establish a human listening judgement; browser
+playback and the producer's visual review remain separate checks.
+
+Episode 2 retains one raw AAC pause-count mismatch. A 250 ms quiet interval becomes
+a 240 ms interval because one 10 ms frame moves just across the level threshold;
+the silence remains present. The final audio receipt records the original counts,
+intervals and marginal frame, with zero alignment lag and complete speech frames.
+The independent audit requires the narrow exception's per-clip evidence and all
+release gates; it does not waive arbitrary failed checks. Tests reject removed
+pauses, non-marginal changes, shortened pauses and damaged speech.
 
 ## Reproducing the measurements
 
@@ -67,6 +85,10 @@ are stored under the machine-local scratch cache; no audio is sent to a speech A
 - `check_narration_asr.py`: audio-only independent recognition, full clips or flagged windows.
 - `build_caption_alignment.py`: maps measured words to the existing two-line captions.
 - `verify_caption_alignment.py`: independently checks original and accelerated measurements.
+- `verify_rendered_captions.py`: checks the saved capture plans, final audio placement,
+  measured word coverage and accepted AAC pause evidence against each final media hash.
+- `verify_caption_pixels.py`: decodes one subtitle-band sample per card directly from
+  the final MP4, without creating new images or videos.
 
 The method follows the [PyTorch CTC alignment description](https://docs.pytorch.org/audio/stable/tutorials/forced_alignment_tutorial.html)
 and the model's [16 kHz input specification](https://huggingface.co/facebook/wav2vec2-base-960h).

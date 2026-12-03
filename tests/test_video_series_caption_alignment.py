@@ -335,3 +335,38 @@ def test_render_audit_uses_actual_assembled_audio_origin_and_capture_plan(tmp_pa
     else:
         with pytest.raises(ValueError):
             audit_episode(1, tmp_path, media.parent, cache)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [None, "missing_gate", "unaccepted_clip", "missing_rows", "unaccepted_row", "wrong_count"],
+)
+def test_final_aac_count_diagnostic_requires_complete_narrow_proof(damage):
+    from verify_rendered_captions import check_pause_count_evidence
+
+    row = {"near_minimum_gate_marginal": True}
+    proof = {"pause_count_equal": False, "accepted": True, "pause_count_changes": [row]}
+    evidence = {
+        "raw_pause_counts_equal": False,
+        "checks": {
+            "pause_counts_equal_or_near_minimum": True,
+            "pauses_within_tolerance_or_gate_marginal": True,
+            "speech_frames_complete": True,
+        },
+        "accepted_near_minimum_pause_changes": 1,
+    }
+    if damage == "missing_gate":
+        del evidence["checks"]["speech_frames_complete"]
+    elif damage == "unaccepted_clip":
+        proof["accepted"] = False
+    elif damage == "missing_rows":
+        proof["pause_count_changes"] = []
+    elif damage == "unaccepted_row":
+        row["near_minimum_gate_marginal"] = False
+    elif damage == "wrong_count":
+        evidence["accepted_near_minimum_pause_changes"] = 2
+    if damage:
+        with pytest.raises(ValueError):
+            check_pause_count_evidence(evidence, [{"final_aac_pause_contract": proof}])
+    else:
+        check_pause_count_evidence(evidence, [{"final_aac_pause_contract": proof}])

@@ -244,3 +244,10 @@ and `episode-N.audio.json`) stable; their file references identify the actual na
 Current download instructions live in `docs/media/series/README.md`.
 For video-only corrections, `scripts/video_series/audio_copy.py` checks the original verified
 receipts and exact copied audio packets before publication; it does not synthesize or remaster audio.
+
+Final video captions use verified acoustic word alignment (`caption_alignment.py`) and are
+checked on the actual processed speech and encoded media. `caption_coverage_check.py` checks
+the frame schedule and `verify_caption_pixels.py` checks a decoded frame for every card;
+neither should be described as full-video OCR. Preserve failed intermediate receipts as history.
+The current series plays at 1.1× with pitch preserved; original narration files remain unchanged,
+but the processed audio and final AAC differ from the earlier 1.0× delivery.

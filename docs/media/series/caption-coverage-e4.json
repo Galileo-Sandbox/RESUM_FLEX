@@ -1,0 +1,1044 @@
+{
+ "episode": 4,
+ "file": "media_root/series/episode-4-work-with-the-research-agent.mp4",
+ "media_sha256": "b3c85e45c761e75809ae420b41f73d9ff7242e29c05ac74ef5302ac67b8e2f50",
+ "tempo": 1.1,
+ "cards": 41,
+ "visible": 41,
+ "not_visible": [],
+ "band_rows": [
+  900,
+  1080
+ ],
+ "band_tolerance_grey": 6.0,
+ "method": "decoded MP4 frames at each card's first/middle/last frame vs the captured browser frame for that instant (caption band); dark box present; band changes at the card start",
+ "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",
+ "all_visible": true,
+ "card_checks": [
+  {
+   "scene": "e4-cover",
+   "card": 0,
+   "text": "Episode four: work with the research agent.",
+   "start_s": 1.4568,
+   "end_s": 4.7841,
+   "frames": [
+    44,
+    93,
+    143
+   ],
+   "before": 43,
+   "band_diff": [
+    1.29,
+    1.29,
+    1.29
+   ],
+   "box_share": [
+    0.17,
+    0.17,
+    0.17
+   ],
+   "start_change": 29.37,
+   "visible": true
+  },
+  {
+   "scene": "e4-cover",
+   "card": 1,
+   "text": "We replay a recorded session, then map what you can ask for, and who decides what.",
+   "start_s": 5.1295,
+   "end_s": 11.0205,
+   "frames": [
+    154,
+    242,
+    330
+   ],
+   "before": 153,
+   "band_diff": [
+    1.4,
+    1.39,
+    1.35
+   ],
+   "box_share": [
+    0.499,
+    0.499,
+    0.499
+   ],
+   "start_change": 87.93,
+   "visible": true
+  },
+  {
+   "scene": "e4-ask",
+   "card": 0,
+   "text": "This episode shows a recorded session. The prompts were written for this demonstration, and we show edited excerpts.",
+   "start_s": 13.7295,
+   "end_s": 21.3114,
+   "frames": [
+    412,
+    525,
+    639
+   ],
+   "before": 411,
+   "band_diff": [
+    1.46,
+    1.45,
+    1.45
+   ],
+   "box_share": [
+    0.437,
+    0.437,
+    0.437
+   ],
+   "start_change": 80.48,
+   "visible": true
+  },
+  {
+   "scene": "e4-ask",
+   "card": 1,
+   "text": "We open the project in Claude Code and ask for the small example, with default settings and a fresh output folder.",
+   "start_s": 21.7477,
+   "end_s": 29.075,
+   "frames": [
+    653,
+    762,
+    872
+   ],
+   "before": 652,
+   "band_diff": [
+    1.47,
+    1.45,
+    1.45
+   ],
+   "box_share": [
+    0.478,
+    0.479,
+    0.479
+   ],
+   "start_change": 87.92,
+   "visible": true
+  },
+  {
+   "scene": "e4-ask",
+   "card": 2,
+   "text": "The agent follows run-study, the project's instructions for this operation.",
+   "start_s": 29.4386,
+   "end_s": 34.475,
+   "frames": [
+    884,
+    959,
+    1034
+   ],
+   "before": 883,
+   "band_diff": [
+    1.36,
+    1.34,
+    1.34
+   ],
+   "box_share": [
+    0.257,
+    0.257,
+    0.257
+   ],
+   "start_change": 47.68,
+   "visible": true
+  },
+  {
+   "scene": "e4-ask",
+   "card": 3,
+   "text": "It resolves the S1 default configuration and runs the project's own command. We don't have to remember flags.",
+   "start_s": 34.7841,
+   "end_s": 42.7841,
+   "frames": [
+    1044,
+    1163,
+    1283
+   ],
+   "before": 1043,
+   "band_diff": [
+    1.44,
+    1.39,
+    1.39
+   ],
+   "box_share": [
+    0.489,
+    0.49,
+    0.49
+   ],
+   "start_change": 89.76,
+   "visible": true
+  },
+  {
+   "scene": "e4-ask",
+   "card": 4,
+   "text": "It saves an executed notebook and its plots, and points us to them.",
+   "start_s": 43.1477,
+   "end_s": 47.7477,
+   "frames": [
+    1295,
+    1363,
+    1432
+   ],
+   "before": 1294,
+   "band_diff": [
+    1.34,
+    1.33,
+    1.29
+   ],
+   "box_share": [
+    0.237,
+    0.237,
+    0.237
+   ],
+   "start_change": 43.87,
+   "visible": true
+  },
+  {
+   "scene": "e4-inspect",
+   "card": 0,
+   "text": "Next we ask only to inspect that run.",
+   "start_s": 50.2022,
+   "end_s": 53.0022,
+   "frames": [
+    1507,
+    1548,
+    1590
+   ],
+   "before": 1506,
+   "band_diff": [
+    1.27,
+    1.27,
+    1.27
+   ],
+   "box_share": [
+    0.135,
+    0.136,
+    0.136
+   ],
+   "start_change": 25.2,
+   "visible": true
+  },
+  {
+   "scene": "e4-inspect",
+   "card": 1,
+   "text": "The agent uses the diagnose-study skill, which reads the saved result and launches nothing.",
+   "start_s": 53.4204,
+   "end_s": 60.0204,
+   "frames": [
+    1603,
+    1701,
+    1800
+   ],
+   "before": 1602,
+   "band_diff": [
+    1.38,
+    1.37,
+    1.34
+   ],
+   "box_share": [
+    0.509,
+    0.51,
+    0.51
+   ],
+   "start_change": 93.08,
+   "visible": true
+  },
+  {
+   "scene": "e4-inspect",
+   "card": 2,
+   "text": "It explains the grid error and the saved integrated predictive-variance trace from episode one.",
+   "start_s": 60.6568,
+   "end_s": 67.4204,
+   "frames": [
+    1820,
+    1921,
+    2022
+   ],
+   "before": 1819,
+   "band_diff": [
+    1.38,
+    1.38,
+    1.35
+   ],
+   "box_share": [
+    0.497,
+    0.498,
+    0.498
+   ],
+   "start_change": 90.87,
+   "visible": true
+  },
+  {
+   "scene": "e4-inspect",
+   "card": 3,
+   "text": "The saved integrated predictive variance fell; that does not establish better accuracy.",
+   "start_s": 67.9841,
+   "end_s": 74.1113,
+   "frames": [
+    2040,
+    2131,
+    2223
+   ],
+   "before": 2039,
+   "band_diff": [
+    1.37,
+    1.36,
+    1.36
+   ],
+   "box_share": [
+    0.468,
+    0.468,
+    0.468
+   ],
+   "start_change": 85.53,
+   "visible": true
+  },
+  {
+   "scene": "e4-propose",
+   "card": 0,
+   "text": "Then we ask for one proposal, without running it.",
+   "start_s": 76.4265,
+   "end_s": 79.6992,
+   "frames": [
+    2293,
+    2341,
+    2390
+   ],
+   "before": 2292,
+   "band_diff": [
+    1.28,
+    1.29,
+    1.29
+   ],
+   "box_share": [
+    0.179,
+    0.179,
+    0.179
+   ],
+   "start_change": 33.08,
+   "visible": true
+  },
+  {
+   "scene": "e4-propose",
+   "card": 1,
+   "text": "The agent quotes the residual pattern as its reason, and saves the proposal file.",
+   "start_s": 79.972,
+   "end_s": 84.9174,
+   "frames": [
+    2400,
+    2473,
+    2547
+   ],
+   "before": 2399,
+   "band_diff": [
+    1.36,
+    1.37,
+    1.34
+   ],
+   "box_share": [
+    0.279,
+    0.279,
+    0.279
+   ],
+   "start_change": 51.75,
+   "visible": true
+  },
+  {
+   "scene": "e4-propose",
+   "card": 2,
+   "text": "It records a fingerprint identifying the baseline file, the single change of training sampling seed from zero to one, and why.",
+   "start_s": 85.4265,
+   "end_s": 93.9356,
+   "frames": [
+    2563,
+    2690,
+    2818
+   ],
+   "before": 2562,
+   "band_diff": [
+    1.44,
+    1.43,
+    1.4
+   ],
+   "box_share": [
+    0.48,
+    0.48,
+    0.48
+   ],
+   "start_change": 88.27,
+   "visible": true
+  },
+  {
+   "scene": "e4-propose",
+   "card": 3,
+   "text": "Nothing has run yet.",
+   "start_s": 94.4265,
+   "end_s": 96.0265,
+   "frames": [
+    2833,
+    2856,
+    2880
+   ],
+   "before": 2832,
+   "band_diff": [
+    1.22,
+    1.22,
+    1.22
+   ],
+   "box_share": [
+    0.08,
+    0.08,
+    0.08
+   ],
+   "start_change": 14.94,
+   "visible": true
+  },
+  {
+   "scene": "e4-authorize",
+   "card": 0,
+   "text": "Finally, one request authorizes both the follow-up run and the comparison.",
+   "start_s": 98.0992,
+   "end_s": 102.8083,
+   "frames": [
+    2943,
+    3013,
+    3084
+   ],
+   "before": 2942,
+   "band_diff": [
+    1.36,
+    1.34,
+    1.34
+   ],
+   "box_share": [
+    0.263,
+    0.263,
+    0.263
+   ],
+   "start_change": 48.87,
+   "visible": true
+  },
+  {
+   "scene": "e4-authorize",
+   "card": 1,
+   "text": "The agent runs the proposal in a new folder, then compares. It doesn't stop to ask again between stages, because that one request already covered both.",
+   "start_s": 103.1174,
+   "end_s": 113.3719,
+   "frames": [
+    3094,
+    3247,
+    3401
+   ],
+   "before": 3093,
+   "band_diff": [
+    1.5,
+    1.45,
+    1.45
+   ],
+   "box_share": [
+    0.472,
+    0.472,
+    0.472
+   ],
+   "start_change": 87.39,
+   "visible": true
+  },
+  {
+   "scene": "e4-authorize",
+   "card": 2,
+   "text": "The result is the same higher-error repeat from episode three: compatible runs, and no claim that either setting is reliably better.",
+   "start_s": 113.8992,
+   "end_s": 122.7538,
+   "frames": [
+    3417,
+    3549,
+    3682
+   ],
+   "before": 3416,
+   "band_diff": [
+    1.43,
+    1.41,
+    1.41
+   ],
+   "box_share": [
+    0.471,
+    0.471,
+    0.471
+   ],
+   "start_change": 86.79,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 0,
+   "text": "Each skill is a set of instructions for one supported study operation.",
+   "start_s": 124.8508,
+   "end_s": 129.5962,
+   "frames": [
+    3746,
+    3816,
+    3887
+   ],
+   "before": 3745,
+   "band_diff": [
+    1.38,
+    1.37,
+    1.37
+   ],
+   "box_share": [
+    0.239,
+    0.239,
+    0.239
+   ],
+   "start_change": 44.32,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 1,
+   "text": "They are independent: you can start at any one whose inputs exist.",
+   "start_s": 129.9417,
+   "end_s": 134.6508,
+   "frames": [
+    3899,
+    3969,
+    4039
+   ],
+   "before": 3898,
+   "band_diff": [
+    1.36,
+    1.35,
+    1.35
+   ],
+   "box_share": [
+    0.237,
+    0.237,
+    0.237
+   ],
+   "start_change": 43.84,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 2,
+   "text": "Inspection reads existing results; execution writes new results to files you can open.",
+   "start_s": 135.2326,
+   "end_s": 141.1417,
+   "frames": [
+    4057,
+    4145,
+    4234
+   ],
+   "before": 4056,
+   "band_diff": [
+    1.42,
+    1.29,
+    1.3
+   ],
+   "box_share": [
+    0.484,
+    0.485,
+    0.484
+   ],
+   "start_change": 88.28,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 3,
+   "text": "In S1, one run command contains the whole CNP, Gaussian-process and IVR example; they are not separate skills.",
+   "start_s": 141.6508,
+   "end_s": 151.6326,
+   "frames": [
+    4250,
+    4399,
+    4548
+   ],
+   "before": 4249,
+   "band_diff": [
+    1.38,
+    1.47,
+    1.43
+   ],
+   "box_share": [
+    0.448,
+    0.448,
+    0.448
+   ],
+   "start_change": 81.05,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 4,
+   "text": "For example, the proposal skill takes the saved S1 run, a seed and a reason,",
+   "start_s": 151.9598,
+   "end_s": 158.0326,
+   "frames": [
+    4559,
+    4649,
+    4740
+   ],
+   "before": 4558,
+   "band_diff": [
+    1.38,
+    1.27,
+    1.27
+   ],
+   "box_share": [
+    0.264,
+    0.264,
+    0.264
+   ],
+   "start_change": 48.93,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 5,
+   "text": "and returns a proposal file with the baseline's fingerprint and the exact configuration change.",
+   "start_s": 158.2871,
+   "end_s": 164.5598,
+   "frames": [
+    4749,
+    4842,
+    4936
+   ],
+   "before": 4748,
+   "band_diff": [
+    1.39,
+    1.38,
+    1.38
+   ],
+   "box_share": [
+    0.435,
+    0.435,
+    0.435
+   ],
+   "start_change": 80.88,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 6,
+   "text": "These are documented inputs and outputs; each command performs its own checks.",
+   "start_s": 164.9962,
+   "end_s": 170.4508,
+   "frames": [
+    4950,
+    5031,
+    5113
+   ],
+   "before": 4949,
+   "band_diff": [
+    1.39,
+    1.34,
+    1.34
+   ],
+   "box_share": [
+    0.473,
+    0.473,
+    0.473
+   ],
+   "start_change": 87.56,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 7,
+   "text": "The operations are shared, but support depends on the application. Each application supplies its defaults, commands and result readers.",
+   "start_s": 170.978,
+   "end_s": 180.3417,
+   "frames": [
+    5130,
+    5270,
+    5410
+   ],
+   "before": 5129,
+   "band_diff": [
+    1.5,
+    1.42,
+    1.42
+   ],
+   "box_share": [
+    0.421,
+    0.421,
+    0.421
+   ],
+   "start_change": 79.19,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 8,
+   "text": "For S1, follow-ups change the training sampling seed.",
+   "start_s": 180.7235,
+   "end_s": 184.6871,
+   "frames": [
+    5422,
+    5481,
+    5540
+   ],
+   "before": 5421,
+   "band_diff": [
+    1.2,
+    1.19,
+    1.19
+   ],
+   "box_share": [
+    0.191,
+    0.191,
+    0.191
+   ],
+   "start_change": 35.78,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 9,
+   "text": "The synthetic liquid-argon study supports the documented MLP or a field model,",
+   "start_s": 185.0689,
+   "end_s": 190.7417,
+   "frames": [
+    5553,
+    5637,
+    5722
+   ],
+   "before": 5552,
+   "band_diff": [
+    1.26,
+    1.26,
+    1.26
+   ],
+   "box_share": [
+    0.282,
+    0.282,
+    0.282
+   ],
+   "start_change": 52.84,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 10,
+   "text": "which first turns the voxel coordinates into sine and cosine features, plus bounded settings.",
+   "start_s": 191.3235,
+   "end_s": 197.1598,
+   "frames": [
+    5740,
+    5827,
+    5914
+   ],
+   "before": 5739,
+   "band_diff": [
+    1.43,
+    1.41,
+    1.41
+   ],
+   "box_share": [
+    0.509,
+    0.51,
+    0.51
+   ],
+   "start_change": 94.42,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 11,
+   "text": "The real-data integration runs its fixed pilot or reads saved results.",
+   "start_s": 197.6144,
+   "end_s": 202.4144,
+   "frames": [
+    5929,
+    6000,
+    6072
+   ],
+   "before": 5928,
+   "band_diff": [
+    1.25,
+    1.21,
+    1.21
+   ],
+   "box_share": [
+    0.236,
+    0.236,
+    0.236
+   ],
+   "start_change": 44.2,
+   "visible": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "card": 12,
+   "text": "The documentation lists the input and output fields for each skill.",
+   "start_s": 202.8144,
+   "end_s": 207.2326,
+   "frames": [
+    6085,
+    6150,
+    6216
+   ],
+   "before": 6084,
+   "band_diff": [
+    1.25,
+    1.32,
+    1.32
+   ],
+   "box_share": [
+    0.232,
+    0.232,
+    0.232
+   ],
+   "start_change": 43.4,
+   "visible": true
+  },
+  {
+   "scene": "e4-roles",
+   "card": 0,
+   "text": "So who decides what?",
+   "start_s": 209.675,
+   "end_s": 210.9295,
+   "frames": [
+    6291,
+    6309,
+    6327
+   ],
+   "before": 6290,
+   "band_diff": [
+    1.11,
+    1.11,
+    1.11
+   ],
+   "box_share": [
+    0.085,
+    0.085,
+    0.085
+   ],
+   "start_change": 15.98,
+   "visible": true
+  },
+  {
+   "scene": "e4-roles",
+   "card": 1,
+   "text": "You choose the physics question, the target, the data split, the resources, and what counts as a fair evaluation.",
+   "start_s": 211.7295,
+   "end_s": 219.4205,
+   "frames": [
+    6352,
+    6467,
+    6582
+   ],
+   "before": 6351,
+   "band_diff": [
+    1.43,
+    1.41,
+    1.4
+   ],
+   "box_share": [
+    0.469,
+    0.469,
+    0.469
+   ],
+   "start_change": 87.22,
+   "visible": true
+  },
+  {
+   "scene": "e4-roles",
+   "card": 2,
+   "text": "The agent finds the supported command, runs it within the scope you set, checks the evidence, and proposes a change with a reason.",
+   "start_s": 220.0568,
+   "end_s": 228.7477,
+   "frames": [
+    6602,
+    6732,
+    6862
+   ],
+   "before": 6601,
+   "band_diff": [
+    1.48,
+    1.47,
+    1.44
+   ],
+   "box_share": [
+    0.479,
+    0.479,
+    0.479
+   ],
+   "start_change": 89.4,
+   "visible": true
+  },
+  {
+   "scene": "e4-roles",
+   "card": 3,
+   "text": "Whether that change is scientifically worth it is still your call. A command that succeeds is not proof that the model is right.",
+   "start_s": 229.4932,
+   "end_s": 238.4932,
+   "frames": [
+    6885,
+    7019,
+    7154
+   ],
+   "before": 6884,
+   "band_diff": [
+    1.48,
+    1.47,
+    1.43
+   ],
+   "box_share": [
+    0.462,
+    0.462,
+    0.462
+   ],
+   "start_change": 86.36,
+   "visible": true
+  },
+  {
+   "scene": "e4-start",
+   "card": 0,
+   "text": "To start, open the project in Codex or Claude Code.",
+   "start_s": 240.0909,
+   "end_s": 243.4932,
+   "frames": [
+    7203,
+    7253,
+    7304
+   ],
+   "before": 7202,
+   "band_diff": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "box_share": [
+    0.185,
+    0.185,
+    0.185
+   ],
+   "start_change": 34.53,
+   "visible": true
+  },
+  {
+   "scene": "e4-start",
+   "card": 1,
+   "text": "Run the toy example first. Then the synthetic liquid-argon examples. They need no data access.",
+   "start_s": 243.7296,
+   "end_s": 250.5114,
+   "frames": [
+    7312,
+    7413,
+    7515
+   ],
+   "before": 7311,
+   "band_diff": [
+    1.44,
+    1.43,
+    1.4
+   ],
+   "box_share": [
+    0.509,
+    0.509,
+    0.509
+   ],
+   "start_change": 94.08,
+   "visible": true
+  },
+  {
+   "scene": "e4-start",
+   "card": 2,
+   "text": "On the synthetic study you can propose a change, run it, and compare.",
+   "start_s": 251.075,
+   "end_s": 255.0569,
+   "frames": [
+    7533,
+    7592,
+    7651
+   ],
+   "before": 7532,
+   "band_diff": [
+    1.28,
+    1.27,
+    1.27
+   ],
+   "box_share": [
+    0.249,
+    0.249,
+    0.249
+   ],
+   "start_change": 46.54,
+   "visible": true
+  },
+  {
+   "scene": "e4-start",
+   "card": 3,
+   "text": "If you have NERSC access to the real simulation, you can run the same real pilot yourself.",
+   "start_s": 255.5296,
+   "end_s": 260.8569,
+   "frames": [
+    7666,
+    7745,
+    7825
+   ],
+   "before": 7665,
+   "band_diff": [
+    1.41,
+    1.37,
+    1.37
+   ],
+   "box_share": [
+    0.49,
+    0.491,
+    0.491
+   ],
+   "start_change": 90.69,
+   "visible": true
+  },
+  {
+   "scene": "e4-start",
+   "card": 4,
+   "text": "It downloads only the development files, and every run goes into a new folder.",
+   "start_s": 261.4205,
+   "end_s": 266.4023,
+   "frames": [
+    7843,
+    7917,
+    7992
+   ],
+   "before": 7842,
+   "band_diff": [
+    1.36,
+    1.35,
+    1.32
+   ],
+   "box_share": [
+    0.276,
+    0.276,
+    0.276
+   ],
+   "start_change": 51.63,
+   "visible": true
+  },
+  {
+   "scene": "e4-start",
+   "card": 5,
+   "text": "Ask for the step you need, or a complete supported workflow. Check the counts and plots. Then decide what to try next.",
+   "start_s": 266.8569,
+   "end_s": 275.4932,
+   "frames": [
+    8006,
+    8135,
+    8264
+   ],
+   "before": 8005,
+   "band_diff": [
+    1.48,
+    1.46,
+    1.43
+   ],
+   "box_share": [
+    0.478,
+    0.478,
+    0.478
+   ],
+   "start_change": 89.1,
+   "visible": true
+  }
+ ]
+}

@@ -1,11 +1,18 @@
 """Episode timelines from the narration manifest and actual audio.
 
-For a scene whose whole clip exists (reused exact clip or newly synthesized), the clip's measured
-duration sets the scene length and beat starts are placed on measured pauses in that audio
-(ffmpeg silencedetect), choosing the pause sequence closest to the beats' text proportions.
+Final exports use the verified word alignment (below). For a scene whose whole clip exists, the
+clip's measured duration sets the scene length. LEGACY / previews only: without alignment, beat
+starts are placed on measured pauses in that audio (ffmpeg silencedetect), choosing the pause
+sequence closest to the beats' text proportions; that heuristic is not evidence of speech timing.
 For a pending clip the length is an ESTIMATE (characters / CPS) and the scene is flagged
 `pending`; such timelines may only produce clearly labelled previews.
-Audio is never sped up, trimmed or cut inside a clip.
+Audio is never trimmed or cut inside a clip.
+
+Speech-aligned timing (final exports): `episode(n, aligned=True)` replaces the pause heuristic with
+caption-card and beat times from the verified forced word alignment of the ORIGINAL clip audio
+(caption_alignment.load_scene_alignment). All times returned here are in source seconds
+(original clip time plus the scene lead); episode.py divides every time by the playback tempo
+(e.g. 1.1) together with the time-stretched audio.
 """
 
 from __future__ import annotations
@@ -154,7 +161,31 @@ def caption_cards(text):
     return caption_cards(text[:cut].strip()) + caption_cards(text[cut:].strip())
 
 
-def episode(n):
+def _aligned(sc, path):
+    """Speech-aligned (beat starts, cards) in source clip seconds: a thin adapter over
+    caption_alignment.load_scene_alignment, which owns all alignment validation (audio and
+    manifest hashes, review status, transcript and word coverage) and fails closed. The producer
+    adds only its rendering constraints: one start per manifest beat and at most two caption lines.
+    """
+    import caption_alignment as CA
+
+    try:
+        a = CA.load_scene_alignment(sc["id"], Path(path), MANIFEST)
+    except (KeyError, ValueError) as e:
+        raise SystemExit(f"alignment: {sc['id']}: {e}") from e
+    beats = [float(b["start"]) for b in a["beats"]]
+    cards = [(float(c["start"]), float(c["end"]), c["text"]) for c in a["captions"]]
+    if len(beats) != len(sc["beats"]):
+        raise SystemExit(f"alignment: {sc['id']}: {len(beats)} beat starts for {len(sc['beats'])}")
+    for *_, c in cards:
+        if len(wrap(c)) > 2:
+            raise SystemExit(f"alignment: {sc['id']}: card needs more than two lines: {c!r}")
+    return beats, cards
+
+
+def episode(n, aligned=False):
+    """aligned: use verified speech alignment for every scene and refuse any scene without it
+    (final exports). Otherwise beats and cards come from the pause heuristic (previews only)."""
     man = json.loads(MANIFEST.read_text())
     ep = next(e for e in man["episodes"] if e["n"] == n)
     t = 0.0
@@ -164,23 +195,34 @@ def episode(n):
         path = clip_path(clip)
         lead = COVER_LEAD if sc["id"].endswith("-cover") else LEAD
         texts = [b["caption"] for b in sc["beats"]]
+        timing = None
         if path is not None:
             dur, pauses = measure_audio(str(path))
-            starts, measured = place_beats(texts, dur, pauses)
+            if aligned:
+                timing = _aligned(sc, path)
+            if timing is None:
+                starts, measured = place_beats(texts, dur, pauses)
             pending = False
         else:
+            if aligned:
+                raise SystemExit(f"scene {sc['id']}: clip missing; final export refused")
             dur = clip["characters"] / EST_CPS
             starts, measured, pending = place_beats(texts, dur, [])[0], False, True
-        ends = starts[1:] + [dur]
         caps = []
-        for txt, b0, b1 in zip(texts, starts, ends, strict=False):
-            cards = caption_cards(txt)
-            w = sum(len(c) for c in cards)
-            c0 = b0
-            for c in cards:
-                c1 = c0 + (b1 - b0) * len(c) / w
-                caps.append([round(lead + c0, 3), round(lead + c1, 3), c])
-                c0 = c1
+        if timing is not None:
+            starts, cards = timing
+            measured = "word_alignment"
+            caps = [[round(lead + c0, 4), round(lead + c1, 4), c] for c0, c1, c in cards]
+        else:
+            ends = starts[1:] + [dur]
+            for txt, b0, b1 in zip(texts, starts, ends, strict=False):
+                cards = caption_cards(txt)
+                w = sum(len(c) for c in cards)
+                c0 = b0
+                for c in cards:
+                    c1 = c0 + (b1 - b0) * len(c) / w
+                    caps.append([round(lead + c0, 3), round(lead + c1, 3), c])
+                    c0 = c1
         length = lead + dur + TAIL
         scenes.append(
             {

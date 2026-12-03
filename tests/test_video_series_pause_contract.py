@@ -122,6 +122,7 @@ def test_contract_constants_are_frozen():
         3.0,
     )
     assert (AM.PAUSE_TOL_S, AM.AAC_PAUSE_TOL_S, AM.CEILING_DBTP) == (0.02, 0.05, -1.5)
+    assert (AM.MIN_PAUSE_FRAMES, AM.NEAR_MIN_EXTRA_FRAMES) == (25, 1)
 
 
 def test_flip_far_from_gate_is_rejected():
@@ -157,3 +158,96 @@ def test_deadband_only_skips_small_reductions():
     gain = np.abs(y1[changed1] / x[changed1])
     assert (20 * np.log10(gain) <= -0.05 + 1e-9).all()
     assert np.array_equal(y1[~changed1], x[~changed1])
+
+
+def minimum_pause_levels():
+    """A 250 ms pause with one gate-marginal onset frame and a separate ordinary pause."""
+    levels = np.full(300, GATE + 20.0)
+    levels[100:125] = GATE - 30.0
+    levels[100] = GATE - 0.001
+    levels[200:240] = GATE - 30.0
+    return levels
+
+
+def minimum_contract(reference, observed):
+    import audio_master as AM
+
+    wav = track(reference)
+    return AM.explain_pause_moves(wav, track(observed), GATE, AM.pauses(wav, GATE))
+
+
+def test_codec_minimum_duration_crossing_keeps_raw_counts_and_evidence():
+    reference = minimum_pause_levels()
+    observed = reference.copy()
+    observed[100] = GATE + 0.23
+    result = minimum_contract(reference, observed)
+    assert result["accepted"]
+    assert not result["pause_count_equal"]
+    assert result["speech_completeness"]["ok"]
+    assert result["pauses_aac_s"] == [[2.0, 2.4]]
+    assert len(result["pause_count_changes"]) == 1
+    crossing = result["pause_count_changes"][0]
+    assert crossing["interval_s"] == [1.0, 1.25]
+    assert crossing["present_in"] == "reference"
+    assert crossing["longest_quiet_run_other_frames"] == 24
+    assert crossing["other_quiet_run_s"] == [1.01, 1.25]
+    assert crossing["flipped_frames"]
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "removed",
+        "cut30",
+        "cut50",
+        "not_minimum",
+        "far_gate",
+        "attenuated",
+        "displaced",
+        "other_pause_removed",
+    ],
+)
+def test_minimum_duration_exception_rejects_actual_damage(damage):
+    reference = minimum_pause_levels()
+    observed = reference.copy()
+    observed[100] = GATE + 0.23
+    if damage == "removed":
+        observed[100:125] = GATE + 20
+    elif damage in {"cut30", "cut50"}:
+        observed[100 : 100 + int(damage[3:]) // 10] = GATE + 20
+    elif damage == "not_minimum":
+        reference[100:130] = GATE - 30
+        reference[100:106] = GATE - 0.001
+        observed = reference.copy()
+        observed[100:106] = GATE + 0.23
+    elif damage == "far_gate":
+        reference[100] = GATE - 3
+        observed[100] = GATE + 0.5
+    elif damage == "attenuated":
+        observed[125:140] -= 3
+    elif damage == "displaced":
+        observed[125] = GATE - 30
+    elif damage == "other_pause_removed":
+        observed[200:240] = GATE + 20
+    result = minimum_contract(reference, observed)
+    assert not result["accepted"], damage
+
+
+def test_new_minimum_pause_cannot_hide_removed_breath():
+    reference = minimum_pause_levels()
+    reference[100:125] = GATE + 2
+    observed = reference.copy()
+    observed[100:125] = GATE - 0.001
+    assert not minimum_contract(reference, observed)["accepted"]
+
+
+def test_codec_minimum_duration_crossing_is_symmetric():
+    observed = minimum_pause_levels()
+    reference = observed.copy()
+    reference[100] = GATE + 0.23
+    result = minimum_contract(reference, observed)
+    assert result["accepted"]
+    assert not result["pause_count_equal"]
+    assert result["pauses_reference_s"] == [[2.0, 2.4]]
+    assert result["pauses_aac_s"] == [[1.0, 1.25], [2.0, 2.4]]
+    assert len(result["pause_count_changes"]) == 1

@@ -7,7 +7,7 @@ usage: python scripts/video_series/episode.py N [--stills]   (N = 1..4)
 
 * Timeline: timeline.py (measured clip durations and pauses; pending clips are estimates).
 * Frames: only frames whose content changes are captured (reveal intervals at 30 fps, caption
-  switches, scene starts); static holds are repeated by the concat demuxer, not re-screenshotted.
+  switches, scene starts); static holds are repeated as an image sequence, not re-screenshotted.
   Frames are cached per scene under cache_root/series-frames/<scene>-<html hash>/.
 * Audio: each scene = lead silence + its whole clip (never sped up or cut) + tail silence.
 * Opening cover: complete and readable from the first decoded frame (opening_cover()).
@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import subprocess
 import sys
@@ -40,6 +41,7 @@ from storage import project_dir  # noqa: E402
 from style import page  # noqa: E402
 
 FPS = 30
+SERIES_TEMPO = 1.1  # playback speed of the narration and of every visual and caption time
 SERIES_DOCS = HERE.parents[1] / "docs/media/series"
 # receipts of the four exports before the titled-cover fix, archived byte for byte
 AUDIO_COPY_ARCHIVE = SERIES_DOCS / "history" / "before-titled-covers"
@@ -123,6 +125,86 @@ def opening_cover(svg):
     return out
 
 
+def global_frames(src_lengths, tempo, fps=FPS):
+    """Source and final scene boundaries on the global frame grid.
+
+    Source boundaries F are the published layout: each scene keeps round(length * fps) frames
+    and F is their running sum. Final boundaries are G_k = round(F_k / tempo), rounded once on the
+    global grid, so per-scene rounding never accumulates. Scene k then has G[k+1] - G[k] frames.
+    """
+    F = [0]
+    for length in src_lengths:
+        F.append(F[-1] + int(round(length * fps)))
+    return F, [int(round(f / tempo)) for f in F]
+
+
+def retime(svg, camera, scene, tempo, f0=0, g0=0, g1=None, fps=FPS):
+    """Map a scene from source time to final time with ONE global origin.
+
+    A time t inside source scene k (which starts at frame f0) is at global source time
+    f0/fps + t; the final video plays the whole episode `tempo` times faster, so that instant is at
+    global final time (f0/fps + t) / tempo, i.e. at (f0/fps + t)/tempo - g0/fps inside final scene
+    k (which starts at frame g0 and ends at g1). Every reveal start, camera key, beat, caption
+    boundary and the lead use this map; durations divide by tempo. The audio clip is placed by the
+    same map (lead), so speech, captions and visuals share one clock.
+    """
+    if tempo == 1.0 and f0 == g0 and g1 is None:
+        return svg, camera, scene
+
+    def m(t):
+        return (f0 / fps + t) / tempo - g0 / fps
+
+    def f(mm):
+        t0, d = m(float(mm.group(1))), float(mm.group(2)) / tempo
+        return f'data-a="{max(t0, 0.0):.4f} {d:.4f} {mm.group(3)}"'
+
+    svg = re.sub(r'data-a="([\d.]+) ([\d.]+) (\w+)"', f, svg)
+    if camera:
+        camera = [[m(k[0]), *k[1:]] for k in camera]
+    g1 = g1 if g1 is not None else g0 + int(round(scene["length"] * fps / tempo))
+    scene = dict(
+        scene,
+        start=round(g0 / fps, 4),
+        length=round((g1 - g0) / fps, 6),
+        lead=m(scene["lead"]),
+        clip_s=round(scene["clip_s"] / tempo, 4),
+        beats=[round(m(b), 4) for b in scene["beats"]],
+        captions=[[round(m(a), 4), round(m(b), 4), c] for a, b, c in scene["captions"]],
+        tempo=tempo,
+    )
+    return svg, camera, scene
+
+
+def first_frame_at(t, fps=FPS):
+    """Smallest frame index i whose time i / fps is >= t.
+
+    The page shows caption card [a, b) at time t when t >= a and t < b (CAPS.find), and frame i
+    is rendered at exactly i / fps. So a card is first visible at first_frame_at(a) and first
+    hidden again at first_frame_at(b). Rounding instead (the earlier code) could sample a frame
+    just before a, hold that caption-free frame until the next change and lose the card.
+    """
+    i = max(0, math.ceil(t * fps - 1e-6))
+    while i > 0 and (i - 1) / fps >= t:
+        i -= 1
+    while i / fps < t:
+        i += 1
+    return i
+
+
+def caption_frames(captions, n, fps=FPS):
+    """Frame indices where the caption state changes, plus each card's visible frame range.
+
+    Refuses a card that would cover no frame at all (it could never be seen in the video)."""
+    keep, spans = set(), []
+    for a, b, text in captions:
+        ia, ib = first_frame_at(a, fps), first_frame_at(b, fps)
+        if ia >= ib or ia >= n:
+            raise SystemExit(f"caption card spans no video frame ({a:.3f}-{b:.3f} s): {text!r}")
+        keep.update(i for i in (ia, ib) if 0 <= i < n)
+        spans.append((ia, min(ib, n)))
+    return keep, spans
+
+
 def frame_indices(svg, scene, camera=None):
     """Frames whose content can differ from the previous one (reveals, camera moves, captions)."""
     n = int(round(scene["length"] * FPS))
@@ -133,8 +215,7 @@ def frame_indices(svg, scene, camera=None):
     for t0, d in re.findall(r'data-a="([\d.]+) ([\d.]+) \w+"', svg):
         a, b = float(t0), float(t0) + float(d)
         keep.update(range(max(0, int(a * FPS)), min(n, int(b * FPS) + 2)))
-    for a, b, _ in scene["captions"]:
-        keep.update(i for i in (int(round(a * FPS)), int(round(b * FPS))) if 0 <= i < n)
+    keep.update(caption_frames(scene["captions"], n)[0])
     return sorted(i for i in keep if i < n), n
 
 
@@ -191,21 +272,32 @@ PAUSE_TOLERANCE_NOTE = (
 )
 
 
-def receipt_clips(audio_parts, rep, final):
-    """Per-clip receipt rows. source_audio_sha256 binds the exact MP3 bytes that were mastered;
-    request_sha256 (the file name) is the synthesis request identity, a different thing."""
+def receipt_clips(audio_parts, rep, final, tempo=1.0):
+    """Per-clip receipt rows with explicit audio roles.
+
+    * request_sha256: the synthesis request identity (the source MP3's file name);
+    * source_audio_sha256: the exact bytes of that original MP3 (what the alignment binds);
+    * processed_audio_*: the pitch-preserving tempo render of it that was actually mastered
+      (audio_master.tempo_clip); equal to the source when tempo is 1.
+    """
     rows = []
     for (sc, length), c, w, f in zip(
         audio_parts, rep["clips"], rep["limited_wav"]["clips"], final["clips"], strict=True
     ):
         src = Path(sc["audio"])
-        assert src.name == c["file"]
+        processed = AM.tempo_clip(src, tempo)  # cached: returns the file that was mastered
+        if processed.name != c["file"]:
+            raise SystemExit(f"{sc['id']}: mastered {c['file']}, processed {processed.name}")
         rows.append(
             {
                 "scene": sc["id"],
-                "file": c["file"],
+                "file": src.name,
                 "request_sha256": src.stem,
                 "source_audio_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+                "tempo": tempo,
+                "processed_audio_file": processed.name,
+                "processed_audio_sha256": hashlib.sha256(processed.read_bytes()).hexdigest(),
+                "processed_audio_method": "source" if tempo == 1.0 else f"ffmpeg atempo={tempo:g}",
                 "scene_length_s": round(length, 3),
                 "start_s": round(c["start_sample"] / AM.SR, 4),
                 "source_I_LUFS": c["I_before"],
@@ -257,7 +349,7 @@ def audio_receipt(args, ep, audio_parts, rep, final, rec):
     """Portable per-episode audio evidence (no machine paths)."""
     from series_voice import profile_identity
 
-    clips = receipt_clips(audio_parts, rep, final)
+    clips = receipt_clips(audio_parts, rep, final, args.tempo)
     ok = all(v is not False for v in final["checks"].values()) and all(
         v is not False for v in rep["checks"].values()
     )
@@ -277,8 +369,9 @@ def audio_receipt(args, ep, audio_parts, rep, final, rec):
             "pause_tolerance_pcm_s": AM.PAUSE_TOL_S,
             "pause_tolerance_final_aac_s": AM.AAC_PAUSE_TOL_S,
             "pause_tolerance_note": PAUSE_TOLERANCE_NOTE,
-            "method": "per whole clip static gain; episode true-peak limiter only; "
-            "no compressor, tempo change or pause edit",
+            "method": "per whole clip: pitch-preserving tempo (ffmpeg atempo) when tempo != 1, "
+            "then one static gain; episode true-peak limiter only; no compressor or pause edit",
+            "tempo": args.tempo,
         },
         "limiter": {
             k: rep[k]
@@ -313,6 +406,8 @@ def audio_receipt(args, ep, audio_parts, rep, final, rec):
             "checks": final["checks"],
             "raw_pauses_within_50ms": final["raw_pauses_within_tolerance"],
             "accepted_gate_marginal_moves": final["accepted_gate_marginal_moves"],
+            "raw_pause_counts_equal": final.get("raw_pause_counts_equal"),
+            "accepted_near_minimum_pause_changes": final.get("accepted_near_minimum_pause_changes"),
             "pause_contract": "PRODUCTION.md Milestone 8c; audio_master.explain_pause_moves",
             "pause_contract_limits": {
                 "gate_margin_dB": AM.GATE_MARGIN_DB,
@@ -431,6 +526,19 @@ def main():
         action="store_true",
         help="validate an already exported --audio-from file (audio_copy) and write its receipts",
     )
+    ap.add_argument(
+        "--tempo",
+        type=float,
+        default=SERIES_TEMPO,
+        help="playback speed (pitch-preserving atempo on each whole clip; all visual and caption "
+        "times divide by it)",
+    )
+    ap.add_argument(
+        "--heuristic-timing",
+        action="store_true",
+        help="for --prepare/--stills/--allow-preview only: pause-based beats and cards instead of "
+        "the verified speech alignment (never allowed for a final export)",
+    )
     ap.add_argument("--target", type=float, default=AM.TARGET_LUFS, help="mastering target (LUFS)")
     ap.add_argument(
         "--target-justification",
@@ -444,7 +552,12 @@ def main():
         raise SystemExit(
             "a non-default mastering target needs --target-justification (series-wide measurement)"
         )
-    ep = TL.episode(args.n)
+    final_mode = not (args.stills or args.prepare or args.allow_preview)
+    if args.audio_from and args.tempo != 1.0:
+        raise SystemExit("--audio-from copies an existing track; it cannot change the tempo")
+    if final_mode and args.heuristic_timing:
+        raise SystemExit("--heuristic-timing is not speech timing evidence; final export refused")
+    ep = TL.episode(args.n, aligned=not args.heuristic_timing)
     missing = [sc["id"] for sc in ep["scenes"] if not sc["audio"]]
     if missing and not (args.stills or args.allow_preview):
         raise SystemExit(
@@ -458,7 +571,25 @@ def main():
     out_dir = project_dir("media_root", "series")
     proofs = project_dir("proofs_root", "series")
     concat, audio_parts, scene_rec = [], [], []
-    for sc in ep["scenes"]:
+    F, G = global_frames([sc["length"] for sc in ep["scenes"]], args.tempo)
+    # the 1.0x source layout as published before the caption-alignment fix (archived receipt)
+    archive = SERIES_DOCS / "history" / "before-caption-alignment"
+    published = archive / f"episode-{args.n}.render.json"
+    if args.tempo != 1.0 and not published.is_file():
+        raise SystemExit(f"episode {args.n}: no archived 1.0x layout receipt {published}")
+    if published.is_file():  # the source layout must be the published one, frame for frame
+        prec = json.loads(published.read_text())
+        if all("source_frames" in s for s in prec["scenes"]):
+            pub = [s["source_frames"] for s in prec["scenes"]]
+        elif prec.get("tempo", 1.0) == 1.0:
+            pub = [s["output_frames"] for s in prec["scenes"]]
+        else:
+            raise SystemExit(f"episode {args.n}: {published.name} has no 1.0x source frames")
+        if pub != [b - a for a, b in zip(F, F[1:], strict=False)]:
+            raise SystemExit(
+                f"episode {args.n}: source scene frames differ from the published layout"
+            )
+    for k, sc in enumerate(ep["scenes"]):
         bt = sc["beats"]
         obj = B[sc["id"]](bt, sc["length"])
         camera = None
@@ -467,6 +598,8 @@ def main():
         svg = obj if isinstance(obj, str) else (obj.check() or obj.svg())
         if sc is ep["scenes"][0]:
             svg = opening_cover(svg)
+        src_scene = sc
+        svg, camera, sc = retime(svg, camera, sc, args.tempo, F[k], G[k], G[k + 1])
         html = scene_html(svg, sc, camera)
         h = hashlib.sha256(html.encode()).hexdigest()[:12]
         hp = build / f"{sc['id']}.html"
@@ -474,7 +607,7 @@ def main():
         fdir = frames_root / f"{sc['id']}-{h}"
         fdir.mkdir(exist_ok=True)
         if args.stills:
-            t = max(bt[-1] + 2.0, sc["length"] - TL.TAIL - 0.3)
+            t = max(bt[-1] + 2.0, src_scene["length"] - TL.TAIL - 0.3) / args.tempo
             subprocess.run(
                 [
                     node(),
@@ -489,13 +622,18 @@ def main():
             )
             continue
         idx, n = frame_indices(svg, sc, camera)
+        assert n == G[k + 1] - G[k], (sc["id"], n, G[k + 1] - G[k])
         scene_rec.append(
             {
                 "id": sc["id"],
                 "html_sha256": hashlib.sha256(html.encode()).hexdigest(),
                 "captured_frames": len(idx),
                 "output_frames": n,
+                "source_frames": F[k + 1] - F[k],
+                "final_start_frame": G[k],
                 "camera": bool(camera),
+                "timing_source": src_scene["beat_times_measured"],
+                "caption_cards": len(sc["captions"]),
             }
         )
         plan = [[i / FPS, f"f{i:05d}.png"] for i in idx]
@@ -505,14 +643,23 @@ def main():
         )
         for k, i in enumerate(idx):
             nxt = idx[k + 1] if k + 1 < len(idx) else n
-            concat.append(f"file '{fdir / f'f{i:05d}.png'}'\nduration {(nxt - i) / FPS:.6f}")
+            concat.extend([fdir / f"f{i:05d}.png"] * (nxt - i))  # held frame, one per output frame
         audio_parts.append((sc, n / FPS))
     if args.stills:
         return
-    concat.append(concat[-1].split("\n")[0])  # concat demuxer: repeat last file
     work = frames_root / f"e{args.n}-assembly"
     work.mkdir(exist_ok=True)
-    (work / "video.txt").write_text("\n".join(concat) + "\n")
+    # Frame-exact video: output frame j is the PNG held at j, read as a 30 fps image sequence.
+    # (The concat demuxer stamped every PNG on a 1/25 s grid; with the fps filter that moved
+    # state changes by up to one frame and resampled 30 fps reveals.)
+    import shutil
+
+    seq = work / "frames-seq"
+    shutil.rmtree(seq, ignore_errors=True)
+    seq.mkdir()
+    for j, png in enumerate(concat):
+        (seq / f"f{j:06d}.png").symlink_to(png)
+    assert len(concat) == sum(int(round(length * FPS)) for _, length in audio_parts)
     final_audio = not any(sc["pending"] for sc, _ in audio_parts)
     master_rep = None
     audio_src = out_dir / args.audio_from if args.audio_from else None
@@ -524,8 +671,18 @@ def main():
         spf = AM.SR // FPS
         scene_samples = [int(round(length * FPS)) * spf for _, length in audio_parts]
         master_wav = work / "narration-mastered.wav"
+        processed = [AM.tempo_clip(sc["audio"], args.tempo) for sc, _ in audio_parts]
+        processed_proofs = []
+        if args.tempo != 1.0:
+            import caption_alignment as CA
+
+            for (sc, _), wav in zip(audio_parts, processed, strict=True):
+                try:
+                    processed_proofs.append(CA.validate_processed_audio(sc["id"], wav, TL.MANIFEST))
+                except (KeyError, ValueError) as e:
+                    raise SystemExit(f"episode {args.n}: {sc['id']}: {e}; nothing exported") from e
         master_rep = AM.master(
-            [sc["audio"] for sc, _ in audio_parts],
+            processed,
             [sc["lead"] for sc, _ in audio_parts],
             [0.0] * len(audio_parts),
             master_wav,
@@ -615,12 +772,10 @@ def main():
     part = out_dir / (name[:-4] + ".part.mp4")  # atomic export: never break a shared link
     part.unlink(missing_ok=True)
     ffmpeg(
-        "-f",
-        "concat",
-        "-safe",
-        "0",
+        "-framerate",
+        str(FPS),
         "-i",
-        work / "video.txt",
+        seq / "f%06d.png",
         *audio_input,
         "-i",
         work / "chapters.txt",
@@ -633,7 +788,7 @@ def main():
         "-map_chapters",
         "2",
         "-vf",
-        f"fps={FPS},format=yuv420p",
+        "format=yuv420p",
         "-c:v",
         "libx264",
         "-preset",
@@ -686,6 +841,14 @@ def main():
         "producing_source_sha256": src,
         "scenes": scene_rec,
         "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",  # noqa: E501
+        "tempo": args.tempo,
+        "video_assembly": "30 fps image sequence, one entry per output frame (-framerate 30)",
+        "caption_timing": sorted({s["timing_source"] for s in scene_rec}, key=str),
+        "caption_alignment_sha256": (
+            None
+            if args.heuristic_timing
+            else hashlib.sha256((SERIES_DOCS / "caption-alignment.json").read_bytes()).hexdigest()
+        ),
     }
     if audio_src is not None:
         rec["audio_receipt"] = f"docs/media/series/episode-{args.n}.audio.json"
@@ -698,6 +861,10 @@ def main():
     elif final_audio:
         rec["audio_receipt"] = f"docs/media/series/episode-{args.n}.audio.json"
         audio = audio_receipt(args, ep, audio_parts, master_rep, final_checks, rec)
+        audio["processed_audio_proofs"] = processed_proofs
+        audio["processed_audio_proof_stage"] = (
+            "caption_alignment.validate_processed_audio, before mastering (atomic guard)"
+        )
         (HERE.parents[1] / "docs/media/series" / f"episode-{args.n}.audio.json").write_text(
             json.dumps(audio, indent=1) + "\n"
         )
