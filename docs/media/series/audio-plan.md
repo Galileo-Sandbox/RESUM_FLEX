@@ -56,23 +56,37 @@ Stored in [audio-profile.json](audio-profile.json) (instructions sha256 2b08e174
 The old "brisk, lively pace, noticeably quicker than a typical documentary narrator" and "product
 explainer" wording is removed.
 
-## 3. Mastering (scripts/video_series/audio_master.py)
+## 3. Mastering (scripts/video_series/audio_master.py), as used for the final series
 
-1. **Per clip:** apply one static gain that brings its integrated loudness to **−18 LUFS**. This removes
+1. **Per clip:** apply one static gain that brings its integrated loudness to the target. This removes
    clip-to-clip jumps and keeps each clip's own phrasing.
+   - The plan proposed −18 LUFS.
+   - The final series uses the documented **−20 LUFS fallback**: at −18, the calm clips needed limiting
+     on more than 1% of speech blocks; see "Applied after synthesis" below.
 2. **Assemble** the whole episode as the timeline does: lead silence + whole clip + tail silence.
-3. **True-peak safety only** (gain computed on the 4× signal and applied to the original samples, so
-   unlimited audio passes through bit-for-bit; see PRODUCTION.md Milestone 8): a 4× oversampled look-ahead limiter at −2.0 dBTP, giving a final ceiling of
-   −1.5 dBTP after AAC. No compressor, no dynamic loudnorm or dynaudnorm, no tempo change, and pauses are
-   untouched.
+3. **True-peak safety only:**
+   - The limiter is a look-ahead limiter at −2.0 dBTP. It detects peaks on the **8×** oversampled signal
+     (192 kHz, the rate of ffmpeg's true-peak meter).
+   - The gain is applied to the original samples, so unlimited audio passes through bit-for-bit.
+   - A closed loop re-measures the written WAV and lowers the threshold if its true peak is above
+     −1.7 dBTP. The final ceiling is −1.5 dBTP after AAC.
+   - If the strict PCM pause check fails, the limiting is redone once with a 0.05 dB deadband, which is
+     strictly less processing.
+   - Details: PRODUCTION.md Milestones 8, 8a and 8c.
+   - There is no compressor, no dynamic loudnorm or dynaudnorm and no tempo change; pauses are untouched.
 4. **Verify,** refusing the export otherwise:
    - sample-exact duration;
    - true peak ≤ −1.5 dBTP;
-   - episode integrated loudness within ±0.5 LU of target;
+   - episode integrated loudness within ±0.5 LU of the target;
    - every scene within ±1 LU;
-   - every clip's pauses, detected at −45 dBFS shifted by that clip's gain, unchanged in two
-     measured stages: after the static gain (exactly identical) and in the written, limited output
-     (same count, every boundary within 20 ms, i.e. two 10 ms analysis frames).
+   - every clip's pauses, detected at −45 dBFS shifted by that clip's gain, checked in two measured
+     stages: after the static gain (exactly identical) and in the written, limited output (same count,
+     every boundary within 20 ms, i.e. two 10 ms analysis frames; no exception).
+   - The final AAC stage is in section 5.
+
+*Historical (planning analysis, before synthesis):* the measurements below used 4× true peak and the
+old brisk clips. The prototype used the earlier 4× limiter that resampled the whole programme (replaced
+in Milestone 8). They remain as the record of how −18 LUFS was first chosen.
 
 **Why −18 LUFS:** measured on the existing long clips, with a −1.5 dBTP ceiling, using 4× true peak per
 10 ms block (`limit_need.json`):
@@ -131,8 +145,16 @@ runs with that manifest's hash and an approval reference.
 
 ## 5. Final checks per episode (after synthesis)
 
-- ffprobe and ebur128 on the exported MP4: integrated loudness −18 ± 0.5 LUFS, true peak ≤ −1.5 dBTP,
-  LRA reported.
+- ffprobe and ebur128 on the exported MP4: integrated loudness within ±0.5 LU of the target (−20 LUFS for
+  the final series), true peak ≤ −1.5 dBTP, LRA reported.
+- Final-AAC pauses: within 50 ms. A larger move counts only as **gate-threshold instability of the pause
+  detector**, under the contract in PRODUCTION.md Milestone 8c:
+  - the frames that switch are within 1 dB of the gate;
+  - the speech edge is at the same place within 20 ms;
+  - the speech is complete;
+  - the pause counts are equal.
+
+  The raw result is kept in the receipt. This is a level and timing check, not a listening judgement.
 - Per-scene loudness within ±1 LU. Audio and video durations equal. No subtitle track (captions are
   burned in).
 - Speaking rate per new clip (characters per second) compared with the old median of 13.5 chars/s.

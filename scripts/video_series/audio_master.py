@@ -204,9 +204,15 @@ def true_peak_limit(
         # through bit-for-bit. Peaks can rise by at most deadband_db; the caller re-measures them.
         g_orig[g_orig > 10 ** (-deadband_db / 20)] = 1.0
     y = x * g_orig
-    touched = float((g < 0.999).mean())  # any reduction, including release tails
-    over1db = float((g < 10 ** (-1 / 20)).mean())  # reduced by more than 1 dB
-    return y, (touched, over1db), float(20 * np.log10(g.min()))
+    # activity: [0, 1] = the gain actually applied to the original samples (after any deadband);
+    # [2, 3] = the oversampled detector gain before the deadband (the earlier, pre-deadband metric)
+    frac = (
+        float((g_orig < 0.999).mean()),  # applied: any reduction, including release tails
+        float((g_orig < 10 ** (-1 / 20)).mean()),  # applied: reduced by more than 1 dB
+        float((g < 0.999).mean()),
+        float((g < 10 ** (-1 / 20)).mean()),
+    )
+    return y, frac, float(20 * np.log10(g_orig.min()))
 
 
 def same_pauses(a, b, tol):
@@ -298,16 +304,27 @@ def master(clips, leads, tails, out_wav, target=TARGET_LUFS, scene_samples=None)
             limiter_deadband_dB=deadband,
             limited_sample_fraction=round(frac[0], 5),
             reduced_over_1dB_fraction=round(frac[1], 5),
+            detector_gain_reduced_fraction_pre_deadband=round(frac[2], 5),
+            detector_gain_over_1dB_fraction_pre_deadband=round(frac[3], 5),
             max_limiter_reduction_dB=round(maxred, 2),
         )
         final = decode(out_wav)
         rep["limited_wav"] = verify_segments(final, measure(out_wav), rep, target, expected)
         if rep["limited_wav"]["checks"]["pauses_within_tolerance"]:
             break
-        rep.setdefault(
-            "pause_failures_without_deadband",
-            [c["file"] for c in rep["limited_wav"]["clips"] if not c["pauses_within_tolerance"]],
-        )
+        if deadband == 0.0:
+            # keep the failed strict first pass auditable: its passes, checks and every clip's raw
+            # pause intervals and largest shift (the second pass overwrites rep["limited_wav"])
+            rep["pause_failures_without_deadband"] = [
+                c["file"] for c in rep["limited_wav"]["clips"] if not c["pauses_within_tolerance"]
+            ]
+            rep["first_pass_without_deadband"] = {
+                "limiter_passes": list(rep["limiter_passes"]),
+                "limited_sample_fraction": rep["limited_sample_fraction"],
+                "reduced_over_1dB_fraction": rep["reduced_over_1dB_fraction"],
+                "checks": rep["limited_wav"]["checks"],
+                "clips": rep["limited_wav"]["clips"],
+            }
     rep["episode"] = rep["limited_wav"]["whole"]
     rep["checks"] = rep["limited_wav"]["checks"] | {
         "pauses_unchanged_after_gain": all(c["pauses_unchanged_after_gain"] for c in rep["clips"])
@@ -347,6 +364,7 @@ def verify_segments(
                 "file": c["file"],
                 "I": seg_i,
                 "pauses": len(out_p),
+                "pause_intervals_s": [list(v) for v in out_p],
                 "pauses_within_tolerance": same_pauses(before, out_p, pause_tol),
                 "max_pause_boundary_shift_s": None if shift is None else round(shift, 3),
             }
@@ -490,6 +508,15 @@ def verify_final_media(path, rep, target, reference_wav):
         oc["pause_contract"] = explain_pause_moves(
             ref[a:b], pcm[a:b], -45.0 + c["gain_dB"], [tuple(v) for v in c["pause_intervals_s"]]
         )
+    for oc in out["clips"]:
+        oc["accepted_as_gate_marginal"] = (not oc["pauses_within_tolerance"]) and oc[
+            "pause_contract"
+        ]["accepted"]
+    out["accepted_gate_marginal_moves"] = sum(
+        len(oc["pause_contract"]["moved_boundaries"])
+        for oc in out["clips"]
+        if oc["accepted_as_gate_marginal"]
+    )
     out["checks"]["pauses_within_tolerance_or_gate_marginal"] = all(
         oc["pauses_within_tolerance"] or oc["pause_contract"]["accepted"] for oc in out["clips"]
     )

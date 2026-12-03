@@ -113,3 +113,65 @@ def test_receipt_binds_source_bytes_and_pause_stages(mastered, tmp_path):
         assert row["pauses_within_50ms_final_aac"] is True
     assert rep["checks"]["pauses_unchanged_after_gain"] is True
     assert "20 ms" in episode.PAUSE_TOLERANCE_NOTE and "50 ms" in episode.PAUSE_TOLERANCE_NOTE
+
+
+def _one_clip_master(AM, out, monkeypatch=None, fail_first=False):
+    clip = OLD / json.loads((OLD / "manifest.json").read_text())["clips"][0]["file"]
+    n = len(AM.decode(clip))
+    slot = ((int(0.7 * AM.SR) + n + AM.SR) // 800 + 1) * 800
+    if fail_first:
+        real = AM.verify_segments
+        calls = {"n": 0}
+
+        def forced(*a, **kw):  # the first (deadband 0) PCM verification reports a pause failure
+            out_ = real(*a, **kw)
+            calls["n"] += 1
+            if calls["n"] == 1:
+                out_["checks"]["pauses_within_tolerance"] = False
+                out_["clips"][0]["pauses_within_tolerance"] = False
+            return out_
+
+        monkeypatch.setattr(AM, "verify_segments", forced)
+    return AM.master([clip], [0.7], [0.0], out, -18.0, scene_samples=[slot])
+
+
+def test_deadband_retry_only_after_a_strict_pcm_pause_failure(monkeypatch, tmp_path):
+    import audio_master as AM
+
+    rep = _one_clip_master(AM, tmp_path / "a.wav", monkeypatch, fail_first=True)
+    assert rep["limiter_deadband_dB"] == AM.DEADBAND_DB
+    assert [p["deadband_dB"] for p in rep["limiter_passes"]][0] == 0.0
+    assert rep["limiter_passes"][-1]["deadband_dB"] == AM.DEADBAND_DB
+    first = rep["first_pass_without_deadband"]
+    assert first["checks"]["pauses_within_tolerance"] is False
+    assert first["clips"][0]["pauses_within_tolerance"] is False
+    assert "pause_intervals_s" in first["clips"][0]
+    assert "max_pause_boundary_shift_s" in first["clips"][0]
+    assert rep["pause_failures_without_deadband"] == [first["clips"][0]["file"]]
+
+
+def test_no_failure_means_no_deadband_and_identical_bytes(monkeypatch, tmp_path):
+    import audio_master as AM
+
+    rep = _one_clip_master(AM, tmp_path / "a.wav")
+    assert rep["limiter_deadband_dB"] == 0.0 and "first_pass_without_deadband" not in rep
+    assert all(p["deadband_dB"] == 0.0 for p in rep["limiter_passes"])
+    monkeypatch.setattr(AM, "DEADBAND_DB", 0.0)  # a limiter that never has a deadband
+    _one_clip_master(AM, tmp_path / "b.wav")
+    assert (tmp_path / "a.wav").read_bytes() == (tmp_path / "b.wav").read_bytes()
+
+
+def test_activity_fractions_follow_the_applied_gain():
+    import audio_master as AM
+    import numpy as np
+
+    t = np.arange(AM.SR) / AM.SR
+    x = 0.3 * np.sin(2 * np.pi * 440 * t)
+    x[12000:12480] *= 3.5
+    for db in (0.0, 0.05):
+        y, frac, _ = AM.true_peak_limit(x, deadband_db=db)
+        applied = np.ones_like(x)
+        nz = x != 0
+        applied[nz] = y[nz] / x[nz]
+        assert frac[0] == pytest.approx(float((applied < 0.999).mean()), abs=1e-4)
+    assert AM.true_peak_limit(x, deadband_db=0.05)[1][2:] == AM.true_peak_limit(x)[1][2:]

@@ -95,10 +95,10 @@ any clip is missing; `--allow-preview` makes a silent, watermarked preview inste
 - the AAC decoded back from the MP4: the same loudness and true-peak checks, zero-lag alignment with the
   WAV, and pauses within 50 ms. Lossy coding moves quiet word tails at the detection gate by up to
   40 ms in tests.
-  A boundary beyond 50 ms passes only as gate-threshold instability, under the contract in PRODUCTION.md
-  Milestone 8c:
+  A boundary beyond 50 ms passes only as gate-threshold instability of the pause detector, under the
+  contract in PRODUCTION.md Milestone 8c:
   - the flipped frames are within 1 dB of the gate;
-  - the speech edges are unchanged;
+  - the neighbouring speech edge is at the same place within 20 ms;
   - the speech is complete;
   - the pause counts are equal.
 

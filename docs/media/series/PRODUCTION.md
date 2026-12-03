@@ -529,3 +529,68 @@ peak (≤ −1.5 dBTP).
 - speech complete in all five clips.
 
 Episode 1 is **not** exported until the independent review of this contract.
+
+## Milestone 8d: required fixes from the independent audio review (`review-final-audio.md`)
+The reviewer is Claude Opus 5.5, session `5b13ba46`. Status: E4 deadband acceptable with record-keeping
+fixes; E1 pending. This milestone applies the listed fixes. Episode 1 is **not** exported until the
+reviewer's final PASS.
+
+**E4 deadband record-keeping:**
+- `master()` keeps the failed strict first pass as `first_pass_without_deadband`: its limiter passes, its
+  PCM checks, and every clip's raw pause intervals, pause count and largest boundary shift. The audio
+  receipt carries it under `limiter`.
+- Limiter activity: `limited_sample_fraction` and `reduced_over_1dB_fraction` are now computed from the gain
+  actually applied to the original samples (after any deadband). The earlier metric is kept as
+  `detector_gain_*_pre_deadband`.
+- Tests in `tests/test_video_series_master.py`:
+  - a forced strict-PCM pause failure triggers the deadband pass and records the first pass;
+  - with no failure there is no deadband and the WAV bytes are identical to a limiter without a deadband;
+  - the activity fractions match the applied gain.
+
+**E1 contract, frozen before the E1 export:**
+- Constants: `GATE_MARGIN_DB` 1.0, `CODEC_LEVEL_DB` 1.5, `SPEECH_DB` 6.0, `SPEECH_FLOOR_DB` 3.0. A test
+  pins them, together with PCM 20 ms, AAC 50 ms and the −1.5 dBTP ceiling. They come from Episodes 1–3
+  measurements and are not re-tuned after the E1 result. Every audio receipt records them under
+  `final_aac.pause_contract_limits`.
+- Tests in `tests/test_video_series_pause_contract.py`, checked against the reviewer's criteria:
+  - **refused:**
+    - speech deleted next to a pause boundary: 50, 100 and 150 ms, after a pause end and before a pause start;
+    - a segment displaced by 10 and 30 ms;
+    - speech near a boundary attenuated by 3 and 6 dB;
+    - a pause inserted, and a pause removed;
+    - a frame flip 3 dB from the gate;
+  - **accepted (positive control):** a single frame 0.02 dB above the gate, lowered by 0.5 dB. The test
+    checks the recorded +0.02 / −0.48 dB levels, the 100 ms shift and the equal speech edges.
+- **Receipt for every move:** per clip, the raw `pauses_within_50ms_final_aac` (never overwritten),
+  `pause_intervals_final_aac_s` and `max_pause_shift_final_aac_s`. Then `accepted_as_gate_marginal`, and
+  `final_aac_pause_contract`:
+  - both pause lists;
+  - each moved boundary with its reference and AAC times, the shift, each switched frame's level relative
+    to the gate in WAV and AAC, and both speech-edge times;
+  - the speech-completeness statistics.
+- **Episode level:** `final_aac.accepted_gate_marginal_moves` and `final_aac.raw_pauses_within_50ms`.
+
+**Same rule for every episode** (`scripts/video_series/reverify_audio.py`: no re-export; the MP4 and render
+receipt are not written). For each of E2, E3 and E4:
+- The MP4 sha256 equals its render receipt.
+- The narration was re-mastered with the current code, and the WAV is **byte-identical** to the one the
+  export muxed.
+- All checks pass with **0 accepted gate-marginal moves**.
+- The audio receipts were rewritten from that verification. They keep the export's
+  `producing_source_sha256` and add `verification.verifying_source_sha256`, the mastered-WAV hash and the
+  previous receipt's hash.
+- E4's receipt now contains its failed first pass: e4-capabilities, largest shift 0.04 s.
+
+| Episode | MP4 sha256 (unchanged) | Deadband | Accepted moves |
+|---|---|---|---|
+| E2 | `5c2281cd1704…` | 0.0 | 0 |
+| E3 | `b737c9674c04…` | 0.0 | 0 |
+| E4 | `538ac06efd57…` | 0.05 | 0 |
+
+**Docs:** `audio-plan.md` §3 and §5 now describe the 8× detector, the closed loop, the deadband retry,
+the −20 LUFS fallback and the final-AAC contract. The 4× and −18 planning figures are marked historical.
+The README calls the rule gate-threshold instability of the pause detector. It is not a waiver, and it
+makes no listening claim.
+
+**E1 preparation:** `episode.py 1 --prepare` captures all frames, masters the audio and runs the PCM gates,
+writing no media and no receipt. The export can then start immediately after the reviewer's PASS.

@@ -147,8 +147,10 @@ def receipt_clips(audio_parts, rep, final):
             "pauses_within_20ms_limited_wav": w["pauses_within_tolerance"],
             "max_pause_shift_limited_wav_s": w["max_pause_boundary_shift_s"],
             "pauses_final_aac": f["pauses"],
-            "pauses_within_50ms_final_aac": f["pauses_within_tolerance"],
+            "pauses_within_50ms_final_aac": f["pauses_within_tolerance"],   # raw, never overwritten
             "max_pause_shift_final_aac_s": f["max_pause_boundary_shift_s"],
+            "pause_intervals_final_aac_s": f["pause_intervals_s"],
+            "accepted_as_gate_marginal": f["accepted_as_gate_marginal"],
             "final_aac_pause_contract": f["pause_contract"],
             "I_limited_wav": w["I"], "I_final_aac": f["I"]})
     return rows
@@ -191,8 +193,14 @@ def audio_receipt(args, ep, audio_parts, rep, final, rec):
                           "method": "per whole clip static gain; episode true-peak limiter only; "
                                     "no compressor, tempo change or pause edit"},
             "limiter": {k: rep[k] for k in ("limited_sample_fraction", "reduced_over_1dB_fraction",
-                                            "max_limiter_reduction_dB", "limiter_passes", "limiter_deadband_dB")}
-            | {"pause_failures_without_deadband": rep.get("pause_failures_without_deadband", [])}
+                                            "max_limiter_reduction_dB", "limiter_passes", "limiter_deadband_dB",
+                                            "detector_gain_reduced_fraction_pre_deadband",
+                                            "detector_gain_over_1dB_fraction_pre_deadband")}
+            | {"activity_note": "limited_sample_fraction / reduced_over_1dB_fraction: gain actually applied to "
+                                "the original samples (after any deadband); detector_*_pre_deadband: the "
+                                "oversampled detector gain before the deadband",
+               "pause_failures_without_deadband": rep.get("pause_failures_without_deadband", []),
+               "first_pass_without_deadband": rep.get("first_pass_without_deadband")}
             | {"detector_oversample": AM.OVERSAMPLE, "wav_true_peak_target_dBTP": AM.WAV_TP_TARGET},
             "mastering_checks": rep["checks"],
             "limited_wav": {"whole": rep["limited_wav"]["whole"], "checks": rep["limited_wav"]["checks"]},
@@ -200,6 +208,7 @@ def audio_receipt(args, ep, audio_parts, rep, final, rec):
                           "alignment_lag_samples": final["alignment_lag_samples"],
                           "expected_samples": rep["samples"], "checks": final["checks"],
                           "raw_pauses_within_50ms": final["raw_pauses_within_tolerance"],
+                          "accepted_gate_marginal_moves": final["accepted_gate_marginal_moves"],
                           "pause_contract": "PRODUCTION.md Milestone 8c; audio_master.explain_pause_moves",
                           "pause_contract_limits": {"gate_margin_dB": AM.GATE_MARGIN_DB,
                                                     "codec_level_dB": AM.CODEC_LEVEL_DB,
@@ -215,6 +224,8 @@ def main():
     ap.add_argument("--stills", action="store_true", help="only one representative still per scene")
     ap.add_argument("--allow-preview", action="store_true",
                     help="export a silent, watermarked PREVIEW when narration clips are missing")
+    ap.add_argument("--prepare", action="store_true",
+                    help="capture frames, master the audio and run the PCM gates; write no media and no receipt")
     ap.add_argument("--target", type=float, default=AM.TARGET_LUFS, help="mastering target (LUFS)")
     ap.add_argument("--target-justification", default="",
                     help="required when --target differs from -18: the measured series-wide reason")
@@ -279,6 +290,11 @@ def main():
         failed = [k for k, v in master_rep["checks"].items() if v is False]
         if failed:
             raise SystemExit(f"episode {args.n}: mastering checks failed {failed}; nothing exported")
+    if args.prepare:
+        print(json.dumps({"prepared": args.n, "mastered_wav": str(master_wav) if final_audio else None,
+                          "mastering_checks": master_rep and master_rep["checks"],
+                          "limiter_passes": master_rep and master_rep["limiter_passes"]}, indent=1))
+        return
     # audio: lead silence + whole clip + tail, scene by scene (exact frame-quantized scene length)
     pieces = []
     for k, (sc, length) in enumerate([] if final_audio else audio_parts):   # preview path only

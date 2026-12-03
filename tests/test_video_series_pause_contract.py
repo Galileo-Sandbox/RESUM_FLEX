@@ -59,17 +59,69 @@ def test_gate_marginal_breath_lowered_by_codec_is_accepted_and_recorded():
     assert (m["boundary"], m["reference_s"], m["aac_s"]) == ("end", 1.3, 1.4)
     assert [f["t_s"] for f in m["flipped_frames"]] == [1.3]
     assert m["speech_edge_wav_s"] == m["speech_edge_aac_s"] == 1.4
+    (f,) = m["flipped_frames"]
+    assert f["wav_minus_gate_dB"] == pytest.approx(0.02, abs=0.005)
+    assert f["aac_minus_gate_dB"] == pytest.approx(-0.48, abs=0.005)
+    assert m["shift_s"] == pytest.approx(0.1)
     assert c["pauses_aac_s"][0] == [1.0, 1.4]  # raw crossing preserved
 
 
-def test_trimmed_speech_is_rejected():
+@pytest.mark.parametrize("ms", [50, 100, 150])
+def test_speech_deleted_next_to_a_pause_boundary_is_rejected(ms):
     lv = reference_levels()
-    lv[130] -= 0.5
-    lv[140:150] = GATE - 30  # the first 100 ms of the next word removed
+    lv[130] -= 0.5  # also the codec-like flip, so the deletion cannot hide behind an accepted move
+    lv[140 : 140 + ms // 10] = GATE - 30  # the first ms of the next word removed
     c = contract(lv)
     assert not c["accepted"]
     assert not c["speech_completeness"]["ok"]
     assert not c["moved_boundaries"][0]["gate_marginal"]
+
+
+@pytest.mark.parametrize("ms", [50, 100, 150])
+def test_speech_deleted_before_a_pause_start_is_rejected(ms):
+    lv = reference_levels()
+    lv[200 - ms // 10 : 200] = GATE - 30  # the last ms of the word before the second pause removed
+    c = contract(lv)
+    assert not c["accepted"] and not c["speech_completeness"]["ok"]
+
+
+@pytest.mark.parametrize("frames", [1, 3])
+def test_displaced_segment_is_rejected(frames):
+    lv = reference_levels()
+    shifted = lv.copy()
+    shifted[140 + frames :] = lv[140:-frames]  # everything after the breath moved later by 10/30 ms
+    shifted[140 : 140 + frames] = GATE - 2.0
+    c = contract(shifted)
+    assert not c["accepted"] and not c["speech_completeness"]["ok"]
+
+
+@pytest.mark.parametrize("db", [3.0, 6.0])
+def test_speech_attenuated_near_a_boundary_is_rejected(db):
+    lv = reference_levels()
+    lv[130] -= 0.5
+    lv[140:160] -= db  # the word after the pause made 3 or 6 dB quieter
+    c = contract(lv)
+    assert not c["accepted"] and not c["speech_completeness"]["ok"]
+
+
+def test_pause_removed_is_rejected():
+    lv = reference_levels()
+    lv[200:240] = GATE + 20.0  # the second pause filled with speech
+    c = contract(lv)
+    assert not c["pause_count_equal"] and not c["accepted"]
+
+
+def test_contract_constants_are_frozen():
+    """Fixed before the Episode 1 export from Episodes 1-3 measurements; must not be re-tuned."""
+    import audio_master as AM
+
+    assert (AM.GATE_MARGIN_DB, AM.CODEC_LEVEL_DB, AM.SPEECH_DB, AM.SPEECH_FLOOR_DB) == (
+        1.0,
+        1.5,
+        6.0,
+        3.0,
+    )
+    assert (AM.PAUSE_TOL_S, AM.AAC_PAUSE_TOL_S, AM.CEILING_DBTP) == (0.02, 0.05, -1.5)
 
 
 def test_flip_far_from_gate_is_rejected():
@@ -84,7 +136,7 @@ def test_flip_far_from_gate_is_rejected():
     assert not c["accepted"] and not c["moved_boundaries"][0]["gate_marginal"]
 
 
-def test_changed_pause_count_is_rejected():
+def test_pause_inserted_is_rejected():
     lv = reference_levels()
     lv[260:290] = GATE - 30  # a new pause inside speech
     c = contract(lv)
