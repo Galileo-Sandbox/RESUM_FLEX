@@ -19,44 +19,43 @@ for config settings.
 
 ## Storage
 
-Keep the operator's home directory below 100 GB. Store large datasets, study outputs,
-videos and rendering/browser caches in the operator's scratch directory. Read the
+Keep the operator's home directory below 100 GB. Store large datasets, study outputs
+and rebuildable caches in the operator's scratch directory. Read the
 ignored `storage.local.toml` for this machine's paths; do not ask the user to remember
 storage flags. The local `outputs/` path can be a symlink to scratch, preserving public
 commands. Keep source, documentation and small reference assets in the checkout.
-Do not add new large media or cache files to Git, remove unrelated files, rewrite
-historical run identities or delete existing tracked media as an implicit cleanup.
+Do not add new large output or cache files to Git, remove unrelated files, rewrite
+historical run identities or delete existing tracked assets as an implicit cleanup.
 See `docs/storage.md` for the local routing and migration rules.
+Video production is an external project: do not commit or push its scripts, audio,
+video files, production tests, narration requests or production records here.
+Keep normal framework documentation diagrams and scientific reproducibility
+evidence in this repository.
 
 ## User-facing language and visuals
 
-Use concrete everyday language in explanations, tutorials, video titles and narration.
+Use concrete everyday language in explanations and tutorials.
 Describe what the user asks, what the agent does, and how to read the result. Prefer
 actions and results to abstract taglines; avoid unexplained acronyms and invented jargon.
 The primary LAr audience is particle-physics researchers. Plain language must preserve
 the scientific content: simulated photons, voxel inputs, detection counts and rates, data
 splits, model assumptions, uncertainty and the meaning of plotted metrics. Explain unfamiliar
 ML steps concretely; do not remove domain detail or replace it with generic promises.
-Use technical names where they help explain those mechanisms, including in narration.
+Use technical names where they help explain those mechanisms.
 Position the toolkit as surrogate modelling and optimization; simulations supply the
 data and evaluations. Name the actual optimization objective rather than implying that
 the S1 uncertainty-reduction example optimizes a detector-design objective.
-Across a video series, keep one terminology ledger. Explain each necessary term at
-its first spoken use, then use it consistently without repeating its definition in
-every episode. Keep simulation trials distinct from follow-up training runs.
-Video narration should sound like a conversational walkthrough, following the SIDERIUS introduction's short
-spoken units rather than reading implementation details aloud.
+Keep simulation trials distinct from follow-up training runs.
 
-Use flow diagrams, progressive reveals and actual plots instead of slides filled with text.
-Keep node labels short, provide generous padding, and connect arrows at box edges without
-crossing labels. Do not solve text density by shrinking fonts. Narration carries the details;
-the screen helps viewers follow the action and understand the result.
+Use flow diagrams and actual plots to explain the study. Keep node labels short,
+provide generous padding, and connect arrows at box edges without crossing labels.
+Do not solve text density by shrinking fonts.
 
-All project images, diagrams and videos must be authored **and** rendered/exported
+All project images and diagrams must be authored **and** rendered/exported
 by an actual Claude Opus 5.5 session, as explicitly requested by the operator.
 Coordinating workers may gather facts, read references and verify results; they
 must not create or redesign visual assets, or represent review-only involvement
-as production. Use the actual SIDERIUS video and GonnaGiveYouUp workflow sources
+as production. Use the SIDERIUS and GonnaGiveYouUp workflow sources
 as read-only design references; avoid text-heavy boxes. Produce small design
 proofs before bulk rendering so visual feedback can be incorporated early.
 Existing authorization still applies; this staging does not introduce a new
@@ -129,11 +128,6 @@ After a change, run `scripts/smoke.py` (pipeline check only; also `pytest -m smo
   dirty flag, package versions, command line and the config-loaded application modules, in
   every run's JSON, and the YAML copy); `data/`: synthetic data; `viz/`: plotting
   (`viz/dispatch.py:plot_coverage_test` is the canonical coverage renderer).
-- `scripts/video_series/`: four-episode video series (narration manifest, scene builders, frame capture,
-  export with audio mastering and gates in `audio_master.py`, `validate_clips.py`, `reverify_audio.py`,
-  `inspect_final.py`, `player_check.mjs` browser playback check, dry-run narration executor); see
-  `docs/media/series/README.md`. Media and caches go to the
-  scratch roots of `storage.local.toml`, never Git.
 - `scripts/smoke.py` (CLI pipeline check), `scripts/phase{1..5}_*.py`,
   `scripts/mfgp_noise_sweep.py` (MFGP bias on synthetic counts, `core/mfgp_bias.py`), `notebooks/`,
   `tests/` (synthetic data only).
@@ -216,8 +210,8 @@ by this application trial contract. Preserve historical inspection; old executio
 still requires its recorded source, not a newly substituted runtime.
 Inspection/diagnosis/comparison do not train or read reserved outcomes. Selection
 freezes development; only explicit finalization opens the declared final HF cohort,
-at most once. Partial optimizer resume is unsupported. Tutorials, actual artifacts
-and the independent Opus-authored overview are mapped in docs/release-verification.md.
+at most once. Partial optimizer resume is unsupported. Tutorials and actual artifacts
+are mapped in docs/release-verification.md.
 NERSC data access and the bounded real-data pilot are verified separately;
 Ann's completed benchmark reference remains unavailable, so full benchmark
 reproduction and detector qualification are not established.
@@ -237,17 +231,3 @@ bindings only and is never an execution registry. After changing documented
 routes or contracts, run `python3 scripts/build_study_capability_reference.py` to rebuild
 the detailed reference, then use `--check` to verify binding
 and generated-text consistency. Review the hand-written overview separately.
-
-Video delivery filenames are defined in `scripts/video_series/naming.py`: include both the
-series episode number and the explicit title. Keep producer receipt names (`episode-N.render.json`
-and `episode-N.audio.json`) stable; their file references identify the actual named MP4.
-Current download instructions live in `docs/media/series/README.md`.
-For video-only corrections, `scripts/video_series/audio_copy.py` checks the original verified
-receipts and exact copied audio packets before publication; it does not synthesize or remaster audio.
-
-Final video captions use verified acoustic word alignment (`caption_alignment.py`) and are
-checked on the actual processed speech and encoded media. `caption_coverage_check.py` checks
-the frame schedule and `verify_caption_pixels.py` checks a decoded frame for every card;
-neither should be described as full-video OCR. Preserve failed intermediate receipts as history.
-The current series plays at 1.1× with pitch preserved; original narration files remain unchanged,
-but the processed audio and final AAC differ from the earlier 1.0× delivery.

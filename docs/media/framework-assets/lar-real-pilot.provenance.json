@@ -1,9 +1,0 @@
-{
-  "source_file": "rate_validation_hf_best_predictive.npz",
-  "source_sha256": "0ad6283b793c52983445b220f50af260a6c3de790061212e76711fe7af86963c",
-  "image_sha256": "0d1728b559bdc71d7d133eb27897f31bfe71e05a52fa70c60cf5fa4e78ffe262",
-  "transformation": "All observed/predicted rates and saved predictive bounds multiplied by 1000; canonical tutorial uses 100 for percent.",
-  "predictive_interval_nominal_probability": 0.9545,
-  "measurements_recomputed": false,
-  "validation": "Saved mean absolute error matches the recorded pilot report before unit conversion."
-}

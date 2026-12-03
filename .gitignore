@@ -68,3 +68,21 @@ slides/
 *.ppsx
 *.odp
 *.key
+
+# Video production lives outside the toolkit repository.
+/video-production/
+/scripts/video_series/
+/scripts/render_framework_overview.py
+/scripts/render_real_pilot_video_plot.py
+/scripts/render_s1_video_truth.py
+/scripts/synthesize_framework_narration.py
+/tests/test_video_series_*.py
+/docs/media/
+/docs/evidence/video-series/
+/docs/evidence/video-natural/
+/docs/evidence/video-readable/
+/docs/evidence/phase03b/caption-check.json
+/docs/evidence/phase03b/video-browser.json
+/docs/evidence/phase03b/video-probe.json
+/docs/evidence/phase04c/video/
+/docs/evidence/phase04c/video-author*.md

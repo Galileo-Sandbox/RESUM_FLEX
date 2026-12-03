@@ -1,7 +1,7 @@
 # Keep large outputs in scratch
 
 Keep source code, documentation and small reference assets in the checkout. Put
-large datasets, run outputs, videos and rendering caches in scratch. The operator's
+large datasets, run outputs and rebuildable caches in scratch. The operator's
 home-directory limit is 100 GB.
 
 When configured on a machine, this checkout records its storage locations in ignored
@@ -12,16 +12,14 @@ When configured on a machine, this checkout records its storage locations in ign
 | `scratch_root` | Project storage on the scratch filesystem |
 | `runs_root` | Fresh study outputs and application runtimes |
 | `data_root` | Downloaded input data |
-| `media_root` | Video and audio exports |
-| `cache_root` | Rendering frames, browser profiles and other rebuildable caches |
-| `proofs_root` | Visual design proofs |
+| `cache_root` | Rebuildable caches |
 
 The existing public study commands write under `outputs/`. When this ignored path
 links to `runs_root`, the commands need no new storage flags. This routing is
 configured locally for the operator's current checkout.
 The local settings file records the policy; it does not automatically relocate
 other caches or override every command. A command with an explicit output path
-still uses that path. Media production must use the configured scratch locations.
+still uses that path.
 
 To inspect the local routing without running a study:
 
@@ -29,11 +27,10 @@ To inspect the local routing without running a study:
 readlink -f outputs
 ```
 
-Keep lightweight manifests, checksums, captions, transcripts and reproducibility
-instructions in the repository. Do not add new large media or frame caches to Git.
+Keep lightweight manifests, checksums and reproducibility instructions in the
+repository. Do not add large generated outputs or caches to Git.
 Scratch is a separate storage location, not a backup guarantee; preserve the
-source and the metadata needed to rebuild an export. Existing tracked historical
-media remain unchanged unless the user explicitly requests their migration.
+source and the metadata needed to reproduce a study.
 
 Before relocating existing artifacts, check for active writers and preserve their
 recorded identity. Move or copy only the named project files, verify copies, and

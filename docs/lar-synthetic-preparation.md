@@ -2,7 +2,7 @@
 
 For new runs against the integrated framework, append `--framework-source integrated`
 to `lar-demo`, `lar-train` or `lar-research` (recommended). Existing commands below
-retain the historical pinned mode used by the saved figures and overview video.
+retain the historical pinned mode used by the saved figures.
 Trials inherit their baseline's source; recovery and finalization use saved identity.
 See [runtime source modes](framework-integration.md).
 
@@ -30,21 +30,6 @@ checkout downloads are not reused.
 For CPU training, prediction and HF validation, continue with the
 [training tutorial](lar-synthetic-training.md). `lar-demo` still stops at preparation.
 
-## Watch the preparation-only overview
-
-[Watch the 3:51 overview (MP4, about 4 MB)](media/lar-preparation-overview.mp4),
-read its [transcript](media/lar-preparation-overview.md), or download the
-[captions](media/lar-preparation-overview.srt). It uses original narrated slides
-and verified run figures, inspired by the question-to-evidence presentation at
-[SIDERIUS](https://siderius.scitra.org/). Narration is local synthetic speech;
-this is an intermediate phase 02a overview, not a screen recording or training
-demonstration. The completed framework overview is linked in [release verification](release-verification.md).
-
-The optional maintainer renderer is
-`examples/lar_synthetic/render_overview.py REPORT_JSON NEW_VIDEO_DIRECTORY`.
-It needs Pillow, FFmpeg and local libespeak-ng. These video tools are not required
-by `pixi run lar-demo` and do not enter the study's Python dependency declarations.
-
 ## What you will see
 
 ![Development sampling in the bundled example](images/lar-sampling.png)
@@ -55,9 +40,8 @@ same box. Positive x has fewer sampled positions and fewer photons at each posit
 That makes it sparsely sampled; it does not demonstrate a lower detection probability.
 Totals combine low- and high-fidelity files and labeled and unlabeled photons.
 The embedded figures use the recorded pre-commit `gate-reviewed` snapshot
-(commit debcf22 plus recorded local changes, seed 20261202). The preparation-only
-video was re-rendered from a clean `d1eedc0` preparation with the same defaults.
-Both are historical illustrations, not phase 02b final-head acceptance evidence.
+(commit debcf22 plus recorded local changes, seed 20261202). These are historical
+illustrations, not phase 02b final-head acceptance evidence.
 Your run's `report.json` is authoritative for its counts.
 
 One voxel is a small region of space. One event is one photon, with its own position

@@ -1,8 +1,0 @@
-{
-  "cues": 69,
-  "minimum_cue_seconds": 1.4050000000000296,
-  "source": "Opus-authored caption_chunks applied to saved measured storyboard beats",
-  "captions_match_authored_sentences": true,
-  "mp4_unchanged": true,
-  "closing_layout": "shorter final-scene cues at line74%; checked actual Firefox playback"
-}
