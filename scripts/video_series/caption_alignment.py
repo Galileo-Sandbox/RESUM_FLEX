@@ -132,3 +132,43 @@ def load_scene_alignment(sc_id: str, audio_path: Path, manifest_path: Path) -> d
     if covered != list(range(len(words))):
         raise ValueError(f"{sc_id}: spoken words are omitted or repeated")
     return scene
+
+
+def validate_processed_audio(sc_id: str, processed_path: Path, manifest_path: Path) -> dict:
+    """Bind the WAV about to be mastered to the independently measured accelerated speech.
+
+    The producer calls this before using a tempo-adjusted waveform. Recreating a
+    tempo cache with different bytes requires fresh acoustic verification; the
+    old successful report cannot silently authorize the replacement.
+    """
+    manifest_path, processed_path = Path(manifest_path), Path(processed_path)
+    alignment_path = manifest_path.with_name("caption-alignment.json")
+    evidence = manifest_path.parents[2] / "evidence/video-series/caption-alignment"
+    measurement_path = evidence / "accelerated-word-measurements.json"
+    verification_path = evidence / "verification.json"
+    verification = json.loads(verification_path.read_text())
+    if verification.get("passed") is not True:
+        raise ValueError("Accelerated speech verification has not passed")
+    for key, path in [
+        ("alignment_sha256", alignment_path),
+        ("accelerated_alignment_sha256", measurement_path),
+        ("manifest_sha256", manifest_path),
+    ]:
+        if verification.get(key) != file_sha256(path):
+            raise ValueError(f"Accelerated speech verification has stale {key}")
+    measurement = json.loads(measurement_path.read_text())
+    if measurement.get("playback_speed") != 1.1:
+        raise ValueError("Accelerated speech measurement is not for 1.1x playback")
+    row = next((s for s in verification["scenes"] if s["scene"] == sc_id), None)
+    if row is None or row.get("all_spoken_words_covered") is not True:
+        raise ValueError(f"{sc_id}: no successful accelerated speech coverage check")
+    actual = file_sha256(processed_path)
+    expected = measurement["scenes"][sc_id]["source_audio_sha256"]
+    if actual != expected or actual != row["accelerated_audio_sha256"]:
+        raise ValueError(f"{sc_id}: processed audio differs from the measured waveform")
+    return {
+        "playback_speed": 1.1,
+        "processed_audio_sha256": actual,
+        "verification_sha256": file_sha256(verification_path),
+        "accelerated_measurements_sha256": file_sha256(measurement_path),
+    }

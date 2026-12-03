@@ -45,6 +45,18 @@ def audit_episode(n, root, media_root, cache_root):
     )
     if render["preview"] or render.get("tempo") != 1.1:
         raise ValueError("Expected a final 1.1x release with speech-aligned captions")
+    if render["narration_manifest_sha256"] != alignment["manifest_sha256"]:
+        raise ValueError("Rendered narration differs from the acoustic measurements")
+    if render.get("caption_alignment_sha256") != file_sha256(docs / "caption-alignment.json"):
+        raise ValueError("Rendered captions do not bind the current acoustic alignment")
+    if render.get("caption_timing") != ["word_alignment"]:
+        raise ValueError("Final captions used estimated timing")
+    if audio["final_aac"]["alignment_lag_samples"] != 0:
+        raise ValueError("Encoded speech has moved relative to its measured placement")
+    if not audio["final_aac"]["checks"] or any(
+        value is False for value in audio["final_aac"]["checks"].values()
+    ):
+        raise ValueError("Final encoded speech has not passed its completeness/timing checks")
     video = media_root / "series" / Path(render["file"]).name
     if file_sha256(video) != render["sha256"] or audio["media_sha256"] != render["sha256"]:
         raise ValueError("Video and producer receipts do not match")
@@ -74,6 +86,7 @@ def audit_episode(n, root, media_root, cache_root):
             raise ValueError(f"{sid}: cumulative frame offset differs")
         speech_start = audio_by_scene[sid]["start_s"]
         words = accelerated["scenes"][sid]["words"]
+        encoded_frame_margins = []
         for index, (shown, expected) in enumerate(zip(captions, measured["captions"], strict=True)):
             if " ".join(shown[2].split()) != " ".join(expected["text"].split()):
                 raise ValueError(f"{sid}: displayed text differs from acoustic caption card")
@@ -91,6 +104,21 @@ def audit_episode(n, root, media_root, cache_root):
                     held = frames[bisect.bisect_right(frames, frame) - 1]
                     if active_card(captions, held / 30) != index:
                         raise ValueError(f"{sid}: spoken word has no correct displayed caption")
+            selected = words[expected["word_start"] : expected["word_end"]]
+            first_word_frame = math.ceil((speech_start + selected[0]["start"]) * 30)
+            last_word_frame = math.floor((speech_start + selected[-1]["end"]) * 30)
+            first_caption_frame = frame_offset + math.ceil(shown[0] * 30)
+            end_caption_frame = frame_offset + math.ceil(shown[1] * 30)
+            encoded_frame_margins.append(
+                {
+                    "card": index,
+                    "start_margin_frames": first_word_frame - first_caption_frame,
+                    "end_margin_frames": end_caption_frame - 1 - last_word_frame,
+                    "covered_even_with_one_frame_boundary_shift": first_caption_frame + 1
+                    <= first_word_frame
+                    and end_caption_frame - 1 > last_word_frame,
+                }
+            )
         checks.append(
             {
                 "scene": sid,
@@ -99,8 +127,9 @@ def audit_episode(n, root, media_root, cache_root):
                 "words": len(words),
                 "actual_audio_start_s": speech_start,
                 "frame_offset": frame_offset,
-                "every_frame_has_expected_caption": True,
-                "every_spoken_word_has_correct_caption": True,
+                "every_planned_output_frame_has_expected_caption": True,
+                "measured_words_covered_by_planned_captions": True,
+                "encoded_frame_margin_diagnostic": encoded_frame_margins,
             }
         )
         frame_offset += produced["output_frames"]

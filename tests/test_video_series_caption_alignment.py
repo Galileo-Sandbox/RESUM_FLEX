@@ -11,10 +11,32 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/video_series"))
 from align_narration import ctc_path  # noqa: E402
-from caption_alignment import file_sha256, load_scene_alignment, normalized_words  # noqa: E402
+from caption_alignment import (  # noqa: E402
+    file_sha256,
+    load_scene_alignment,
+    normalized_words,
+    validate_processed_audio,
+)
 from episode import frame_indices  # noqa: E402
 from verify_caption_alignment import verify  # noqa: E402
-from verify_rendered_captions import check_capture_plan  # noqa: E402
+from verify_caption_pixels import compare_band  # noqa: E402
+from verify_rendered_captions import audit_episode, check_capture_plan  # noqa: E402
+
+
+def test_final_audio_copy_cannot_request_heuristic_captions(monkeypatch):
+    import episode
+
+    class StopBeforeRendering(Exception):
+        pass
+
+    def checked_timeline(_n, *, aligned):
+        assert aligned, "A final audio-copy export must still use measured speech alignment"
+        raise StopBeforeRendering
+
+    monkeypatch.setattr(episode.TL, "episode", checked_timeline)
+    monkeypatch.setattr(sys, "argv", ["episode.py", "1", "--tempo", "1", "--audio-from", "old.mp4"])
+    with pytest.raises(StopBeforeRendering):
+        episode.main()
 
 
 def test_static_cover_shows_every_caption_on_every_output_frame():
@@ -39,6 +61,17 @@ def test_independent_plan_audit_rejects_the_released_missing_sentence():
         check_capture_plan(captions, old_plan, 360)
     repaired_plan = [[f / 30, f"f{f:05d}.png"] for f in [0, 48, 195, 325]]
     assert check_capture_plan(captions, repaired_plan, 360)
+
+
+def test_decoded_pixel_check_rejects_missing_or_wrong_caption():
+    expected = np.full((30, 80), 40, dtype=np.uint8)
+    expected[8:21, 10:60:3] = 235
+    wrong = np.full_like(expected, 40)
+    wrong[8:21, 11:62:3] = 235
+    actual = np.minimum(expected.astype(np.int16) + 1, 255).astype(np.uint8)
+    assert compare_band(actual, expected, wrong)["correct_band_visible"]
+    assert not compare_band(wrong, expected, wrong)["correct_band_visible"]
+    assert not compare_band(np.full_like(expected, 40), expected, wrong)["correct_band_visible"]
 
 
 def test_ctc_path_requires_blank_between_repeated_letters():
@@ -170,3 +203,135 @@ def test_actual_accelerated_speech_must_fit_caption_windows(alignment_files, fau
     else:
         with pytest.raises(ValueError):
             verify(*args)
+
+
+@pytest.mark.parametrize("fault", [None, "wav", "alignment", "measurement", "failed", "uncovered"])
+def test_mastering_rejects_unmeasured_or_stale_processed_audio(tmp_path, fault):
+    docs = tmp_path / "docs"
+    series = docs / "media/series"
+    evidence = docs / "evidence/video-series/caption-alignment"
+    series.mkdir(parents=True)
+    evidence.mkdir(parents=True)
+    manifest = series / "narration-manifest.json"
+    manifest.write_text("{}")
+    alignment = series / "caption-alignment.json"
+    alignment.write_text("{}")
+    wav = tmp_path / "tempo.wav"
+    wav.write_bytes(b"measured accelerated audio")
+    measurement = evidence / "accelerated-word-measurements.json"
+    measurement.write_text(
+        json.dumps(
+            {"playback_speed": 1.1, "scenes": {"scene": {"source_audio_sha256": file_sha256(wav)}}}
+        )
+    )
+    verification = {
+        "passed": True,
+        "alignment_sha256": file_sha256(alignment),
+        "accelerated_alignment_sha256": file_sha256(measurement),
+        "manifest_sha256": file_sha256(manifest),
+        "scenes": [
+            {
+                "scene": "scene",
+                "all_spoken_words_covered": True,
+                "accelerated_audio_sha256": file_sha256(wav),
+            }
+        ],
+    }
+    if fault == "wav":
+        wav.write_bytes(b"regenerated unmeasured audio")
+    elif fault == "alignment":
+        alignment.write_text("{} ")
+    elif fault == "measurement":
+        measurement.write_text(measurement.read_text() + " ")
+    elif fault == "failed":
+        verification["passed"] = False
+    elif fault == "uncovered":
+        verification["scenes"][0]["all_spoken_words_covered"] = False
+    (evidence / "verification.json").write_text(json.dumps(verification))
+    if fault is None:
+        assert validate_processed_audio("scene", wav, manifest)["playback_speed"] == 1.1
+    else:
+        with pytest.raises(ValueError):
+            validate_processed_audio("scene", wav, manifest)
+
+
+@pytest.mark.parametrize("fault", [None, "wrong_audio_origin", "missing_sampled_cue"])
+def test_render_audit_uses_actual_assembled_audio_origin_and_capture_plan(tmp_path, fault):
+    import hashlib
+
+    docs = tmp_path / "docs/media/series"
+    docs.mkdir(parents=True)
+    evidence = tmp_path / "docs/evidence/video-series/caption-alignment"
+    evidence.mkdir(parents=True)
+    build = tmp_path / "scripts/video_series/build/e1"
+    build.mkdir(parents=True)
+    media = tmp_path / "media/series"
+    media.mkdir(parents=True)
+    video = media / "episode-1.mp4"
+    video.write_bytes(b"synthetic media identity; not a rendered video")
+    alignment = {
+        "manifest_sha256": "manifest",
+        "scenes": {
+            "scene": {
+                "captions": [
+                    {"text": "A", "start": 0.0, "end": 0.5, "word_start": 0, "word_end": 1}
+                ]
+            }
+        },
+    }
+    (docs / "caption-alignment.json").write_text(json.dumps(alignment))
+    (evidence / "accelerated-word-measurements.json").write_text(
+        json.dumps({"scenes": {"scene": {"words": [{"text": "A", "start": 0.1, "end": 0.3}]}}})
+    )
+    captions = [[0.6364, 1.0909, "A"]]
+    html = f"const CAPS = {json.dumps(captions)}; const CAM = [];"
+    (build / "scene.html").write_text(html)
+    digest = hashlib.sha256(html.encode()).hexdigest()
+    cache = tmp_path / "cache"
+    folder = cache / "series-frames" / f"scene-{digest[:12]}"
+    folder.mkdir(parents=True)
+    frames = [0, 19 if fault == "missing_sampled_cue" else 20, 33]
+    plan = [[i / 30, f"frame{i}.png"] for i in frames]
+    for _, name in plan:
+        (folder / name).write_bytes(b"synthetic capture identity; not an image")
+    (folder / "plan.json").write_text(json.dumps(plan))
+    (docs / "episode-1.render.json").write_text(
+        json.dumps(
+            {
+                "preview": False,
+                "tempo": 1.1,
+                "narration_manifest_sha256": "manifest",
+                "caption_alignment_sha256": file_sha256(docs / "caption-alignment.json"),
+                "caption_timing": ["word_alignment"],
+                "file": video.name,
+                "sha256": file_sha256(video),
+                "scenes": [
+                    {
+                        "id": "scene",
+                        "html_sha256": digest,
+                        "captured_frames": 3,
+                        "output_frames": 60,
+                    }
+                ],
+            }
+        )
+    )
+    (docs / "episode-1.audio.json").write_text(
+        json.dumps(
+            {
+                "media_sha256": file_sha256(video),
+                "final_aac": {
+                    "alignment_lag_samples": 0,
+                    "checks": {"complete": True, "clip_spread": 0.0},
+                },
+                "clips": [
+                    {"scene": "scene", "start_s": 0.3 if fault == "wrong_audio_origin" else 0.6364}
+                ],
+            }
+        )
+    )
+    if fault is None:
+        assert audit_episode(1, tmp_path, media.parent, cache)["passed"]
+    else:
+        with pytest.raises(ValueError):
+            audit_episode(1, tmp_path, media.parent, cache)
