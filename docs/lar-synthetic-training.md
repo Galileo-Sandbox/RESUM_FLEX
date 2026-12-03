@@ -2,7 +2,7 @@
 
 For new runs against the integrated framework, append `--framework-source integrated`
 to `lar-demo`, `lar-train` or `lar-research` (recommended). Existing commands below
-retain the historical pinned mode used by the saved figures and overview video.
+retain the historical pinned mode used by the saved figures.
 Trials inherit their baseline's source; recovery and finalization use saved identity.
 See [runtime source modes](framework-integration.md).
 
@@ -173,8 +173,5 @@ Do not move the original preparation or runtime while inspecting a checkpoint th
 references their absolute paths. Saved JSON and NPZ evidence remains readable
 without executing a notebook.
 
-The [3:51 preparation overview](media/lar-preparation-overview.md) remains historical
-and preparation-only. Use the [complete LAr tutorial](lar-complete-example.md) for
-recovery, frozen selection, explicit final test evaluation and map/report export,
-and the [four-episode video series](media/series/README.md) for the full release (the earlier
-[framework overview](media/framework-overview.md) is historical).
+Use the [complete LAr tutorial](lar-complete-example.md) for recovery, frozen
+selection, explicit final test evaluation and map/report export.

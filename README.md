@@ -37,20 +37,8 @@ NERSC permission and a working SSH login.
 | Synthetic LAr support model | `pixi run lar-research` | [Full tutorial: baseline through final report](docs/lar-complete-example.md) |
 | Real LAr development pilot (requires NERSC permission) | `pixi run lar-real-pilot` | [Tutorial, measured results and exact replay](docs/lar-real-pilot.md) |
 
-[Watch the four-episode video series](docs/media/series/README.md) ·
 [Independent operations and architecture](docs/study-plugins.md) ·
 [Verify the release](docs/release-verification.md)
-
-The series has four episodes with speech-aligned English captions burned into the MP4.
-The current delivery uses pitch-preserving 1.1× playback; lengths and download instructions
-are in the series index:
-1. the complete CNP → MFGP → IVR example;
-2. photon detection, voxel-rate prediction, data splits and predictive uncertainty in a real LAr
-   development pilot;
-3. reading a saved result and comparing one change fairly;
-4. working with the research agent.
-
-The earlier single [framework overview](docs/media/framework-overview.md) remains as a historical video.
 
 ![Independent study operations](docs/figures/capabilities.png)
 

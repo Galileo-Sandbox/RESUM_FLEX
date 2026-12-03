@@ -1,8 +1,0 @@
-{
-  "silence_and_samples_preserved": true,
-  "leading_silence_seconds": 0.5,
-  "trailing_silence_seconds": 0.5,
-  "decoded_duration_seconds": 2.0,
-  "mutated_clip_rejected": true,
-  "new_api_requests": 0
-}
