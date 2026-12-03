@@ -23,6 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import audio_master as AM  # noqa: E402
 import timeline as TL  # noqa: E402
 from storage import project_dir  # noqa: E402
 from style import page  # noqa: E402
@@ -84,7 +85,7 @@ def frame_indices(svg, scene, camera=None):
     """Frames whose content can differ from the previous one (reveals, camera moves, captions)."""
     n = int(round(scene["length"] * FPS))
     keep = {0}
-    for (a, *ka), (b, *kb) in zip(camera or [], (camera or [])[1:]):
+    for (a, *ka), (b, *kb) in zip(camera or [], (camera or [])[1:], strict=False):
         if ka != kb:
             keep.update(range(max(0, int(a * FPS)), min(n, int(b * FPS) + 2)))
     for t0, d in re.findall(r'data-a="([\d.]+) ([\d.]+) \w+"', svg):
@@ -115,12 +116,80 @@ def ffmpeg(*args):
     subprocess.run([TL.ffbin("ffmpeg"), "-v", "error", "-y", *map(str, args)], check=True)
 
 
+PAUSE_TOLERANCE_NOTE = (
+    "Pause boundaries are compared at the -45 dBFS gate shifted by each clip's gain. Mastered PCM (WAV): "
+    "20 ms, two 10 ms analysis frames; the limiter's release moved one boundary by 20 ms in the prototype. "
+    "Final AAC: 50 ms; in measured tests lossy coding moved two pause starts by 40 ms because quiet word "
+    "tails sit at the gate, while onsets and frame energies stayed within 0.2 dB and the decoded AAC "
+    "aligns with the WAV at zero samples of lag (final_aac.alignment_lag_samples).")
+
+
+def receipt_clips(audio_parts, rep, final):
+    """Per-clip receipt rows. source_audio_sha256 binds the exact MP3 bytes that were mastered;
+    request_sha256 (the file name) is the synthesis request identity, a different thing."""
+    rows = []
+    for (sc, length), c, w, f in zip(audio_parts, rep["clips"], rep["limited_wav"]["clips"], final["clips"],
+                                     strict=True):
+        src = Path(sc["audio"])
+        assert src.name == c["file"]
+        rows.append({
+            "scene": sc["id"], "file": c["file"], "request_sha256": src.stem,
+            "source_audio_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+            "scene_length_s": round(length, 3), "start_s": round(c["start_sample"] / AM.SR, 4),
+            "source_I_LUFS": c["I_before"], "source_TP_dBTP": c["TP_before"], "static_gain_dB": c["gain_dB"],
+            "pauses_source": c["pauses"],
+            "pauses_unchanged_after_gain": c["pauses_unchanged_after_gain"],
+            "pauses_limited_wav": w["pauses"],
+            "pauses_within_20ms_limited_wav": w["pauses_within_tolerance"],
+            "max_pause_shift_limited_wav_s": w["max_pause_boundary_shift_s"],
+            "pauses_final_aac": f["pauses"],
+            "pauses_within_50ms_final_aac": f["pauses_within_tolerance"],
+            "max_pause_shift_final_aac_s": f["max_pause_boundary_shift_s"],
+            "I_limited_wav": w["I"], "I_final_aac": f["I"]})
+    return rows
+
+
+def audio_receipt(args, ep, audio_parts, rep, final, rec):
+    """Portable per-episode audio evidence (no machine paths)."""
+    from series_voice import profile_identity
+    clips = receipt_clips(audio_parts, rep, final)
+    ok = all(v is not False for v in final["checks"].values()) and all(
+        v is not False for v in rep["checks"].values())
+    return {"episode": args.n, "media": rec["file"], "media_sha256": rec["sha256"], "final": ok,
+            "narration_manifest_sha256": rec["narration_manifest_sha256"], "voice_profile": profile_identity(),
+            "mastering": {"target_LUFS": args.target, "target_justification": args.target_justification or None,
+                          "true_peak_ceiling_dBTP": AM.CEILING_DBTP, "limiter_dBTP": AM.LIMIT_DBTP,
+                          "pause_tolerance_pcm_s": AM.PAUSE_TOL_S, "pause_tolerance_final_aac_s": AM.AAC_PAUSE_TOL_S,
+                          "pause_tolerance_note": PAUSE_TOLERANCE_NOTE,
+                          "method": "per whole clip static gain; episode true-peak limiter only; "
+                                    "no compressor, tempo change or pause edit"},
+            "limiter": {k: rep[k] for k in ("limited_sample_fraction", "reduced_over_1dB_fraction",
+                                            "max_limiter_reduction_dB")},
+            "mastering_checks": rep["checks"],
+            "limited_wav": {"whole": rep["limited_wav"]["whole"], "checks": rep["limited_wav"]["checks"]},
+            "final_aac": {"whole": final["whole"], "decoded_samples": final["decoded_samples"],
+                          "alignment_lag_samples": final["alignment_lag_samples"],
+                          "expected_samples": rep["samples"], "checks": final["checks"]},
+            "clips": clips, "producing_source_sha256": rec["producing_source_sha256"]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("n", type=int)
     ap.add_argument("--stills", action="store_true", help="only one representative still per scene")
+    ap.add_argument("--allow-preview", action="store_true",
+                    help="export a silent, watermarked PREVIEW when narration clips are missing")
+    ap.add_argument("--target", type=float, default=AM.TARGET_LUFS, help="mastering target (LUFS)")
+    ap.add_argument("--target-justification", default="",
+                    help="required when --target differs from -18: the measured series-wide reason")
     args = ap.parse_args()
+    if args.target != AM.TARGET_LUFS and not args.target_justification:
+        raise SystemExit("a non-default mastering target needs --target-justification (series-wide measurement)")
     ep = TL.episode(args.n)
+    missing = [sc["id"] for sc in ep["scenes"] if not sc["audio"]]
+    if missing and not (args.stills or args.allow_preview):
+        raise SystemExit(f"episode {args.n}: narration clips missing for {missing}; final export refused "
+                         "(use --allow-preview for a silent, watermarked preview)")
     B = builders(args.n)
     build = HERE / "build" / f"e{args.n}"
     build.mkdir(parents=True, exist_ok=True)
@@ -161,9 +230,22 @@ def main():
     work = frames_root / f"e{args.n}-assembly"
     work.mkdir(exist_ok=True)
     (work / "video.txt").write_text("\n".join(concat) + "\n")
+    final_audio = not any(sc["pending"] for sc, _ in audio_parts)
+    master_rep = None
+    if final_audio:
+        # whole clips, one static gain each, placed at their measured timeline positions; scene slots are
+        # the exact frame-quantized lengths (24000 Hz / 30 fps = 800 samples per frame)
+        spf = AM.SR // FPS
+        scene_samples = [int(round(length * FPS)) * spf for _, length in audio_parts]
+        master_wav = work / "narration-mastered.wav"
+        master_rep = AM.master([sc["audio"] for sc, _ in audio_parts], [sc["lead"] for sc, _ in audio_parts],
+                               [0.0] * len(audio_parts), master_wav, args.target, scene_samples=scene_samples)
+        failed = [k for k, v in master_rep["checks"].items() if v is False]
+        if failed:
+            raise SystemExit(f"episode {args.n}: mastering checks failed {failed}; nothing exported")
     # audio: lead silence + whole clip + tail, scene by scene (exact frame-quantized scene length)
     pieces = []
-    for k, (sc, length) in enumerate(audio_parts):
+    for k, (sc, length) in enumerate([] if final_audio else audio_parts):   # preview path only
         wav = work / f"a{k:02d}.wav"
         if sc["audio"]:
             ffmpeg("-f", "lavfi", "-t", sc["lead"], "-i", "anullsrc=r=24000:cl=mono", "-i", sc["audio"],
@@ -173,6 +255,7 @@ def main():
             ffmpeg("-f", "lavfi", "-t", f"{length:.6f}", "-i", "anullsrc=r=24000:cl=mono", wav)
         pieces.append(f"file '{wav}'")
     (work / "audio.txt").write_text("\n".join(pieces) + "\n")
+    audio_input = (["-i", master_wav] if final_audio else ["-f", "concat", "-safe", "0", "-i", work / "audio.txt"])
     meta = [";FFMETADATA1", f"title=RESUM_FLEX Episode {args.n}: {ep['title']}"]
     t = 0.0
     chapters = []
@@ -186,11 +269,18 @@ def main():
     out = out_dir / name
     part = out_dir / (name[:-4] + ".part.mp4")                   # atomic export: never break a shared link
     part.unlink(missing_ok=True)
-    ffmpeg("-f", "concat", "-safe", "0", "-i", work / "video.txt", "-f", "concat", "-safe", "0", "-i", work / "audio.txt",
+    ffmpeg("-f", "concat", "-safe", "0", "-i", work / "video.txt", *audio_input,
            "-i", work / "chapters.txt", "-map", "0:v", "-map", "1:a", "-map_metadata", "2", "-map_chapters", "2",
            "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
            "-c:a", "aac", "-b:a", "160k", "-t", f"{t:.3f}", "-movflags", "+faststart", part)
     probe = validate(part, t, len(chapters))
+    final_checks = None
+    if final_audio:
+        final_checks = AM.verify_final_media(part, master_rep, args.target, master_wav)
+        failed = [k for k, v in final_checks["checks"].items() if v is False]
+        if failed:
+            part.unlink(missing_ok=True)
+            raise SystemExit(f"episode {args.n}: final AAC checks failed {failed}; canonical file unchanged")
     import os
     os.replace(part, out)
     src = {f.name: hashlib.sha256(f.read_bytes()).hexdigest()
@@ -203,6 +293,11 @@ def main():
            "narration_manifest_sha256": hashlib.sha256(TL.MANIFEST.read_bytes()).hexdigest(),
            "producing_source_sha256": src, "scenes": scene_rec,
            "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a"}
+    if final_audio:
+        rec["audio_receipt"] = f"docs/media/series/episode-{args.n}.audio.json"
+        audio = audio_receipt(args, ep, audio_parts, master_rep, final_checks, rec)
+        (HERE.parents[1] / "docs/media/series" / f"episode-{args.n}.audio.json").write_text(
+            json.dumps(audio, indent=1) + "\n")
     (HERE.parents[1] / "docs/media/series" / f"episode-{args.n}.render.json").write_text(json.dumps(rec, indent=1) + "\n")
     print(json.dumps(rec, indent=1))
 

@@ -350,3 +350,48 @@ No credential access and no API request. The manifest (9ed0bad3…) and ledger (
 - **Tests:** 22 fake-fixture tests pass (budget 5, credential and MP3 17). ruff is clean.
 - Candidate instructions are not adopted; the manifest (9ed0bad3…) is unchanged.
 - **Hashes:** audio_master.py 5ebd185c…, audio_plan.py 89b2c8d3…, budget.py 5e353867…, tts_execute.py ee533969…, tests/test_video_series_budget.py 63385963…, tests/test_video_series_credential.py cfefd20d…, docs/media/series/audio-plan.md 57a9d183…, prototype-master-18.json bd19992d…, audio-plan-dryrun.json 3d0c9317….
+
+## Milestone 7: calm series voice adopted, mastering wired into export (no synthesis in this pass)
+- **Voice:** `series_voice.py` builds every series request from the adopted `audio-profile.json` (sage,
+  gpt-4o-mini-tts-2025-03-20, calm instructions 2b08e174…). The historical single-movie voice is
+  untouched.
+  - The regenerated manifest is **785f0cd6…**, with all 27 clips new.
+  - Narration text, captions and spoken variants are asserted byte-identical to the previous manifest.
+  - The manifest, audio planner, request planner and executor agree on all 27 request hashes.
+  - Dry run: $13.40 → $18.80. Handed to root for the approved local transport.
+- **episode.py:**
+  - Refuses a final export while any clip is missing (`--allow-preview` for a silent preview).
+  - Final path: `audio_master.master` with one static gain per whole clip into exact frame-quantized slots
+    (800 samples/frame), then the episode true-peak limiter.
+  - Gates: limited-WAV checks, then `verify_final_media` on the AAC decoded from the `.part.mp4`
+    (−18 ± 0.5 LUFS, ≤ −1.5 dBTP, clips ±1 LU, zero-lag alignment, pauses within 50 ms).
+    Atomic replace follows. On failure the canonical file is unchanged and the `.part` is removed.
+  - A non-default target needs `--target-justification`.
+  - Writes the portable `episode-N.audio.json` receipt next to `episode-N.render.json`.
+- **AAC pause tolerance (measured):** lossy coding moved two pause starts by 40 ms in one test clip.
+  Quiet word tails sit at the detection gate; onsets and frame energies are unchanged within 0.2 dB. The
+  final AAC stage therefore uses a separate 50 ms tolerance plus a zero-lag cross-correlation proof. The
+  limiter stage keeps 20 ms.
+- **Tests:** `tests/test_video_series_master.py` passes 4 tests, using tracked historical clips and fake
+  slots: exact positions, WAV gate, AAC gate with zero lag, and refusal of a too-short slot. All 26
+  series tests pass.
+- **History:** `docs/media/series/history/episode-N-PREVIEW.render.json` preserves the preview records.
+  The README is updated: 27 new clips, $18.80, not final until audio and exports exist, final names
+  `episode-N.mp4`.
+- **Refusal check:** Episode 1 export refused, listing its 5 missing scenes. No silent previews were
+  rendered; existing preview files are unchanged.
+- **Hashes:** episode.py 9cb8e247…, audio_master.py 0384f82b…, series_voice.py dc8c8f44…, narration.py 013f8260…, tts_execute.py bababd67…, synthesize_series.py 3916b925…, test_video_series_master.py fcf2a2df…, README.md e5c04700…, narration-manifest.json 785f0cd6…, audio-profile.json aa10d5ba….
+
+## Milestone 7a: receipt evidence fields (inspector request; no synthesis)
+- `episode-N.audio.json` clips[] now has `source_audio_sha256` (sha256 of the exact mastered MP3 bytes)
+  next to `request_sha256` (the request identity).
+- It persists `pauses_unchanged_after_gain` per clip and in `mastering_checks`, and separates the
+  limited-WAV (20 ms) and final-AAC (50 ms) pause results.
+- `mastering.pause_tolerance_note` states the measured reason for each tolerance (also in the README).
+- Rows are built by `episode.receipt_clips()`. The new test checks the source hash against the MP3 bytes,
+  that it differs from the request identity, and the gain-stage and both pause fields. All 27 series tests
+  pass.
+- Unchanged: the manifest (785f0cd6…), voice profile, executor and analysis method.
+- No final media, no ledger, no API request and no credential access. The transport was denied by
+  automatic review; root is resolving authorization.
+- **Hashes:** episode.py 92da74e6…, test_video_series_master.py 6392488c…, README.md 911866a5….

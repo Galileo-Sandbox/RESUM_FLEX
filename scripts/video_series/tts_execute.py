@@ -43,7 +43,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 from credential import CredentialFormatError  # noqa: E402
 from narration import MANIFEST, OLD_CACHE, request_key  # noqa: E402
-from render_framework_overview import VOICE  # noqa: E402
+from series_voice import request as series_request  # noqa: E402
 from storage import project_dir, roots  # noqa: E402
 
 AUTHORIZED_TOTAL_USD = 20.0
@@ -63,13 +63,7 @@ def pending_requests(manifest):
             text = " ".join(b["say"] or b["caption"] for b in sc["beats"])
             clip = sc["clip"]
             assert text == clip["text"], f"{sc['id']}: clip text differs from its beats"
-            req = {
-                "model": VOICE["model"],
-                "voice": VOICE["voice"],
-                "input": text,
-                "instructions": VOICE["instructions"],
-                "response_format": "mp3",
-            }
+            req = series_request(text)  # adopted calm series profile
             key = request_key(text)
             assert (
                 key == clip["request_sha256"] == sha256(json.dumps(req, sort_keys=True).encode())

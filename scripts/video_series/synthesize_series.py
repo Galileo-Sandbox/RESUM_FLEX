@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 from narration import MANIFEST, OLD_CACHE, request_key  # noqa: E402
-from render_framework_overview import VOICE  # noqa: E402
+from series_voice import request as series_request  # noqa: E402
 from storage import project_dir  # noqa: E402
 
 AUTHORIZED_TOTAL_USD = 20.0
@@ -42,10 +42,12 @@ def main():
                 continue
             seen.add(key)
             pending.append({"scene": sc["id"], "file": f"{key}.mp3", "characters": len(text),
-                            "request": {"model": VOICE["model"], "voice": VOICE["voice"], "input": text,
-                                        "instructions": VOICE["instructions"], "response_format": "mp3"}})
-    ledger = json.loads((OLD_CACHE / "cost-ledger.json").read_text())
-    reserved = ledger["prior_reserved_usd"] + PER_REQUEST_USD * len(ledger["attempts"])
+                            "request": series_request(text)})
+    from budget import reserved_usd
+
+    historical = json.loads((OLD_CACHE / "cost-ledger.json").read_text())
+    series_ledger = new_cache / "cost-ledger.json"
+    reserved = reserved_usd(historical, json.loads(series_ledger.read_text()) if series_ledger.is_file() else None)
     projected = reserved + PER_REQUEST_USD * len(pending)
     out = new_cache / "pending-requests.json"
     out.write_text(json.dumps({"dry_run": True, "reserved_before_usd": round(reserved, 2),

@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(HERE))
-from render_framework_overview import SCENES, VOICE, scene_narration  # noqa: E402
+from render_framework_overview import SCENES, scene_narration  # noqa: E402
 
 OLD = {s.sid: s for s in SCENES}
 OLD_CACHE = REPO / "docs" / "media" / "framework-audio"       # tracked historical clips (reuse source)
@@ -297,10 +297,7 @@ E4 = {
 EPISODES = [E1, E2, E3, E4]
 
 
-def request_key(text):
-    req = {"model": VOICE["model"], "voice": VOICE["voice"], "input": text,
-           "instructions": VOICE["instructions"], "response_format": "mp3"}
-    return hashlib.sha256(json.dumps(req, sort_keys=True).encode()).hexdigest()
+from series_voice import SERIES_VOICE, profile_identity, request_key  # noqa: E402  (adopted calm profile)
 
 
 def duration(path):
@@ -315,7 +312,6 @@ def duration(path):
 def build():
     from storage import project_dir
     new_cache = project_dir("media_root", "series-audio")      # new clips: scratch, never git
-    old_texts = {scene_narration(s): s.sid for s in SCENES}
     seen, total_new_chars = {}, 0
     for ep in EPISODES:
         for sc in ep["scenes"]:
@@ -323,19 +319,15 @@ def build():
             assert "  " not in text and text == text.strip()
             key = request_key(text)
             sc["clip"] = {"text": text, "characters": len(text), "request_sha256": key, "file": f"{key}.mp3"}
-            if (OLD_CACHE / f"{key}.mp3").is_file():
-                sc["clip"].update(status="reuse", location="repo:docs/media/framework-audio",
-                                  duration_s=duration(OLD_CACHE / f"{key}.mp3"),
-                                  identical_to_old_scene=old_texts.get(text))
-            elif (new_cache / f"{key}.mp3").is_file():
+            if (OLD_CACHE / f"{key}.mp3").is_file():           # cannot happen under the calm profile
+                raise SystemExit(f"{sc['id']}: unexpected historical clip for a series request")
+            if (new_cache / f"{key}.mp3").is_file():
                 sc["clip"].update(status="cached", location="media_root:series-audio",
                                   duration_s=duration(new_cache / f"{key}.mp3"))
             else:
                 sc["clip"].update(status="missing", location="media_root:series-audio")
                 if key not in seen:
                     total_new_chars += len(text)
-            if sc["source"].startswith("old:"):
-                assert sc["clip"]["status"] == "reuse", f"{sc['id']} should match an accepted cached clip exactly"
             seen[key] = sc["id"]
     return total_new_chars
 
@@ -347,11 +339,16 @@ def main():
     new_chars = build()
     missing = {sc["clip"]["request_sha256"]: sc["id"] for ep in EPISODES for sc in ep["scenes"]
                if sc["clip"]["status"] == "missing"}
-    ledger = json.loads((OLD_CACHE / "cost-ledger.json").read_text())
-    reserved = ledger["prior_reserved_usd"] + 0.20 * len(ledger["attempts"])
+    from budget import reserved_usd
+    from storage import project_dir
+
+    historical = json.loads((OLD_CACHE / "cost-ledger.json").read_text())
+    series_ledger = project_dir("media_root", "series-audio") / "cost-ledger.json"
+    series = json.loads(series_ledger.read_text()) if series_ledger.is_file() else None
+    reserved = reserved_usd(historical, series)
     budget = {
-        "voice": {k: VOICE[k] for k in ("model", "voice")},
-        "instructions_sha256": hashlib.sha256(VOICE["instructions"].encode()).hexdigest(),
+        "voice": profile_identity(),
+        "series_ledger_attempts": len(series["attempts"]) if series else 0,
         "reserved_before_usd": round(reserved, 2),
         "new_requests": len(missing),
         "new_characters": new_chars,
@@ -366,10 +363,21 @@ def main():
         "series": "RESUM_FLEX",
         "authored_by": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",
         "rule": "One whole clip per scene; clip text = beats' say (or caption) joined by single spaces. "
-                "Reuse only exact request hashes; no estimated mid-clip cuts.",
+                "Requests use the adopted calm series profile (all 27 clips new; the old brisk clips have a "
+                "different request identity and are not reused); no estimated mid-clip cuts.",
+        "voice_profile": profile_identity(),
         "budget": budget,
         "episodes": EPISODES,
     }
+    # the scientific narration must be byte-identical to the previous manifest: only voice identity changes
+    if MANIFEST.is_file():
+        prev = json.loads(MANIFEST.read_text())
+        pt = [(sc["id"], sc["clip"]["text"], [(b["caption"], b["say"]) for b in sc["beats"]])
+              for ep in prev["episodes"] for sc in ep["scenes"]]
+        nt = [(sc["id"], sc["clip"]["text"], [(b["caption"], b["say"]) for b in sc["beats"]])
+              for ep in EPISODES for sc in ep["scenes"]]
+        assert pt == nt, "narration text, captions or spoken variants changed"
+        print("narration texts, captions and spoken variants: byte-identical to the previous manifest")
     if not args.check_only:
         MANIFEST.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
         print("wrote", MANIFEST.relative_to(REPO))

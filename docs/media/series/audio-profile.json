@@ -1,10 +1,14 @@
 {
- "status": "CANDIDATE for production review; not adopted; narration-manifest.json still uses the old instructions",
+ "status": "ADOPTED for the four-episode series (root production review); the historical single movie keeps its own voice",
  "model": "gpt-4o-mini-tts-2025-03-20",
  "voice": "sage",
  "instructions": "Calm, natural explanation to a particle-physics colleague, like walking a peer through a study at their desk. Use a relaxed, conversational pace with natural pauses at commas and full stops. Keep a steady, even tone and volume from start to finish. No promotional energy, no theatrical emphasis and no exaggerated enthusiasm. Read numbers, symbols and acronyms plainly and clearly.",
  "replaces_instructions_sha256": "1c349290a98e8fed11aebbcac885a43c4747c73cf069a5dbd26f1f35d45cacc5",
- "mastering": {"target_LUFS": -18.0, "true_peak_ceiling_dBTP": -1.5, "limiter_dBTP": -2.0,
-               "method": "per-clip static gain to target, whole-episode assembly, 4x oversampled look-ahead true-peak limiter only; no compressor, no dynamic loudnorm, no tempo change, pauses untouched",
-               "fallback_target_LUFS": -20.0}
+ "mastering": {
+  "target_LUFS": -18.0,
+  "true_peak_ceiling_dBTP": -1.5,
+  "limiter_dBTP": -2.0,
+  "method": "per-clip static gain to target, whole-episode assembly, 4x oversampled look-ahead true-peak limiter only; no compressor, no dynamic loudnorm, no tempo change, pauses untouched",
+  "fallback_target_LUFS": -20.0
+ }
 }

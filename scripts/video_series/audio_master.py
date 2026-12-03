@@ -36,6 +36,10 @@ from timeline import ffbin  # noqa: E402
 TARGET_LUFS = -18.0
 CEILING_DBTP = -1.5
 PAUSE_TOL_S = 0.02  # pause-boundary tolerance after limiting: two 10 ms analysis frames
+# Final AAC stage: lossy coding moves quiet word tails (about -34 dB, at the -45 dBFS + gain
+# gate) by up to 40 ms in measured tests, while onsets and sample alignment are unchanged; timing
+# itself is proven by a zero-lag cross-correlation against the mastered WAV.
+AAC_PAUSE_TOL_S = 0.05
 LIMIT_DBTP = -2.0  # limiter works 0.5 dB below the ceiling: headroom for resampling and AAC
 SR = 24000
 
@@ -162,91 +166,152 @@ def same_pauses(a, b, tol):
     )
 
 
-def master(clips, leads, tails, out_wav, target=TARGET_LUFS):
-    """clips: audio paths; leads/tails: silence seconds per clip. Returns the verification report."""  # noqa: E501
-    parts, rep = [], {"target_LUFS": target, "ceiling_dBTP": CEILING_DBTP, "clips": []}
-    source_pauses = []
-    for p, lead, tail in zip(clips, leads, tails, strict=True):
+def master(clips, leads, tails, out_wav, target=TARGET_LUFS, scene_samples=None):
+    """Master whole clips into one track and verify the written result.
+
+    clips: audio paths; leads: silence seconds before each clip; tails: silence seconds after it,
+    or scene_samples: the exact sample length of each scene (the tail absorbs the remainder, so
+    clip start times never move). One static gain per clip, then true-peak limiting of the track.
+    """
+    parts, rep = (
+        [],
+        {
+            "target_LUFS": target,
+            "ceiling_dBTP": CEILING_DBTP,
+            "pause_tolerance_s": PAUSE_TOL_S,
+            "sample_rate": SR,
+            "clips": [],
+        },
+    )
+    off = 0
+    for k, (p, lead, tail) in enumerate(zip(clips, leads, tails, strict=True)):
         m = measure(p)
         g = target - m["I"]
         x = decode(p)
         before = pauses(x, -45.0)
         y = x * 10 ** (g / 20)
-        after = pauses(y, -45.0 + g)
-        same = same_pauses(before, after, 1e-9)
+        ls = int(round(lead * SR))
+        ts = (
+            (scene_samples[k] - ls - len(x)) if scene_samples is not None else int(round(tail * SR))
+        )
+        if ts < 0:
+            raise SystemExit(f"{Path(p).name}: clip longer than its scene slot by {-ts} samples")
         rep["clips"].append(
             {
                 "file": Path(p).name,
                 "I_before": m["I"],
+                "TP_before": m["TP"],
                 "gain_dB": round(g, 2),
                 "samples": len(x),
+                "start_sample": off + ls,
+                "lead_samples": ls,
+                "tail_samples": ts,
                 "pauses": len(before),
-                "pauses_unchanged_after_gain": same,
+                "pause_intervals_s": before,
+                "pauses_unchanged_after_gain": same_pauses(before, pauses(y, -45.0 + g), 1e-9),
             }
         )
-        source_pauses.append((before, g))
-        parts += [np.zeros(int(round(lead * SR))), y, np.zeros(int(round(tail * SR)))]
+        parts += [np.zeros(ls), y, np.zeros(ts)]
+        off += ls + len(x) + ts
     track = np.concatenate(parts)
+    expected = sum(scene_samples) if scene_samples is not None else off
     lim, frac, maxred = true_peak_limit(track)
-    assert len(lim) == len(track)
+    assert len(lim) == len(track) == expected
     write_wav(lim, out_wav)
-    m = measure(out_wav)
     rep.update(
         samples=len(lim),
         duration_s=len(lim) / SR,
         limited_sample_fraction=round(frac[0], 5),
         reduced_over_1dB_fraction=round(frac[1], 5),
         max_limiter_reduction_dB=round(maxred, 2),
-        episode=m,
     )
-    # per-clip loudness and pauses measured on the WRITTEN, limited output
     final = decode(out_wav)
-    assert len(final) == len(lim), "written file length differs"
-    off = 0
-    for c, (before, g), lead, tail in zip(rep["clips"], source_pauses, leads, tails, strict=True):
-        a = off + int(round(lead * SR))
-        seg = final[a : a + c["samples"]]
+    rep["limited_wav"] = verify_segments(final, measure(out_wav), rep, target, expected)
+    rep["episode"] = rep["limited_wav"]["whole"]
+    rep["checks"] = rep["limited_wav"]["checks"] | {
+        "pauses_unchanged_after_gain": all(c["pauses_unchanged_after_gain"] for c in rep["clips"])
+    }
+    return rep
+
+
+def verify_segments(
+    pcm, whole, rep, target, expected_samples, length_tol_samples=0, pause_tol=PAUSE_TOL_S
+):
+    """Per-clip loudness and pause checks on a decoded track (limited WAV or final AAC)."""
+    out = {"whole": whole, "decoded_samples": len(pcm), "clips": []}
+    tmp_dir = project_dir("cache_root", "series-audio-verify")
+    for c in rep["clips"]:
+        seg = pcm[c["start_sample"] : c["start_sample"] + c["samples"]]
+        g = c["gain_dB"]
         out_p = pauses(seg, -45.0 + g)
-        c["pauses_after_limiter"] = len(out_p)
-        c["pauses_unchanged_after_limiter"] = same_pauses(before, out_p, PAUSE_TOL_S)
-        c["max_pause_boundary_shift_s"] = (
-            round(
-                max(
-                    (
-                        abs(x - y)
-                        for b, o in zip(before, out_p, strict=False)
-                        for x, y in zip(b, o, strict=True)
-                    ),
-                    default=0.0,
+        before = [tuple(v) for v in c["pause_intervals_s"]]
+        shift = (
+            max(
+                (
+                    abs(x - y)
+                    for b, o in zip(before, out_p, strict=True)
+                    for x, y in zip(b, o, strict=True)
                 ),
-                3,
+                default=0.0,
             )
             if len(before) == len(out_p)
             else None
         )
-        tmp = Path(out_wav).with_suffix(".seg.wav")
+        tmp = tmp_dir / "segment.wav"
         write_wav(seg, tmp)
-        c["I_after"] = measure(tmp)["I"]
+        seg_i = measure(tmp)["I"]
         tmp.unlink()
-        off = a + c["samples"] + int(round(tail * SR))
-    ia = [c["I_after"] for c in rep["clips"]]
-    rep["checks"] = {
-        "duration_sample_exact": len(lim)
-        == sum(
-            int(round(ld * SR)) + c["samples"] + int(round(tl * SR))
-            for c, ld, tl in zip(rep["clips"], leads, tails, strict=True)
-        ),
-        "true_peak_ok": m["TP"] <= CEILING_DBTP + 0.05,
-        "episode_I_within_0.5LU": abs(m["I"] - target) <= 0.5,
-        "scenes_within_1LU": max(abs(v - target) for v in ia) <= 1.0,
-        "pauses_unchanged_after_gain": all(c["pauses_unchanged_after_gain"] for c in rep["clips"]),
-        "pauses_unchanged_after_limiter_within_tolerance": all(
-            c["pauses_unchanged_after_limiter"] for c in rep["clips"]
-        ),
-        "pause_tolerance_s": PAUSE_TOL_S,
-        "clip_I_spread_after_LU": round(max(ia) - min(ia), 2),
+        out["clips"].append(
+            {
+                "file": c["file"],
+                "I": seg_i,
+                "pauses": len(out_p),
+                "pauses_within_tolerance": same_pauses(before, out_p, pause_tol),
+                "max_pause_boundary_shift_s": None if shift is None else round(shift, 3),
+            }
+        )
+    ia = [c["I"] for c in out["clips"]]
+    out["pause_tolerance_s"] = pause_tol
+    out["checks"] = {
+        "duration_samples_ok": abs(len(pcm) - expected_samples) <= length_tol_samples,
+        "true_peak_ok": whole["TP"] <= CEILING_DBTP + 0.05,
+        "episode_I_within_0.5LU": abs(whole["I"] - target) <= 0.5,
+        "clips_within_1LU": max(abs(v - target) for v in ia) <= 1.0,
+        "clip_I_spread_LU": round(max(ia) - min(ia), 2),
+        "pauses_within_tolerance": all(c["pauses_within_tolerance"] for c in out["clips"]),
     }
-    return rep
+    return out
+
+
+def alignment_lag(reference, test, max_lag=2048, window_s=20.0):
+    """Sample lag of test relative to reference (FFT cross-correlation, first speech window)."""
+    from scipy.signal import correlate
+
+    start = int(np.argmax(np.abs(reference) > 1e-3))
+    n = int(window_s * SR)
+    a, b = reference[start : start + n], test[start : start + n]
+    m = min(len(a), len(b))
+    c = correlate(b[:m], a[:m], mode="full", method="fft")
+    mid = m - 1
+    return int(np.argmax(c[mid - max_lag : mid + max_lag + 1]) - max_lag)
+
+
+def verify_final_media(path, rep, target, reference_wav):
+    """Decode the exported file's audio (AAC) and repeat every check on what viewers will hear."""
+    pcm = decode(path)
+    # AAC decoding may differ from the WAV length by encoder framing: allow one 1024-sample frame
+    out = verify_segments(
+        pcm,
+        measure(path),
+        rep,
+        target,
+        rep["samples"],
+        length_tol_samples=1024,
+        pause_tol=AAC_PAUSE_TOL_S,
+    )
+    out["alignment_lag_samples"] = alignment_lag(decode(reference_wav), pcm)
+    out["checks"]["sample_alignment_zero_lag"] = out["alignment_lag_samples"] == 0
+    return out
 
 
 def main():

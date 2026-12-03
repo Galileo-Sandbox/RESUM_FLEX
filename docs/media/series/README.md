@@ -1,9 +1,16 @@
 # RESUM_FLEX video series (four episodes)
 
-**Status: PREVIEW.** 21 of the 27 narration clips are not synthesized yet. Previews play those scenes
-silently with estimated timing, watermarked "PREVIEW · NARRATION PENDING · ESTIMATED TIMING". The earlier
-single combined movie (`docs/media/framework-overview.mp4`) remains the historical release until the final
-series audio exists.
+**Status: in production, not final.** All 27 narration clips are being re-recorded in the adopted calm
+voice ([audio-profile.json](audio-profile.json): stock `sage`, `gpt-4o-mini-tts-2025-03-20`); the six
+older brisk clips are not reused. The series becomes final only when all 27 clips exist and the four
+episodes have been exported and pass the audio and video checks below. Until then:
+- the canonical files do not exist yet;
+- the earlier silent, watermarked previews (`episode-N-PREVIEW.mp4`, records in
+  [history/](history/)) remain historical evidence of the visuals only;
+- the earlier single combined movie (`docs/media/framework-overview.mp4`) remains the historical release.
+
+The final files will be `media_root/series/episode-1.mp4` … `episode-4.mp4`, each with
+`episode-N.render.json` (video) and `episode-N.audio.json` (audio) receipts in this folder.
 
 Every visual was authored and rendered by Claude Opus 5.5. Production details, review corrections and
 hashes are in [PRODUCTION.md](PRODUCTION.md). The authoritative spoken and caption text is
@@ -41,15 +48,54 @@ python scripts/video_series/tts_execute.py        # dry run of the narration exe
 ```
 
 `episode.py` places beats on pauses measured in the actual audio. It captures only frames that change,
-holds static frames, and keeps each scene's whole clip at natural speed. It writes to a temporary
-`.part.mp4`, validates it with ffprobe (1920×1080, audio stream, no subtitle track, length, chapter
-count), and only then replaces the canonical file. The resulting `episode-N.render.json` records the
-media hash, the narration-manifest hash and the producing source-file hashes. The file is named
-`episode-N.mp4` only when every clip exists; otherwise it is `episode-N-PREVIEW.mp4`.
+holds static frames, and keeps each scene's whole clip at natural speed. It refuses a final export while
+any clip is missing; `--allow-preview` makes a silent, watermarked preview instead.
 
-## Narration synthesis (not yet approved)
+**Audio mastering** (`audio_master.py`, plan in [audio-plan.md](audio-plan.md)):
+- Each whole clip gets one static gain to −18 LUFS and is placed at its measured timeline position,
+  inside an exact frame-quantized scene slot (800 samples per frame).
+- The episode track then passes through a true-peak limiter only. There is no compressor, tempo change,
+  per-sentence gain or pause edit, so clip and frame times do not move.
+- A different target needs `--target` plus `--target-justification` (a series-wide measurement).
 
-`tts_execute.py` is prepared for approval review and has not been executed. It defaults to a dry run.
-A billable run requires the approved manifest hash, an approval reference and a machine-local credential
-file path. The credential reaches `curl` only through stdin. The run respects the cumulative budget:
-$13.40 already reserved plus $0.20 per attempt, at most $20.00, with 21 clips projected to $17.60.
+**Export gate:** the MP4 is written to `.part.mp4` and checked. Only then does it replace
+`episode-N.mp4`. The checks:
+- video: ffprobe (1920×1080, audio stream, no subtitle track, length, chapter count);
+- the limited WAV: integrated −18 ± 0.5 LUFS, true peak ≤ −1.5 dBTP, every clip within ±1 LU, pauses
+  within 20 ms;
+- the AAC decoded back from the MP4: the same loudness and true-peak checks, zero-lag alignment with the
+  WAV, and pauses within 50 ms. Lossy coding moves quiet word tails at the detection gate by up to
+  40 ms in tests.
+
+The receipts record the media, narration-manifest, voice-profile and source-file hashes.
+
+**Audio receipt** `episode-N.audio.json` (read it with `episode-N.render.json`):
+- `final` is true only if every mastering, limited-WAV and final-AAC check passed.
+- `clips[]`:
+  - `request_sha256` is the synthesis request identity (the file name).
+  - `source_audio_sha256` is the sha256 of the exact MP3 bytes that were mastered. The two are
+    different things.
+  - `static_gain_dB`, and source, limited-WAV and final-AAC loudness.
+  - Pause counts at each stage: `pauses_unchanged_after_gain` (exact), `pauses_within_20ms_limited_wav`
+    and `pauses_within_50ms_final_aac`, with the largest boundary shifts.
+- `mastering_checks`: aggregate checks, including `pauses_unchanged_after_gain`.
+- `limited_wav.checks` and `final_aac.checks` (with `alignment_lag_samples`).
+- `limiter`: how much was limited.
+- `mastering`: target, ceiling, both pause tolerances and `pause_tolerance_note`.
+
+**Why two pause tolerances:** boundaries are compared at the −45 dBFS gate, shifted by each clip's
+gain.
+- **Mastered PCM (WAV): 20 ms,** two 10 ms analysis frames. The limiter's release moved one boundary by
+  20 ms in the prototype.
+- **Final AAC: 50 ms.** In measured tests lossy coding moved two pause starts by 40 ms, because quiet word
+  tails sit at the gate. Onsets and frame energies stayed within 0.2 dB, and the decoded AAC aligns with
+  the WAV at zero samples of lag.
+
+## Narration synthesis
+
+`tts_execute.py` runs only with the approved manifest hash and an approval reference. It reads the
+machine-local credential file inside its transport and passes it to `curl` through stdin; the key never
+enters arguments, environment, logs or the author session. Budget: $13.40 already reserved plus
+27 × $0.20 = **$18.80** of the $20.00 authorized, with each attempt recorded in
+`media_root/series-audio/cost-ledger.json` before its request. Do not run `narration.py` while synthesis
+is in progress: recording the new clips as cached would change the approved manifest hash.
