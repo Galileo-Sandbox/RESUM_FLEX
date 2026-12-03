@@ -65,7 +65,9 @@ The audio receipts record:
 - the raw and accepted pause evidence.
 
 **Review:** an independent Claude Opus 5.5 session passed the audio gates against commit `7f9642a`
-(PRODUCTION.md Milestone 9). These are automated level and timing checks; no listening judgement is
+(PRODUCTION.md Milestone 9). Firefox 161 plays all four files in a local HTML5 player
+([browser-playback.json](media/series/browser-playback.json), muted; Milestone 10). These are automated
+level, timing and playback checks; no listening judgement is
 claimed. The single combined overview below is historical.
 
 ## Phase 04a integration evidence

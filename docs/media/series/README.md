@@ -47,6 +47,12 @@ source commit `7f9642a`. The reviewed file hashes match that commit: `audio_mast
   with 0 accepted moves.
 - These are automated level and timing checks. **No listening test is claimed.**
 
+**Browser playback** ([browser-playback.json](browser-playback.json), PRODUCTION.md Milestone 10):
+- **Firefox 161:** all four files pass. Each loads, plays (muted) with advancing time and decoded frames, has an
+  audio track, seeks to a plot frame with its burned-in caption visible, and raises no MediaError. There is
+  no subtitle track.
+- **Playwright's open-source Chromium build** cannot decode H.264/AAC. That is recorded and not counted.
+
 **Retrieving the files:**
 - The MP4s are not in Git. They live in `media_root/series/` under the scratch root named in the
   machine-local, ignored `storage.local.toml`.

@@ -637,5 +637,38 @@ writing no media and no receipt. The export can then start immediately after the
     AAC lowering of soft lead-ins.
   - **Caption timing:** caption switches sit on pauses measured in the audio, without speech recognition, so
     a switch could fall one sentence early or late.
-  - **Playback:** the checks are decoded-frame inspection and ffprobe stream checks. Player playback on
-    other surfaces is left to the independent cross-surface check.
+  - **Playback:** at the time of this milestone, the checks were decoded-frame inspection and ffprobe stream
+    checks. Browser playback was added in Milestone 10.
+
+## Milestone 10: browser playback check of the four final MP4s
+- **Tool:** `scripts/video_series/player_check.mjs` (Node). It serves the MP4s from `media_root` on localhost with
+  byte ranges; there is no re-encoding and no external service.
+- **Player:** a plain HTML5 `<video>`: muted, with no `<track>` element, so the only captions are the
+  burned-in ones.
+- **Per file it requires:**
+  - sha256 equal to the render receipt;
+  - `loadedmetadata` and `canplay`;
+  - `play()` resolves and `currentTime` advances by more than 1 s;
+  - a seek to a plot or diagram frame completes within 0.1 s of its target;
+  - duration within 0.1 s of the receipt;
+  - no MediaError;
+  - 1920×1080, no text tracks, an audio track present, decoded video frames > 0.
+- **Firefox 161 (installed snap, WebDriver BiDi): all four pass.**
+
+  | Episode | Duration | Playback advanced | Decoded frames | Audio track | Seek target |
+  |---|---|---|---|---|---|
+  | E1 | 351.200 s | 3.01 s | 90 | yes | IVR plot at 322 s |
+  | E2 | 534.233 s | 2.97 s | 90 | yes | result plot at 373.6 s |
+  | E3 | 175.567 s | 2.98 s | 90 | yes | residual comparison at 152 s |
+  | E4 | 304.300 s | 2.97 s | 90 | yes | Turn 4 at 119.4 s |
+
+  I looked at each player screenshot (`proofs_root/series-final/browser/eN-firefox.png`). Each shows the
+  seeked frame with its burned-in caption.
+- **Playwright Chromium 130 (the frame-capture engine): cannot play these files.** Every file fails with
+  MediaError 4, "DEMUXER_ERROR_NO_SUPPORTED_STREAMS". This open-source build has no H.264/AAC decoders. It
+  is recorded in the receipt as a limit of that build and not counted. Branded Chrome, Edge and Safari were
+  not tested here.
+- **Receipt:** `docs/media/series/browser-playback.json` (portable: no machine paths). The four MP4 hashes
+  are unchanged before and after the check.
+- **Not established:** the playback was muted, so no listening judgement; no speech-recognition caption
+  alignment; no real-time playback of all 22 minutes (full-file decoding was checked separately).

@@ -131,7 +131,8 @@ After a change, run `scripts/smoke.py` (pipeline check only; also `pytest -m smo
   (`viz/dispatch.py:plot_coverage_test` is the canonical coverage renderer).
 - `scripts/video_series/`: four-episode video series (narration manifest, scene builders, frame capture,
   export with audio mastering and gates in `audio_master.py`, `validate_clips.py`, `reverify_audio.py`,
-  `inspect_final.py`, dry-run narration executor); see `docs/media/series/README.md`. Media and caches go to the
+  `inspect_final.py`, `player_check.mjs` browser playback check, dry-run narration executor); see
+  `docs/media/series/README.md`. Media and caches go to the
   scratch roots of `storage.local.toml`, never Git.
 - `scripts/smoke.py` (CLI pipeline check), `scripts/phase{1..5}_*.py`,
   `scripts/mfgp_noise_sweep.py` (MFGP bias on synthetic counts, `core/mfgp_bias.py`), `notebooks/`,
