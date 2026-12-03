@@ -9,11 +9,13 @@ Timeline (global seconds):
            inputs -> skill -> saved proposal file -> "saved, not executed" reveal in order
 Subtitle-safe: at every camera key the focused content stays above y = 930.
 Writes src/motion.html; render with render_all.py.
-"""
+"""  # noqa: E501
+
+import sys
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
-import sys
+
 sys.path.insert(0, str(here))
 from style import page  # noqa: E402
 
@@ -63,8 +65,11 @@ window.renderAt = t => {
   }
   return frame();
 };
-"""
-html = page(f'<div class="scene" id="caps">{caps}</div><div class="scene" id="cover">{cover}</div>', SCRIPT,
-            "RESUM_FLEX motion proof")
+"""  # noqa: E501
+html = page(
+    f'<div class="scene" id="caps">{caps}</div><div class="scene" id="cover">{cover}</div>',
+    SCRIPT,
+    "RESUM_FLEX motion proof",
+)
 (here / "motion.html").write_text(html)
 print("wrote", here / "motion.html")

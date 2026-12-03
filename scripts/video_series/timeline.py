@@ -7,6 +7,7 @@ For a pending clip the length is an ESTIMATE (characters / CPS) and the scene is
 `pending`; such timelines may only produce clearly labelled previews.
 Audio is never sped up, trimmed or cut inside a clip.
 """
+
 from __future__ import annotations
 
 import glob
@@ -15,42 +16,76 @@ import os
 import re
 import shutil
 import subprocess
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 MANIFEST = REPO / "docs/media/series/narration-manifest.json"
 OLD_CACHE = REPO / "docs/media/framework-audio"
-LEAD, TAIL = 0.7, 1.0          # silence before / after each scene's clip (seconds)
-COVER_LEAD = 1.6               # covers: let the title settle before the voice starts
-EST_CPS = 13.5                 # pending-clip estimate (reused clips measure 13.1-13.9 chars/s)
+LEAD, TAIL = 0.7, 1.0  # silence before / after each scene's clip (seconds)
+COVER_LEAD = 1.6  # covers: let the title settle before the voice starts
+EST_CPS = 13.5  # pending-clip estimate (reused clips measure 13.1-13.9 chars/s)
 CAP_SIZE, CAP_WIDTH = 40, 1480
 
 
 def ffbin(name):
-    return shutil.which(name) or sorted(glob.glob(os.path.expanduser(
-        f"~/.cache/rattler/cache/cached-envs-v0/ffmpeg-*/bin/{name}")))[-1]
+    return (
+        shutil.which(name)
+        or sorted(
+            glob.glob(
+                os.path.expanduser(f"~/.cache/rattler/cache/cached-envs-v0/ffmpeg-*/bin/{name}")
+            )
+        )[-1]
+    )
 
 
 def clip_path(clip):
     from storage import project_dir
+
     if clip["status"] == "reuse":
         return OLD_CACHE / clip["file"]
     p = project_dir("media_root", "series-audio") / clip["file"]
     return p if p.is_file() else None
 
 
-@lru_cache(maxsize=None)
+@cache
 def measure_audio(path: str):
-    dur = float(subprocess.run([ffbin("ffprobe"), "-v", "error", "-show_entries", "format=duration",
-                                "-of", "csv=p=0", path], capture_output=True, text=True, check=True).stdout)
-    err = subprocess.run([ffbin("ffmpeg"), "-hide_banner", "-i", path, "-af",
-                          "silencedetect=noise=-35dB:d=0.16", "-f", "null", "-"],
-                         capture_output=True, text=True).stderr
+    dur = float(
+        subprocess.run(
+            [
+                ffbin("ffprobe"),
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "csv=p=0",
+                path,
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+    )
+    err = subprocess.run(
+        [
+            ffbin("ffmpeg"),
+            "-hide_banner",
+            "-i",
+            path,
+            "-af",
+            "silencedetect=noise=-35dB:d=0.16",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+    ).stderr
     starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", err)]
     ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", err)]
-    pauses = [(s, e) for s, e in zip(starts, ends) if s > 0.05 and e < dur - 0.05]
+    pauses = [(s, e) for s, e in zip(starts, ends, strict=False) if s > 0.05 and e < dur - 0.05]
     return dur, pauses
 
 
@@ -61,7 +96,7 @@ def place_beats(texts, dur, pauses):
     lens = [len(t) + 1 for t in texts]
     tot = sum(lens)
     expect = [dur * sum(lens[:k]) / tot for k in range(1, n)]
-    cand = [e - 0.08 for _, e in pauses]           # speech resumes at the end of a pause
+    cand = [e - 0.08 for _, e in pauses]  # speech resumes at the end of a pause
     if len(cand) < n - 1:
         return [0.0] + expect, False
     INF = float("inf")
@@ -87,9 +122,10 @@ def place_beats(texts, dur, pauses):
     return [0.0] + picks[::-1], True
 
 
-@lru_cache(maxsize=None)
+@cache
 def _font():
     from PIL import ImageFont
+
     return ImageFont.truetype("/usr/share/fonts/truetype/ubuntu/Ubuntu-M.ttf", CAP_SIZE)
 
 
@@ -111,7 +147,9 @@ def caption_cards(text):
     if len(wrap(text)) <= 2:
         return [text]
     mid = len(text) / 2
-    cuts = [m.end() for m in re.finditer(r"[,;:.?!]\s", text)] or [m.end() for m in re.finditer(r"\s", text)]
+    cuts = [m.end() for m in re.finditer(r"[,;:.?!]\s", text)] or [
+        m.end() for m in re.finditer(r"\s", text)
+    ]
     cut = min(cuts, key=lambda c: abs(c - mid))
     return caption_cards(text[:cut].strip()) + caption_cards(text[cut:].strip())
 
@@ -135,7 +173,7 @@ def episode(n):
             starts, measured, pending = place_beats(texts, dur, [])[0], False, True
         ends = starts[1:] + [dur]
         caps = []
-        for txt, b0, b1 in zip(texts, starts, ends):
+        for txt, b0, b1 in zip(texts, starts, ends, strict=False):
             cards = caption_cards(txt)
             w = sum(len(c) for c in cards)
             c0 = b0
@@ -144,20 +182,40 @@ def episode(n):
                 caps.append([round(lead + c0, 3), round(lead + c1, 3), c])
                 c0 = c1
         length = lead + dur + TAIL
-        scenes.append({"id": sc["id"], "title": sc["title"], "start": round(t, 3), "length": round(length, 3),
-                       "lead": lead, "clip_s": round(dur, 3), "audio": str(path) if path else None,
-                       "pending": pending, "beat_times_measured": measured,
-                       "beats": [round(lead + s, 3) for s in starts], "captions": caps})
+        scenes.append(
+            {
+                "id": sc["id"],
+                "title": sc["title"],
+                "start": round(t, 3),
+                "length": round(length, 3),
+                "lead": lead,
+                "clip_s": round(dur, 3),
+                "audio": str(path) if path else None,
+                "pending": pending,
+                "beat_times_measured": measured,
+                "beats": [round(lead + s, 3) for s in starts],
+                "captions": caps,
+            }
+        )
         t += length
-    return {"n": n, "title": ep["title"], "subtitle": ep["subtitle"], "scenes": scenes, "length": round(t, 3)}
+    return {
+        "n": n,
+        "title": ep["title"],
+        "subtitle": ep["subtitle"],
+        "scenes": scenes,
+        "length": round(t, 3),
+    }
 
 
 if __name__ == "__main__":
     import sys
+
     sys.path.insert(0, str(HERE))
     e = episode(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
     for s in e["scenes"]:
-        print(f"{s['id']:16s} start {s['start']:7.2f}  len {s['length']:6.2f}  "
-              f"{'PENDING(est)' if s['pending'] else 'audio'}  measured={s['beat_times_measured']}  "
-              f"beats={len(s['beats'])} cards={len(s['captions'])}")
+        print(
+            f"{s['id']:16s} start {s['start']:7.2f}  len {s['length']:6.2f}  "
+            f"{'PENDING(est)' if s['pending'] else 'audio'}  measured={s['beat_times_measured']}  "
+            f"beats={len(s['beats'])} cards={len(s['captions'])}"
+        )
     print("episode length", e["length"])

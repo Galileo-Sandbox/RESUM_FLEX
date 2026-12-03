@@ -4,6 +4,7 @@ Outputs go to proofs_root/visual-redesign (the workspace `out/` link points ther
 frames and Chromium profiles go to cache_root/visual-redesign. Roots come from the ignored
 machine-local RESUM_FLEX storage.local.toml (see storage.py); nothing is written to HOME.
 """
+
 import argparse
 import glob
 import os
@@ -54,8 +55,36 @@ if args.only != "stills":
     run(PY, here / "motion.py")
     frames = cache / "motion-frames"
     shutil.rmtree(frames, ignore_errors=True)
-    run(NODE, here / "capture.mjs", here / "motion.html", frames, "frames", 0, args.seconds, args.fps)
-    run(FFMPEG, "-v", "error", "-y", "-framerate", args.fps, "-i", frames / "f%04d.png",
-        "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-        "-an", proofs / "motion-proof.mp4")
+    run(
+        NODE,
+        here / "capture.mjs",
+        here / "motion.html",
+        frames,
+        "frames",
+        0,
+        args.seconds,
+        args.fps,
+    )
+    run(
+        FFMPEG,
+        "-v",
+        "error",
+        "-y",
+        "-framerate",
+        args.fps,
+        "-i",
+        frames / "f%04d.png",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "slow",
+        "-crf",
+        "16",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-an",
+        proofs / "motion-proof.mp4",
+    )
     print("wrote", proofs / "motion-proof.mp4")

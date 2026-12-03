@@ -12,6 +12,7 @@ content-addressed output, ledger entry before each attempt).
 
 usage: python scripts/video_series/synthesize_series.py
 """
+
 from __future__ import annotations
 
 import json
@@ -37,22 +38,46 @@ def main():
         for sc in ep["scenes"]:
             text = sc["clip"]["text"]
             key = request_key(text)
-            assert key == sc["clip"]["request_sha256"], f"manifest out of date for {sc['id']}; rerun narration.py"
-            if key in seen or (OLD_CACHE / f"{key}.mp3").is_file() or (new_cache / f"{key}.mp3").is_file():
+            assert key == sc["clip"]["request_sha256"], (
+                f"manifest out of date for {sc['id']}; rerun narration.py"
+            )
+            if (
+                key in seen
+                or (OLD_CACHE / f"{key}.mp3").is_file()
+                or (new_cache / f"{key}.mp3").is_file()
+            ):
                 continue
             seen.add(key)
-            pending.append({"scene": sc["id"], "file": f"{key}.mp3", "characters": len(text),
-                            "request": series_request(text)})
+            pending.append(
+                {
+                    "scene": sc["id"],
+                    "file": f"{key}.mp3",
+                    "characters": len(text),
+                    "request": series_request(text),
+                }
+            )
     from budget import reserved_usd
 
     historical = json.loads((OLD_CACHE / "cost-ledger.json").read_text())
     series_ledger = new_cache / "cost-ledger.json"
-    reserved = reserved_usd(historical, json.loads(series_ledger.read_text()) if series_ledger.is_file() else None)
+    reserved = reserved_usd(
+        historical, json.loads(series_ledger.read_text()) if series_ledger.is_file() else None
+    )
     projected = reserved + PER_REQUEST_USD * len(pending)
     out = new_cache / "pending-requests.json"
-    out.write_text(json.dumps({"dry_run": True, "reserved_before_usd": round(reserved, 2),
-                               "projected_usd": round(projected, 2), "authorized_total_usd": AUTHORIZED_TOTAL_USD,
-                               "requests": pending}, indent=1) + "\n")
+    out.write_text(
+        json.dumps(
+            {
+                "dry_run": True,
+                "reserved_before_usd": round(reserved, 2),
+                "projected_usd": round(projected, 2),
+                "authorized_total_usd": AUTHORIZED_TOTAL_USD,
+                "requests": pending,
+            },
+            indent=1,
+        )
+        + "\n"
+    )
     print(f"{len(pending)} clips pending, {sum(p['characters'] for p in pending)} characters")
     print(f"reserved ${reserved:.2f} -> projected ${projected:.2f} of ${AUTHORIZED_TOTAL_USD:.2f}")
     print("DRY RUN: nothing was sent. Request bodies:", out)

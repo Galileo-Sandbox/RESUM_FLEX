@@ -10,30 +10,40 @@ Animation: wrap any group with Canvas.g(t0, dur, kind) ... Canvas.end(). Kinds:
   out                           - fade a transient group away (exit)
 Stills are rendered at t = 99, where every animation has finished and dims are ignored.
 """
+
 from contextlib import contextmanager
 from pathlib import Path
 
 W, H = 1920, 1080
-SAFE_Y = H - 150          # subtitle-safe line: no content below this in final films
+SAFE_Y = H - 150  # subtitle-safe line: no content below this in final films
 
 PAPER, INK, MUTED, FAINT = "#f6f4ef", "#1f2240", "#6a6c82", "#c9c8d3"
 TEAL, TEAL_L = "#2f8f8a", "#cfe8e4"
 VIOLET, VIOLET_L = "#4f4690", "#dcd8f0"
 CORAL, CORAL_L = "#e0694f", "#f8d5c8"
 SKY = "#dbe8f1"
-BLUE, BLUE_L = "#3c78b0", "#d3e3f2"     # synthetic LAr
-AMBER, AMBER_L = "#b9862a", "#f3e3c2"   # real LAr pilot / recorded-demo badge
+BLUE, BLUE_L = "#3c78b0", "#d3e3f2"  # synthetic LAr
+AMBER, AMBER_L = "#b9862a", "#f3e3c2"  # real LAr pilot / recorded-demo badge
 
 FONT_DIR = "/usr/share/fonts/truetype/ubuntu"
-FACES = [("RF", 400, "Ubuntu-R.ttf"), ("RF", 500, "Ubuntu-M.ttf"), ("RF", 700, "Ubuntu-B.ttf"),
-         ("RFMono", 400, "UbuntuMono-R.ttf"), ("RFMono", 700, "UbuntuMono-B.ttf")]
+FACES = [
+    ("RF", 400, "Ubuntu-R.ttf"),
+    ("RF", 500, "Ubuntu-M.ttf"),
+    ("RF", 700, "Ubuntu-B.ttf"),
+    ("RFMono", 400, "UbuntuMono-R.ttf"),
+    ("RFMono", 700, "UbuntuMono-B.ttf"),
+]
 _FONTS = {}
 
 
 def measure(s, size, weight=400, mono=False):
     from PIL import ImageFont
-    f = ({400: "UbuntuMono-R.ttf", 700: "UbuntuMono-B.ttf"} if mono else
-         {400: "Ubuntu-R.ttf", 500: "Ubuntu-M.ttf", 700: "Ubuntu-B.ttf"})[weight]
+
+    f = (
+        {400: "UbuntuMono-R.ttf", 700: "UbuntuMono-B.ttf"}
+        if mono
+        else {400: "Ubuntu-R.ttf", 500: "Ubuntu-M.ttf", 700: "Ubuntu-B.ttf"}
+    )[weight]
     key = (f, size)
     if key not in _FONTS:
         _FONTS[key] = ImageFont.truetype(f"{FONT_DIR}/{f}", size)
@@ -47,7 +57,7 @@ def esc(s):
 class Canvas:
     def __init__(self):
         self.out = []
-        self.boxes = []   # text boxes for a simple overlap check
+        self.boxes = []  # text boxes for a simple overlap check
 
     def add(self, s):
         self.out.append(s)
@@ -64,22 +74,44 @@ class Canvas:
         yield
         self.end()
 
-    def text(self, x, y, s, size, weight=400, fill=INK, anchor="start", ls=0, mono=False, check=True):
-        w = measure(s, size, weight if not mono else (700 if weight >= 700 else 400), mono) + ls * len(s)
+    def text(
+        self, x, y, s, size, weight=400, fill=INK, anchor="start", ls=0, mono=False, check=True
+    ):
+        w = measure(
+            s, size, weight if not mono else (700 if weight >= 700 else 400), mono
+        ) + ls * len(s)
         x0 = x - (w / 2 if anchor == "middle" else w if anchor == "end" else 0)
         if check:
             self.boxes.append((x0, y - 0.75 * size, x0 + w, y + 0.22 * size, s))
         fam = "RFMono" if mono else "RF"
-        self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-family="{fam}" font-size="{size}" font-weight="{weight}" '
-                 f'fill="{fill}" text-anchor="{anchor}" letter-spacing="{ls}">{esc(s)}</text>')
+        self.add(
+            f'<text x="{x:.1f}" y="{y:.1f}" font-family="{fam}" font-size="{size}" font-weight="{weight}" '  # noqa: E501
+            f'fill="{fill}" text-anchor="{anchor}" letter-spacing="{ls}">{esc(s)}</text>'  # noqa: E501
+        )
         return w
 
-    def pill(self, x, y, s, size, fg, bg="#fff", stroke=None, weight=500, padx=18, h=None, mono=False, op=0.95):
+    def pill(
+        self,
+        x,
+        y,
+        s,
+        size,
+        fg,
+        bg="#fff",
+        stroke=None,
+        weight=500,
+        padx=18,
+        h=None,
+        mono=False,
+        op=0.95,
+    ):
         """Rounded label; (x, y) is the left/vertical-centre point. Returns width."""
         h = h or round(size * 1.85)
         w = measure(s, size, weight if not mono else 400, mono) * 1.06 + 2 * padx
         st = f'stroke="{stroke}" stroke-width="2"' if stroke else ""
-        self.add(f'<rect x="{x:.1f}" y="{y - h / 2:.1f}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{bg}" fill-opacity="{op}" {st}/>')
+        self.add(
+            f'<rect x="{x:.1f}" y="{y - h / 2:.1f}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{bg}" fill-opacity="{op}" {st}/>'  # noqa: E501
+        )
         self.text(x + padx, y + size * 0.36, s, size, weight, fg, mono=mono)
         return w
 
@@ -90,27 +122,42 @@ class Canvas:
     def arrow(self, d, color, w=4, head=13, opacity=1.0, dash=None):
         """Path d (absolute, ends with 'L x,y' or 'H'/'V' segments not supported) + head at end."""
         import re
+
         nums = [float(v) for v in re.findall(r"-?\d+\.?\d*", d)]
         (px, py), (tx_, ty) = (nums[-4], nums[-3]), (nums[-2], nums[-1])
         import math
+
         L = math.hypot(tx_ - px, ty - py) or 1
         ux, uy = (tx_ - px) / L, (ty - py) / L
         bx, by = tx_ - ux * head, ty - uy * head
         da = f'stroke-dasharray="{dash}"' if dash else ""
-        self.add(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round" '
-                 f'stroke-linejoin="round" stroke-opacity="{opacity}" {da}/>')
-        self.add(f'<path data-nodraw="1" d="M{bx - uy * head * 0.75:.1f},{by + ux * head * 0.75:.1f} L{tx_:.1f},{ty:.1f} '
-                 f'L{bx + uy * head * 0.75:.1f},{by - ux * head * 0.75:.1f}" fill="none" stroke="{color}" '
-                 f'stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="{opacity}"/>')
+        self.add(
+            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round" '
+            f'stroke-linejoin="round" stroke-opacity="{opacity}" {da}/>'
+        )
+        self.add(
+            f'<path data-nodraw="1" d="M{bx - uy * head * 0.75:.1f},{by + ux * head * 0.75:.1f} L{tx_:.1f},{ty:.1f} '  # noqa: E501
+            f'L{bx + uy * head * 0.75:.1f},{by - ux * head * 0.75:.1f}" fill="none" stroke="{color}" '  # noqa: E501
+            f'stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="{opacity}"/>'  # noqa: E501
+        )
 
     def background(self, blobs, dots=None):
         self.add(f'<rect width="{W}" height="{H}" fill="{PAPER}"/>')
         for cx, cy, rx, ry, c, o in blobs:
-            self.add(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{c}" opacity="{o}" filter="url(#blur)"/>')
+            self.add(
+                f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{c}" opacity="{o}" filter="url(#blur)"/>'  # noqa: E501
+            )
         if dots:
             x0, x1, y0, y1 = dots
-            self.add('<g opacity="0.55">' + "".join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{FAINT}"/>'
-                     for x in range(x0, x1 + 1, 40) for y in range(y0, y1 + 1, 40)) + '</g>')
+            self.add(
+                '<g opacity="0.55">'
+                + "".join(
+                    f'<circle cx="{x}" cy="{y}" r="1.6" fill="{FAINT}"/>'
+                    for x in range(x0, x1 + 1, 40)
+                    for y in range(y0, y1 + 1, 40)
+                )
+                + "</g>"
+            )
 
     def check(self, gap=3):
         bad = []
@@ -118,7 +165,12 @@ class Canvas:
         for i in range(len(b)):
             for j in range(i + 1, len(b)):
                 p, q = b[i], b[j]
-                if p[0] < q[2] + gap and q[0] < p[2] + gap and p[1] < q[3] + gap and q[1] < p[3] + gap:
+                if (
+                    p[0] < q[2] + gap
+                    and q[0] < p[2] + gap
+                    and p[1] < q[3] + gap
+                    and q[1] < p[3] + gap
+                ):
                     bad.append(f"text overlap: {p[4]!r} x {q[4]!r}")
         for p in b:
             if p[3] > SAFE_Y + 2:
@@ -133,14 +185,14 @@ class Canvas:
         return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs>{DEFS}{extra_defs}</defs>
 {chr(10).join(self.out)}
-</svg>"""
+</svg>"""  # noqa: E501
 
 
 DEFS = f"""
 <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
 <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="{INK}" flood-opacity="0.2"/></filter>
 <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="{INK}" flood-opacity="0.10"/></filter>
-"""
+"""  # noqa: E501
 
 RUNTIME = r"""
 const ease = p => 1 - Math.pow(1 - p, 3);
@@ -167,12 +219,14 @@ function animate(root, t, motion) {
   }
 }
 const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))));
-"""
+"""  # noqa: E501
 
 
 def faces_css():
-    return "\n".join(f'@font-face{{font-family:{f};font-weight:{w};src:url("file://{FONT_DIR}/{fn}")}}'
-                     for f, w, fn in FACES)
+    return "\n".join(
+        f'@font-face{{font-family:{f};font-weight:{w};src:url("file://{FONT_DIR}/{fn}")}}'
+        for f, w, fn in FACES
+    )
 
 
 def page(body, script, title="RESUM_FLEX"):
@@ -180,7 +234,7 @@ def page(body, script, title="RESUM_FLEX"):
 html,body{{margin:0;background:{PAPER};overflow:hidden}} svg{{display:block}}
 .scene{{position:absolute;left:0;top:0;width:{W}px;height:{H}px}}</style></head>
 <body>{body}<script>{RUNTIME}
-{script}</script></body></html>"""
+{script}</script></body></html>"""  # noqa: E501
 
 
 def write_scene(stem, svg):
@@ -188,6 +242,10 @@ def write_scene(stem, svg):
     here = Path(__file__).resolve().parent / "build"
     here.mkdir(exist_ok=True)
     (here / f"{stem}.svg").write_text(svg)
-    (here / f"{stem}.html").write_text(page(f'<div class="scene" id="s">{svg}</div>',
-        "window.renderAt = t => { animate(document.getElementById('s'), t, false); return frame(); };"))
+    (here / f"{stem}.html").write_text(
+        page(
+            f'<div class="scene" id="s">{svg}</div>',
+            "window.renderAt = t => { animate(document.getElementById('s'), t, false); return frame(); };",  # noqa: E501
+        )
+    )
     print("wrote", here / f"{stem}.html")
