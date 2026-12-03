@@ -1,63 +1,176 @@
 {
  "episode": 2,
- "file": "media_root/series/episode-2-PREVIEW.mp4",
- "preview": true,
- "length_s": 496.2,
+ "file": "media_root/series/episode-2.mp4",
+ "preview": false,
+ "status": "all narration clips present",
+ "length_s": 534.233,
  "chapters": [
   {
    "id": "e2-cover",
    "title": "Episode 2: the liquid-argon optical map",
    "start_s": 0.0,
-   "pending": true
+   "pending": false
   },
   {
    "id": "e2-question",
    "title": "What are we trying to predict?",
-   "start_s": 16.467,
+   "start_s": 17.4,
    "pending": false
   },
   {
    "id": "e2-count",
    "title": "Hit records versus detected photons",
-   "start_s": 61.967,
-   "pending": true
+   "start_s": 65.167,
+   "pending": false
   },
   {
    "id": "e2-model",
    "title": "How the model turns photons into a rate",
-   "start_s": 112.333,
-   "pending": true
+   "start_s": 121.167,
+   "pending": false
   },
   {
    "id": "e2-data",
    "title": "Real LAr data: training and validation",
-   "start_s": 170.7,
+   "start_s": 177.967,
    "pending": false
   },
   {
    "id": "e2-checks",
    "title": "Three different checks, kept apart",
-   "start_s": 230.8,
+   "start_s": 244.233,
    "pending": false
   },
   {
    "id": "e2-result",
    "title": "Reading the result",
-   "start_s": 300.667,
-   "pending": true
+   "start_s": 324.733,
+   "pending": false
   },
   {
    "id": "e2-uncertainty",
    "title": "What the uncertainty does, and doesn't, cover",
-   "start_s": 379.7,
-   "pending": true
+   "start_s": 408.633,
+   "pending": false
   },
   {
    "id": "e2-close",
    "title": "What the agent checked, and what this is not",
-   "start_s": 443.767,
-   "pending": true
+   "start_s": 478.767,
+   "pending": false
   }
  ],
- "sha256": "4cb78015965534ab7300df0d8da46dff2c5ecaaf7469ec22e95348f245308bb9"
+ "sha256": "5c2281cd170435edd3a77e63e6ba0d82295fafe817b03a79452e9f646843f669",
+ "probe": {
+  "streams": [
+   "video",
+   "audio",
+   "data"
+  ],
+  "video": "h264 1920x1080",
+  "duration_s": 534.233333,
+  "chapters": 9
+ },
+ "captions": "burned into the video frames; no subtitle track",
+ "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+ "producing_source_sha256": {
+  "audio_analysis.py": "cced14e6ac4a4bd76f2d7fc519f1607a0cccbb375e53c7eb46fe82a3adbb5b39",
+  "audio_master.py": "110921cbf04e466869dd1b7a7c8880dd3c722717b374269fdf8c7bb79ee21971",
+  "audio_plan.py": "89b2c8d32504297e4fa9b49a1fd582a899a4f4658cc6cbb9a2b2a03a926210fc",
+  "budget.py": "5e353867a5bd862ad427ba73b309f45e9baa2e517a20f22023141cd17a80d3c8",
+  "capabilities.py": "3f1d8068fe73dde5e3a00e28df19da37a42dad6afbba27b30d5be4279db13659",
+  "cover.py": "64367e4dee0a6349cb5710ff8b7251e4728d7c93ef0cba6ec370d9be40f332bd",
+  "covers.py": "2340c099cb6d549e680c5e2697156c7fe8fe828cc57d24c155481bd187260432",
+  "credential.py": "a1370b02f93b73148547011ba8279b597c158ece8e96564fd4499293f970695e",
+  "episode.py": "6b5e5eced29c031769d6fcb8ef427e3cf23d6d913912f1a1362e152d2550cbf6",
+  "export_svg.py": "e0ab3175b442974ab7764b231abbb47f0d7cbe35217cd72f7f13af496af7aa11",
+  "inspect_final.py": "23abdf087b69a3d5d5007280cb59c7953a8662f909937a00b63afdc51d4e4463",
+  "interaction.py": "0a9ed150a81a638441722842912d583f75b1f3178cc435cbd9f5b82e2911acae",
+  "limit_need.py": "485028c9991ecc961f8a7c03a1baf8bf273160891025d9ed5e2cb095a6d85577",
+  "motion.py": "2a810b12249b0b0e12463a8d1f65123e6831af6c02225b8d7bba4aa34d22e446",
+  "narration.py": "013f8260672cd7281a8109d22e2880cf9cdf92c02ff2593c4c2168bebe50a3a2",
+  "plots.py": "95e2629844871ea42275c80abe0fba855a40250795cf920717b9896a65ffcb70",
+  "render_all.py": "dbdda496c1f5fd10c6d54671b45a43463bea5a2ba27a3ba70d8601e93033afc0",
+  "scenes_e1.py": "59762e7c90a7b07f64a6e256c8b618c73257153e78e9f2fe906cc2194cf33e1e",
+  "scenes_e2.py": "0a92beba5a6f5b5ea30d5e15eea44e27e3bee5e70c2f7dc16c21f774b7692162",
+  "scenes_e3.py": "127d56bb9b4fc60a29e39081d72b08b8fdd75bcc1ea674e267fde86f4b1dec7b",
+  "scenes_e4.py": "1b2275e99cf27bcf6ea4f18a2a340fa7659f24f4f729217f99fd18f98db3055f",
+  "science.py": "7b8c868481167ad94c17623f07379c1c541c40be1eb27c2ed4d901cd84798742",
+  "series_voice.py": "dc8c8f44986b4ce88f50740c89c32ec058264c7f49f410877c6d3fed60944a7f",
+  "storage.py": "389e6beae1593d84904e9b6b4906806fa8bdca5305526efe77955dd66f651dc1",
+  "style.py": "5d8d2af57f8fbe831860d295b449224ff3c17e6920d7efade3972a2f67bbdd8e",
+  "synthesize_series.py": "3916b925995cf86761b0798dd538049aaaf16d46b2715e8a8197bcfbd61b6fec",
+  "timeline.py": "ad1345e153651bbaec647c1e6e0c6bb10962c494940b2e98a7902c5db37e95a2",
+  "tts_execute.py": "bababd672e5635fb4169b87d991438a7317686e323c7251762c067ea2672f5ac",
+  "validate_clips.py": "e87d672d51281cc223e4006586fe81e02a185c066b0f78cb59ff2bacd94cff0a",
+  "capture.mjs": "a550e79076c4fffb8f9e182cce68f26f124cbecdbd09a9870236f897ded0a1bf",
+  "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
+ },
+ "scenes": [
+  {
+   "id": "e2-cover",
+   "html_sha256": "994c02fd59b968b580a8ed2fe700655bd3770ac82c87fad9a9a74d1b0c5d8454",
+   "captured_frames": 101,
+   "output_frames": 522,
+   "camera": false
+  },
+  {
+   "id": "e2-question",
+   "html_sha256": "39e8af558cb2037972dd6644c74ae4e73757f59d425a151deb2efb250a8caccd",
+   "captured_frames": 190,
+   "output_frames": 1433,
+   "camera": false
+  },
+  {
+   "id": "e2-count",
+   "html_sha256": "5311f56a6e267c4122d6df5d07affaa0765ee557a8a1bf8ceb7053998789d660",
+   "captured_frames": 174,
+   "output_frames": 1680,
+   "camera": false
+  },
+  {
+   "id": "e2-model",
+   "html_sha256": "dbffcbea07f2e958be346f7e97c54d4ee2cb2edf2f67a141a881d9afcc06a79e",
+   "captured_frames": 166,
+   "output_frames": 1704,
+   "camera": false
+  },
+  {
+   "id": "e2-data",
+   "html_sha256": "25b76455a8057447ec7fc97451f6c1e969b8127bba1add5b3b3f67315ee1faea",
+   "captured_frames": 150,
+   "output_frames": 1988,
+   "camera": false
+  },
+  {
+   "id": "e2-checks",
+   "html_sha256": "7e4bbcc4fdc44aa4a7d92fd4d078d76b3e6f8a6cea537064beaabe8df98e56e2",
+   "captured_frames": 148,
+   "output_frames": 2415,
+   "camera": false
+  },
+  {
+   "id": "e2-result",
+   "html_sha256": "606121ccecaff5ab45975ce8b6efb5082a46e0bef0c424d1920b5b8d8505e319",
+   "captured_frames": 134,
+   "output_frames": 2517,
+   "camera": false
+  },
+  {
+   "id": "e2-uncertainty",
+   "html_sha256": "204dc3a144799d3d76b2d60ffcb57d4c50b2d6189edad756b36d2174d713c9f7",
+   "captured_frames": 172,
+   "output_frames": 2104,
+   "camera": false
+  },
+  {
+   "id": "e2-close",
+   "html_sha256": "86ad62992a6a684c9e6d807822edecb10d0fd33b06bf68b27282a724ca60e6c5",
+   "captured_frames": 141,
+   "output_frames": 1664,
+   "camera": false
+  }
+ ],
+ "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",
+ "audio_receipt": "docs/media/series/episode-2.audio.json"
 }

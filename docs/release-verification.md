@@ -51,6 +51,15 @@ The phase 04c video was independently Opus-authored and is now archived; the cur
 walkthrough and historical scene mappings follow below. Exact publication checks are recorded in the PR
 and canonical execution ledger, not inferred from these local tests.
 
+## Four-episode video series (in production)
+
+[media/series/README.md](media/series/README.md) is the entry point. It lists the canonical files, lengths,
+chapters, retrieval through the machine-local storage config, and which episodes are final. Each exported
+episode has a render receipt and an audio receipt (`episode-N.{render,audio}.json`). The clip-cache
+manifest, the production log and the historical previews are listed there too. Episodes 2 and 3 are
+final. Episodes 1 and 4 await a decision on the pause gate (PRODUCTION.md Milestone 8b), so the series is
+not complete.
+
 ## Phase 04a integration evidence
 
 The ancestry-preserving integration commit `f1f93cb743325acecb3448a0208074e98eb5cf69`

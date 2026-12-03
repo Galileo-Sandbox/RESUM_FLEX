@@ -200,7 +200,7 @@ def e1_cnp(bt, length):
     # check against the known truth: grid error, then the residual map
     with c.anim(bt[8], 0.4, "pop"):
         c.pill(MX, MY + MS + 104, f"grid error {d['grid_mae']:.4f}", 23, TEAL, "#fff", stroke=TEAL, weight=700, h=46)
-        c.text(MX + measure(f"grid error {d['grid_mae']:.4f}", 23, 700) + 52, MY + MS + 112, "mean |estimate − known|", 21, 400, MUTED)
+        c.text(MX + measure(f"grid error {d['grid_mae']:.4f}", 23, 700) + 76, MY + MS + 112, "mean |estimate − known|", 21, 400, MUTED)
     with c.anim(bt[9], 0.8, "fade"):
         c.add(f'<rect x="{MX - 2}" y="{MY - 50}" width="{MS + 140}" height="{MS + 66}" fill="#f6f4ef"/>')
         c.text(MX, MY - 16, "residual = estimate − known", 24, 700, INK)

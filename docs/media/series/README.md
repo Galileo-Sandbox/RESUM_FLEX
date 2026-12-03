@@ -1,13 +1,32 @@
 # RESUM_FLEX video series (four episodes)
 
-**Status: in production, not final.** All 27 narration clips are being re-recorded in the adopted calm
-voice ([audio-profile.json](audio-profile.json): stock `sage`, `gpt-4o-mini-tts-2025-03-20`); the six
-older brisk clips are not reused. The series becomes final only when all 27 clips exist and the four
-episodes have been exported and pass the audio and video checks below. Until then:
-- the canonical files do not exist yet;
-- the earlier silent, watermarked previews (`episode-N-PREVIEW.mp4`, records in
-  [history/](history/)) remain historical evidence of the visuals only;
-- the earlier single combined movie (`docs/media/framework-overview.mp4`) remains the historical release.
+**Status: in production, not final (2 of 4 episodes exported).** All 27 narration clips exist in the
+adopted calm voice ([audio-profile.json](audio-profile.json): stock `sage`, `gpt-4o-mini-tts-2025-03-20`) and
+validate against the ledger ([clip-cache-manifest.json](clip-cache-manifest.json): 27/27; $19.00 reserved
+of $20.00). The six older brisk clips are not reused.
+
+| Episode | Canonical file | Length | State |
+|---|---|---|---|
+| 1 | `episode-1.mp4` | ≈5:51 (timeline) | **not exported**: final-AAC pause gate refused (PRODUCTION.md Milestone 8b); open decision |
+| 2 | `episode-2.mp4` | 8:54.233 (534.233 s) | final; all gates passed |
+| 3 | `episode-3.mp4` | 2:55.567 (175.567 s) | final; all gates passed |
+| 4 | `episode-4.mp4` | — | **not exported**: limited-WAV pause gate refused (Milestone 8b); open decision |
+
+**Chapter start times (exported episodes):**
+- Episode 2: 0:00 Cover · 0:17.4 Question · 1:05.2 Hit records vs detected photons · 2:01.2 Model ·
+  2:58.0 Data · 4:04.2 Checks · 5:24.7 Result · 6:48.6 Uncertainty · 7:58.8 What was checked.
+- Episode 3: 0:00 Cover · 0:14.3 Baseline · 0:54.9 One change · 1:39.7 Fair comparison · 2:00.3 What changed.
+
+**Retrieving the files:** the MP4s are not in Git. They live in `media_root/series/` of the machine-local,
+ignored `storage.local.toml`. `python -c "import sys; sys.path.insert(0, 'scripts/video_series'); from
+storage import project_dir; print(project_dir('media_root', 'series'))"` prints the folder. Check a copy
+against the `sha256` in `episode-N.render.json`.
+
+**Not to be confused with:**
+- the earlier silent, watermarked previews (`episode-N-PREVIEW.mp4` in the same folder, records in
+  [history/](history/)), which are historical evidence of the visuals only;
+- the earlier single combined movie (`docs/media/framework-overview.mp4`), which remains the historical
+  release.
 
 The final files will be `media_root/series/episode-1.mp4` … `episode-4.mp4`, each with
 `episode-N.render.json` (video) and `episode-N.audio.json` (audio) receipts in this folder.
@@ -52,16 +71,21 @@ holds static frames, and keeps each scene's whole clip at natural speed. It refu
 any clip is missing; `--allow-preview` makes a silent, watermarked preview instead.
 
 **Audio mastering** (`audio_master.py`, plan in [audio-plan.md](audio-plan.md)):
-- Each whole clip gets one static gain to −18 LUFS and is placed at its measured timeline position,
+- Each whole clip gets one static gain to the target loudness (default −18 LUFS; the final series uses
+  the plan's −20 LUFS fallback, see below) and is placed at its measured timeline position,
   inside an exact frame-quantized scene slot (800 samples per frame).
-- The episode track then passes through a true-peak limiter only. There is no compressor, tempo change,
+- The episode track then passes through a true-peak limiter only (detector at 8× = 192 kHz, the
+  rate of the ffmpeg meter used by the gate, with a closed-loop re-check of the written file). There is no compressor, tempo change,
   per-sentence gain or pause edit, so clip and frame times do not move.
 - A different target needs `--target` plus `--target-justification` (a series-wide measurement).
+- **Final series target: −20 LUFS.** At −18 LUFS the calm clips crossed the plan's fallback line (worst
+  clip 1.02% of speech blocks limited, over 1%). At −20 the worst is 0.23% and 3.5 dB
+  (`limit_need.py calm`; PRODUCTION.md Milestone 8a).
 
 **Export gate:** the MP4 is written to `.part.mp4` and checked. Only then does it replace
 `episode-N.mp4`. The checks:
 - video: ffprobe (1920×1080, audio stream, no subtitle track, length, chapter count);
-- the limited WAV: integrated −18 ± 0.5 LUFS, true peak ≤ −1.5 dBTP, every clip within ±1 LU, pauses
+- the limited WAV: integrated target ± 0.5 LUFS, true peak ≤ −1.5 dBTP, every clip within ±1 LU, pauses
   within 20 ms;
 - the AAC decoded back from the MP4: the same loudness and true-peak checks, zero-lag alignment with the
   WAV, and pauses within 50 ms. Lossy coding moves quiet word tails at the detection gate by up to

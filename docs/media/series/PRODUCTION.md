@@ -395,3 +395,75 @@ No credential access and no API request. The manifest (9ed0bad3…) and ledger (
 - No final media, no ledger, no API request and no credential access. The transport was denied by
   automatic review; root is resolving authorization.
 - **Hashes:** episode.py 92da74e6…, test_video_series_master.py 6392488c…, README.md 911866a5….
+
+## Milestone 8: calm narration synthesized; limiter transparency fix found by the export gate
+- **Clips:** root's approved local transport produced 26 of 27 clips. `e4-start` failed with curl exit 92
+  (an HTTP/2 stream error after HTTP 200 audio/mpeg). The executor stopped as designed, with no retry.
+  Ledger: 27 attempts (26 completed, 1 failed), $18.80 reserved of $20.00.
+  - `scripts/video_series/validate_clips.py` validates 26/26: request ID, file name, ledger byte sha256
+    and MP3 decode. It writes `docs/media/series/clip-cache-manifest.json`.
+  - Raw calm clips: loudness −35.0 to −28.1 LUFS (6.9 LU spread),
+    median 12.3 chars/s (old brisk clips about 14).
+- **First Episode 1 export refused by its own gate:** the PCM pause check (20 ms) failed.
+  - In e1-cnp, one pause end moved 110 ms (25.66 → 25.77 s).
+  - Cause: a soft lead-in (breath or fricative, −31 to −33 dB) sits on the −31 dB gate and was lowered by
+    0.3–0.7 dB while vowels changed by 0.0 dB. The previous limiter resampled the WHOLE programme 4× up
+    and down, and the resampling filter attenuated near-Nyquist content even where no limiting occurred.
+  - **Fix (audio_master.true_peak_limit):** the gain is still computed on the 4× signal, but applied as one
+    conservative gain per original sample (minimum over the sample and its neighbours) to the ORIGINAL
+    samples. Unlimited audio now passes through bit-for-bit.
+  - The tolerances and checks are unchanged.
+  - Episode 1 re-measured: every pause boundary exact (0.0 s) in all 5 clips; −18.2 LUFS; LRA 4.6 LU;
+    TP −1.6 dBTP (WAV) and −1.6 dBTP after AAC; clip spread 0.3 LU; 1.06% of samples reduced by
+    more than 1 dB.
+  - The concurrent Episode 2 export, started with the old limiter, was stopped before publishing, so all
+    episodes use one limiter. All 27 tests pass (audio_master.py 2fc012e7…).
+  - The Milestone 6 prototype figures were made with the old limiter and remain historical analysis.
+
+## Milestone 8a: true-peak gate on Episode 2; documented −20 LUFS fallback applied
+- **Episode 2 export refused by its own gate** (`true_peak_ok`): ffmpeg measured −1.4 dBTP on the limited
+  WAV (ceiling −1.5). The limiter detected peaks at 4× (96 kHz), while ffmpeg's ebur128 meter works at
+  192 kHz: the same WAV measured −1.93 dBTP at 4× but −1.58 dBTP at 8×. With the gain applied per
+  original sample, the 4× detector missed these inter-sample peaks.
+- **Fix (audio_master.py):**
+  - The detector now oversamples 8× (`OVERSAMPLE`, 192 kHz, the meter's own rate).
+  - A closed loop checks the written WAV with ffmpeg. If its true peak is above `WAV_TP_TARGET`
+    (−1.7 dBTP), the limiter threshold is lowered by the excess and the unlimited track is limited again.
+    There are at most 4 passes, recorded as `limiter_passes` in the audio receipt.
+  - The −1.5 dBTP ceiling and all checks are unchanged.
+  - Dry masters at −18 LUFS passed in one pass: Episodes 1–3 at −1.9, −1.8 and −1.9 dBTP, with every
+    pause boundary exact.
+- **Fallback rule triggered:** the dry masters needed up to 6.2 dB of reduction. On the 26 calm clips,
+  the audio plan's own metric (`limit_need.py calm` → `proofs_root/series-audio-analysis/limit-need-calm.json`)
+  gives at −18 LUFS: worst clip 1.02% of speech blocks limited (e2-uncertainty; e1-cover 1.01%), worst
+  reduction 5.5 dB. The plan's rule is "more than 1% of blocks or more than 6 dB → −20 LUFS".
+  - It is triggered, so the fallback is applied rather than rounding 1.02% down.
+  - At −20 LUFS: worst 0.23%, median 0.04%, worst reduction 3.5 dB.
+  - All four episodes are exported with `--target -20` and this justification, which is recorded in each
+    audio receipt. The ±0.5 LU (episode) and ±1 LU (clip) windows now apply around −20.
+
+## Milestone 8b: exports at −20 LUFS; Episode 1 blocked by the final-AAC pause gate (open decision)
+- **Episodes 2 and 3 pass every gate** and were replaced atomically (receipts `episode-{2,3}.{render,audio}.json`).
+  - Final AAC: −20.1 LUFS; true peak −1.8 dBTP (E2) and −2.0 dBTP (E3); clip spread 0.2 LU; pauses within
+    50 ms; zero-lag alignment; one limiter pass each.
+  - Episode 2 was exported twice. After the first export, the decoded cover frame showed a photon ray crossing
+    the "argon volume · sensors · voxels (schematic)" label. The label now sits below the volume
+    (scenes_e2.py), and the second export replaced the first.
+- **Episode 1 refused** (`final AAC checks failed ['pauses_within_tolerance']`; canonical file not written):
+  - The mastered PCM passes: −20 LUFS, −1.9 dBTP, every pause boundary exact.
+  - In the decoded AAC, one pause in e1-cnp ends 110 ms later (24.89–25.66 s → 24.89–25.77 s). All other
+    pauses in all 5 clips are exact.
+  - Cause, measured on 10 ms frames relative to the clip's pause gate:
+    - The source "boundary" at 25.66 s is a single breath frame +0.02 dB above the gate, inside an otherwise
+      silent gap.
+    - AAC coding lowers that quiet breath by 0.5 dB, so the detector joins it to the pause.
+    - The real speech onset (25.79 s, +17 dB above the gate) is preserved within 0.02 dB.
+  - Encoder variants tried, all with the same 110 ms result: 160/192/256/320 kb/s, 48 kHz, the `twoloop`
+    coder, and PNS/TNS/intensity stereo off.
+  - The gate is **not** changed by the author. Root must decide whether a pre-declared rule for gate-marginal
+    boundaries (defining frame within ±1 dB of the gate) is acceptable for the AAC stage.
+- **E1 visual change queued for that re-export:** more space between the "grid error" pill and its
+  "mean |estimate − known|" note (scenes_e1.py).
+- **Clips:** root's retry produced `e4-start`. `validate_clips.py`: 27/27 valid; ledger 28 attempts (27
+  completed, 1 failed), $19.00 reserved of $20.00. The fallback measurement re-run on all 27 clips is
+  unchanged (1.02% at −18 LUFS; 0.23% and 3.5 dB at −20).

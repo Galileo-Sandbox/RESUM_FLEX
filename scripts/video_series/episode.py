@@ -164,7 +164,8 @@ def audio_receipt(args, ep, audio_parts, rep, final, rec):
                           "method": "per whole clip static gain; episode true-peak limiter only; "
                                     "no compressor, tempo change or pause edit"},
             "limiter": {k: rep[k] for k in ("limited_sample_fraction", "reduced_over_1dB_fraction",
-                                            "max_limiter_reduction_dB")},
+                                            "max_limiter_reduction_dB", "limiter_passes")}
+            | {"detector_oversample": AM.OVERSAMPLE, "wav_true_peak_target_dBTP": AM.WAV_TP_TARGET},
             "mastering_checks": rep["checks"],
             "limited_wav": {"whole": rep["limited_wav"]["whole"], "checks": rep["limited_wav"]["checks"]},
             "final_aac": {"whole": final["whole"], "decoded_samples": final["decoded_samples"],

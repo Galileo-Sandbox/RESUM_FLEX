@@ -54,7 +54,8 @@ def e2_cover(bt, length):
             for i in range(8):
                 for j in range(6):
                     c.add(f'<rect x="{X0 + 80 + i * 82}" y="{Y0 + 80 + j * 82}" width="74" height="74" rx="6" fill="none" stroke="{VIOLET}" stroke-opacity="0.12"/>')
-            c.text(X1 - 20, Y1 - 28, "argon volume · sensors · voxels (schematic)", 18, 400, MUTED, "end")
+            # below the volume: inside it, the photon rays to the bottom sensors cross the label
+            c.text(X1, Y1 + 48, "argon volume · sensors · voxels (schematic)", 18, 400, MUTED, "end")
         vx, vy = X0 + 80 + 3 * 82 + 37, Y0 + 80 + 3 * 82 + 37
         with c.anim(1.2, 0.4, "pop"):
             c.add(f'<rect x="{vx - 37}" y="{vy - 37}" width="74" height="74" rx="6" fill="{AMBER}" fill-opacity="0.25" stroke="{AMBER}" stroke-width="3"/>')

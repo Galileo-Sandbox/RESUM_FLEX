@@ -26,5 +26,6 @@ One topic per file. Read the one you need, not all of them.
 | [contracts/study-capabilities.md](contracts/study-capabilities.md) | Exact inputs, outputs, commands and limits for each shared skill |
 | [lar-real-pilot.md](lar-real-pilot.md) | Run a bounded real LAr development cohort, inspect results and verify a seeded replay |
 | [nersc.md](nersc.md) | Running on NERSC Perlmutter / Slurm |
+| [media/series/README.md](media/series/README.md) | The four-episode video series: episode files, lengths, chapters, how to retrieve and render them |
 
 Paper (problem setup, CNP loss, MFGP / IVR): [openreview lqTILjL6lP](https://openreview.net/pdf?id=lqTILjL6lP).

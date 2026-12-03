@@ -61,7 +61,8 @@ explainer" wording is removed.
 1. **Per clip:** apply one static gain that brings its integrated loudness to **−18 LUFS**. This removes
    clip-to-clip jumps and keeps each clip's own phrasing.
 2. **Assemble** the whole episode as the timeline does: lead silence + whole clip + tail silence.
-3. **True-peak safety only:** a 4× oversampled look-ahead limiter at −2.0 dBTP, giving a final ceiling of
+3. **True-peak safety only** (gain computed on the 4× signal and applied to the original samples, so
+   unlimited audio passes through bit-for-bit; see PRODUCTION.md Milestone 8): a 4× oversampled look-ahead limiter at −2.0 dBTP, giving a final ceiling of
    −1.5 dBTP after AAC. No compressor, no dynamic loudnorm or dynaudnorm, no tempo change, and pauses are
    untouched.
 4. **Verify,** refusing the export otherwise:
@@ -103,6 +104,13 @@ proofs_root/series-audio-analysis/):
   the end of a 0.43 s pause in e1-mfgp: the limiter's release lowers the next word's first frame
   below the threshold. This is within the stated tolerance, not identical.
 - Samples reduced by more than 1 dB: 0.93%; largest reduction 6.4 dB, on isolated transients.
+
+**Applied after synthesis (PRODUCTION.md Milestone 8a):**
+- On the 26 calm clips at −18 LUFS, the worst clip needs limiting on 1.02% of speech blocks (more than 1%;
+  worst reduction 5.5 dB). The fallback is therefore applied: **all four episodes are mastered to −20 LUFS**
+  (worst 0.23%, 3.5 dB).
+- The limiter detector now runs at 8× (192 kHz, the rate of the ffmpeg meter) with a closed-loop re-check
+  of the written WAV.
 
 ## 4. Reuse and budget
 

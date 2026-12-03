@@ -86,5 +86,49 @@ def main():
     print("wrote", out / "limit-need.json")
 
 
+def calm():
+    """Same measurement on the adopted calm series clips (media_root/series-audio, listed in
+    docs/media/series/clip-cache-manifest.json): the audio plan's -20 LUFS fallback rule
+    (more than 1% of speech blocks limited, or more than 6 dB anywhere, at -18 LUFS).
+    Writes limit-need-calm.json."""
+    man = json.loads((HERE.parents[1] / "docs/media/series/clip-cache-manifest.json").read_text())
+    cache = project_dir("media_root", "series-audio")
+    res = []
+    for r in man["clips"]:
+        if not r["present"] or r["duration_s"] < 10:
+            continue
+        x = resample_poly(pcm(cache / f"{r['request_sha256']}.mp3"), 4, 1)
+        blk = 384  # 10 ms at 96 kHz
+        n = len(x) // blk
+        pk = 20 * np.log10(np.maximum(np.abs(x[: n * blk]).reshape(n, blk).max(1), 1e-12))
+        speech = pk > pk.max() - 40
+        rec = {"scene": r["scene"], "request_sha256": r["request_sha256"], "I": r["I_LUFS"]}
+        for t in (-18.0, -20.0):
+            over = pk + t - r["I_LUFS"] - CEIL
+            rec[str(t)] = {
+                "pct_speech_blocks_limited": round(
+                    100 * float((over > 0).sum()) / max(1, int(speech.sum())), 2
+                ),
+                "max_reduction_dB": round(float(max(0.0, over.max())), 1),
+            }
+        res.append(rec)
+    summary = {}
+    for t in ("-18.0", "-20.0"):
+        p = [r[t]["pct_speech_blocks_limited"] for r in res]
+        m = [r[t]["max_reduction_dB"] for r in res]
+        summary[t] = {
+            "clips": len(res),
+            "pct_median": float(np.median(p)),
+            "pct_worst": max(p),
+            "reduction_median_dB": float(np.median(m)),
+            "reduction_worst_dB": max(m),
+            "fallback_rule_triggered": max(p) > 1.0 or max(m) > 6.0,
+        }
+        print(t, summary[t])
+    out = project_dir("proofs_root", "series-audio-analysis") / "limit-need-calm.json"
+    out.write_text(json.dumps({"summary": summary, "clips": res}, indent=1) + "\n")
+    print("wrote", out)
+
+
 if __name__ == "__main__":
-    main()
+    calm() if sys.argv[1:] == ["calm"] else main()

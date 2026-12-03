@@ -41,6 +41,13 @@ PAUSE_TOL_S = 0.02  # pause-boundary tolerance after limiting: two 10 ms analysi
 # itself is proven by a zero-lag cross-correlation against the mastered WAV.
 AAC_PAUSE_TOL_S = 0.05
 LIMIT_DBTP = -2.0  # limiter works 0.5 dB below the ceiling: headroom for resampling and AAC
+OVERSAMPLE = (
+    8  # limiter detector: 8 x 24 kHz = 192 kHz, the rate of ffmpeg's ebur128 true-peak meter
+)
+WAV_TP_TARGET = (
+    LIMIT_DBTP + 0.3
+)  # closed loop: measured true peak of the written WAV must not exceed this
+LIMIT_ITERATIONS = 4
 SR = 24000
 
 
@@ -137,22 +144,38 @@ def pauses(x, thr_db):
     return out
 
 
-def true_peak_limit(x, ceiling_db=LIMIT_DBTP, lookahead_ms=2.0, release_ms=60.0):
-    """Look-ahead peak limiter on the 4x-oversampled signal (true-peak safe); unity elsewhere."""
-    from scipy.ndimage import maximum_filter1d
+def true_peak_limit(
+    x, ceiling_db=LIMIT_DBTP, lookahead_ms=2.0, release_ms=60.0, oversample=OVERSAMPLE
+):
+    """Look-ahead true-peak limiter.
+
+    The gain is computed on the oversampled signal (inter-sample peaks; 8x = 192 kHz, the rate of
+    ffmpeg's ebur128 true-peak meter that the export gate uses), reduced to one gain per
+    original sample (minimum over that sample's oversampled neighbourhood) and applied to the
+    ORIGINAL samples. Where the limiter is inactive the audio passes through bit-for-bit: an earlier
+    version resampled the whole programme up and down, whose filter attenuated near-Nyquist breath
+    and sibilant energy by 0.3-0.7 dB (measured on e1-cnp) even with no limiting.
+    """
+    from scipy.ndimage import maximum_filter1d, minimum_filter1d
     from scipy.signal import resample_poly
 
-    up = resample_poly(x, 4, 1)
+    os_ = oversample
+    up = resample_poly(x, os_, 1)
     c = 10 ** (ceiling_db / 20)
-    la = int(4 * SR * lookahead_ms / 1000)
+    la = int(os_ * SR * lookahead_ms / 1000)
     need = np.minimum(1.0, c / np.maximum(maximum_filter1d(np.abs(up), size=2 * la + 1), 1e-12))
     g = np.empty_like(need)  # instant attack (look-ahead), smooth release
-    a = np.exp(-1.0 / (4 * SR * release_ms / 1000))
+    a = np.exp(-1.0 / (os_ * SR * release_ms / 1000))
     cur = 1.0
     for i, v in enumerate(need):
         cur = v if v < cur else v + (cur - v) * a
         g[i] = cur
-    y = resample_poly(up * g, 1, 4)[: len(x)]
+    n = len(x)
+    gs = np.ones(n * os_)
+    gs[: min(len(g), n * os_)] = g[: n * os_]
+    # conservative: minimum over each original sample and its neighbours
+    g_orig = minimum_filter1d(gs.reshape(n, os_).min(axis=1), size=3)
+    y = x * g_orig
     touched = float((g < 0.999).mean())  # any reduction, including release tails
     over1db = float((g < 10 ** (-1 / 20)).mean())  # reduced by more than 1 dB
     return y, (touched, over1db), float(20 * np.log10(g.min()))
@@ -215,9 +238,22 @@ def master(clips, leads, tails, out_wav, target=TARGET_LUFS, scene_samples=None)
         off += ls + len(x) + ts
     track = np.concatenate(parts)
     expected = sum(scene_samples) if scene_samples is not None else off
-    lim, frac, maxred = true_peak_limit(track)
-    assert len(lim) == len(track) == expected
-    write_wav(lim, out_wav)
+    # closed loop on the gate's own meter: applying one gain per original sample cannot place every
+    # inter-sample peak exactly, so if ffmpeg measures the written WAV above WAV_TP_TARGET the
+    # limiter threshold is lowered by the measured excess and the track is limited again (from the
+    # unlimited track, never cumulatively). The ceiling itself is never changed.
+    threshold, rep["limiter_passes"] = LIMIT_DBTP, []
+    for _ in range(LIMIT_ITERATIONS):
+        lim, frac, maxred = true_peak_limit(track, ceiling_db=threshold)
+        assert len(lim) == len(track) == expected
+        write_wav(lim, out_wav)
+        tp = measure(out_wav)["TP"]
+        rep["limiter_passes"].append(
+            {"threshold_dBTP": round(threshold, 2), "measured_TP_dBTP": tp}
+        )
+        if tp <= WAV_TP_TARGET:
+            break
+        threshold -= tp - WAV_TP_TARGET + 0.05
     rep.update(
         samples=len(lim),
         duration_s=len(lim) / SR,
