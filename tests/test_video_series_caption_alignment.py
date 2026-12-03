@@ -14,6 +14,7 @@ from align_narration import ctc_path  # noqa: E402
 from caption_alignment import file_sha256, load_scene_alignment, normalized_words  # noqa: E402
 from episode import frame_indices  # noqa: E402
 from verify_caption_alignment import verify  # noqa: E402
+from verify_rendered_captions import check_capture_plan  # noqa: E402
 
 
 def test_static_cover_shows_every_caption_on_every_output_frame():
@@ -29,6 +30,15 @@ def test_static_cover_shows_every_caption_on_every_output_frame():
     for frame in range(count):
         held = sampled[bisect_right(sampled, frame) - 1]
         assert showing(held / 30) == showing(frame / 30), (frame, held)
+
+
+def test_independent_plan_audit_rejects_the_released_missing_sentence():
+    captions = [[1.6, 6.480, "First"], [6.480, 10.823, "Rare outcomes"]]
+    old_plan = [[f / 30, f"f{f:05d}.png"] for f in [0, 48, 194, 325]]
+    with pytest.raises(ValueError, match="wrong caption"):
+        check_capture_plan(captions, old_plan, 360)
+    repaired_plan = [[f / 30, f"f{f:05d}.png"] for f in [0, 48, 195, 325]]
+    assert check_capture_plan(captions, repaired_plan, 360)
 
 
 def test_ctc_path_requires_blank_between_repeated_letters():
