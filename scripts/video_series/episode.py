@@ -121,7 +121,11 @@ PAUSE_TOLERANCE_NOTE = (
     "20 ms, two 10 ms analysis frames; the limiter's release moved one boundary by 20 ms in the prototype. "
     "Final AAC: 50 ms; in measured tests lossy coding moved two pause starts by 40 ms because quiet word "
     "tails sit at the gate, while onsets and frame energies stayed within 0.2 dB and the decoded AAC "
-    "aligns with the WAV at zero samples of lag (final_aac.alignment_lag_samples).")
+    "aligns with the WAV at zero samples of lag (final_aac.alignment_lag_samples). A final-AAC boundary "
+    "beyond 50 ms is accepted only as gate-threshold instability under the contract in PRODUCTION.md "
+    "Milestone 8c (flipped frames within 1 dB of the gate, unchanged speech edges, complete speech, "
+    "equal pause counts); raw results stay in raw_pauses_within_50ms and per-clip "
+    "final_aac_pause_contract. The PCM stage has no such exception.")
 
 
 def receipt_clips(audio_parts, rep, final):
@@ -145,6 +149,7 @@ def receipt_clips(audio_parts, rep, final):
             "pauses_final_aac": f["pauses"],
             "pauses_within_50ms_final_aac": f["pauses_within_tolerance"],
             "max_pause_shift_final_aac_s": f["max_pause_boundary_shift_s"],
+            "final_aac_pause_contract": f["pause_contract"],
             "I_limited_wav": w["I"], "I_final_aac": f["I"]})
     return rows
 
@@ -164,13 +169,21 @@ def audio_receipt(args, ep, audio_parts, rep, final, rec):
                           "method": "per whole clip static gain; episode true-peak limiter only; "
                                     "no compressor, tempo change or pause edit"},
             "limiter": {k: rep[k] for k in ("limited_sample_fraction", "reduced_over_1dB_fraction",
-                                            "max_limiter_reduction_dB", "limiter_passes")}
+                                            "max_limiter_reduction_dB", "limiter_passes", "limiter_deadband_dB")}
+            | {"pause_failures_without_deadband": rep.get("pause_failures_without_deadband", [])}
             | {"detector_oversample": AM.OVERSAMPLE, "wav_true_peak_target_dBTP": AM.WAV_TP_TARGET},
             "mastering_checks": rep["checks"],
             "limited_wav": {"whole": rep["limited_wav"]["whole"], "checks": rep["limited_wav"]["checks"]},
             "final_aac": {"whole": final["whole"], "decoded_samples": final["decoded_samples"],
                           "alignment_lag_samples": final["alignment_lag_samples"],
-                          "expected_samples": rep["samples"], "checks": final["checks"]},
+                          "expected_samples": rep["samples"], "checks": final["checks"],
+                          "raw_pauses_within_50ms": final["raw_pauses_within_tolerance"],
+                          "pause_contract": "PRODUCTION.md Milestone 8c; audio_master.explain_pause_moves",
+                          "pause_contract_limits": {"gate_margin_dB": AM.GATE_MARGIN_DB,
+                                                    "codec_level_dB": AM.CODEC_LEVEL_DB,
+                                                    "speech_dB": AM.SPEECH_DB,
+                                                    "speech_floor_dB": AM.SPEECH_FLOOR_DB,
+                                                    "speech_edge_tolerance_s": AM.PAUSE_TOL_S}},
             "clips": clips, "producing_source_sha256": rec["producing_source_sha256"]}
 
 

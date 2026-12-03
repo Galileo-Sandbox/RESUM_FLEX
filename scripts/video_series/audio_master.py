@@ -48,7 +48,26 @@ WAV_TP_TARGET = (
     LIMIT_DBTP + 0.3
 )  # closed loop: measured true peak of the written WAV must not exceed this
 LIMIT_ITERATIONS = 4
+DEADBAND_DB = 0.05  # retry only: skip limiter reductions below this (release tails), see master()
 SR = 24000
+# Final-AAC pause contract (PRODUCTION.md Milestone 8c). A pause boundary that moves by more than
+# AAC_PAUSE_TOL_S between the source and the decoded AAC is accepted only as gate-threshold
+# instability, never as a blanket waiver, and only when ALL of these hold:
+#   * same number of pauses (no pause appears or disappears);
+#   * every 10 ms frame between the two boundary positions whose quiet/not-quiet call differs
+#     ("flipped frame") lies within GATE_MARGIN_DB of the gate in the mastered WAV and changed level
+#     by at most CODEC_LEVEL_DB in the AAC (a cut would change it by tens of dB);
+#   * there is at least one flipped frame (a move with no flip is unexplained);
+#   * the neighbouring speech edge (first frame >= gate + SPEECH_DB after a pause end, last such
+#     frame before a pause start) is at the same place in the WAV and the AAC within PAUSE_TOL_S;
+#   * the clip's speech is complete: every WAV frame >= gate + SPEECH_DB stays >= gate +
+#     SPEECH_FLOOR_DB in the AAC and changes by at most CODEC_LEVEL_DB.
+# The PCM (limited WAV) stage keeps the strict PAUSE_TOL_S with no exception. Every raw crossing
+# and every moved boundary is recorded in the audio receipt.
+GATE_MARGIN_DB = 1.0
+CODEC_LEVEL_DB = 1.5  # measured on Episodes 1-3: speech frames change <= 1.26 dB, flips <= 1.32 dB
+SPEECH_DB = 6.0
+SPEECH_FLOOR_DB = 3.0  # measured: speech frames stay >= gate + 5.2 dB after AAC
 
 
 def run(*args, capture=True):
@@ -145,7 +164,12 @@ def pauses(x, thr_db):
 
 
 def true_peak_limit(
-    x, ceiling_db=LIMIT_DBTP, lookahead_ms=2.0, release_ms=60.0, oversample=OVERSAMPLE
+    x,
+    ceiling_db=LIMIT_DBTP,
+    lookahead_ms=2.0,
+    release_ms=60.0,
+    oversample=OVERSAMPLE,
+    deadband_db=0.0,
 ):
     """Look-ahead true-peak limiter.
 
@@ -175,6 +199,10 @@ def true_peak_limit(
     gs[: min(len(g), n * os_)] = g[: n * os_]
     # conservative: minimum over each original sample and its neighbours
     g_orig = minimum_filter1d(gs.reshape(n, os_).min(axis=1), size=3)
+    if deadband_db > 0:
+        # reductions smaller than deadband_db (release tails) are not applied: those samples pass
+        # through bit-for-bit. Peaks can rise by at most deadband_db; the caller re-measures them.
+        g_orig[g_orig > 10 ** (-deadband_db / 20)] = 1.0
     y = x * g_orig
     touched = float((g < 0.999).mean())  # any reduction, including release tails
     over1db = float((g < 10 ** (-1 / 20)).mean())  # reduced by more than 1 dB
@@ -242,27 +270,44 @@ def master(clips, leads, tails, out_wav, target=TARGET_LUFS, scene_samples=None)
     # inter-sample peak exactly, so if ffmpeg measures the written WAV above WAV_TP_TARGET the
     # limiter threshold is lowered by the measured excess and the track is limited again (from the
     # unlimited track, never cumulatively). The ceiling itself is never changed.
-    threshold, rep["limiter_passes"] = LIMIT_DBTP, []
-    for _ in range(LIMIT_ITERATIONS):
-        lim, frac, maxred = true_peak_limit(track, ceiling_db=threshold)
-        assert len(lim) == len(track) == expected
-        write_wav(lim, out_wav)
-        tp = measure(out_wav)["TP"]
-        rep["limiter_passes"].append(
-            {"threshold_dBTP": round(threshold, 2), "measured_TP_dBTP": tp}
+    # Second loop (deadband): if the strict PCM pause check fails, the whole limiting is redone once
+    # with DEADBAND_DB, i.e. release-tail reductions under 0.05 dB are not applied. This is strictly
+    # less processing; the pause check itself is unchanged. Episodes that pass without it are
+    # bit-identical to the version without the deadband.
+    rep["limiter_passes"] = []
+    for deadband in (0.0, DEADBAND_DB):
+        threshold = LIMIT_DBTP
+        for _ in range(LIMIT_ITERATIONS):
+            lim, frac, maxred = true_peak_limit(track, ceiling_db=threshold, deadband_db=deadband)
+            assert len(lim) == len(track) == expected
+            write_wav(lim, out_wav)
+            tp = measure(out_wav)["TP"]
+            rep["limiter_passes"].append(
+                {
+                    "threshold_dBTP": round(threshold, 2),
+                    "deadband_dB": deadband,
+                    "measured_TP_dBTP": tp,
+                }
+            )
+            if tp <= WAV_TP_TARGET:
+                break
+            threshold -= tp - WAV_TP_TARGET + 0.05
+        rep.update(
+            samples=len(lim),
+            duration_s=len(lim) / SR,
+            limiter_deadband_dB=deadband,
+            limited_sample_fraction=round(frac[0], 5),
+            reduced_over_1dB_fraction=round(frac[1], 5),
+            max_limiter_reduction_dB=round(maxred, 2),
         )
-        if tp <= WAV_TP_TARGET:
+        final = decode(out_wav)
+        rep["limited_wav"] = verify_segments(final, measure(out_wav), rep, target, expected)
+        if rep["limited_wav"]["checks"]["pauses_within_tolerance"]:
             break
-        threshold -= tp - WAV_TP_TARGET + 0.05
-    rep.update(
-        samples=len(lim),
-        duration_s=len(lim) / SR,
-        limited_sample_fraction=round(frac[0], 5),
-        reduced_over_1dB_fraction=round(frac[1], 5),
-        max_limiter_reduction_dB=round(maxred, 2),
-    )
-    final = decode(out_wav)
-    rep["limited_wav"] = verify_segments(final, measure(out_wav), rep, target, expected)
+        rep.setdefault(
+            "pause_failures_without_deadband",
+            [c["file"] for c in rep["limited_wav"]["clips"] if not c["pauses_within_tolerance"]],
+        )
     rep["episode"] = rep["limited_wav"]["whole"]
     rep["checks"] = rep["limited_wav"]["checks"] | {
         "pauses_unchanged_after_gain": all(c["pauses_unchanged_after_gain"] for c in rep["clips"])
@@ -332,6 +377,96 @@ def alignment_lag(reference, test, max_lag=2048, window_s=20.0):
     return int(np.argmax(c[mid - max_lag : mid + max_lag + 1]) - max_lag)
 
 
+def frame_levels(x):
+    """RMS level (dBFS) of each 10 ms frame, exactly as pauses() computes it."""
+    f = SR // 100
+    n = len(x) // f
+    return 20 * np.log10(np.sqrt((x[: n * f].reshape(n, f) ** 2).mean(1) + 1e-20))
+
+
+def explain_pause_moves(ref_seg, test_seg, thr_db, ref_pauses, tol=AAC_PAUSE_TOL_S):
+    """Classify pause boundaries that moved by more than tol (see the contract above SR).
+
+    ref_seg: the mastered WAV segment of one clip; test_seg: the decoded AAC segment;
+    ref_pauses: the clip's reference pause intervals (s); thr_db: the clip's gate (dBFS).
+    """
+    lr, lt = frame_levels(ref_seg), frame_levels(test_seg)
+    m = min(len(lr), len(lt))
+    lr, lt = lr[:m], lt[:m]
+    test_pauses = pauses(test_seg, thr_db)
+    speech = lr >= thr_db + SPEECH_DB
+    if speech.any():
+        change = float(np.abs(lt - lr)[speech].max())
+        floor = float((lt - thr_db)[speech].min())
+    else:
+        change, floor = 0.0, float("inf")
+    complete = {
+        "speech_frames": int(speech.sum()),
+        "max_speech_level_change_dB": round(change, 3),
+        "min_speech_above_gate_dB": round(floor, 2),
+        "ok": change <= CODEC_LEVEL_DB and floor >= SPEECH_FLOOR_DB,
+    }
+    quiet_r, quiet_t = lr < thr_db, lt < thr_db
+    edge_tol = int(round(PAUSE_TOL_S * 100))
+
+    def speech_edge(levels, kind, lo, hi):
+        idx = np.flatnonzero(levels >= thr_db + SPEECH_DB)
+        if kind == "end":
+            after = idx[idx >= hi]
+            return int(after[0]) if len(after) else None
+        before = idx[idx < lo]
+        return int(before[-1]) if len(before) else None
+
+    moved = []
+    count_equal = len(ref_pauses) == len(test_pauses)
+    if count_equal:
+        for k, (r, t) in enumerate(zip(ref_pauses, test_pauses, strict=True)):
+            for j, kind in enumerate(("start", "end")):
+                rb, tb = float(r[j]), float(t[j])
+                if abs(rb - tb) <= tol + 1e-9:
+                    continue
+                lo, hi = int(round(min(rb, tb) * 100)), int(round(max(rb, tb) * 100))
+                flips = [i for i in range(lo, min(hi, m)) if quiet_r[i] != quiet_t[i]]
+                er, et = speech_edge(lr, kind, lo, hi), speech_edge(lt, kind, lo, hi)
+                ok = (
+                    bool(flips)
+                    and all(abs(lr[i] - thr_db) <= GATE_MARGIN_DB for i in flips)
+                    and all(abs(lt[i] - lr[i]) <= CODEC_LEVEL_DB for i in flips)
+                    and er is not None
+                    and et is not None
+                    and abs(er - et) <= edge_tol
+                )
+                moved.append(
+                    {
+                        "pause_index": k,
+                        "boundary": kind,
+                        "reference_s": rb,
+                        "aac_s": tb,
+                        "shift_s": round(tb - rb, 3),
+                        "flipped_frames": [
+                            {
+                                "t_s": i / 100,
+                                "wav_minus_gate_dB": round(float(lr[i] - thr_db), 2),
+                                "aac_minus_gate_dB": round(float(lt[i] - thr_db), 2),
+                            }
+                            for i in flips
+                        ],
+                        "speech_edge_wav_s": None if er is None else er / 100,
+                        "speech_edge_aac_s": None if et is None else et / 100,
+                        "gate_marginal": ok,
+                    }
+                )
+    return {
+        "gate_dBFS": round(thr_db, 2),
+        "pauses_reference_s": [list(v) for v in ref_pauses],
+        "pauses_aac_s": [list(v) for v in test_pauses],
+        "pause_count_equal": count_equal,
+        "moved_boundaries": moved,
+        "speech_completeness": complete,
+        "accepted": count_equal and complete["ok"] and all(v["gate_marginal"] for v in moved),
+    }
+
+
 def verify_final_media(path, rep, target, reference_wav):
     """Decode the exported file's audio (AAC) and repeat every check on what viewers will hear."""
     pcm = decode(path)
@@ -345,8 +480,25 @@ def verify_final_media(path, rep, target, reference_wav):
         length_tol_samples=1024,
         pause_tol=AAC_PAUSE_TOL_S,
     )
-    out["alignment_lag_samples"] = alignment_lag(decode(reference_wav), pcm)
+    ref = decode(reference_wav)
+    out["alignment_lag_samples"] = alignment_lag(ref, pcm)
     out["checks"]["sample_alignment_zero_lag"] = out["alignment_lag_samples"] == 0
+    # raw 50 ms comparison is kept (reported, not gating); the gate is the contract above SR
+    out["raw_pauses_within_tolerance"] = out["checks"].pop("pauses_within_tolerance")
+    for c, oc in zip(rep["clips"], out["clips"], strict=True):
+        a, b = c["start_sample"], c["start_sample"] + c["samples"]
+        oc["pause_contract"] = explain_pause_moves(
+            ref[a:b], pcm[a:b], -45.0 + c["gain_dB"], [tuple(v) for v in c["pause_intervals_s"]]
+        )
+    out["checks"]["pauses_within_tolerance_or_gate_marginal"] = all(
+        oc["pauses_within_tolerance"] or oc["pause_contract"]["accepted"] for oc in out["clips"]
+    )
+    out["checks"]["pause_counts_equal"] = all(
+        oc["pause_contract"]["pause_count_equal"] for oc in out["clips"]
+    )
+    out["checks"]["speech_frames_complete"] = all(
+        oc["pause_contract"]["speech_completeness"]["ok"] for oc in out["clips"]
+    )
     return out
 
 

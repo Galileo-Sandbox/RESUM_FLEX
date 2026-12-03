@@ -467,3 +467,65 @@ No credential access and no API request. The manifest (9ed0bad3…) and ledger (
 - **Clips:** root's retry produced `e4-start`. `validate_clips.py`: 27/27 valid; ledger 28 attempts (27
   completed, 1 failed), $19.00 reserved of $20.00. The fallback measurement re-run on all 27 clips is
   unchanged (1.02% at −18 LUFS; 0.23% and 3.5 dB at −20).
+
+## Milestone 8c: Episode 4 exported; final-AAC pause contract for gate-marginal frames (under review)
+Root authorized this scope: keep PCM strict at 20 ms; at the AAC stage, tell codec quiet-noise behaviour
+apart from actual trimming. There is no blanket waiver, and every raw crossing is preserved.
+
+**Episode 4 (final, all gates passed, strict tolerances unchanged).** Its first refusal was at the strict
+PCM stage, so the fix is in the limiter, not in the check:
+- In e4-capabilities, a pause start moved 40 ms (25.04 → 25.00 s). A single frame +0.01 dB above the gate
+  was lowered 0.01 dB by the limiter's release tail.
+- **Limiter deadband (retry only):** if the strict PCM pause check fails, `master()` redoes the limiting
+  once with `DEADBAND_DB` = 0.05 dB. Reductions smaller than that are not applied, so those samples pass
+  through bit-for-bit. This is strictly less processing, and true peak is re-measured in the same closed loop.
+- Episodes 2 and 3 pass without it and master **bit-identically** under the new code (sha256 of the mastered
+  WAV equal to their export: E2 `d60ee0e2b95f…`, E3 `f6d3d62f6be3…`). Their canonical media are unchanged.
+- E4 receipt: `limiter_passes` shows deadband 0.0 (failed: e4-capabilities) then 0.05 (passed);
+  `pause_failures_without_deadband` names the clip. Final AAC −20.1 LUFS, −1.8 dBTP, every pause within
+  the raw 50 ms, zero lag. 304.300 s, sha256 `538ac06efd57…`.
+
+**Episode 1 full-band diagnostic (executed):**
+- Command: `ffmpeg -v error -y -i diag-e1.wav -c:a aac -b:a 160k -cutoff 12000 diag-e1-cutoff12k.m4a`
+  (12 kHz = the full band at 24 kHz). The reference WAV is byte-identical to the mastered E1 WAV.
+- Result: the same single boundary moves 110 ms; zero lag; all other checks pass.
+- Also executed earlier, all giving the same 110 ms: 160/192/256/320 kb/s, `-ar 48000` with the default
+  resampler, `twoloop`, `-aac_pns 0`, and PNS/TNS/IS off.
+- Not executed: soxr resampling (unavailable in this ffmpeg; nothing installed). No claim is made for it.
+
+**Contract (`audio_master.explain_pause_moves`, applied only at the final-AAC stage).** A boundary that moves
+by more than 50 ms is accepted as gate-threshold instability only if **all** of these hold:
+1. The clip has the same number of pauses in the source and the AAC.
+2. At least one 10 ms frame between the two boundary positions changed its quiet/not-quiet call (a
+   "flipped frame"). Every flipped frame lies within **±1.0 dB of the gate** in the mastered WAV and changed
+   by **≤ 1.5 dB** in the AAC. A trim changes such frames by tens of dB.
+3. The neighbouring **speech edge** is at the same place in the WAV and the AAC within 20 ms: the first frame
+   ≥ gate + 6 dB after a pause end, or the last such frame before a pause start.
+4. **The clip's speech is complete:** every WAV frame ≥ gate + 6 dB stays ≥ gate + 3 dB in the AAC and
+   changes by ≤ 1.5 dB.
+
+The limits come from measurements on the Episode 1 (diagnostic), 2 and 3 AACs: speech frames changed by at
+most 1.26 dB and never fell below gate + 5.2 dB; flipped frames changed by at most 1.32 dB.
+
+**Unchanged checks:** the PCM stage (20 ms, no exception), zero-lag alignment, duration, loudness and true
+peak (≤ −1.5 dBTP).
+
+**What the receipt keeps:**
+- `final_aac.raw_pauses_within_50ms` (reported, not gating);
+- per clip, the raw `pauses_within_50ms_final_aac` and `final_aac_pause_contract`: both pause lists, every
+  moved boundary with its flipped frames and levels, both speech edges, and speech completeness.
+
+**Gating checks:** `pauses_within_tolerance_or_gate_marginal`, `pause_counts_equal`, `speech_frames_complete`.
+
+**Tests** (`tests/test_video_series_pause_contract.py`, synthetic frame-exact signals):
+- accepted: an unchanged signal, and a breath lowered by a codec;
+- rejected: a 100 ms trim of the next word, a flip 3 dB from the gate, and a changed pause count;
+- the deadband touches only samples that the limiter already reduced, each by ≥ 0.05 dB.
+
+**Dry result on the Episode 1 diagnostic AAC:**
+- raw: `False`;
+- contract: accepted, with exactly one moved boundary: e1-cnp pause 9 end 25.66 → 25.77 s; one flipped
+  frame (WAV +0.02 dB, AAC −0.48 dB relative to the gate); speech edge 25.79 s in both;
+- speech complete in all five clips.
+
+Episode 1 is **not** exported until the independent review of this contract.
