@@ -1,8 +1,30 @@
 {
  "episode": 4,
- "media": "media_root/series/episode-4.mp4",
- "media_sha256": "538ac06efd574069b85dfbffadea9d6c58e75db06b65573998dc00ad9dc5bb80",
+ "media": "media_root/series/episode-4-work-with-the-research-agent.mp4",
+ "media_sha256": "9fdfabdde4bca9a2fceaee0c1f4a830bd0e56427d750a5d4c0caf048bfdafeb7",
  "final": true,
+ "audio_track": "copied unchanged (-c:a copy) from audio_copy.audio_source; not re-mastered",
+ "audio_copy": {
+  "stage": "post-render validation: the same validate_source/verify_copy checks run on the already exported file, without re-encoding; exports after this change run them before using the source and before the atomic replace",
+  "audio_source": {
+   "file": "media_root/series/episode-4.mp4",
+   "sha256": "538ac06efd574069b85dfbffadea9d6c58e75db06b65573998dc00ad9dc5bb80",
+   "render_receipt": "docs/media/series/history/before-titled-covers/episode-4.render.json",
+   "audio_receipt": "docs/media/series/history/before-titled-covers/episode-4.audio.json"
+  },
+  "proof": {
+   "source_sha256": "538ac06efd574069b85dfbffadea9d6c58e75db06b65573998dc00ad9dc5bb80",
+   "render_receipt_sha256": "b9a7e1311a6f105f9e7c0f08c5dd89e95671e3e752ecb1871183b16953ec72e0",
+   "audio_receipt_sha256": "b48aac3dc6b64b74d0825ca259f5e84151130e8078569fa8249b1051ee4f910e",
+   "episode": 4,
+   "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+   "length_s": 304.3,
+   "audio_packet_sha256": "fc66b16f7c1f4e2045574c8c5b6f4315d9a40e0137a6117a9368fbf1416d270f",
+   "audio_packets_unchanged": true
+  },
+  "helper": "scripts/video_series/audio_copy.py (validate_source, verify_copy)"
+ },
+ "checks_measured_on": "the identical AAC track inside audio_copy.audio_source.file; every field below except media/media_sha256 is carried over from that file's audio receipt",
  "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
  "voice_profile": {
   "profile": "docs/media/series/audio-profile.json",
@@ -2177,5 +2199,7 @@
    "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
   },
   "previous_audio_receipt_sha256": "6b0e3b54d50ee11a4ce8ffa14d6a7f8f9c9e2d40636388dbf3fb777f6b33de96"
- }
+ },
+ "prior_media": "media_root/series/episode-4.mp4",
+ "prior_media_sha256": "538ac06efd574069b85dfbffadea9d6c58e75db06b65573998dc00ad9dc5bb80"
 }

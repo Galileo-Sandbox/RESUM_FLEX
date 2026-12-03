@@ -55,7 +55,8 @@ and canonical execution ledger, not inferred from these local tests.
 
 [media/series/README.md](media/series/README.md) is the entry point. It lists the four canonical files,
 their lengths (351.200, 534.233, 175.567 and 304.300 s; 22:45 in total), chapters and hashes, and how to
-retrieve the files through the machine-local storage config.
+retrieve the files through the machine-local storage config. Each delivery filename includes its
+episode number and title; each video starts on the complete first slide.
 
 **Receipts:** each episode has a render receipt and an audio receipt (`episode-N.{render,audio}.json`).
 The audio receipts record:

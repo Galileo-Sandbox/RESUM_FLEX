@@ -1,0 +1,2181 @@
+{
+ "episode": 4,
+ "media": "media_root/series/episode-4.mp4",
+ "media_sha256": "538ac06efd574069b85dfbffadea9d6c58e75db06b65573998dc00ad9dc5bb80",
+ "final": true,
+ "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+ "voice_profile": {
+  "profile": "docs/media/series/audio-profile.json",
+  "profile_sha256": "aa10d5bac6a9d62b922199518d4b625120986df91edcdf3aff047fec96e90946",
+  "model": "gpt-4o-mini-tts-2025-03-20",
+  "voice": "sage",
+  "instructions_sha256": "2b08e1741c718465ebbba0928fa7a8c2c371d2f500c5eba542cb50833d8c477f"
+ },
+ "narration_provenance": {
+  "approved_request_manifest": "docs/media/series/narration-manifest.json",
+  "approved_request_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+  "approved_request_manifest_note": "frozen as approved before synthesis; not regenerated afterwards, so it still lists the clips as requests, not as cached files",
+  "clip_cache_manifest": "docs/media/series/clip-cache-manifest.json",
+  "clip_cache_manifest_sha256": "b2020e4a845fd68a87eb840769c3a26cbde5688790d32e0f5c6f630f986dab0a",
+  "clips_valid": "27/27",
+  "ledger_attempts": 28,
+  "ledger_by_status": {
+   "completed": 27,
+   "failed": 1
+  },
+  "reserved_total_usd": 19.0,
+  "authorized_total_usd": 20.0,
+  "loudness_target_note": "-20 LUFS: the audio plan's documented fallback (see mastering.target_justification)",
+  "annotated_after_export": true,
+  "annotation_note": "added after export; the media, its sha256 and every check are unchanged"
+ },
+ "mastering": {
+  "target_LUFS": -20.0,
+  "target_justification": "audio-plan fallback rule triggered at -18 LUFS on the 27 calm clips: worst clip 1.02% of speech blocks limited (>1%); at -20 LUFS worst 0.23%, 3.5 dB (proofs_root/series-audio-analysis/limit-need-calm.json, limit_need.py calm); same target for all four episodes",
+  "true_peak_ceiling_dBTP": -1.5,
+  "limiter_dBTP": -2.0,
+  "pause_tolerance_pcm_s": 0.02,
+  "pause_tolerance_final_aac_s": 0.05,
+  "pause_tolerance_note": "Pause boundaries are compared at the -45 dBFS gate shifted by each clip's gain. Mastered PCM (WAV): 20 ms, two 10 ms analysis frames; the limiter's release moved one boundary by 20 ms in the prototype. Final AAC: 50 ms; in measured tests lossy coding moved two pause starts by 40 ms because quiet word tails sit at the gate, while onsets and frame energies stayed within 0.2 dB and the decoded AAC aligns with the WAV at zero samples of lag (final_aac.alignment_lag_samples). A final-AAC boundary beyond 50 ms is accepted only as gate-threshold instability under the contract in PRODUCTION.md Milestone 8c (flipped frames within 1 dB of the gate, unchanged speech edges, complete speech, equal pause counts); raw results stay in raw_pauses_within_50ms and per-clip final_aac_pause_contract. The PCM stage has no such exception.",
+  "method": "per whole clip static gain; episode true-peak limiter only; no compressor, tempo change or pause edit"
+ },
+ "limiter": {
+  "limited_sample_fraction": 0.01613,
+  "reduced_over_1dB_fraction": 0.00134,
+  "max_limiter_reduction_dB": -2.08,
+  "limiter_passes": [
+   {
+    "threshold_dBTP": -2.0,
+    "deadband_dB": 0.0,
+    "measured_TP_dBTP": -1.9
+   },
+   {
+    "threshold_dBTP": -2.0,
+    "deadband_dB": 0.05,
+    "measured_TP_dBTP": -1.9
+   }
+  ],
+  "limiter_deadband_dB": 0.05,
+  "detector_gain_reduced_fraction_pre_deadband": 0.02682,
+  "detector_gain_over_1dB_fraction_pre_deadband": 0.00133,
+  "activity_note": "limited_sample_fraction / reduced_over_1dB_fraction: gain actually applied to the original samples (after any deadband); detector_*_pre_deadband: the oversampled detector gain before the deadband",
+  "pause_failures_without_deadband": [
+   "aac170bb0a4a0cd63ba5ea449b35cf3584ce2716c701dfd1842b28a6a6e195ea.mp3"
+  ],
+  "first_pass_without_deadband": {
+   "limiter_passes": [
+    {
+     "threshold_dBTP": -2.0,
+     "deadband_dB": 0.0,
+     "measured_TP_dBTP": -1.9
+    }
+   ],
+   "limited_sample_fraction": 0.02683,
+   "reduced_over_1dB_fraction": 0.00134,
+   "checks": {
+    "duration_samples_ok": true,
+    "true_peak_ok": true,
+    "episode_I_within_0.5LU": true,
+    "clips_within_1LU": true,
+    "clip_I_spread_LU": 0.1,
+    "pauses_within_tolerance": false
+   },
+   "clips": [
+    {
+     "file": "684225a6839151ca7f98594a4aadc2078765af40aa484abe36ec64b2ba16345e.mp3",
+     "I": -20.1,
+     "pauses": 4,
+     "pause_intervals_s": [
+      [
+       0.86,
+       1.57
+      ],
+      [
+       3.56,
+       4.12
+      ],
+      [
+       6.2,
+       6.5
+      ],
+      [
+       8.47,
+       8.79
+      ]
+     ],
+     "pauses_within_tolerance": true,
+     "max_pause_boundary_shift_s": 0.0
+    },
+    {
+     "file": "b9c29f249670f63b5c95ef13d5fbc4086ce9e4fd91659b98828bc759ced67e2d.mp3",
+     "I": -20.0,
+     "pauses": 12,
+     "pause_intervals_s": [
+      [
+       2.82,
+       3.36
+      ],
+      [
+       5.86,
+       6.26
+      ],
+      [
+       8.31,
+       8.9
+      ],
+      [
+       11.06,
+       11.41
+      ],
+      [
+       13.32,
+       13.63
+      ],
+      [
+       16.66,
+       17.34
+      ],
+      [
+       19.59,
+       20.06
+      ],
+      [
+       22.64,
+       23.18
+      ],
+      [
+       26.48,
+       26.9
+      ],
+      [
+       29.32,
+       29.88
+      ],
+      [
+       31.91,
+       32.41
+      ],
+      [
+       34.38,
+       34.77
+      ]
+     ],
+     "pauses_within_tolerance": true,
+     "max_pause_boundary_shift_s": 0.0
+    },
+    {
+     "file": "cb720564248c0eaa7f46b408df8935e8668aaa41eed4a238230d6b972c0e1d32.mp3",
+     "I": -20.1,
+     "pauses": 7,
+     "pause_intervals_s": [
+      [
+       2.91,
+       3.62
+      ],
+      [
+       6.73,
+       7.19
+      ],
+      [
+       9.28,
+       9.53
+      ],
+      [
+       10.66,
+       11.59
+      ],
+      [
+       13.36,
+       13.85
+      ],
+      [
+       18.81,
+       19.64
+      ],
+      [
+       22.73,
+       23.47
+      ]
+     ],
+     "pauses_within_tolerance": true,
+     "max_pause_boundary_shift_s": 0.0
+    },
+    {
+     "file": "0b016f6e038b0aa9f786a4ed2c2ac8717f305f3d41bc5683689a4175fec9984f.mp3",
+     "I": -20.0,
+     "pauses": 7,
+     "pause_intervals_s": [
+      [
+       2.28,
+       2.71
+      ],
+      [
+       3.4,
+       4.03
+      ],
+      [
+       9.18,
+       9.94
+      ],
+      [
+       13.4,
+       14.0
+      ],
+      [
+       17.31,
+       17.65
+      ],
+      [
+       18.1,
+       18.6
+      ],
+      [
+       19.09,
+       19.82
+      ]
+     ],
+     "pauses_within_tolerance": true,
+     "max_pause_boundary_shift_s": 0.0
+    },
+    {
+     "file": "718b78572879da95a7bc633cc0acc63ba7407318226fccb0334e82e173335c2f.mp3",
+     "I": -20.0,
+     "pauses": 7,
+     "pause_intervals_s": [
+      [
+       5.03,
+       5.67
+      ],
+      [
+       8.53,
+       8.9
+      ],
+      [
+       9.94,
+       10.5
+      ],
+      [
+       13.33,
+       13.71
+      ],
+      [
+       16.66,
+       17.54
+      ],
+      [
+       21.61,
+       22.29
+      ],
+      [
+       23.39,
+       23.75
+      ]
+     ],
+     "pauses_within_tolerance": true,
+     "max_pause_boundary_shift_s": 0.0
+    },
+    {
+     "file": "aac170bb0a4a0cd63ba5ea449b35cf3584ce2716c701dfd1842b28a6a6e195ea.mp3",
+     "I": -20.1,
+     "pauses": 31,
+     "pause_intervals_s": [
+      [
+       5.1,
+       5.68
+      ],
+      [
+       6.92,
+       7.44
+      ],
+      [
+       10.73,
+       11.48
+      ],
+      [
+       13.8,
+       14.3
+      ],
+      [
+       17.81,
+       18.55
+      ],
+      [
+       19.45,
+       19.91
+      ],
+      [
+       22.17,
+       22.5
+      ],
+      [
+       23.37,
+       23.83
+      ],
+      [
+       25.0,
+       25.3
+      ],
+      [
+       26.96,
+       27.44
+      ],
+      [
+       29.41,
+       29.98
+      ],
+      [
+       30.52,
+       31.07
+      ],
+      [
+       34.38,
+       34.78
+      ],
+      [
+       35.39,
+       35.7
+      ],
+      [
+       36.41,
+       36.86
+      ],
+      [
+       40.99,
+       41.31
+      ],
+      [
+       43.6,
+       44.23
+      ],
+      [
+       46.97,
+       47.55
+      ],
+      [
+       50.13,
+       50.8
+      ],
+      [
+       52.53,
+       52.96
+      ],
+      [
+       55.38,
+       56.17
+      ],
+      [
+       58.63,
+       58.97
+      ],
+      [
+       60.99,
+       61.6
+      ],
+      [
+       62.43,
+       62.85
+      ],
+      [
+       65.64,
+       66.35
+      ],
+      [
+       71.02,
+       71.39
+      ],
+      [
+       72.34,
+       73.21
+      ],
+      [
+       77.79,
+       78.12
+      ],
+      [
+       79.48,
+       80.13
+      ],
+      [
+       83.28,
+       83.73
+      ],
+      [
+       85.28,
+       85.83
+      ]
+     ],
+     "pauses_within_tolerance": false,
+     "max_pause_boundary_shift_s": 0.04
+    },
+    {
+     "file": "ed3aa6ba1c8729a6052ded7127d9a0dbfe87acf751040f4fe5b547a809860b97.mp3",
+     "I": -20.1,
+     "pauses": 14,
+     "pause_intervals_s": [
+      [
+       1.37,
+       2.35
+      ],
+      [
+       4.06,
+       4.33
+      ],
+      [
+       4.87,
+       5.31
+      ],
+      [
+       6.32,
+       6.82
+      ],
+      [
+       7.84,
+       8.27
+      ],
+      [
+       10.69,
+       11.55
+      ],
+      [
+       14.02,
+       14.52
+      ],
+      [
+       16.42,
+       17.02
+      ],
+      [
+       18.07,
+       18.53
+      ],
+      [
+       19.89,
+       20.23
+      ],
+      [
+       20.93,
+       21.9
+      ],
+      [
+       24.74,
+       25.07
+      ],
+      [
+       26.35,
+       27.3
+      ],
+      [
+       29.99,
+       30.29
+      ]
+     ],
+     "pauses_within_tolerance": true,
+     "max_pause_boundary_shift_s": 0.0
+    },
+    {
+     "file": "7d4ef1a0c73e4c2326ab519f04fe1eebfd499d6965a9fa504c3952b7be23e5b2.mp3",
+     "I": -20.1,
+     "pauses": 16,
+     "pause_intervals_s": [
+      [
+       0.55,
+       0.91
+      ],
+      [
+       3.54,
+       4.07
+      ],
+      [
+       5.88,
+       6.41
+      ],
+      [
+       9.04,
+       9.51
+      ],
+      [
+       11.4,
+       12.15
+      ],
+      [
+       13.27,
+       13.57
+      ],
+      [
+       14.88,
+       15.17
+      ],
+      [
+       15.48,
+       15.73
+      ],
+      [
+       16.26,
+       17.05
+      ],
+      [
+       19.94,
+       20.33
+      ],
+      [
+       22.73,
+       23.52
+      ],
+      [
+       25.99,
+       26.42
+      ],
+      [
+       28.77,
+       29.46
+      ],
+      [
+       30.72,
+       31.24
+      ],
+      [
+       33.52,
+       34.04
+      ],
+      [
+       35.78,
+       36.98
+      ]
+     ],
+     "pauses_within_tolerance": true,
+     "max_pause_boundary_shift_s": 0.0
+    }
+   ]
+  },
+  "detector_oversample": 8,
+  "wav_true_peak_target_dBTP": -1.7
+ },
+ "mastering_checks": {
+  "duration_samples_ok": true,
+  "true_peak_ok": true,
+  "episode_I_within_0.5LU": true,
+  "clips_within_1LU": true,
+  "clip_I_spread_LU": 0.1,
+  "pauses_within_tolerance": true,
+  "pauses_unchanged_after_gain": true
+ },
+ "limited_wav": {
+  "whole": {
+   "I": -20.1,
+   "LRA": 4.4,
+   "TP": -1.9
+  },
+  "checks": {
+   "duration_samples_ok": true,
+   "true_peak_ok": true,
+   "episode_I_within_0.5LU": true,
+   "clips_within_1LU": true,
+   "clip_I_spread_LU": 0.1,
+   "pauses_within_tolerance": true
+  }
+ },
+ "final_aac": {
+  "whole": {
+   "I": -20.1,
+   "LRA": 4.4,
+   "TP": -1.8
+  },
+  "decoded_samples": 7303200,
+  "alignment_lag_samples": 0,
+  "expected_samples": 7303200,
+  "checks": {
+   "duration_samples_ok": true,
+   "true_peak_ok": true,
+   "episode_I_within_0.5LU": true,
+   "clips_within_1LU": true,
+   "clip_I_spread_LU": 0.1,
+   "sample_alignment_zero_lag": true,
+   "pauses_within_tolerance_or_gate_marginal": true,
+   "pause_counts_equal": true,
+   "speech_frames_complete": true
+  },
+  "raw_pauses_within_50ms": true,
+  "accepted_gate_marginal_moves": 0,
+  "pause_contract": "PRODUCTION.md Milestone 8c; audio_master.explain_pause_moves",
+  "pause_contract_limits": {
+   "gate_margin_dB": 1.0,
+   "codec_level_dB": 1.5,
+   "speech_dB": 6.0,
+   "speech_floor_dB": 3.0,
+   "speech_edge_tolerance_s": 0.02
+  }
+ },
+ "clips": [
+  {
+   "scene": "e4-cover",
+   "file": "684225a6839151ca7f98594a4aadc2078765af40aa484abe36ec64b2ba16345e.mp3",
+   "request_sha256": "684225a6839151ca7f98594a4aadc2078765af40aa484abe36ec64b2ba16345e",
+   "source_audio_sha256": "1d30bbf3a61617000078cde4e73f2cb7372cae415c392326b323aa071e9f0e2f",
+   "scene_length_s": 14.4,
+   "start_s": 1.6,
+   "source_I_LUFS": -31.4,
+   "source_TP_dBTP": -11.4,
+   "static_gain_dB": 11.4,
+   "pauses_source": 4,
+   "pauses_unchanged_after_gain": true,
+   "pauses_limited_wav": 4,
+   "pauses_within_20ms_limited_wav": true,
+   "max_pause_shift_limited_wav_s": 0.0,
+   "pauses_final_aac": 4,
+   "pauses_within_50ms_final_aac": true,
+   "max_pause_shift_final_aac_s": 0.0,
+   "pause_intervals_final_aac_s": [
+    [
+     0.86,
+     1.57
+    ],
+    [
+     3.56,
+     4.12
+    ],
+    [
+     6.2,
+     6.5
+    ],
+    [
+     8.47,
+     8.79
+    ]
+   ],
+   "accepted_as_gate_marginal": false,
+   "final_aac_pause_contract": {
+    "gate_dBFS": -33.6,
+    "pauses_reference_s": [
+     [
+      0.86,
+      1.57
+     ],
+     [
+      3.56,
+      4.12
+     ],
+     [
+      6.2,
+      6.5
+     ],
+     [
+      8.47,
+      8.79
+     ]
+    ],
+    "pauses_aac_s": [
+     [
+      0.86,
+      1.57
+     ],
+     [
+      3.56,
+      4.12
+     ],
+     [
+      6.2,
+      6.5
+     ],
+     [
+      8.47,
+      8.79
+     ]
+    ],
+    "pause_count_equal": true,
+    "moved_boundaries": [],
+    "speech_completeness": {
+     "speech_frames": 555,
+     "max_speech_level_change_dB": 0.137,
+     "min_speech_above_gate_dB": 6.02,
+     "ok": true
+    },
+    "accepted": true
+   },
+   "I_limited_wav": -20.1,
+   "I_final_aac": -20.1
+  },
+  {
+   "scene": "e4-ask",
+   "file": "b9c29f249670f63b5c95ef13d5fbc4086ce9e4fd91659b98828bc759ced67e2d.mp3",
+   "request_sha256": "b9c29f249670f63b5c95ef13d5fbc4086ce9e4fd91659b98828bc759ced67e2d",
+   "source_audio_sha256": "014878804c8988e52f2648f81c793e692a26768d1500f60da33877384779e098",
+   "scene_length_s": 40.1,
+   "start_s": 15.1,
+   "source_I_LUFS": -32.7,
+   "source_TP_dBTP": -14.4,
+   "static_gain_dB": 12.7,
+   "pauses_source": 12,
+   "pauses_unchanged_after_gain": true,
+   "pauses_limited_wav": 12,
+   "pauses_within_20ms_limited_wav": true,
+   "max_pause_shift_limited_wav_s": 0.0,
+   "pauses_final_aac": 12,
+   "pauses_within_50ms_final_aac": true,
+   "max_pause_shift_final_aac_s": 0.0,
+   "pause_intervals_final_aac_s": [
+    [
+     2.82,
+     3.36
+    ],
+    [
+     5.86,
+     6.26
+    ],
+    [
+     8.31,
+     8.9
+    ],
+    [
+     11.06,
+     11.41
+    ],
+    [
+     13.32,
+     13.63
+    ],
+    [
+     16.66,
+     17.34
+    ],
+    [
+     19.59,
+     20.06
+    ],
+    [
+     22.64,
+     23.18
+    ],
+    [
+     26.48,
+     26.9
+    ],
+    [
+     29.32,
+     29.88
+    ],
+    [
+     31.91,
+     32.41
+    ],
+    [
+     34.38,
+     34.77
+    ]
+   ],
+   "accepted_as_gate_marginal": false,
+   "final_aac_pause_contract": {
+    "gate_dBFS": -32.3,
+    "pauses_reference_s": [
+     [
+      2.82,
+      3.36
+     ],
+     [
+      5.86,
+      6.26
+     ],
+     [
+      8.31,
+      8.9
+     ],
+     [
+      11.06,
+      11.41
+     ],
+     [
+      13.32,
+      13.63
+     ],
+     [
+      16.66,
+      17.34
+     ],
+     [
+      19.59,
+      20.06
+     ],
+     [
+      22.64,
+      23.18
+     ],
+     [
+      26.48,
+      26.9
+     ],
+     [
+      29.32,
+      29.88
+     ],
+     [
+      31.91,
+      32.41
+     ],
+     [
+      34.38,
+      34.77
+     ]
+    ],
+    "pauses_aac_s": [
+     [
+      2.82,
+      3.36
+     ],
+     [
+      5.86,
+      6.26
+     ],
+     [
+      8.31,
+      8.9
+     ],
+     [
+      11.06,
+      11.41
+     ],
+     [
+      13.32,
+      13.63
+     ],
+     [
+      16.66,
+      17.34
+     ],
+     [
+      19.59,
+      20.06
+     ],
+     [
+      22.64,
+      23.18
+     ],
+     [
+      26.48,
+      26.9
+     ],
+     [
+      29.32,
+      29.88
+     ],
+     [
+      31.91,
+      32.41
+     ],
+     [
+      34.38,
+      34.77
+     ]
+    ],
+    "pause_count_equal": true,
+    "moved_boundaries": [],
+    "speech_completeness": {
+     "speech_frames": 2077,
+     "max_speech_level_change_dB": 0.185,
+     "min_speech_above_gate_dB": 5.88,
+     "ok": true
+    },
+    "accepted": true
+   },
+   "I_limited_wav": -20.0,
+   "I_final_aac": -20.0
+  },
+  {
+   "scene": "e4-inspect",
+   "file": "cb720564248c0eaa7f46b408df8935e8668aaa41eed4a238230d6b972c0e1d32.mp3",
+   "request_sha256": "cb720564248c0eaa7f46b408df8935e8668aaa41eed4a238230d6b972c0e1d32",
+   "source_audio_sha256": "9cfbe5277738c3835932f59d3c4aa7660b7a3b723eec4d0dd5841865e1bc8ce8",
+   "scene_length_s": 28.867,
+   "start_s": 55.2,
+   "source_I_LUFS": -30.6,
+   "source_TP_dBTP": -10.5,
+   "static_gain_dB": 10.6,
+   "pauses_source": 7,
+   "pauses_unchanged_after_gain": true,
+   "pauses_limited_wav": 7,
+   "pauses_within_20ms_limited_wav": true,
+   "max_pause_shift_limited_wav_s": 0.0,
+   "pauses_final_aac": 7,
+   "pauses_within_50ms_final_aac": true,
+   "max_pause_shift_final_aac_s": 0.0,
+   "pause_intervals_final_aac_s": [
+    [
+     2.91,
+     3.62
+    ],
+    [
+     6.73,
+     7.19
+    ],
+    [
+     9.28,
+     9.53
+    ],
+    [
+     10.66,
+     11.59
+    ],
+    [
+     13.36,
+     13.85
+    ],
+    [
+     18.81,
+     19.64
+    ],
+    [
+     22.73,
+     23.47
+    ]
+   ],
+   "accepted_as_gate_marginal": false,
+   "final_aac_pause_contract": {
+    "gate_dBFS": -34.4,
+    "pauses_reference_s": [
+     [
+      2.91,
+      3.62
+     ],
+     [
+      6.73,
+      7.19
+     ],
+     [
+      9.28,
+      9.53
+     ],
+     [
+      10.66,
+      11.59
+     ],
+     [
+      13.36,
+      13.85
+     ],
+     [
+      18.81,
+      19.64
+     ],
+     [
+      22.73,
+      23.47
+     ]
+    ],
+    "pauses_aac_s": [
+     [
+      2.91,
+      3.62
+     ],
+     [
+      6.73,
+      7.19
+     ],
+     [
+      9.28,
+      9.53
+     ],
+     [
+      10.66,
+      11.59
+     ],
+     [
+      13.36,
+      13.85
+     ],
+     [
+      18.81,
+      19.64
+     ],
+     [
+      22.73,
+      23.47
+     ]
+    ],
+    "pause_count_equal": true,
+    "moved_boundaries": [],
+    "speech_completeness": {
+     "speech_frames": 1577,
+     "max_speech_level_change_dB": 0.208,
+     "min_speech_above_gate_dB": 5.87,
+     "ok": true
+    },
+    "accepted": true
+   },
+   "I_limited_wav": -20.1,
+   "I_final_aac": -20.1
+  },
+  {
+   "scene": "e4-propose",
+   "file": "0b016f6e038b0aa9f786a4ed2c2ac8717f305f3d41bc5683689a4175fec9984f.mp3",
+   "request_sha256": "0b016f6e038b0aa9f786a4ed2c2ac8717f305f3d41bc5683689a4175fec9984f",
+   "source_audio_sha256": "6eb15f8c68a538dab29e33919e31b84b1ac26d2a347fc1b60c97c959124d3572",
+   "scene_length_s": 23.8,
+   "start_s": 84.0667,
+   "source_I_LUFS": -32.0,
+   "source_TP_dBTP": -13.0,
+   "static_gain_dB": 12.0,
+   "pauses_source": 7,
+   "pauses_unchanged_after_gain": true,
+   "pauses_limited_wav": 7,
+   "pauses_within_20ms_limited_wav": true,
+   "max_pause_shift_limited_wav_s": 0.0,
+   "pauses_final_aac": 7,
+   "pauses_within_50ms_final_aac": true,
+   "max_pause_shift_final_aac_s": 0.0,
+   "pause_intervals_final_aac_s": [
+    [
+     2.28,
+     2.71
+    ],
+    [
+     3.4,
+     4.03
+    ],
+    [
+     9.18,
+     9.94
+    ],
+    [
+     13.4,
+     14.0
+    ],
+    [
+     17.31,
+     17.65
+    ],
+    [
+     18.1,
+     18.6
+    ],
+    [
+     19.09,
+     19.82
+    ]
+   ],
+   "accepted_as_gate_marginal": false,
+   "final_aac_pause_contract": {
+    "gate_dBFS": -33.0,
+    "pauses_reference_s": [
+     [
+      2.28,
+      2.71
+     ],
+     [
+      3.4,
+      4.03
+     ],
+     [
+      9.18,
+      9.94
+     ],
+     [
+      13.4,
+      14.0
+     ],
+     [
+      17.31,
+      17.65
+     ],
+     [
+      18.1,
+      18.6
+     ],
+     [
+      19.09,
+      19.82
+     ]
+    ],
+    "pauses_aac_s": [
+     [
+      2.28,
+      2.71
+     ],
+     [
+      3.4,
+      4.03
+     ],
+     [
+      9.18,
+      9.94
+     ],
+     [
+      13.4,
+      14.0
+     ],
+     [
+      17.31,
+      17.65
+     ],
+     [
+      18.1,
+      18.6
+     ],
+     [
+      19.09,
+      19.82
+     ]
+    ],
+    "pause_count_equal": true,
+    "moved_boundaries": [],
+    "speech_completeness": {
+     "speech_frames": 1273,
+     "max_speech_level_change_dB": 0.248,
+     "min_speech_above_gate_dB": 5.94,
+     "ok": true
+    },
+    "accepted": true
+   },
+   "I_limited_wav": -20.0,
+   "I_final_aac": -20.1
+  },
+  {
+   "scene": "e4-authorize",
+   "file": "718b78572879da95a7bc633cc0acc63ba7407318226fccb0334e82e173335c2f.mp3",
+   "request_sha256": "718b78572879da95a7bc633cc0acc63ba7407318226fccb0334e82e173335c2f",
+   "source_audio_sha256": "3eef67c8ddbaf68e2e590c61fa851868fc5b25b7b5fcc8f95e1cecc9e9afa7a6",
+   "scene_length_s": 29.467,
+   "start_s": 107.8667,
+   "source_I_LUFS": -32.8,
+   "source_TP_dBTP": -15.5,
+   "static_gain_dB": 12.8,
+   "pauses_source": 7,
+   "pauses_unchanged_after_gain": true,
+   "pauses_limited_wav": 7,
+   "pauses_within_20ms_limited_wav": true,
+   "max_pause_shift_limited_wav_s": 0.0,
+   "pauses_final_aac": 7,
+   "pauses_within_50ms_final_aac": true,
+   "max_pause_shift_final_aac_s": 0.0,
+   "pause_intervals_final_aac_s": [
+    [
+     5.03,
+     5.67
+    ],
+    [
+     8.53,
+     8.9
+    ],
+    [
+     9.94,
+     10.5
+    ],
+    [
+     13.33,
+     13.71
+    ],
+    [
+     16.66,
+     17.54
+    ],
+    [
+     21.61,
+     22.29
+    ],
+    [
+     23.39,
+     23.75
+    ]
+   ],
+   "accepted_as_gate_marginal": false,
+   "final_aac_pause_contract": {
+    "gate_dBFS": -32.2,
+    "pauses_reference_s": [
+     [
+      5.03,
+      5.67
+     ],
+     [
+      8.53,
+      8.9
+     ],
+     [
+      9.94,
+      10.5
+     ],
+     [
+      13.33,
+      13.71
+     ],
+     [
+      16.66,
+      17.54
+     ],
+     [
+      21.61,
+      22.29
+     ],
+     [
+      23.39,
+      23.75
+     ]
+    ],
+    "pauses_aac_s": [
+     [
+      5.03,
+      5.67
+     ],
+     [
+      8.53,
+      8.9
+     ],
+     [
+      9.94,
+      10.5
+     ],
+     [
+      13.33,
+      13.71
+     ],
+     [
+      16.66,
+      17.54
+     ],
+     [
+      21.61,
+      22.29
+     ],
+     [
+      23.39,
+      23.75
+     ]
+    ],
+    "pause_count_equal": true,
+    "moved_boundaries": [],
+    "speech_completeness": {
+     "speech_frames": 1587,
+     "max_speech_level_change_dB": 0.289,
+     "min_speech_above_gate_dB": 5.98,
+     "ok": true
+    },
+    "accepted": true
+   },
+   "I_limited_wav": -20.0,
+   "I_final_aac": -20.1
+  },
+  {
+   "scene": "e4-capabilities",
+   "file": "aac170bb0a4a0cd63ba5ea449b35cf3584ce2716c701dfd1842b28a6a6e195ea.mp3",
+   "request_sha256": "aac170bb0a4a0cd63ba5ea449b35cf3584ce2716c701dfd1842b28a6a6e195ea",
+   "source_audio_sha256": "67f46d1e58c5038921b486d93b5eaadd5ffdda6462e088d7fcf3c70f9ddcaa2d",
+   "scene_length_s": 93.267,
+   "start_s": 137.3333,
+   "source_I_LUFS": -32.9,
+   "source_TP_dBTP": -13.6,
+   "static_gain_dB": 12.9,
+   "pauses_source": 31,
+   "pauses_unchanged_after_gain": true,
+   "pauses_limited_wav": 31,
+   "pauses_within_20ms_limited_wav": true,
+   "max_pause_shift_limited_wav_s": 0.0,
+   "pauses_final_aac": 31,
+   "pauses_within_50ms_final_aac": true,
+   "max_pause_shift_final_aac_s": 0.04,
+   "pause_intervals_final_aac_s": [
+    [
+     5.1,
+     5.68
+    ],
+    [
+     6.92,
+     7.44
+    ],
+    [
+     10.73,
+     11.48
+    ],
+    [
+     13.8,
+     14.3
+    ],
+    [
+     17.81,
+     18.55
+    ],
+    [
+     19.45,
+     19.91
+    ],
+    [
+     22.17,
+     22.5
+    ],
+    [
+     23.37,
+     23.83
+    ],
+    [
+     25.0,
+     25.3
+    ],
+    [
+     26.96,
+     27.44
+    ],
+    [
+     29.41,
+     29.98
+    ],
+    [
+     30.52,
+     31.07
+    ],
+    [
+     34.38,
+     34.78
+    ],
+    [
+     35.39,
+     35.7
+    ],
+    [
+     36.41,
+     36.86
+    ],
+    [
+     40.99,
+     41.31
+    ],
+    [
+     43.6,
+     44.23
+    ],
+    [
+     46.97,
+     47.55
+    ],
+    [
+     50.13,
+     50.8
+    ],
+    [
+     52.53,
+     52.96
+    ],
+    [
+     55.38,
+     56.17
+    ],
+    [
+     58.63,
+     58.97
+    ],
+    [
+     60.99,
+     61.6
+    ],
+    [
+     62.43,
+     62.85
+    ],
+    [
+     65.64,
+     66.35
+    ],
+    [
+     71.02,
+     71.39
+    ],
+    [
+     72.34,
+     73.21
+    ],
+    [
+     77.79,
+     78.12
+    ],
+    [
+     79.48,
+     80.13
+    ],
+    [
+     83.28,
+     83.73
+    ],
+    [
+     85.28,
+     85.83
+    ]
+   ],
+   "accepted_as_gate_marginal": false,
+   "final_aac_pause_contract": {
+    "gate_dBFS": -32.1,
+    "pauses_reference_s": [
+     [
+      5.1,
+      5.68
+     ],
+     [
+      6.92,
+      7.44
+     ],
+     [
+      10.73,
+      11.48
+     ],
+     [
+      13.8,
+      14.3
+     ],
+     [
+      17.81,
+      18.55
+     ],
+     [
+      19.45,
+      19.91
+     ],
+     [
+      22.17,
+      22.5
+     ],
+     [
+      23.37,
+      23.83
+     ],
+     [
+      25.04,
+      25.3
+     ],
+     [
+      26.96,
+      27.44
+     ],
+     [
+      29.41,
+      29.98
+     ],
+     [
+      30.52,
+      31.07
+     ],
+     [
+      34.38,
+      34.78
+     ],
+     [
+      35.39,
+      35.7
+     ],
+     [
+      36.41,
+      36.86
+     ],
+     [
+      40.99,
+      41.31
+     ],
+     [
+      43.6,
+      44.23
+     ],
+     [
+      46.97,
+      47.55
+     ],
+     [
+      50.13,
+      50.8
+     ],
+     [
+      52.53,
+      52.96
+     ],
+     [
+      55.38,
+      56.17
+     ],
+     [
+      58.63,
+      58.97
+     ],
+     [
+      60.99,
+      61.6
+     ],
+     [
+      62.43,
+      62.85
+     ],
+     [
+      65.64,
+      66.35
+     ],
+     [
+      71.02,
+      71.39
+     ],
+     [
+      72.34,
+      73.21
+     ],
+     [
+      77.79,
+      78.12
+     ],
+     [
+      79.48,
+      80.13
+     ],
+     [
+      83.28,
+      83.73
+     ],
+     [
+      85.28,
+      85.83
+     ]
+    ],
+    "pauses_aac_s": [
+     [
+      5.1,
+      5.68
+     ],
+     [
+      6.92,
+      7.44
+     ],
+     [
+      10.73,
+      11.48
+     ],
+     [
+      13.8,
+      14.3
+     ],
+     [
+      17.81,
+      18.55
+     ],
+     [
+      19.45,
+      19.91
+     ],
+     [
+      22.17,
+      22.5
+     ],
+     [
+      23.37,
+      23.83
+     ],
+     [
+      25.0,
+      25.3
+     ],
+     [
+      26.96,
+      27.44
+     ],
+     [
+      29.41,
+      29.98
+     ],
+     [
+      30.52,
+      31.07
+     ],
+     [
+      34.38,
+      34.78
+     ],
+     [
+      35.39,
+      35.7
+     ],
+     [
+      36.41,
+      36.86
+     ],
+     [
+      40.99,
+      41.31
+     ],
+     [
+      43.6,
+      44.23
+     ],
+     [
+      46.97,
+      47.55
+     ],
+     [
+      50.13,
+      50.8
+     ],
+     [
+      52.53,
+      52.96
+     ],
+     [
+      55.38,
+      56.17
+     ],
+     [
+      58.63,
+      58.97
+     ],
+     [
+      60.99,
+      61.6
+     ],
+     [
+      62.43,
+      62.85
+     ],
+     [
+      65.64,
+      66.35
+     ],
+     [
+      71.02,
+      71.39
+     ],
+     [
+      72.34,
+      73.21
+     ],
+     [
+      77.79,
+      78.12
+     ],
+     [
+      79.48,
+      80.13
+     ],
+     [
+      83.28,
+      83.73
+     ],
+     [
+      85.28,
+      85.83
+     ]
+    ],
+    "pause_count_equal": true,
+    "moved_boundaries": [],
+    "speech_completeness": {
+     "speech_frames": 4977,
+     "max_speech_level_change_dB": 0.387,
+     "min_speech_above_gate_dB": 5.94,
+     "ok": true
+    },
+    "accepted": true
+   },
+   "I_limited_wav": -20.1,
+   "I_final_aac": -20.1
+  },
+  {
+   "scene": "e4-roles",
+   "file": "ed3aa6ba1c8729a6052ded7127d9a0dbfe87acf751040f4fe5b547a809860b97.mp3",
+   "request_sha256": "ed3aa6ba1c8729a6052ded7127d9a0dbfe87acf751040f4fe5b547a809860b97",
+   "source_audio_sha256": "124a941acec6c31dfa0fabc6970193ffe3ce38f0fcdee9067c9ef8c7bc9fcbbf",
+   "scene_length_s": 33.5,
+   "start_s": 230.6,
+   "source_I_LUFS": -28.1,
+   "source_TP_dBTP": -8.4,
+   "static_gain_dB": 8.1,
+   "pauses_source": 14,
+   "pauses_unchanged_after_gain": true,
+   "pauses_limited_wav": 14,
+   "pauses_within_20ms_limited_wav": true,
+   "max_pause_shift_limited_wav_s": 0.0,
+   "pauses_final_aac": 14,
+   "pauses_within_50ms_final_aac": true,
+   "max_pause_shift_final_aac_s": 0.0,
+   "pause_intervals_final_aac_s": [
+    [
+     1.37,
+     2.35
+    ],
+    [
+     4.06,
+     4.33
+    ],
+    [
+     4.87,
+     5.31
+    ],
+    [
+     6.32,
+     6.82
+    ],
+    [
+     7.84,
+     8.27
+    ],
+    [
+     10.69,
+     11.55
+    ],
+    [
+     14.02,
+     14.52
+    ],
+    [
+     16.42,
+     17.02
+    ],
+    [
+     18.07,
+     18.53
+    ],
+    [
+     19.89,
+     20.23
+    ],
+    [
+     20.93,
+     21.9
+    ],
+    [
+     24.74,
+     25.07
+    ],
+    [
+     26.35,
+     27.3
+    ],
+    [
+     29.99,
+     30.29
+    ]
+   ],
+   "accepted_as_gate_marginal": false,
+   "final_aac_pause_contract": {
+    "gate_dBFS": -36.9,
+    "pauses_reference_s": [
+     [
+      1.37,
+      2.35
+     ],
+     [
+      4.06,
+      4.33
+     ],
+     [
+      4.87,
+      5.31
+     ],
+     [
+      6.32,
+      6.82
+     ],
+     [
+      7.84,
+      8.27
+     ],
+     [
+      10.69,
+      11.55
+     ],
+     [
+      14.02,
+      14.52
+     ],
+     [
+      16.42,
+      17.02
+     ],
+     [
+      18.07,
+      18.53
+     ],
+     [
+      19.89,
+      20.23
+     ],
+     [
+      20.93,
+      21.9
+     ],
+     [
+      24.74,
+      25.07
+     ],
+     [
+      26.35,
+      27.3
+     ],
+     [
+      29.99,
+      30.29
+     ]
+    ],
+    "pauses_aac_s": [
+     [
+      1.37,
+      2.35
+     ],
+     [
+      4.06,
+      4.33
+     ],
+     [
+      4.87,
+      5.31
+     ],
+     [
+      6.32,
+      6.82
+     ],
+     [
+      7.84,
+      8.27
+     ],
+     [
+      10.69,
+      11.55
+     ],
+     [
+      14.02,
+      14.52
+     ],
+     [
+      16.42,
+      17.02
+     ],
+     [
+      18.07,
+      18.53
+     ],
+     [
+      19.89,
+      20.23
+     ],
+     [
+      20.93,
+      21.9
+     ],
+     [
+      24.74,
+      25.07
+     ],
+     [
+      26.35,
+      27.3
+     ],
+     [
+      29.99,
+      30.29
+     ]
+    ],
+    "pause_count_equal": true,
+    "moved_boundaries": [],
+    "speech_completeness": {
+     "speech_frames": 1882,
+     "max_speech_level_change_dB": 0.427,
+     "min_speech_above_gate_dB": 6.03,
+     "ok": true
+    },
+    "accepted": true
+   },
+   "I_limited_wav": -20.1,
+   "I_final_aac": -20.1
+  },
+  {
+   "scene": "e4-start",
+   "file": "7d4ef1a0c73e4c2326ab519f04fe1eebfd499d6965a9fa504c3952b7be23e5b2.mp3",
+   "request_sha256": "7d4ef1a0c73e4c2326ab519f04fe1eebfd499d6965a9fa504c3952b7be23e5b2",
+   "source_audio_sha256": "20120f4c0ab0d887b45fda3aafd89d89300ceda3ce098cb99b7934381ee9ac26",
+   "scene_length_s": 40.9,
+   "start_s": 264.1,
+   "source_I_LUFS": -31.6,
+   "source_TP_dBTP": -11.7,
+   "static_gain_dB": 11.6,
+   "pauses_source": 16,
+   "pauses_unchanged_after_gain": true,
+   "pauses_limited_wav": 16,
+   "pauses_within_20ms_limited_wav": true,
+   "max_pause_shift_limited_wav_s": 0.0,
+   "pauses_final_aac": 16,
+   "pauses_within_50ms_final_aac": true,
+   "max_pause_shift_final_aac_s": 0.01,
+   "pause_intervals_final_aac_s": [
+    [
+     0.55,
+     0.91
+    ],
+    [
+     3.54,
+     4.07
+    ],
+    [
+     5.88,
+     6.41
+    ],
+    [
+     9.04,
+     9.51
+    ],
+    [
+     11.4,
+     12.15
+    ],
+    [
+     13.27,
+     13.57
+    ],
+    [
+     14.88,
+     15.17
+    ],
+    [
+     15.48,
+     15.73
+    ],
+    [
+     16.26,
+     17.05
+    ],
+    [
+     19.94,
+     20.33
+    ],
+    [
+     22.72,
+     23.52
+    ],
+    [
+     25.99,
+     26.42
+    ],
+    [
+     28.77,
+     29.46
+    ],
+    [
+     30.72,
+     31.24
+    ],
+    [
+     33.52,
+     34.04
+    ],
+    [
+     35.78,
+     36.98
+    ]
+   ],
+   "accepted_as_gate_marginal": false,
+   "final_aac_pause_contract": {
+    "gate_dBFS": -33.4,
+    "pauses_reference_s": [
+     [
+      0.55,
+      0.91
+     ],
+     [
+      3.54,
+      4.07
+     ],
+     [
+      5.88,
+      6.41
+     ],
+     [
+      9.04,
+      9.51
+     ],
+     [
+      11.4,
+      12.15
+     ],
+     [
+      13.27,
+      13.57
+     ],
+     [
+      14.88,
+      15.17
+     ],
+     [
+      15.48,
+      15.73
+     ],
+     [
+      16.26,
+      17.05
+     ],
+     [
+      19.94,
+      20.33
+     ],
+     [
+      22.73,
+      23.52
+     ],
+     [
+      25.99,
+      26.42
+     ],
+     [
+      28.77,
+      29.46
+     ],
+     [
+      30.72,
+      31.24
+     ],
+     [
+      33.52,
+      34.04
+     ],
+     [
+      35.78,
+      36.98
+     ]
+    ],
+    "pauses_aac_s": [
+     [
+      0.55,
+      0.91
+     ],
+     [
+      3.54,
+      4.07
+     ],
+     [
+      5.88,
+      6.41
+     ],
+     [
+      9.04,
+      9.51
+     ],
+     [
+      11.4,
+      12.15
+     ],
+     [
+      13.27,
+      13.57
+     ],
+     [
+      14.88,
+      15.17
+     ],
+     [
+      15.48,
+      15.73
+     ],
+     [
+      16.26,
+      17.05
+     ],
+     [
+      19.94,
+      20.33
+     ],
+     [
+      22.72,
+      23.52
+     ],
+     [
+      25.99,
+      26.42
+     ],
+     [
+      28.77,
+      29.46
+     ],
+     [
+      30.72,
+      31.24
+     ],
+     [
+      33.52,
+      34.04
+     ],
+     [
+      35.78,
+      36.98
+     ]
+    ],
+    "pause_count_equal": true,
+    "moved_boundaries": [],
+    "speech_completeness": {
+     "speech_frames": 2138,
+     "max_speech_level_change_dB": 0.319,
+     "min_speech_above_gate_dB": 6.03,
+     "ok": true
+    },
+    "accepted": true
+   },
+   "I_limited_wav": -20.1,
+   "I_final_aac": -20.1
+  }
+ ],
+ "producing_source_sha256": {
+  "audio_analysis.py": "cced14e6ac4a4bd76f2d7fc519f1607a0cccbb375e53c7eb46fe82a3adbb5b39",
+  "audio_master.py": "303115d504b39a41ed5967fe5a70aee1b6c89684efe20cc4e33c9a1b8cccca2a",
+  "audio_plan.py": "89b2c8d32504297e4fa9b49a1fd582a899a4f4658cc6cbb9a2b2a03a926210fc",
+  "budget.py": "5e353867a5bd862ad427ba73b309f45e9baa2e517a20f22023141cd17a80d3c8",
+  "capabilities.py": "3f1d8068fe73dde5e3a00e28df19da37a42dad6afbba27b30d5be4279db13659",
+  "cover.py": "64367e4dee0a6349cb5710ff8b7251e4728d7c93ef0cba6ec370d9be40f332bd",
+  "covers.py": "2340c099cb6d549e680c5e2697156c7fe8fe828cc57d24c155481bd187260432",
+  "credential.py": "a1370b02f93b73148547011ba8279b597c158ece8e96564fd4499293f970695e",
+  "episode.py": "536a8dcf945f6a4eec05d43ffe553d6d482122101349d48a74e16d4d4e3b8ee8",
+  "export_svg.py": "e0ab3175b442974ab7764b231abbb47f0d7cbe35217cd72f7f13af496af7aa11",
+  "inspect_final.py": "77d4ba96814e8a0ee1c897766e712703e765b70137a3f301f7a23d961a3d9572",
+  "interaction.py": "0a9ed150a81a638441722842912d583f75b1f3178cc435cbd9f5b82e2911acae",
+  "limit_need.py": "485028c9991ecc961f8a7c03a1baf8bf273160891025d9ed5e2cb095a6d85577",
+  "motion.py": "2a810b12249b0b0e12463a8d1f65123e6831af6c02225b8d7bba4aa34d22e446",
+  "narration.py": "013f8260672cd7281a8109d22e2880cf9cdf92c02ff2593c4c2168bebe50a3a2",
+  "plots.py": "95e2629844871ea42275c80abe0fba855a40250795cf920717b9896a65ffcb70",
+  "render_all.py": "dbdda496c1f5fd10c6d54671b45a43463bea5a2ba27a3ba70d8601e93033afc0",
+  "scenes_e1.py": "59762e7c90a7b07f64a6e256c8b618c73257153e78e9f2fe906cc2194cf33e1e",
+  "scenes_e2.py": "0a92beba5a6f5b5ea30d5e15eea44e27e3bee5e70c2f7dc16c21f774b7692162",
+  "scenes_e3.py": "127d56bb9b4fc60a29e39081d72b08b8fdd75bcc1ea674e267fde86f4b1dec7b",
+  "scenes_e4.py": "1b2275e99cf27bcf6ea4f18a2a340fa7659f24f4f729217f99fd18f98db3055f",
+  "science.py": "7b8c868481167ad94c17623f07379c1c541c40be1eb27c2ed4d901cd84798742",
+  "series_voice.py": "dc8c8f44986b4ce88f50740c89c32ec058264c7f49f410877c6d3fed60944a7f",
+  "storage.py": "389e6beae1593d84904e9b6b4906806fa8bdca5305526efe77955dd66f651dc1",
+  "style.py": "5d8d2af57f8fbe831860d295b449224ff3c17e6920d7efade3972a2f67bbdd8e",
+  "synthesize_series.py": "3916b925995cf86761b0798dd538049aaaf16d46b2715e8a8197bcfbd61b6fec",
+  "timeline.py": "ad1345e153651bbaec647c1e6e0c6bb10962c494940b2e98a7902c5db37e95a2",
+  "tts_execute.py": "bababd672e5635fb4169b87d991438a7317686e323c7251762c067ea2672f5ac",
+  "validate_clips.py": "39d45ce7eb0f0d073e53a5d3dd39ef59bfd93560cb9278d1189410d0884d033e",
+  "capture.mjs": "a550e79076c4fffb8f9e182cce68f26f124cbecdbd09a9870236f897ded0a1bf",
+  "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
+ },
+ "verification": {
+  "kind": "re-verification of the accepted MP4 under the current checks; no re-export",
+  "media_sha256_unchanged": true,
+  "mastered_wav_bit_identical_to_export": true,
+  "mastered_wav_sha256": "0ee417617e9da6c148ca823338443321daa4577f7a1b782c9bbd9c783ed218a0",
+  "producing_source_sha256": "unchanged: see producing_source_sha256 (the export's source)",
+  "verifying_source_sha256": {
+   "audio_analysis.py": "cced14e6ac4a4bd76f2d7fc519f1607a0cccbb375e53c7eb46fe82a3adbb5b39",
+   "audio_master.py": "45079e240d589c5ec5b4895247be26ab417f3747f69949132168bd476cce8065",
+   "audio_plan.py": "89b2c8d32504297e4fa9b49a1fd582a899a4f4658cc6cbb9a2b2a03a926210fc",
+   "budget.py": "5e353867a5bd862ad427ba73b309f45e9baa2e517a20f22023141cd17a80d3c8",
+   "capabilities.py": "3f1d8068fe73dde5e3a00e28df19da37a42dad6afbba27b30d5be4279db13659",
+   "cover.py": "64367e4dee0a6349cb5710ff8b7251e4728d7c93ef0cba6ec370d9be40f332bd",
+   "covers.py": "2340c099cb6d549e680c5e2697156c7fe8fe828cc57d24c155481bd187260432",
+   "credential.py": "a1370b02f93b73148547011ba8279b597c158ece8e96564fd4499293f970695e",
+   "episode.py": "02a23fee6697d7322c7d0eb88dd25d9c9495b3a94fdcb91bd27445750537497b",
+   "export_svg.py": "e0ab3175b442974ab7764b231abbb47f0d7cbe35217cd72f7f13af496af7aa11",
+   "inspect_final.py": "77d4ba96814e8a0ee1c897766e712703e765b70137a3f301f7a23d961a3d9572",
+   "interaction.py": "0a9ed150a81a638441722842912d583f75b1f3178cc435cbd9f5b82e2911acae",
+   "limit_need.py": "485028c9991ecc961f8a7c03a1baf8bf273160891025d9ed5e2cb095a6d85577",
+   "motion.py": "2a810b12249b0b0e12463a8d1f65123e6831af6c02225b8d7bba4aa34d22e446",
+   "narration.py": "013f8260672cd7281a8109d22e2880cf9cdf92c02ff2593c4c2168bebe50a3a2",
+   "plots.py": "95e2629844871ea42275c80abe0fba855a40250795cf920717b9896a65ffcb70",
+   "render_all.py": "dbdda496c1f5fd10c6d54671b45a43463bea5a2ba27a3ba70d8601e93033afc0",
+   "reverify_audio.py": "1fe48decc199c8fed557cf4016079abaeb5a6e8d45b92b0c8dbe963279d6cf79",
+   "scenes_e1.py": "59762e7c90a7b07f64a6e256c8b618c73257153e78e9f2fe906cc2194cf33e1e",
+   "scenes_e2.py": "0a92beba5a6f5b5ea30d5e15eea44e27e3bee5e70c2f7dc16c21f774b7692162",
+   "scenes_e3.py": "127d56bb9b4fc60a29e39081d72b08b8fdd75bcc1ea674e267fde86f4b1dec7b",
+   "scenes_e4.py": "1b2275e99cf27bcf6ea4f18a2a340fa7659f24f4f729217f99fd18f98db3055f",
+   "science.py": "7b8c868481167ad94c17623f07379c1c541c40be1eb27c2ed4d901cd84798742",
+   "series_voice.py": "dc8c8f44986b4ce88f50740c89c32ec058264c7f49f410877c6d3fed60944a7f",
+   "storage.py": "389e6beae1593d84904e9b6b4906806fa8bdca5305526efe77955dd66f651dc1",
+   "style.py": "5d8d2af57f8fbe831860d295b449224ff3c17e6920d7efade3972a2f67bbdd8e",
+   "synthesize_series.py": "3916b925995cf86761b0798dd538049aaaf16d46b2715e8a8197bcfbd61b6fec",
+   "timeline.py": "ad1345e153651bbaec647c1e6e0c6bb10962c494940b2e98a7902c5db37e95a2",
+   "tts_execute.py": "bababd672e5635fb4169b87d991438a7317686e323c7251762c067ea2672f5ac",
+   "validate_clips.py": "39d45ce7eb0f0d073e53a5d3dd39ef59bfd93560cb9278d1189410d0884d033e",
+   "capture.mjs": "a550e79076c4fffb8f9e182cce68f26f124cbecdbd09a9870236f897ded0a1bf",
+   "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
+  },
+  "previous_audio_receipt_sha256": "6b0e3b54d50ee11a4ce8ffa14d6a7f8f9c9e2d40636388dbf3fb777f6b33de96"
+ }
+}

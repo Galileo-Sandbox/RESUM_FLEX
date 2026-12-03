@@ -1,8 +1,30 @@
 {
  "episode": 2,
- "media": "media_root/series/episode-2.mp4",
- "media_sha256": "5c2281cd170435edd3a77e63e6ba0d82295fafe817b03a79452e9f646843f669",
+ "media": "media_root/series/episode-2-liquid-argon-optical-map.mp4",
+ "media_sha256": "774408d1bb6d865abd982e5c58905923e9902a748bb55028660a35f7a2563485",
  "final": true,
+ "audio_track": "copied unchanged (-c:a copy) from audio_copy.audio_source; not re-mastered",
+ "audio_copy": {
+  "stage": "post-render validation: the same validate_source/verify_copy checks run on the already exported file, without re-encoding; exports after this change run them before using the source and before the atomic replace",
+  "audio_source": {
+   "file": "media_root/series/episode-2.mp4",
+   "sha256": "5c2281cd170435edd3a77e63e6ba0d82295fafe817b03a79452e9f646843f669",
+   "render_receipt": "docs/media/series/history/before-titled-covers/episode-2.render.json",
+   "audio_receipt": "docs/media/series/history/before-titled-covers/episode-2.audio.json"
+  },
+  "proof": {
+   "source_sha256": "5c2281cd170435edd3a77e63e6ba0d82295fafe817b03a79452e9f646843f669",
+   "render_receipt_sha256": "1622ec65558ee123b78fac1e344f7ad0e12a3657c1ae68252a4a1cd2a2fd071b",
+   "audio_receipt_sha256": "206b04f1b6b307d4ecaf8436013e9bdd4f7f723161516493830cc4bce80c5fe0",
+   "episode": 2,
+   "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+   "length_s": 534.233,
+   "audio_packet_sha256": "1cfd15b9cea248b3aee5641ec5cc37c542335acbfcf225f9944943cb76d38887",
+   "audio_packets_unchanged": true
+  },
+  "helper": "scripts/video_series/audio_copy.py (validate_source, verify_copy)"
+ },
+ "checks_measured_on": "the identical AAC track inside audio_copy.audio_source.file; every field below except media/media_sha256 is carried over from that file's audio receipt",
  "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
  "voice_profile": {
   "profile": "docs/media/series/audio-profile.json",
@@ -2602,5 +2624,7 @@
    "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
   },
   "previous_audio_receipt_sha256": "a90d04f642dcc4ad8722ec6cd6b71595e9ce73f6bf0db101394434afe7588e15"
- }
+ },
+ "prior_media": "media_root/series/episode-2.mp4",
+ "prior_media_sha256": "5c2281cd170435edd3a77e63e6ba0d82295fafe817b03a79452e9f646843f669"
 }

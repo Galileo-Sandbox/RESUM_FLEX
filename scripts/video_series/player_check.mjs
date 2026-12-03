@@ -18,7 +18,7 @@ import { createHash } from "node:crypto";
 import { createReadStream, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { homedir, tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { projectDir } from "./storage.mjs";
 
@@ -37,6 +37,9 @@ const sha256 = (f) => new Promise((res, rej) => {
 
 const out = projectDir("proofs_root", "series-final/browser");
 const media = projectDir("media_root", "series");
+// Keep the local test routes stable while reading the actual delivery name from its receipt.
+const renderReceipt = (n) => JSON.parse(readFileSync(join(SERIES, `episode-${n}.render.json`), "utf8"));
+const mediaPath = (rec) => join(media, basename(rec.file));
 
 // ---------------------------------------------------------------- localhost server (byte ranges)
 const page = (n) => `<!doctype html><meta charset="utf-8"><title>Episode ${n}</title>
@@ -46,7 +49,7 @@ const server = createServer((req, res) => {
   const m = req.url.match(/^\/(player-e([1-4])\.html|episode-([1-4])\.mp4)$/);
   if (!m) { res.writeHead(404); return res.end(); }
   if (m[2]) { res.writeHead(200, { "Content-Type": "text/html" }); return res.end(page(m[2])); }
-  const f = join(media, `episode-${m[3]}.mp4`);
+  const f = mediaPath(renderReceipt(m[3]));
   const size = statSync(f).size;
   const r = (req.headers.range || "").match(/bytes=(\d*)-(\d*)/);
   if (!r) {
@@ -207,8 +210,8 @@ async function firefox() {
 // ---------------------------------------------------------------- run
 const files = [];
 for (const n of [1, 2, 3, 4]) {
-  const rec = JSON.parse(readFileSync(join(SERIES, `episode-${n}.render.json`), "utf8"));
-  const hash = await sha256(join(media, `episode-${n}.mp4`));
+  const rec = renderReceipt(n);
+  const hash = await sha256(mediaPath(rec));
   files.push({ n, rec, hash });
 }
 const browsers = {};
@@ -229,7 +232,7 @@ for (const make of [firefox, chromium]) {
 server.close();
 const receipt = {
   check: "HTML5 <video> playback of the four final MP4s, served from media_root over localhost",
-  files: files.map(({ n, rec, hash }) => ({ episode: n, file: `media_root/series/episode-${n}.mp4`, sha256: hash,
+  files: files.map(({ n, rec, hash }) => ({ episode: n, file: rec.file, sha256: hash,
     sha256_matches_render_receipt: hash === rec.sha256, receipt_length_s: rec.length_s })),
   method: {
     muted: true, sidecar_subtitle_tracks: 0, play_seconds: PLAY_S, seek_targets_s: SEEK,

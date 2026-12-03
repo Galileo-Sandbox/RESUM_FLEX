@@ -1,8 +1,30 @@
 {
  "episode": 3,
- "media": "media_root/series/episode-3.mp4",
- "media_sha256": "b737c9674c045b639c40acb8647a613441632ea2cd9219e7151d93527b2e17bf",
+ "media": "media_root/series/episode-3-read-the-results-decide-what-to-try-next.mp4",
+ "media_sha256": "afdea892dd4911bcd932614ac7a8d939bec39d64c84ac8ccd6b2e13577ddc1fe",
  "final": true,
+ "audio_track": "copied unchanged (-c:a copy) from audio_copy.audio_source; not re-mastered",
+ "audio_copy": {
+  "stage": "post-render validation: the same validate_source/verify_copy checks run on the already exported file, without re-encoding; exports after this change run them before using the source and before the atomic replace",
+  "audio_source": {
+   "file": "media_root/series/episode-3.mp4",
+   "sha256": "b737c9674c045b639c40acb8647a613441632ea2cd9219e7151d93527b2e17bf",
+   "render_receipt": "docs/media/series/history/before-titled-covers/episode-3.render.json",
+   "audio_receipt": "docs/media/series/history/before-titled-covers/episode-3.audio.json"
+  },
+  "proof": {
+   "source_sha256": "b737c9674c045b639c40acb8647a613441632ea2cd9219e7151d93527b2e17bf",
+   "render_receipt_sha256": "ba871d8e2d54f9c7f181cdeb74b310b86e23f463582a776b2d7707cf9295ed63",
+   "audio_receipt_sha256": "e98c508132cbedbe91b5d9a5ab168c6b1da43a49da5ba9b488ffb7224b5d18cd",
+   "episode": 3,
+   "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+   "length_s": 175.567,
+   "audio_packet_sha256": "d2fe0c9301f12bb73aa7f17453ae11b3da63a036cc221367f7723f055201d364",
+   "audio_packets_unchanged": true
+  },
+  "helper": "scripts/video_series/audio_copy.py (validate_source, verify_copy)"
+ },
+ "checks_measured_on": "the identical AAC track inside audio_copy.audio_source.file; every field below except media/media_sha256 is carried over from that file's audio receipt",
  "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
  "voice_profile": {
   "profile": "docs/media/series/audio-profile.json",
@@ -1074,5 +1096,7 @@
    "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
   },
   "previous_audio_receipt_sha256": "09f0dc0066e90827e39208f3eb36caea714a35c43201d72656204722d40d0e69"
- }
+ },
+ "prior_media": "media_root/series/episode-3.mp4",
+ "prior_media_sha256": "b737c9674c045b639c40acb8647a613441632ea2cd9219e7151d93527b2e17bf"
 }

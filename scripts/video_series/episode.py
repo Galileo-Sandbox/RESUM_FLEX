@@ -2,14 +2,22 @@
 """Assemble one episode: scenes synced to narration beats, burned-in English captions, actual audio.
 
 usage: python scripts/video_series/episode.py N [--stills]   (N = 1..4)
+       python scripts/video_series/episode.py N --audio-from episode-N.mp4   (video-only fix)
+       python scripts/video_series/episode.py N --record-audio-copy          (proof for an export)
 
 * Timeline: timeline.py (measured clip durations and pauses; pending clips are estimates).
 * Frames: only frames whose content changes are captured (reveal intervals at 30 fps, caption
   switches, scene starts); static holds are repeated by the concat demuxer, not re-screenshotted.
   Frames are cached per scene under cache_root/series-frames/<scene>-<html hash>/.
 * Audio: each scene = lead silence + its whole clip (never sped up or cut) + tail silence.
-* Output: media_root/series/episode-N.mp4 only when every clip exists; otherwise
-  episode-N-PREVIEW.mp4, watermarked "PREVIEW · narration pending" on the pending scenes.
+* Opening cover: complete and readable from the first decoded frame (opening_cover()).
+* Output: media_root/series/<naming.episode_filename(N)>, e.g.
+  episode-1-surrogate-modelling-and-optimization.mp4, only when every clip exists; otherwise the
+  same name with -PREVIEW, watermarked "PREVIEW · narration pending" on the pending scenes.
+* --audio-from: a video-only correction. The AAC stream of an already verified export is copied
+  unchanged (-c:a copy). audio_copy.validate_source() checks that file against its archived
+  receipts before it is used, and audio_copy.verify_copy() checks the copied packets before the
+  atomic replace; the proof is written to both receipts.
 """
 
 from __future__ import annotations
@@ -26,10 +34,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import audio_master as AM  # noqa: E402
 import timeline as TL  # noqa: E402
+from audio_copy import validate_source, verify_copy  # noqa: E402
+from naming import episode_filename  # noqa: E402
 from storage import project_dir  # noqa: E402
 from style import page  # noqa: E402
 
 FPS = 30
+SERIES_DOCS = HERE.parents[1] / "docs/media/series"
+# receipts of the four exports before the titled-cover fix, archived byte for byte
+AUDIO_COPY_ARCHIVE = SERIES_DOCS / "history" / "before-titled-covers"
 NODE = None
 
 
@@ -91,6 +104,23 @@ window.renderAt = t => {{
 }};"""  # noqa: E501
     html = page(body, script)
     return html.replace("</style>", CAPTION_CSS + "</style>", 1)
+
+
+ENTRANCES = ("fade", "rise", "left", "drop", "pop", "wipe", "draw")
+
+
+def opening_cover(svg):
+    """The opening cover is complete and readable from the very first decoded frame.
+
+    Every entrance reveal on the cover (title, method line, contents, series strip and the
+    right-hand picture) is made static, so frame 0 already shows the finished slide and it stays
+    readable for the whole cover narration. Layout and content are unchanged; later scenes keep
+    their reveals. The cover has no exit or dim animations; any left over is refused.
+    """
+    out = re.sub(r'\s*data-a="[\d.]+ [\d.]+ (?:' + "|".join(ENTRANCES) + ')"', "", svg)
+    if "data-a=" in out:
+        raise SystemExit("opening cover: a non-entrance animation remains; refusing to guess")
+    return out
 
 
 def frame_indices(svg, scene, camera=None):
@@ -297,6 +327,85 @@ def audio_receipt(args, ep, audio_parts, rep, final, rec):
     }
 
 
+def audio_copy_receipts(n, rec, proof, stage):
+    """Receipts for a video-only correction whose AAC track was copied from a verified export.
+
+    The audio checks were measured on that unchanged track in the earlier file; the copied packets
+    are identical (proof). The receipt names the new media as current and the earlier file as the
+    audio source, so the old media hash is never presented as the current one.
+    """
+    old_render = AUDIO_COPY_ARCHIVE / f"episode-{n}.render.json"
+    old_audio_path = AUDIO_COPY_ARCHIVE / f"episode-{n}.audio.json"
+    old = json.loads(old_render.read_text())
+    prior = json.loads(old_audio_path.read_text())
+    rel = lambda q: str(q.relative_to(HERE.parents[1]))  # noqa: E731
+    copy = {
+        "stage": stage,
+        "audio_source": {
+            "file": old["file"],
+            "sha256": old["sha256"],
+            "render_receipt": rel(old_render),
+            "audio_receipt": rel(old_audio_path),
+        },
+        "proof": proof,
+        "helper": "scripts/video_series/audio_copy.py (validate_source, verify_copy)",
+    }
+    rec.pop("audio_copied_from", None)  # superseded by the audio_copy proof
+    rec["audio_copy"] = copy
+    audio = {
+        "episode": n,
+        "media": rec["file"],
+        "media_sha256": rec["sha256"],
+        "final": prior["final"] and proof.get("audio_packets_unchanged") is True,
+        "audio_track": "copied unchanged (-c:a copy) from audio_copy.audio_source; not re-mastered",
+        "audio_copy": copy,
+        "checks_measured_on": (
+            "the identical AAC track inside audio_copy.audio_source.file; every field below "
+            "except media/media_sha256 is carried over from that file's audio receipt"
+        ),
+    }
+    for k, v in prior.items():
+        if k not in audio and k not in ("media", "media_sha256"):
+            audio[k] = v
+    audio["prior_media"] = prior["media"]
+    audio["prior_media_sha256"] = prior["media_sha256"]
+    return rec, audio
+
+
+def write_receipts(n, rec, audio=None):
+    if audio is not None:
+        (SERIES_DOCS / f"episode-{n}.audio.json").write_text(json.dumps(audio, indent=1) + "\n")
+    (SERIES_DOCS / f"episode-{n}.render.json").write_text(json.dumps(rec, indent=1) + "\n")
+
+
+def record_audio_copy(n):
+    """Post-render validation of an already exported --audio-from candidate (no re-encode)."""
+    rec = json.loads((SERIES_DOCS / f"episode-{n}.render.json").read_text())
+    media = project_dir("media_root", "series")
+    cand = media / Path(rec["file"]).name
+    old = json.loads((AUDIO_COPY_ARCHIVE / f"episode-{n}.render.json").read_text())
+    src = media / Path(old["file"]).name
+    if hashlib.sha256(cand.read_bytes()).hexdigest() != rec["sha256"]:
+        raise SystemExit(f"episode {n}: candidate differs from its render receipt; refusing")
+    proof = validate_source(
+        src,
+        AUDIO_COPY_ARCHIVE / f"episode-{n}.render.json",
+        AUDIO_COPY_ARCHIVE / f"episode-{n}.audio.json",
+        episode=n,
+        manifest_sha256=hashlib.sha256(TL.MANIFEST.read_bytes()).hexdigest(),
+        length_s=rec["length_s"],
+    )
+    proof = verify_copy(src, cand, proof, ffmpeg=TL.ffbin("ffmpeg"))
+    stage = (
+        "post-render validation: the same validate_source/verify_copy checks run on the already "
+        "exported file, without re-encoding; exports after this change run them before using the "
+        "source and before the atomic replace"
+    )
+    rec, audio = audio_copy_receipts(n, rec, proof, stage)
+    write_receipts(n, rec, audio)
+    print(json.dumps({"episode": n, "file": rec["file"], "proof": proof}, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("n", type=int)
@@ -311,6 +420,17 @@ def main():
         action="store_true",
         help="capture frames, master the audio and run the PCM gates; write no media and no receipt",  # noqa: E501
     )
+    ap.add_argument(
+        "--audio-from",
+        default="",
+        help="copy the AAC stream unchanged (-c:a copy) from this already verified episode MP4 in "
+        "media_root/series instead of mastering again; used for the first-frame fix",
+    )
+    ap.add_argument(
+        "--record-audio-copy",
+        action="store_true",
+        help="validate an already exported --audio-from file (audio_copy) and write its receipts",
+    )
     ap.add_argument("--target", type=float, default=AM.TARGET_LUFS, help="mastering target (LUFS)")
     ap.add_argument(
         "--target-justification",
@@ -318,6 +438,8 @@ def main():
         help="required when --target differs from -18: the measured series-wide reason",
     )
     args = ap.parse_args()
+    if args.record_audio_copy:
+        return record_audio_copy(args.n)
     if args.target != AM.TARGET_LUFS and not args.target_justification:
         raise SystemExit(
             "a non-default mastering target needs --target-justification (series-wide measurement)"
@@ -343,6 +465,8 @@ def main():
         if isinstance(obj, tuple):  # (svg, camera keys)
             obj, camera = obj
         svg = obj if isinstance(obj, str) else (obj.check() or obj.svg())
+        if sc is ep["scenes"][0]:
+            svg = opening_cover(svg)
         html = scene_html(svg, sc, camera)
         h = hashlib.sha256(html.encode()).hexdigest()[:12]
         hp = build / f"{sc['id']}.html"
@@ -391,7 +515,10 @@ def main():
     (work / "video.txt").write_text("\n".join(concat) + "\n")
     final_audio = not any(sc["pending"] for sc, _ in audio_parts)
     master_rep = None
-    if final_audio:
+    audio_src = out_dir / args.audio_from if args.audio_from else None
+    if audio_src is not None and not (final_audio and audio_src.is_file()):
+        raise SystemExit(f"--audio-from needs all clips and an existing file: {audio_src}")
+    if final_audio and audio_src is None:
         # whole clips, one static gain each, placed at their measured timeline positions; scene slots are  # noqa: E501
         # the exact frame-quantized lengths (24000 Hz / 30 fps = 800 samples per frame)
         spf = AM.SR // FPS
@@ -449,11 +576,13 @@ def main():
             ffmpeg("-f", "lavfi", "-t", f"{length:.6f}", "-i", "anullsrc=r=24000:cl=mono", wav)
         pieces.append(f"file '{wav}'")
     (work / "audio.txt").write_text("\n".join(pieces) + "\n")
-    audio_input = (
-        ["-i", master_wav]
-        if final_audio
-        else ["-f", "concat", "-safe", "0", "-i", work / "audio.txt"]
-    )
+    if audio_src is not None:
+        audio_input = ["-i", audio_src]
+    elif final_audio:
+        audio_input = ["-i", master_wav]
+    else:
+        audio_input = ["-f", "concat", "-safe", "0", "-i", work / "audio.txt"]
+    audio_codec = ["-c:a", "copy"] if audio_src is not None else ["-c:a", "aac", "-b:a", "160k"]
     meta = [";FFMETADATA1", f"title=RESUM_FLEX Episode {args.n}: {ep['title']}"]
     t = 0.0
     chapters = []
@@ -470,8 +599,18 @@ def main():
         )
         t += length
     (work / "chapters.txt").write_text("\n".join(meta) + "\n")
+    copy_proof = None
+    if audio_src is not None:  # verify the source against its archived receipts before using it
+        copy_proof = validate_source(
+            audio_src,
+            AUDIO_COPY_ARCHIVE / f"episode-{args.n}.render.json",
+            AUDIO_COPY_ARCHIVE / f"episode-{args.n}.audio.json",
+            episode=args.n,
+            manifest_sha256=hashlib.sha256(TL.MANIFEST.read_bytes()).hexdigest(),
+            length_s=round(t, 3),
+        )
     pending = any(sc["pending"] for sc, _ in audio_parts)
-    name = f"episode-{args.n}{'-PREVIEW' if pending else ''}.mp4"
+    name = episode_filename(args.n, preview=pending)
     out = out_dir / name
     part = out_dir / (name[:-4] + ".part.mp4")  # atomic export: never break a shared link
     part.unlink(missing_ok=True)
@@ -501,10 +640,7 @@ def main():
         "medium",
         "-crf",
         "18",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "160k",
+        *audio_codec,
         "-t",
         f"{t:.3f}",
         "-movflags",
@@ -513,7 +649,13 @@ def main():
     )
     probe = validate(part, t, len(chapters))
     final_checks = None
-    if final_audio:
+    if copy_proof is not None:  # copied packets must equal the verified source before publishing
+        try:
+            copy_proof = verify_copy(audio_src, part, copy_proof, ffmpeg=TL.ffbin("ffmpeg"))
+        except ValueError as e:
+            part.unlink(missing_ok=True)
+            raise SystemExit(f"episode {args.n}: {e}; canonical file unchanged") from e
+    if final_audio and audio_src is None:
         final_checks = AM.verify_final_media(part, master_rep, args.target, master_wav)
         failed = [k for k, v in final_checks["checks"].items() if v is False]
         if failed:
@@ -545,7 +687,15 @@ def main():
         "scenes": scene_rec,
         "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",  # noqa: E501
     }
-    if final_audio:
+    if audio_src is not None:
+        rec["audio_receipt"] = f"docs/media/series/episode-{args.n}.audio.json"
+        rec, audio = audio_copy_receipts(
+            args.n, rec, copy_proof, "atomic guard: checked before use and before replacement"
+        )
+        write_receipts(args.n, rec, audio)
+        print(json.dumps(rec, indent=1))
+        return
+    elif final_audio:
         rec["audio_receipt"] = f"docs/media/series/episode-{args.n}.audio.json"
         audio = audio_receipt(args, ep, audio_parts, master_rep, final_checks, rec)
         (HERE.parents[1] / "docs/media/series" / f"episode-{args.n}.audio.json").write_text(

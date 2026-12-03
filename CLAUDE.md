@@ -237,3 +237,10 @@ bindings only and is never an execution registry. After changing documented
 routes or contracts, run `python3 scripts/build_study_capability_reference.py` to rebuild
 the detailed reference, then use `--check` to verify binding
 and generated-text consistency. Review the hand-written overview separately.
+
+Video delivery filenames are defined in `scripts/video_series/naming.py`: include both the
+series episode number and the explicit title. Keep producer receipt names (`episode-N.render.json`
+and `episode-N.audio.json`) stable; their file references identify the actual named MP4.
+Current download instructions live in `docs/media/series/README.md`.
+For video-only corrections, `scripts/video_series/audio_copy.py` checks the original verified
+receipts and exact copied audio packets before publication; it does not synthesize or remaster audio.

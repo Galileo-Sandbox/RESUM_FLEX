@@ -3,12 +3,17 @@
 **Status: complete. All four episodes are exported and pass every automated gate.** The audio gates of
 Episodes 1 and 4 were independently reviewed and passed (see "Review" below).
 
+Each episode opens on the complete first slide from frame zero, and each filename
+includes its title. The [delivery correction review](../../evidence/video-series/reviews/titled-cover-review.md)
+records the first-frame inspection and checks that the original audio, chapter times
+and episode lengths are preserved.
+
 | Episode | Canonical file | Length | sha256 (prefix) |
 |---|---|---|---|
-| 1 · Surrogate Modelling and Optimization | `episode-1.mp4` | 5:51.200 (351.200 s) | `2ab6e43e03fd` |
-| 2 · The Liquid-Argon Optical Map | `episode-2.mp4` | 8:54.233 (534.233 s) | `5c2281cd1704` |
-| 3 · Read the Results, Decide What to Try Next | `episode-3.mp4` | 2:55.567 (175.567 s) | `b737c9674c04` |
-| 4 · Work with the Research Agent | `episode-4.mp4` | 5:04.300 (304.300 s) | `538ac06efd57` |
+| 1 · Surrogate Modelling and Optimization | `episode-1-surrogate-modelling-and-optimization.mp4` | 5:51.200 (351.200 s) | `c24b2695633d` |
+| 2 · The Liquid-Argon Optical Map | `episode-2-liquid-argon-optical-map.mp4` | 8:54.233 (534.233 s) | `774408d1bb6d` |
+| 3 · Read the Results, Decide What to Try Next | `episode-3-read-the-results-decide-what-to-try-next.mp4` | 2:55.567 (175.567 s) | `afdea892dd49` |
+| 4 · Work with the Research Agent | `episode-4-work-with-the-research-agent.mp4` | 5:04.300 (304.300 s) | `9fdfabdde4bc` |
 
 Total length: 22:45.3. Full hashes, scene frame counts and source hashes are in `episode-N.render.json`; the
 audio evidence is in `episode-N.audio.json`.
@@ -43,11 +48,12 @@ source commit `7f9642a`. The reviewed file hashes match that commit: `audio_mast
   `raw_pauses_within_50ms` is false). It also records the accepted evidence: gate-threshold instability of
   the pause detector, with one frame +0.02 dB above the gate in the WAV and −0.07 dB in the final AAC, and the
   speech edge at 25.79 s in both.
-- **Episodes 2–4:** re-verified under the same rule without re-encoding. MP4 and mastered WAV are unchanged,
-  with 0 accepted moves.
+- **Episodes 2–4:** the original audio delivery was re-verified under the same rule, with 0 accepted moves.
+  The current cover correction copies those verified AAC packets without re-encoding the audio.
 - These are automated level and timing checks. **No listening test is claimed.**
 
-**Browser playback** ([browser-playback.json](browser-playback.json), PRODUCTION.md Milestone 10):
+**Browser playback** ([browser-playback.json](browser-playback.json); the earlier delivery is archived
+in [history/before-titled-covers/](history/before-titled-covers/)):
 - **Firefox 161:** all four files pass. Each loads, plays (muted) with advancing time and decoded frames, has an
   audio track, seeks to a plot frame with its burned-in caption visible, and raises no MediaError. There is
   no subtitle track.
@@ -59,6 +65,27 @@ source commit `7f9642a`. The reviewed file hashes match that commit: `audio_mast
 - To print the folder from a checkout:
   `python -c "import sys; sys.path.insert(0, 'scripts/video_series'); from storage import project_dir; print(project_dir('media_root', 'series'))"`
 - Check any copy against the `sha256` in `episode-N.render.json`.
+
+Each filename includes the episode number and its title. On your local computer, use the
+following template, replacing `SERVER` with your SSH host and `/path/to/media` with the
+configured `media_root`:
+
+```bash
+mkdir -p ~/Downloads/resum-videos
+scp \
+  'SERVER:/path/to/media/series/episode-1-surrogate-modelling-and-optimization.mp4' \
+  'SERVER:/path/to/media/series/episode-2-liquid-argon-optical-map.mp4' \
+  'SERVER:/path/to/media/series/episode-3-read-the-results-decide-what-to-try-next.mp4' \
+  'SERVER:/path/to/media/series/episode-4-work-with-the-research-agent.mp4' \
+  ~/Downloads/resum-videos/
+```
+
+The explicit paths exclude previews and older exports. The filenames are identical on
+every deployment; only the host and configured media directory change.
+
+**Earlier deliveries:**
+- the original four-episode files named only `episode-N.mp4`, with their receipts preserved in
+  [history/before-titled-covers/](history/before-titled-covers/); the current titled files replace them;
 
 **Historical, not part of this series:**
 - the earlier silent, watermarked previews (`episode-N-PREVIEW.mp4` in the same folder, records in
@@ -118,7 +145,7 @@ any clip is missing; `--allow-preview` makes a silent, watermarked preview inste
   (`limit_need.py calm`; PRODUCTION.md Milestone 8a).
 
 **Export gate:** the MP4 is written to `.part.mp4` and checked. Only then does it replace
-`episode-N.mp4`. The checks:
+`episode-N-title.mp4`. The checks:
 - video: ffprobe (1920×1080, audio stream, no subtitle track, length, chapter count);
 - the limited WAV: integrated target ± 0.5 LUFS, true peak ≤ −1.5 dBTP, every clip within ±1 LU, pauses
   within 20 ms;
