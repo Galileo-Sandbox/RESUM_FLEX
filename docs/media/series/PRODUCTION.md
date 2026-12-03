@@ -364,7 +364,8 @@ No credential access and no API request. The manifest (9ed0bad3…) and ledger (
   - Final path: `audio_master.master` with one static gain per whole clip into exact frame-quantized slots
     (800 samples/frame), then the episode true-peak limiter.
   - Gates: limited-WAV checks, then `verify_final_media` on the AAC decoded from the `.part.mp4`
-    (−18 ± 0.5 LUFS, ≤ −1.5 dBTP, clips ±1 LU, zero-lag alignment, pauses within 50 ms).
+    (−18 ± 0.5 LUFS at that time, historical; the final series uses −20 LUFS, Milestone 8a; ≤ −1.5 dBTP,
+    clips ±1 LU, zero-lag alignment, pauses within 50 ms).
     Atomic replace follows. On failure the canonical file is unchanged and the `.part` is removed.
   - A non-default target needs `--target-justification`.
   - Writes the portable `episode-N.audio.json` receipt next to `episode-N.render.json`.
@@ -468,7 +469,7 @@ No credential access and no API request. The manifest (9ed0bad3…) and ledger (
   completed, 1 failed), $19.00 reserved of $20.00. The fallback measurement re-run on all 27 clips is
   unchanged (1.02% at −18 LUFS; 0.23% and 3.5 dB at −20).
 
-## Milestone 8c: Episode 4 exported; final-AAC pause contract for gate-marginal frames (under review)
+## Milestone 8c: Episode 4 exported; final-AAC pause contract for gate-marginal frames (reviewed: PASS, see Milestone 9)
 Root authorized this scope: keep PCM strict at 20 ms; at the AAC stage, tell codec quiet-noise behaviour
 apart from actual trimming. There is no blanket waiver, and every raw crossing is preserved.
 
@@ -594,3 +595,47 @@ makes no listening claim.
 
 **E1 preparation:** `episode.py 1 --prepare` captures all frames, masters the audio and runs the PCM gates,
 writing no media and no receipt. The export can then start immediately after the reviewer's PASS.
+
+## Milestone 9: independent review PASS; Episode 1 exported; series complete
+- **Review:** `review-final-audio-closeout.md` by an independent Claude Opus 5.5 session (`5b13ba46`).
+  - Verdict: **PASS** (source and evidence) for the Episode 1 final-AAC pause contract and the Episode 4
+    deadband record-keeping.
+  - Bound to commit `7f9642a`. The reviewed full hashes match it: `audio_master.py` `45079e24…`,
+    `episode.py` `02a23fee…`, `tests/test_video_series_master.py` `158fb87d…`, `audio-plan.md` `1be7e85c…`.
+  - The reviewer's non-blocking notes are addressed here: the 8c label is closed, and the old −18 LUFS
+    wording in Milestone 7 is marked historical.
+- **Episode 1 export:** from the reviewed source, unchanged, with `--target -20` and the same justification.
+  - Result: `episode-1.mp4`, 351.200 s, sha256 `2ab6e43e03fdf7db7b8df1b44ef0c8cfd8fa80ac3b8c5cab927ea84295ed44b1`.
+  - Mastered WAV: one limiter pass, no deadband, −1.9 dBTP; every PCM pause within the strict 20 ms.
+  - Final AAC: −20.1 LUFS, −1.7 dBTP, LRA 4.9 LU, clip spread 0.2 LU, zero lag, all checks true.
+  - **Raw result kept:** `raw_pauses_within_50ms` is false. e1-cnp pause 9 ends 110 ms later in the AAC
+    (25.66 → 25.77 s).
+  - **Accepted as gate-threshold instability of the pause detector:**
+    - one switched frame at 25.66 s, +0.02 dB relative to the gate in the WAV and −0.07 dB in the final AAC
+      (the earlier standalone diagnostic encode measured −0.48 dB);
+    - speech edge at 25.79 s in both;
+    - speech complete in all five clips (largest speech-frame change 0.59 dB; speech at least 5.85 dB above
+      the gate);
+    - `accepted_gate_marginal_moves` = 1. Every other clip is within the raw 50 ms.
+- **Decoded frames I looked at personally** (`proofs_root/series-final/e1/`): cover and agenda, longest
+  (two-line) caption, CNP map and residual, MFGP plot with legend, IVR plot with picks and variance bars,
+  and the outro.
+  - Captions are inside the bottom safe area; the "grid error" pill has its padding.
+  - ffprobe: video, audio and a chapter data track; no subtitle stream.
+- **Series complete:**
+
+  | Episode | Length | sha256 |
+  |---|---|---|
+  | E1 | 351.200 s | `2ab6e43e03fd…` |
+  | E2 | 534.233 s | `5c2281cd1704…` |
+  | E3 | 175.567 s | `b737c9674c04…` |
+  | E4 | 304.300 s | `538ac06efd57…` |
+
+  Total 1365.300 s. All are −20 LUFS. Episodes 2–4 were not re-encoded.
+- **Not established:**
+  - **Listening:** no human or automated listening judgement of calmness, naturalness or of the 0.3–0.8 dB
+    AAC lowering of soft lead-ins.
+  - **Caption timing:** caption switches sit on pauses measured in the audio, without speech recognition, so
+    a switch could fall one sentence early or late.
+  - **Playback:** the checks are decoded-frame inspection and ffprobe stream checks. Player playback on
+    other surfaces is left to the independent cross-surface check.

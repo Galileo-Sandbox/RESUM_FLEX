@@ -182,5 +182,6 @@ S1 does not save recoverable notebook/model stages. If interrupted, inspect its
 failed notebook, then explicitly start a new output directory if you want a
 repeat. It has no LAr-style frozen HF final test; its analytical-grid and coverage
 roles remain unchanged. See [operation boundaries](study-plugins.md) and the
-[framework overview](media/framework-overview.md) for how both examples share
-independent skills while keeping their scientific protocols separate.
+[four-episode video series](media/series/README.md) for how both examples share
+independent skills while keeping their scientific protocols separate. The earlier
+single [framework overview](media/framework-overview.md) remains as a historical video.

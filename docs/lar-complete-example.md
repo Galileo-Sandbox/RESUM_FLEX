@@ -133,6 +133,7 @@ qualification, a continuous field map, or a fair comparison to models trained on
 LF2 plus HF. Test results never feed back into this study's exploration loop.
 For new test-informed research, document a new study and independent confirmation.
 
-The [framework overview](media/framework-overview.md) covers both examples.
+The [four-episode video series](media/series/README.md) covers both examples; the earlier single
+[framework overview](media/framework-overview.md) remains as a historical video.
 The [verification guide](release-verification.md) maps commands and video claims
 to actual artifacts and records the supported boundaries.

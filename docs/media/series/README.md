@@ -1,40 +1,64 @@
 # RESUM_FLEX video series (four episodes)
 
-**Status: in production, not final (3 of 4 episodes exported).** All 27 narration clips exist in the
-adopted calm voice ([audio-profile.json](audio-profile.json): stock `sage`, `gpt-4o-mini-tts-2025-03-20`) and
-validate against the ledger ([clip-cache-manifest.json](clip-cache-manifest.json): 27/27; 28 attempts, one failed and
-retried once by root; $19.00 reserved of $20.00). The approved request manifest
-([narration-manifest.json](narration-manifest.json), sha256 `785f0cd6…`) stays frozen as approved: it lists
-the requests, while the clip-cache manifest records the 27 validated files. Each audio receipt carries both
-in `narration_provenance`. The six older brisk clips are not reused.
+**Status: complete. All four episodes are exported and pass every automated gate.** The audio gates of
+Episodes 1 and 4 were independently reviewed and passed (see "Review" below).
 
-| Episode | Canonical file | Length | State |
+| Episode | Canonical file | Length | sha256 (prefix) |
 |---|---|---|---|
-| 1 | `episode-1.mp4` | ≈5:51 (timeline) | **not exported**: awaiting independent review of the final-AAC pause contract (PRODUCTION.md Milestone 8c) |
-| 2 | `episode-2.mp4` | 8:54.233 (534.233 s) | final; all gates passed |
-| 3 | `episode-3.mp4` | 2:55.567 (175.567 s) | final; all gates passed |
-| 4 | `episode-4.mp4` | 5:04.300 (304.300 s) | final; all gates passed (strict tolerances; limiter deadband retry, Milestone 8c) |
+| 1 · Surrogate Modelling and Optimization | `episode-1.mp4` | 5:51.200 (351.200 s) | `2ab6e43e03fd` |
+| 2 · The Liquid-Argon Optical Map | `episode-2.mp4` | 8:54.233 (534.233 s) | `5c2281cd1704` |
+| 3 · Read the Results, Decide What to Try Next | `episode-3.mp4` | 2:55.567 (175.567 s) | `b737c9674c04` |
+| 4 · Work with the Research Agent | `episode-4.mp4` | 5:04.300 (304.300 s) | `538ac06efd57` |
 
-**Chapter start times (exported episodes):**
-- Episode 2: 0:00 Cover · 0:17.4 Question · 1:05.2 Hit records vs detected photons · 2:01.2 Model ·
+Total length: 22:45.3. Full hashes, scene frame counts and source hashes are in `episode-N.render.json`; the
+audio evidence is in `episode-N.audio.json`.
+
+**Chapter start times:**
+- **Episode 1:** 0:00 Cover · 0:34.4 Events and rates · 1:28.5 CNP · 2:46.0 MFGP · 4:02.8 Active learning with IVR.
+- **Episode 2:** 0:00 Cover · 0:17.4 Question · 1:05.2 Hit records vs detected photons · 2:01.2 Model ·
   2:58.0 Data · 4:04.2 Checks · 5:24.7 Result · 6:48.6 Uncertainty · 7:58.8 What was checked.
-- Episode 3: 0:00 Cover · 0:14.3 Baseline · 0:54.9 One change · 1:39.7 Fair comparison · 2:00.3 What changed.
-- Episode 4: 0:00 Cover · 0:14.4 Turn 1 · 0:54.5 Turn 2 · 1:23.4 Turn 3 · 1:47.2 Turn 4 · 2:16.6 Capabilities ·
+- **Episode 3:** 0:00 Cover · 0:14.3 Baseline · 0:54.9 One change · 1:39.7 Fair comparison · 2:00.3 What changed.
+- **Episode 4:** 0:00 Cover · 0:14.4 Turn 1 · 0:54.5 Turn 2 · 1:23.4 Turn 3 · 1:47.2 Turn 4 · 2:16.6 Capabilities ·
   3:49.9 Responsibilities · 4:23.4 Get started.
 
-**Retrieving the files:** the MP4s are not in Git. They live in `media_root/series/` of the machine-local,
-ignored `storage.local.toml`. `python -c "import sys; sys.path.insert(0, 'scripts/video_series'); from
-storage import project_dir; print(project_dir('media_root', 'series'))"` prints the folder. Check a copy
-against the `sha256` in `episode-N.render.json`.
+**Narration and audio:**
+- All 27 scenes are narrated by the stock `sage` voice (`gpt-4o-mini-tts-2025-03-20`) with the adopted calm
+  instructions ([audio-profile.json](audio-profile.json)). Every clip is one whole recording at natural speed.
+- **Approved request manifest vs clip cache:**
+  - The approved request manifest ([narration-manifest.json](narration-manifest.json), sha256 `785f0cd6…`) is
+    frozen exactly as approved before synthesis. It lists the 27 requests; it was not regenerated afterwards.
+  - The completed clip cache is recorded separately in [clip-cache-manifest.json](clip-cache-manifest.json):
+    27/27 clips valid, each one's bytes matching its ledger entry.
+- **Budget:** 28 attempts, 27 completed and 1 failed (`e4-start`, retried once by root). Reserved **$19.00** of
+  the $20.00 authorized.
+- **Loudness:** all four episodes are mastered to **−20 LUFS**, the audio plan's documented fallback (at −18,
+  the calm clips needed limiting on more than 1% of speech blocks). True peak is at most −1.5 dBTP.
+- Each audio receipt records all of this in `narration_provenance` and `mastering.target_justification`.
 
-**Not to be confused with:**
+**Review:** the audio gates were reviewed by an independent Claude Opus 5.5 session (`5b13ba46`) against
+source commit `7f9642a`. The reviewed file hashes match that commit: `audio_master.py` `45079e24…`,
+`episode.py` `02a23fee…`, `tests/test_video_series_master.py` `158fb87d…`, `audio-plan.md` `1be7e85c…`.
+- **Verdict: PASS** for the Episode 1 final-AAC pause rule and the Episode 4 limiter deadband.
+- **Episode 1:** its receipt keeps the raw result (one pause end in e1-cnp moved 110 ms, 25.66 → 25.77 s, so
+  `raw_pauses_within_50ms` is false). It also records the accepted evidence: gate-threshold instability of
+  the pause detector, with one frame +0.02 dB above the gate in the WAV and −0.07 dB in the final AAC, and the
+  speech edge at 25.79 s in both.
+- **Episodes 2–4:** re-verified under the same rule without re-encoding. MP4 and mastered WAV are unchanged,
+  with 0 accepted moves.
+- These are automated level and timing checks. **No listening test is claimed.**
+
+**Retrieving the files:**
+- The MP4s are not in Git. They live in `media_root/series/` under the scratch root named in the
+  machine-local, ignored `storage.local.toml`.
+- To print the folder from a checkout:
+  `python -c "import sys; sys.path.insert(0, 'scripts/video_series'); from storage import project_dir; print(project_dir('media_root', 'series'))"`
+- Check any copy against the `sha256` in `episode-N.render.json`.
+
+**Historical, not part of this series:**
 - the earlier silent, watermarked previews (`episode-N-PREVIEW.mp4` in the same folder, records in
-  [history/](history/)), which are historical evidence of the visuals only;
-- the earlier single combined movie (`docs/media/framework-overview.mp4`), which remains the historical
-  release.
-
-The final files will be `media_root/series/episode-1.mp4` … `episode-4.mp4`, each with
-`episode-N.render.json` (video) and `episode-N.audio.json` (audio) receipts in this folder.
+  [history/](history/)), which are evidence of the visuals only;
+- the earlier single combined movie ([../framework-overview.md](../framework-overview.md)), which remains the
+  historical overview.
 
 Every visual was authored and rendered by Claude Opus 5.5. Production details, review corrections and
 hashes are in [PRODUCTION.md](PRODUCTION.md). The authoritative spoken and caption text is
@@ -133,7 +157,12 @@ gain.
 
 `tts_execute.py` runs only with the approved manifest hash and an approval reference. It reads the
 machine-local credential file inside its transport and passes it to `curl` through stdin; the key never
-enters arguments, environment, logs or the author session. Budget: $13.40 already reserved plus
-27 × $0.20 = **$18.80** of the $20.00 authorized, with each attempt recorded in
-`media_root/series-audio/cost-ledger.json` before its request. Do not run `narration.py` while synthesis
-is in progress: recording the new clips as cached would change the approved manifest hash.
+enters arguments, environment, logs or the author session.
+
+**Budget:** the plan was $13.40 already reserved plus 27 × $0.20 = $18.80 of the $20.00 authorized. The
+actual result was 28 attempts (one failed clip retried once), so **$19.00** is reserved. Each attempt is
+recorded in `media_root/series-audio/cost-ledger.json` before its request.
+
+Synthesis is finished. Do not regenerate the approved manifest with `narration.py`: recording the clips as
+cached would change its approved hash. The clip cache is documented by `validate_clips.py` →
+[clip-cache-manifest.json](clip-cache-manifest.json).
