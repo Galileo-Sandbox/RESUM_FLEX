@@ -40,7 +40,7 @@ NERSC permission and a working SSH login.
 [Independent operations and architecture](docs/study-plugins.md) ·
 [Verify the release](docs/release-verification.md)
 
-![Independent study operations](docs/figures/capabilities.png)
+![Framework and study skills](docs/figures/capabilities.png)
 
 Codex and Claude Code discover the same checkout skills. Inspection, diagnosis,
 comparison, proposals, execution, recovery, selection and export are separate
