@@ -43,3 +43,18 @@ python scripts/smoke.py
 ```
 
 Use `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1` when rerunning these checks.
+
+## Independent source review
+
+The [final independent Claude Opus 5.5 review](caption-final-close.md) reports PASS
+with no remaining blocker. Its four source hashes match this release. The reviewer
+independently reran the 28 pause-contract tests and checked the updated Episode 2
+audio record. This was a source and evidence review, not a listening assessment.
+The earlier conditional reviews describe intermediate work and are not the final
+verdict.
+
+The [final browser check](../../../media/series/browser-playback.json) binds all four current media hashes.
+Firefox 161 loaded, played and sought through each file with audio present and no
+player error. This is a muted playback check, not a listening assessment. The
+local Chromium build lacks H.264/AAC support; its recorded unsupported-codec
+failures are retained and are not counted as successful playback.

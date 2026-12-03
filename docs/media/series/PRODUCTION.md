@@ -711,3 +711,9 @@ spoken-word coverage at the actual audio placement offsets, and compares one
 actual decoded MP4 frame for every caption card. This does not claim every-frame
 OCR or a full human listening review. Final hashes and chapter times must come
 from the current producer receipts, not the earlier diagnostic records.
+
+The [independent final source review](../../evidence/video-series/reviews/caption-final-close.md)
+reports PASS with no remaining blocker. Its recorded source hashes match the
+release; it independently reran 28 pause-contract cases and inspected the updated
+Episode 2 receipt. The [release checks](../../evidence/video-series/reviews/caption-release-checks.md)
+record the broader 80-case regression suite and independent caption evidence.

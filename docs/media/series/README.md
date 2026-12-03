@@ -81,7 +81,10 @@ verification.
 
 Every visual and final video export was produced by an actual Claude Opus 5.5
 session. Codex handles the independent checks, documentation and release workflow.
-The production history is in [PRODUCTION.md](PRODUCTION.md).
+The [release checks](../../evidence/video-series/reviews/caption-release-checks.md)
+and [independent source review](../../evidence/video-series/reviews/caption-final-close.md)
+record the final tests and their limits. The production history is in
+[PRODUCTION.md](PRODUCTION.md).
 
 **Retrieving the files:**
 - The MP4s are not in Git. They live in `media_root/series/` under the scratch root named in the
@@ -153,3 +156,9 @@ production options.
 The frozen TTS request manifest must not be regenerated to mark clips as cached.
 The separate cache manifest records those existing clips. Replaying alignment or
 rendering uses local audio and does not require a new speech API request.
+
+The [final browser check](browser-playback.json) binds all four current media hashes.
+Firefox 161 loaded, played and sought through each file with audio present and no
+player error. This is a muted playback check, not a listening assessment. The
+local Chromium build lacks H.264/AAC support; its recorded unsupported-codec
+failures are retained and are not counted as successful playback.
