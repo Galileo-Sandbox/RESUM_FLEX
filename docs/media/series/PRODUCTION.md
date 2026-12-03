@@ -308,3 +308,45 @@ approved. The rejected injection wrapper is unused.
 - **Hashes:** tts_execute.py ee533969…, credential.py a1370b02…, test cfefd20d…, manifest 9ed0bad3….
   Previews unchanged: E1 dce2e0e1…, E2 4cb78015…, E3 242ee4d9…, E4 c8a1534a…. study-capability-map.svg
   54e9d9d7….
+
+## Milestone 6: audio analysis and narration plan (no synthesis)
+No credential access and no API request. The manifest (9ed0bad3…) and ledger (448e6e3f…) are unchanged.
+
+- **Measured with ffmpeg/ffprobe only:** all 57 existing Sage clips, every one made with the old
+  "brisk, lively" instruction (sha256 1c349290…).
+  - Clip-to-clip integrated loudness spread: 6.1 LU in the old movie, 4.3 LU in the 6 planned reuse
+    clips. Within-clip short-term spread is about 3–4 LU.
+  - True peak ≤ −3.8 dBTP; peak-to-loudness ratio 16.9–22.4 dB; median rate 13.5–14 chars/s.
+  - 38 clips are under 10 s, so their LRA is unreliable.
+- **Candidate delivery instructions** (calm, colleague-level, no promotional or theatrical energy) are in
+  `docs/media/series/audio-profile.json`. Their sha256 is 2b08e174…; the stock Sage voice and model are
+  unchanged.
+- **Mastering:** `scripts/video_series/audio_master.py` applies per-clip static gain to −18 LUFS, then a
+  4× true-peak limiter at −2 dBTP for a −1.5 dBTP ceiling, then verification. A prototype on the 13
+  old-movie clips:
+  - −27.5 → −18.2 LUFS (−18.3 after AAC); clip spread 6.1 → 0.2 LU; LRA 7.2 → 4.1 LU;
+  - true peak −1.7 dBTP (−1.5 after AAC); sample-exact duration; pauses unchanged;
+  - 0.93% of samples reduced by more than 1 dB.
+- **Target choice data:** `limit_need.json`. Plan and reuse options: `docs/media/series/audio-plan.md`.
+  Dry run `audio_plan.py`: 27 new calm-style requests (16,278 characters), $13.40 → $18.80, $1.20
+  headroom (6 retries). The 21-new / 6-reused plan is superseded, pending production review.
+- **Reports:** `proofs_root/series-audio-analysis/` holds clip-loudness.{md,json}, limit-need.json,
+  prototype-master-18.json, audio-plan-dryrun.json, and the prototype .wav/.m4a.
+- **Hashes:** audio_analysis.py cced14e6…, audio_master.py c911daf9…, audio_plan.py 1b9bab30…, limit_need.py 487dab3a…, docs/media/series/audio-profile.json d2ddc6f0…, docs/media/series/audio-plan.md 4fdf3555….
+
+## Milestone 6a: measured pause scope and shared budget rule (no synthesis)
+- **audio_master.py:** pauses are now checked in two stages.
+  - After gain: exact match.
+  - In the written, limited WAV: per clip, at the gain-shifted −45 dBFS threshold, with the same count
+    and every boundary within PAUSE_TOL_S = 0.02 s (two 10 ms frames; float-safe comparison).
+  - Prototype: 224/224 pauses kept. 3 clips show 10–20 ms boundary shifts, the largest 20 ms in e1-mfgp,
+    where the limiter release dims the onset of the next word. All checks pass, duration is
+    sample-exact, I −18.2 LUFS, TP −1.7 dBTP.
+- **budget.py (new):** the plan's reservation counts the historical ledger plus any series-executor
+  ledger attempts, using each attempt's reserved_usd. audio_plan.py uses it. Fake-ledger tests show
+  agreement with tts_execute.reserved_total() and rejection of a changed historical ledger.
+  - Dry run unchanged: $13.40 reserved, 0 series attempts, 27 new requests, $18.80, $1.20 headroom.
+  - No real ledger was modified (historical 448e6e3f…; no series ledger exists).
+- **Tests:** 22 fake-fixture tests pass (budget 5, credential and MP3 17). ruff is clean.
+- Candidate instructions are not adopted; the manifest (9ed0bad3…) is unchanged.
+- **Hashes:** audio_master.py 5ebd185c…, audio_plan.py 89b2c8d3…, budget.py 5e353867…, tts_execute.py ee533969…, tests/test_video_series_budget.py 63385963…, tests/test_video_series_credential.py cfefd20d…, docs/media/series/audio-plan.md 57a9d183…, prototype-master-18.json bd19992d…, audio-plan-dryrun.json 3d0c9317….
