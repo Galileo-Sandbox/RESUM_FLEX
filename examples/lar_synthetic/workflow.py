@@ -50,7 +50,10 @@ def source_identity(output: Path) -> dict:
             .is_relative_to(Path(runtime["framework"]["path"]).resolve())
         ):
             raise RuntimeError(f"Wrong framework import: {module.__file__}")
-    if "environment" in runtime and Path(sys.prefix) != Path(runtime["environment"]["path"]):
+    if (
+        "environment" in runtime
+        and Path(sys.prefix).resolve() != Path(runtime["environment"]["path"]).resolve()
+    ):
         raise RuntimeError("Wrong runtime environment prefix")
     return {
         "sources": runtime,

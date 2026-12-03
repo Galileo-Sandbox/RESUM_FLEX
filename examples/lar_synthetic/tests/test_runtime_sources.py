@@ -116,6 +116,36 @@ def test_source_mode_inherits_and_rejects_substitution(tmp_path, monkeypatch):
         bootstrap.resolve_mode(None, tmp_path, tmp_path)
 
 
+@pytest.mark.parametrize("record_alias", [False, True])
+def test_source_identity_accepts_runtime_alias_but_rejects_other_environment(
+    tmp_path, monkeypatch, record_alias
+):
+    import legend_optical_map_ml
+    import workflow
+
+    import schemas.data_models
+
+    environment = tmp_path / "scratch/environment"
+    environment.mkdir(parents=True)
+    alias = tmp_path / "outputs"
+    alias.symlink_to(environment, target_is_directory=True)
+    runtime = {
+        "framework": {"path": str(Path(schemas.data_models.__file__).resolve().parents[1])},
+        "application": {"path": str(Path(legend_optical_map_ml.__file__).resolve().parent)},
+        "environment": {"path": str(alias if record_alias else environment)},
+    }
+    (tmp_path / "runtime.json").write_text(json.dumps(runtime))
+    prefix = str(environment if record_alias else alias)
+    monkeypatch.setattr(sys, "prefix", prefix)
+    assert workflow.source_identity(tmp_path)["sys_prefix"] == prefix
+
+    other = tmp_path / "other-environment"
+    other.mkdir()
+    monkeypatch.setattr(sys, "prefix", str(other))
+    with pytest.raises(RuntimeError, match="Wrong runtime environment prefix"):
+        workflow.source_identity(tmp_path)
+
+
 def test_ignored_python_source_is_also_rejected(tmp_path):
     root = source_repo(tmp_path)
     (root / ".gitignore").write_text("injected.py\n")
