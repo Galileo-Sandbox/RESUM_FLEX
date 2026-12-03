@@ -129,6 +129,14 @@ Comparing its numbers to her full benchmark as a model ranking would be invalid.
 The independent check joins raw vertex IDs to unique optical-hit IDs and compares
 counts against provider labels and scored outputs. A scalar `lgamma` binomial
 calculation recomputes the mixture NLL without calling the production scorer.
+
+For scoring, each last-layer draw's photon probabilities are averaged into one
+voxel probability, then used in a binomial count model. This is an approximation
+when individual photon probabilities differ; it is not the exact count
+distribution for that fixed set of heterogeneous probabilities. The predictive
+interval combines this count model with last-layer uncertainty while the earlier
+network layers remain fixed.
+
 The constant baseline is estimated from LF training counts alone. Its NLL is a
 plug-in count probability mass; the MLP/BLL NLL mixes count masses over its draws.
 Both are evaluated on identical HF outcomes, but their uncertainty models differ. The constant includes binomial count noise;

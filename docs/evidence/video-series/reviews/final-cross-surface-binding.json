@@ -1,0 +1,22 @@
+{
+  "reviewer": "Independent Codex cross-surface audit agent (not the Opus visual author)",
+  "normalization": "Local checkout/media paths normalized; machine-specific transfer command omitted from public review. No scientific or verdict changes.",
+  "files": {
+    "final-all4-review.md": {
+      "original_sha256": "f75f790965e57d64aa186d23ae8515bd95544d4abd26c9f6fa304eb5081b81df",
+      "public_sha256": "4c5c61f47726d8ab3d4a7e69cb3d93050c7163343789ff3b582d3e5b1e4f3638"
+    },
+    "final-all4-check.json": {
+      "original_sha256": "b8a13c59b9dda3abcdeb637703a1bd2a1e035be13e09fee972b1aba26f3e0c05",
+      "public_sha256": "ec06448a651d638a986834c697e3da9d241f98187b833386cd16773b7bb182aa"
+    },
+    "final-document-source-hashes.json": {
+      "original_sha256": "9b5e12fa8d480100af63c6912fb538bf2154a2824005969f40ec3805a85acbd7",
+      "public_sha256": "9b5e12fa8d480100af63c6912fb538bf2154a2824005969f40ec3805a85acbd7"
+    },
+    "final-tutorial-matrix.md": {
+      "original_sha256": "e8cd797221abf630703e1a6f4fa3fe774dfe030786918d8b5830b954495c215c",
+      "public_sha256": "e8cd797221abf630703e1a6f4fa3fe774dfe030786918d8b5830b954495c215c"
+    }
+  }
+}

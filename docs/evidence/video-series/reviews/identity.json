@@ -1,0 +1,57 @@
+{
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session_id": "5b13ba46-77e0-4340-b3a2-77122a4f87a4",
+  "author_model": "claude-opus-5-5",
+  "author_session_id": "96fce23f-1de9-44f5-ade9-c40cfeb1428a",
+  "independent_sessions": true,
+  "scope": "Candidate narration, source, selected stills, and audio-processing source/evidence. These reviews do not claim subjective listening or complete final playback acceptance.",
+  "records": [
+    {
+      "file": "review-proof.md",
+      "original_receipt_sha256": "315613d93f32452207ae04155f1bc5af332ae00b0006349528429efab56b7090",
+      "published_sha256": "0aac19bc63c4c137d9f8eb8026cd7d44b72cc0c37834d95b3ab4a343e20fd195"
+    },
+    {
+      "file": "review-proof-final.md",
+      "original_receipt_sha256": "8bf213399d22d46191a2d1fe2954891b46d64c3ac0fad7386f515ce8bc37ce0c",
+      "published_sha256": "1be3e8a5686a4f3302d404b9866c1722fec2a7516cfa4d0297af8f2bf19ebeb6"
+    },
+    {
+      "file": "review-episode1.md",
+      "original_receipt_sha256": "69d721e0769431e50f8d7b5b4227697ae7dfbb73888eba383fe7af79d3334f8c",
+      "published_sha256": "965dca19097a92ff010930668eba6ddfa4b1f91e075d47f2856c14bb6453ba88"
+    },
+    {
+      "file": "review-episode2.md",
+      "original_receipt_sha256": "89e28cce23d3ebb61c340669a31868125e759291375c6d4d9f180beb8019d14a",
+      "published_sha256": "16cebeb0d2c3a50124a827b70a3981acba0356c8ba0c4e94923ed736044d5ec5"
+    },
+    {
+      "file": "review-science-close.md",
+      "original_receipt_sha256": "8e3405fb9ed05ff7fc38375e127513712d9690287113ad8d9fae6751365e864f",
+      "published_sha256": "4cb968ee6e471ae2d2a87ff3034b513e91ccb7ff1f62a8de03211affa174e60e"
+    },
+    {
+      "file": "review-episode3.md",
+      "original_receipt_sha256": "bffff6e1ce5074438c9740cb1f21ae9ba698b25be77e595c5fd5241597ed8409",
+      "published_sha256": "b72ee940082d805241e1d159c984eb3fe35a1f60e0e02467dac475fdac0528f8"
+    },
+    {
+      "file": "review-episode4.md",
+      "original_receipt_sha256": "78917c768eaccc9c15ce6eb032a78f3d62b38e3042d1e7c76faa65ac881a2fb6",
+      "published_sha256": "09481440c0234c0ff074e0e4db30266c55b6983f16bb6dc46865d3ccb8684a06"
+    },
+    {
+      "file": "review-final-audio.md",
+      "original_receipt_sha256": "e9a49df6495a9a686c114d5ca03d0b7c85e54528eb8e48a53cb9d33f9edd50fb",
+      "published_sha256": "4f8c4c47084377dc3598847481d760fa53bfad7ed887ca20ebebebc7d7a40037",
+      "scope": "Audio-processing source and numerical evidence; no subjective listening or final MP4 acceptance."
+    },
+    {
+      "file": "review-final-audio-closeout.md",
+      "original_receipt_sha256": "a6f7475cff49bf27356f59dcad4a6d4cba40d1c476aa69d29f562097c19cb4eb",
+      "published_sha256": "3d888553f93a2ce89c00757407905953072a3241ae9cea0a0c32522037e2b3d0",
+      "scope": "Audio-processing source and numerical evidence; no subjective listening or final MP4 acceptance."
+    }
+  ]
+}

@@ -38,6 +38,12 @@ the scientific content: simulated photons, voxel inputs, detection counts and ra
 splits, model assumptions, uncertainty and the meaning of plotted metrics. Explain unfamiliar
 ML steps concretely; do not remove domain detail or replace it with generic promises.
 Use technical names where they help explain those mechanisms, including in narration.
+Position the toolkit as surrogate modelling and optimization; simulations supply the
+data and evaluations. Name the actual optimization objective rather than implying that
+the S1 uncertainty-reduction example optimizes a detector-design objective.
+Across a video series, keep one terminology ledger. Explain each necessary term at
+its first spoken use, then use it consistently without repeating its definition in
+every episode. Keep simulation trials distinct from follow-up training runs.
 Video narration should sound like a conversational walkthrough, following the SIDERIUS introduction's short
 spoken units rather than reading implementation details aloud.
 
@@ -123,6 +129,11 @@ After a change, run `scripts/smoke.py` (pipeline check only; also `pytest -m smo
   dirty flag, package versions, command line and the config-loaded application modules, in
   every run's JSON, and the YAML copy); `data/`: synthetic data; `viz/`: plotting
   (`viz/dispatch.py:plot_coverage_test` is the canonical coverage renderer).
+- `scripts/video_series/`: four-episode video series (narration manifest, scene builders, frame capture,
+  export with audio mastering and gates in `audio_master.py`, `validate_clips.py`, `reverify_audio.py`,
+  `inspect_final.py`, `player_check.mjs` browser playback check, dry-run narration executor); see
+  `docs/media/series/README.md`. Media and caches go to the
+  scratch roots of `storage.local.toml`, never Git.
 - `scripts/smoke.py` (CLI pipeline check), `scripts/phase{1..5}_*.py`,
   `scripts/mfgp_noise_sweep.py` (MFGP bias on synthetic counts, `core/mfgp_bias.py`), `notebooks/`,
   `tests/` (synthetic data only).

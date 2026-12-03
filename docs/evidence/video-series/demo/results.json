@@ -1,0 +1,235 @@
+{
+  "baseline": {
+    "grid_mae": 0.010492767600452532,
+    "rng": {
+      "initialization": 0,
+      "training_sampling": 0,
+      "grid_context": 123,
+      "gp_data": 0,
+      "ivr": 0
+    },
+    "config": {
+      "seed": 0,
+      "encoder": {
+        "type": "mlp",
+        "latent_dim": 32,
+        "hidden_dims": [
+          64,
+          64
+        ],
+        "dropout": 0.0
+      },
+      "cnp": {
+        "focal_gamma": 0.0,
+        "n_context_min": 32,
+        "n_context_max": 96,
+        "objective": "theory-truth"
+      },
+      "mfgp": {
+        "n_fidelities": 3,
+        "kernel": "rbf"
+      },
+      "ivr": {
+        "n_mc_samples": 500
+      },
+      "training": {
+        "mixup_context": true,
+        "mixup_alpha": 0.0,
+        "n_steps": 500,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "n_events_per_trial": 128,
+        "grad_clip": 1.0,
+        "eval_every": 100,
+        "eval_batch_size": 32,
+        "eval_n_events": 256,
+        "seed": 0
+      },
+      "mae_thresholds": {
+        "s1": 0.05,
+        "s2": 0.08,
+        "s3": 0.08,
+        "s4": 0.12,
+        "s5": 0.05,
+        "s6": 0.08,
+        "s7": 0.05,
+        "s8": 0.08
+      }
+    },
+    "initial_posterior": {
+      "stage": "before IVR",
+      "variance_kind": "predictive, including fitted constant HF observation noise",
+      "query_index": 50,
+      "theta": [
+        0.010101010101010166
+      ],
+      "mean": 0.18261646819584398,
+      "variance": 0.0014428582819694127
+    },
+    "ivr_trace": [
+      {
+        "step": 0,
+        "theta": [
+          -1.0
+        ],
+        "before": 0.0028892577688272724,
+        "after": 0.0027843880799299035
+      },
+      {
+        "step": 1,
+        "theta": [
+          0.2911392405063291
+        ],
+        "before": 0.0027843880799299035,
+        "after": 0.002403477410350144
+      },
+      {
+        "step": 2,
+        "theta": [
+          -0.6455696202531646
+        ],
+        "before": 0.002403477410350144,
+        "after": 0.0021992795996351976
+      }
+    ],
+    "comparison_protocol": "S1 analytical-grid v1; fixed initialization/context/grid/GP-data/IVR seeds; exploratory, not final test",
+    "original_result_sha256": "55acafd586e8bd1703cc14a8b0fbaa793e8bba0ecdd1e94bf69e5895caaf2bc6",
+    "plots": [
+      {
+        "file": "baseline-reconstruction.png",
+        "source_notebook_sha256": "93f891071ee871180e9493ce698d458234e83e5e703410ee2bdde400e6331ad7",
+        "section": "### Where does reconstruction miss the mark?"
+      }
+    ]
+  },
+  "trial": {
+    "grid_mae": 0.013768344527559045,
+    "rng": {
+      "initialization": 0,
+      "training_sampling": 1,
+      "grid_context": 123,
+      "gp_data": 0,
+      "ivr": 0
+    },
+    "config": {
+      "seed": 0,
+      "encoder": {
+        "type": "mlp",
+        "latent_dim": 32,
+        "hidden_dims": [
+          64,
+          64
+        ],
+        "dropout": 0.0
+      },
+      "cnp": {
+        "focal_gamma": 0.0,
+        "n_context_min": 32,
+        "n_context_max": 96,
+        "objective": "theory-truth"
+      },
+      "mfgp": {
+        "n_fidelities": 3,
+        "kernel": "rbf"
+      },
+      "ivr": {
+        "n_mc_samples": 500
+      },
+      "training": {
+        "mixup_context": true,
+        "mixup_alpha": 0.0,
+        "n_steps": 500,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "n_events_per_trial": 128,
+        "grad_clip": 1.0,
+        "eval_every": 100,
+        "eval_batch_size": 32,
+        "eval_n_events": 256,
+        "seed": 1
+      },
+      "mae_thresholds": {
+        "s1": 0.05,
+        "s2": 0.08,
+        "s3": 0.08,
+        "s4": 0.12,
+        "s5": 0.05,
+        "s6": 0.08,
+        "s7": 0.05,
+        "s8": 0.08
+      }
+    },
+    "initial_posterior": {
+      "stage": "before IVR",
+      "variance_kind": "predictive, including fitted constant HF observation noise",
+      "query_index": 50,
+      "theta": [
+        0.010101010101010166
+      ],
+      "mean": 0.19571899502689202,
+      "variance": 0.0013164441222414276
+    },
+    "ivr_trace": [
+      {
+        "step": 0,
+        "theta": [
+          -1.0
+        ],
+        "before": 0.0026364039045655686,
+        "after": 0.0023487814319888612
+      },
+      {
+        "step": 1,
+        "theta": [
+          -0.6708860759493671
+        ],
+        "before": 0.0023487814319888612,
+        "after": 0.002206118692086676
+      },
+      {
+        "step": 2,
+        "theta": [
+          1.0
+        ],
+        "before": 0.002206118692086676,
+        "after": 0.002187209334731051
+      }
+    ],
+    "comparison_protocol": "S1 analytical-grid v1; fixed initialization/context/grid/GP-data/IVR seeds; exploratory, not final test",
+    "original_result_sha256": "ea504f00c8df72e43d8e726f6948b75767f0c69f52c2a0809e5c219f91f3ff8e",
+    "plots": [
+      {
+        "file": "trial-reconstruction.png",
+        "source_notebook_sha256": "b68640a59c94ec2ccd09b161d2211b04d32b827c566ad6efda3f51179c93cdc0",
+        "section": "### Where does reconstruction miss the mark?"
+      }
+    ]
+  },
+  "comparison": {
+    "compatible": true,
+    "grid_mae_left": 0.010492767600452532,
+    "grid_mae_right": 0.013768344527559045,
+    "difference_right_minus_left": 0.0032755769271065136,
+    "winner": null,
+    "interpretation": "Exploratory synthetic analytical grid; one seed pair cannot establish generalization. IVR design-point acquisition is distinct from this model-training follow-up."
+  },
+  "proposal": {
+    "application": "s1",
+    "baseline": "<checkout>/outputs/video-demo/baseline",
+    "baseline_sha256": "55acafd586e8bd1703cc14a8b0fbaa793e8bba0ecdd1e94bf69e5895caaf2bc6",
+    "evidence": {
+      "path": "<checkout>/outputs/video-demo/baseline/study-result.json",
+      "sha256": "55acafd586e8bd1703cc14a8b0fbaa793e8bba0ecdd1e94bf69e5895caaf2bc6",
+      "field": "grid_mae",
+      "value": 0.010492767600452532
+    },
+    "rationale": "Baseline analytical-grid residual (study-result.json grid_residual, grid_mae=0.01049) shows a structured, mostly negative pattern: all 183 cells with |r|>0.03 are underestimates in theta [-0.458,-0.153], minimum -0.0392 at theta=-0.288, phi=-0.051, with overestimates up to +0.024 for theta>0.36 at negative phi. Repeat CNP training sampling with seed 1, keeping initialization, grid context (123), GP data and IVR seeds fixed, to check whether this residual pattern and grid MAE are sensitive to training sampling. One repeat cannot establish robustness or a seed distribution. Coverage-test results were not used.",
+    "config_diff": {
+      "training.seed": {
+        "before": 0,
+        "after": 1
+      }
+    },
+    "interpretation": "CNP training sampling seed only; initialization and evaluation seeds fixed. Analytical grid used to guide this trial."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "host_model": "claude-opus-5-5",
+  "host_session": "b261f53d-6e8d-4120-9cd0-e2cfc53e5019",
+  "source_revision": "b1a38e3",
+  "turns": [
+    {
+      "turn": "01",
+      "tool_calls": 12,
+      "bash_commands": 6,
+      "scientific_execution_requested": true,
+      "read_only_or_proposal_scope_verified": false
+    },
+    {
+      "turn": "02",
+      "tool_calls": 4,
+      "bash_commands": 2,
+      "scientific_execution_requested": false,
+      "read_only_or_proposal_scope_verified": true
+    },
+    {
+      "turn": "02b",
+      "tool_calls": 8,
+      "bash_commands": 1,
+      "scientific_execution_requested": false,
+      "read_only_or_proposal_scope_verified": true
+    },
+    {
+      "turn": "03",
+      "tool_calls": 4,
+      "bash_commands": 2,
+      "scientific_execution_requested": false,
+      "read_only_or_proposal_scope_verified": true
+    },
+    {
+      "turn": "04",
+      "tool_calls": 6,
+      "bash_commands": 4,
+      "scientific_execution_requested": true,
+      "read_only_or_proposal_scope_verified": false
+    }
+  ],
+  "baseline_result_sha256": "55acafd586e8bd1703cc14a8b0fbaa793e8bba0ecdd1e94bf69e5895caaf2bc6",
+  "trial_result_sha256": "ea504f00c8df72e43d8e726f6948b75767f0c69f52c2a0809e5c219f91f3ff8e",
+  "proposal_sha256": "b59aed1b44de98f81c079155917c80fb9f1f4cc29658dca272766d68337fe1dd",
+  "only_config_change": "training.seed 0 -> 1",
+  "notebook_error_outputs": 0,
+  "comparison": "compatible=true; winner=null; fresh-run result in results.json",
+  "recorder_correction": "Narrow allowlist initially denied a read-only JSON summary; same-session turn02b completed already-authorized analysis. Preserved in trace.",
+  "scope": "Two real S1 notebook executions: baseline and one proposal trial. No collaborator data. Coverage diagnostics not used for proposal/comparison."
+}

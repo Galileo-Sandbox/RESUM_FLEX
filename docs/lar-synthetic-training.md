@@ -176,4 +176,5 @@ without executing a notebook.
 The [3:51 preparation overview](media/lar-preparation-overview.md) remains historical
 and preparation-only. Use the [complete LAr tutorial](lar-complete-example.md) for
 recovery, frozen selection, explicit final test evaluation and map/report export,
-and the [framework overview](media/framework-overview.md) for the full release.
+and the [four-episode video series](media/series/README.md) for the full release (the earlier
+[framework overview](media/framework-overview.md) is historical).

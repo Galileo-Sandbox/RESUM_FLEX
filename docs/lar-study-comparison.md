@@ -153,7 +153,8 @@ same validation fixture are exploratory, not independent confirmation. No
 improvement is required. Use the [complete tutorial](lar-complete-example.md) for stage recovery, frozen
 selection, explicitly requested held-out test evaluation and map/report export.
 The existing preparation video remains historical; the
-[framework overview](media/framework-overview.md) covers the release.
+[four-episode video series](media/series/README.md) covers the release; the earlier
+[framework overview](media/framework-overview.md) is historical.
 
 ## Recorded example, not a performance claim
 

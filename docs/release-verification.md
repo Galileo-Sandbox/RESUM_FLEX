@@ -51,6 +51,25 @@ The phase 04c video was independently Opus-authored and is now archived; the cur
 walkthrough and historical scene mappings follow below. Exact publication checks are recorded in the PR
 and canonical execution ledger, not inferred from these local tests.
 
+## Four-episode video series (current)
+
+[media/series/README.md](media/series/README.md) is the entry point. It lists the four canonical files,
+their lengths (351.200, 534.233, 175.567 and 304.300 s; 22:45 in total), chapters and hashes, and how to
+retrieve the files through the machine-local storage config.
+
+**Receipts:** each episode has a render receipt and an audio receipt (`episode-N.{render,audio}.json`).
+The audio receipts record:
+- the frozen approved narration manifest (`785f0cd6…`) and the separate clip-cache manifest (27/27 valid);
+- the $19.00 reservation (28 attempts, 27 completed);
+- the −20 LUFS fallback target;
+- the raw and accepted pause evidence.
+
+**Review:** an independent Claude Opus 5.5 session passed the audio gates against commit `7f9642a`
+(PRODUCTION.md Milestone 9). Firefox 161 plays all four files in a local HTML5 player
+([browser-playback.json](media/series/browser-playback.json), muted; Milestone 10). These are automated
+level, timing and playback checks; no listening judgement is
+claimed. The single combined overview below is historical.
+
 ## Phase 04a integration evidence
 
 The ancestry-preserving integration commit `f1f93cb743325acecb3448a0208074e98eb5cf69`
@@ -176,9 +195,9 @@ at the top of this page. Phase 04b covers external
 permissions and a real reference baseline; this release grants no Ann remote
 write authority or real-data qualification.
 
-## Current complete-pipeline walkthrough
+## Historical complete-pipeline walkthrough (superseded by the four-episode series)
 
-The current [overview](media/framework-overview.md) starts with a cover and visual contents,
+The earlier [overview](media/framework-overview.md) starts with a cover and visual contents,
 then walks through the complete analytical S1 example before the real LAr pilot and agent
 operations. Thirteen measured speech clips run **741.628 seconds** (12:22), with 94 progressive beats and 213 caption cues. English captions are
 **burned into the MP4 pixels**; downloaded copies need no subtitle-track support. The optional

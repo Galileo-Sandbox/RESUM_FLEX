@@ -21,6 +21,12 @@ change, and **frozen selection** means the recorded candidate that can no longer
 be replaced in that study. **BLL** means Bayesian last layer: uncertainty over
 the trained model's final linear layer while its earlier layers remain fixed.
 
+![What you can ask the agent to do: independent skills, application support and one S1 proposal example](figures/study-capability-map.svg)
+
+The overview shows the shared skills as independent entry points, which of the three applications
+supports each one, and one real S1 example. It is a map of the existing skills and application
+integrations, not a plugin SDK; exact fields are in the tables below and in the contract reference.
+
 ## What each application adds
 
 Here, an application integration is the current form of a **plugin**: preset

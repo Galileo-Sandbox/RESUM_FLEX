@@ -1,5 +1,8 @@
 # RESUM_FLEX framework overview
 
+> **Historical.** This single combined movie is kept as the earlier release video. The current videos are
+> the [four-episode series](series/README.md).
+
 [Play with captions](framework-overview.html) · [MP4](framework-overview.mp4) ·
 [Transcript](framework-overview-transcript.md) · [Captions](framework-overview.vtt) ·
 [Storyboard](framework-overview-storyboard.md)
