@@ -154,6 +154,27 @@ def receipt_clips(audio_parts, rep, final):
     return rows
 
 
+def narration_provenance():
+    """Approved request manifest (frozen) vs. the validated clip cache and the shared budget ledger."""
+    cache_manifest = HERE.parents[1] / "docs/media/series/clip-cache-manifest.json"
+    cm = json.loads(cache_manifest.read_text())
+    return {
+        "approved_request_manifest": "docs/media/series/narration-manifest.json",
+        "approved_request_manifest_sha256": cm["narration_manifest_sha256"],
+        "approved_request_manifest_note": (
+            "frozen as approved before synthesis; not regenerated afterwards, so it still lists the clips "
+            "as requests, not as cached files"),
+        "clip_cache_manifest": "docs/media/series/clip-cache-manifest.json",
+        "clip_cache_manifest_sha256": hashlib.sha256(cache_manifest.read_bytes()).hexdigest(),
+        "clips_valid": f"{cm['clips_valid']}/{cm['clips_total']}",
+        "ledger_attempts": cm["ledger"]["attempts"],
+        "ledger_by_status": cm["ledger"]["by_status"],
+        "reserved_total_usd": cm["ledger"]["reserved_total_usd"],
+        "authorized_total_usd": cm["ledger"]["authorized_total_usd"],
+        "loudness_target_note": "-20 LUFS: the audio plan's documented fallback (see mastering.target_justification)",
+    }
+
+
 def audio_receipt(args, ep, audio_parts, rep, final, rec):
     """Portable per-episode audio evidence (no machine paths)."""
     from series_voice import profile_identity
@@ -162,6 +183,7 @@ def audio_receipt(args, ep, audio_parts, rep, final, rec):
         v is not False for v in rep["checks"].values())
     return {"episode": args.n, "media": rec["file"], "media_sha256": rec["sha256"], "final": ok,
             "narration_manifest_sha256": rec["narration_manifest_sha256"], "voice_profile": profile_identity(),
+            "narration_provenance": narration_provenance(),
             "mastering": {"target_LUFS": args.target, "target_justification": args.target_justification or None,
                           "true_peak_ceiling_dBTP": AM.CEILING_DBTP, "limiter_dBTP": AM.LIMIT_DBTP,
                           "pause_tolerance_pcm_s": AM.PAUSE_TOL_S, "pause_tolerance_final_aac_s": AM.AAC_PAUSE_TOL_S,

@@ -56,9 +56,9 @@ and canonical execution ledger, not inferred from these local tests.
 [media/series/README.md](media/series/README.md) is the entry point. It lists the canonical files, lengths,
 chapters, retrieval through the machine-local storage config, and which episodes are final. Each exported
 episode has a render receipt and an audio receipt (`episode-N.{render,audio}.json`). The clip-cache
-manifest, the production log and the historical previews are listed there too. Episodes 2 and 3 are
-final. Episodes 1 and 4 await a decision on the pause gate (PRODUCTION.md Milestone 8b), so the series is
-not complete.
+manifest, the production log and the historical previews are listed there too. Episodes 2, 3 and 4 are
+final. Episode 1 awaits independent review of its final-AAC pause contract (PRODUCTION.md Milestone 8c), so
+the series is not complete.
 
 ## Phase 04a integration evidence
 

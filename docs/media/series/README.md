@@ -1,21 +1,26 @@
 # RESUM_FLEX video series (four episodes)
 
-**Status: in production, not final (2 of 4 episodes exported).** All 27 narration clips exist in the
+**Status: in production, not final (3 of 4 episodes exported).** All 27 narration clips exist in the
 adopted calm voice ([audio-profile.json](audio-profile.json): stock `sage`, `gpt-4o-mini-tts-2025-03-20`) and
-validate against the ledger ([clip-cache-manifest.json](clip-cache-manifest.json): 27/27; $19.00 reserved
-of $20.00). The six older brisk clips are not reused.
+validate against the ledger ([clip-cache-manifest.json](clip-cache-manifest.json): 27/27; 28 attempts, one failed and
+retried once by root; $19.00 reserved of $20.00). The approved request manifest
+([narration-manifest.json](narration-manifest.json), sha256 `785f0cd6…`) stays frozen as approved: it lists
+the requests, while the clip-cache manifest records the 27 validated files. Each audio receipt carries both
+in `narration_provenance`. The six older brisk clips are not reused.
 
 | Episode | Canonical file | Length | State |
 |---|---|---|---|
-| 1 | `episode-1.mp4` | ≈5:51 (timeline) | **not exported**: final-AAC pause gate refused (PRODUCTION.md Milestone 8b); open decision |
+| 1 | `episode-1.mp4` | ≈5:51 (timeline) | **not exported**: awaiting independent review of the final-AAC pause contract (PRODUCTION.md Milestone 8c) |
 | 2 | `episode-2.mp4` | 8:54.233 (534.233 s) | final; all gates passed |
 | 3 | `episode-3.mp4` | 2:55.567 (175.567 s) | final; all gates passed |
-| 4 | `episode-4.mp4` | — | **not exported**: limited-WAV pause gate refused (Milestone 8b); open decision |
+| 4 | `episode-4.mp4` | 5:04.300 (304.300 s) | final; all gates passed (strict tolerances; limiter deadband retry, Milestone 8c) |
 
 **Chapter start times (exported episodes):**
 - Episode 2: 0:00 Cover · 0:17.4 Question · 1:05.2 Hit records vs detected photons · 2:01.2 Model ·
   2:58.0 Data · 4:04.2 Checks · 5:24.7 Result · 6:48.6 Uncertainty · 7:58.8 What was checked.
 - Episode 3: 0:00 Cover · 0:14.3 Baseline · 0:54.9 One change · 1:39.7 Fair comparison · 2:00.3 What changed.
+- Episode 4: 0:00 Cover · 0:14.4 Turn 1 · 0:54.5 Turn 2 · 1:23.4 Turn 3 · 1:47.2 Turn 4 · 2:16.6 Capabilities ·
+  3:49.9 Responsibilities · 4:23.4 Get started.
 
 **Retrieving the files:** the MP4s are not in Git. They live in `media_root/series/` of the machine-local,
 ignored `storage.local.toml`. `python -c "import sys; sys.path.insert(0, 'scripts/video_series'); from
@@ -90,6 +95,15 @@ any clip is missing; `--allow-preview` makes a silent, watermarked preview inste
 - the AAC decoded back from the MP4: the same loudness and true-peak checks, zero-lag alignment with the
   WAV, and pauses within 50 ms. Lossy coding moves quiet word tails at the detection gate by up to
   40 ms in tests.
+  A boundary beyond 50 ms passes only as gate-threshold instability, under the contract in PRODUCTION.md
+  Milestone 8c:
+  - the flipped frames are within 1 dB of the gate;
+  - the speech edges are unchanged;
+  - the speech is complete;
+  - the pause counts are equal.
+
+  Raw results stay in the receipt. The WAV stage has no such exception. If its strict pause check fails, the
+  limiting is redone once with a 0.05 dB deadband, which means less processing, never a looser check.
 
 The receipts record the media, narration-manifest, voice-profile and source-file hashes.
 

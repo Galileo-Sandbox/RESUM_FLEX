@@ -289,5 +289,23 @@
   "validate_clips.py": "39d45ce7eb0f0d073e53a5d3dd39ef59bfd93560cb9278d1189410d0884d033e",
   "capture.mjs": "a550e79076c4fffb8f9e182cce68f26f124cbecdbd09a9870236f897ded0a1bf",
   "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
+ },
+ "narration_provenance": {
+  "approved_request_manifest": "docs/media/series/narration-manifest.json",
+  "approved_request_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+  "approved_request_manifest_note": "frozen as approved before synthesis; not regenerated afterwards, so it still lists the clips as requests, not as cached files",
+  "clip_cache_manifest": "docs/media/series/clip-cache-manifest.json",
+  "clip_cache_manifest_sha256": "b2020e4a845fd68a87eb840769c3a26cbde5688790d32e0f5c6f630f986dab0a",
+  "clips_valid": "27/27",
+  "ledger_attempts": 28,
+  "ledger_by_status": {
+   "completed": 27,
+   "failed": 1
+  },
+  "reserved_total_usd": 19.0,
+  "authorized_total_usd": 20.0,
+  "loudness_target_note": "-20 LUFS: the audio plan's documented fallback (see mastering.target_justification)",
+  "annotated_after_export": true,
+  "annotation_note": "added to this receipt after export; the media, its sha256 and every check are unchanged"
  }
 }
