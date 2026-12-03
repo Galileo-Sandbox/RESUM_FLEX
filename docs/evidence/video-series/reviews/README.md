@@ -26,3 +26,12 @@ were normalized; the original receipts remain in the local production workspace.
 The [cross-surface closing review](cross-surface-closing.md) verifies alignment across source,
 examples, documentation, narration and preview identities. It does not accept missing audio
 or replace the final four-episode playback gate.
+
+The [audio-gate close-out](review-final-audio-closeout.md) passes the reviewed source and
+numerical evidence after the [initial audio review](review-final-audio.md).
+[The commit binding](audio-review-binding.json) records matching reviewed source hashes.
+Final media receipts and playback checks are separate; these reviews make no listening claim.
+
+## Final four-episode consistency check
+
+[Final cross-surface review](final-all4-review.md) and [machine results](final-all4-check.json) cover all four final movies, captions, receipts, tutorials and examples. This separate Codex audit complements the actual Opus audio review; it does not claim subjective listening or browser playback. [Binding](final-cross-surface-binding.json) records local-path normalization.
