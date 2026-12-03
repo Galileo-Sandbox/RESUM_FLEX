@@ -1,8 +1,30 @@
 {
  "episode": 1,
- "media": "media_root/series/episode-1.mp4",
- "media_sha256": "2ab6e43e03fdf7db7b8df1b44ef0c8cfd8fa80ac3b8c5cab927ea84295ed44b1",
+ "media": "media_root/series/episode-1-surrogate-modelling-and-optimization.mp4",
+ "media_sha256": "c24b2695633dde4027c75a70c72d3011bfbad405ca5636f22c1c2d79a3eedc6a",
  "final": true,
+ "audio_track": "copied unchanged (-c:a copy) from audio_copy.audio_source; not re-mastered",
+ "audio_copy": {
+  "stage": "post-render validation: the same validate_source/verify_copy checks run on the already exported file, without re-encoding; exports after this change run them before using the source and before the atomic replace",
+  "audio_source": {
+   "file": "media_root/series/episode-1.mp4",
+   "sha256": "2ab6e43e03fdf7db7b8df1b44ef0c8cfd8fa80ac3b8c5cab927ea84295ed44b1",
+   "render_receipt": "docs/media/series/history/before-titled-covers/episode-1.render.json",
+   "audio_receipt": "docs/media/series/history/before-titled-covers/episode-1.audio.json"
+  },
+  "proof": {
+   "source_sha256": "2ab6e43e03fdf7db7b8df1b44ef0c8cfd8fa80ac3b8c5cab927ea84295ed44b1",
+   "render_receipt_sha256": "02dc82362e647954218ec435651344b74665322deed675888b2400c8a5d3141c",
+   "audio_receipt_sha256": "5f5789ec827cdd877dd1dbc085eb3d351c2d14519fe6bcbe660c2697db1b082c",
+   "episode": 1,
+   "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+   "length_s": 351.2,
+   "audio_packet_sha256": "b3a80c97e67d087068fb70ffdfe47551babdf84245c6cb2fa0c8f0fab0b7119e",
+   "audio_packets_unchanged": true
+  },
+  "helper": "scripts/video_series/audio_copy.py (validate_source, verify_copy)"
+ },
+ "checks_measured_on": "the identical AAC track inside audio_copy.audio_source.file; every field below except media/media_sha256 is carried over from that file's audio receipt",
  "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
  "voice_profile": {
   "profile": "docs/media/series/audio-profile.json",
@@ -1697,5 +1719,7 @@
   "validate_clips.py": "39d45ce7eb0f0d073e53a5d3dd39ef59bfd93560cb9278d1189410d0884d033e",
   "capture.mjs": "a550e79076c4fffb8f9e182cce68f26f124cbecdbd09a9870236f897ded0a1bf",
   "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
- }
+ },
+ "prior_media": "media_root/series/episode-1.mp4",
+ "prior_media_sha256": "2ab6e43e03fdf7db7b8df1b44ef0c8cfd8fa80ac3b8c5cab927ea84295ed44b1"
 }

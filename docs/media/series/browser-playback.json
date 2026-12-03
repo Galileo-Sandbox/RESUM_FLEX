@@ -3,29 +3,29 @@
  "files": [
   {
    "episode": 1,
-   "file": "media_root/series/episode-1.mp4",
-   "sha256": "2ab6e43e03fdf7db7b8df1b44ef0c8cfd8fa80ac3b8c5cab927ea84295ed44b1",
+   "file": "media_root/series/episode-1-surrogate-modelling-and-optimization.mp4",
+   "sha256": "c24b2695633dde4027c75a70c72d3011bfbad405ca5636f22c1c2d79a3eedc6a",
    "sha256_matches_render_receipt": true,
    "receipt_length_s": 351.2
   },
   {
    "episode": 2,
-   "file": "media_root/series/episode-2.mp4",
-   "sha256": "5c2281cd170435edd3a77e63e6ba0d82295fafe817b03a79452e9f646843f669",
+   "file": "media_root/series/episode-2-liquid-argon-optical-map.mp4",
+   "sha256": "774408d1bb6d865abd982e5c58905923e9902a748bb55028660a35f7a2563485",
    "sha256_matches_render_receipt": true,
    "receipt_length_s": 534.233
   },
   {
    "episode": 3,
-   "file": "media_root/series/episode-3.mp4",
-   "sha256": "b737c9674c045b639c40acb8647a613441632ea2cd9219e7151d93527b2e17bf",
+   "file": "media_root/series/episode-3-read-the-results-decide-what-to-try-next.mp4",
+   "sha256": "afdea892dd4911bcd932614ac7a8d939bec39d64c84ac8ccd6b2e13577ddc1fe",
    "sha256_matches_render_receipt": true,
    "receipt_length_s": 175.567
   },
   {
    "episode": 4,
-   "file": "media_root/series/episode-4.mp4",
-   "sha256": "538ac06efd574069b85dfbffadea9d6c58e75db06b65573998dc00ad9dc5bb80",
+   "file": "media_root/series/episode-4-work-with-the-research-agent.mp4",
+   "sha256": "9fdfabdde4bca9a2fceaee0c1f4a830bd0e56427d750a5d4c0caf048bfdafeb7",
    "sha256_matches_render_receipt": true,
    "receipt_length_s": 304.3
   }
@@ -63,7 +63,7 @@
   ]
  },
  "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",
- "player_check_source_sha256": "2148dd8cf9553a94ea6ecb19a02a7f7b95dd943fe2facb73059e217b8c9ab045",
+ "player_check_source_sha256": "d1530d41d0eb34a978c0f527eb117a99637a24a96d02ce880df9f11d6379c2dd",
  "browsers": {
   "firefox": {
    "version": "Firefox/161.0",
@@ -88,12 +88,12 @@
       "hasAudio": true,
       "audioDecodedBytes": null,
       "videoDecodedBytes": null,
-      "mozDecodedFrames": 9,
+      "mozDecodedFrames": 8,
       "mozPresentedFrames": 0
      },
      "play_promise": "resolved",
      "after_play": {
-      "currentTime": 3.013723,
+      "currentTime": 2.966566,
       "duration": 351.2,
       "paused": false,
       "readyState": 4,
@@ -109,7 +109,7 @@
       "mozDecodedFrames": 101,
       "mozPresentedFrames": 90
      },
-     "playback_advanced_s": 3.014,
+     "playback_advanced_s": 2.967,
      "seek_target_s": 322,
      "seeked": true,
      "after_seek": {
@@ -151,12 +151,12 @@
       "hasAudio": true,
       "audioDecodedBytes": null,
       "videoDecodedBytes": null,
-      "mozDecodedFrames": 2,
+      "mozDecodedFrames": 5,
       "mozPresentedFrames": 0
      },
      "play_promise": "resolved",
      "after_play": {
-      "currentTime": 2.972823,
+      "currentTime": 2.96775,
       "duration": 534.233333,
       "paused": false,
       "readyState": 4,
@@ -172,7 +172,7 @@
       "mozDecodedFrames": 101,
       "mozPresentedFrames": 90
      },
-     "playback_advanced_s": 2.973,
+     "playback_advanced_s": 2.968,
      "seek_target_s": 373.6,
      "seeked": true,
      "after_seek": {
@@ -219,7 +219,7 @@
      },
      "play_promise": "resolved",
      "after_play": {
-      "currentTime": 2.976467,
+      "currentTime": 3.007422,
       "duration": 175.566666,
       "paused": false,
       "readyState": 4,
@@ -235,7 +235,7 @@
       "mozDecodedFrames": 101,
       "mozPresentedFrames": 90
      },
-     "playback_advanced_s": 2.976,
+     "playback_advanced_s": 3.007,
      "seek_target_s": 152,
      "seeked": true,
      "after_seek": {
@@ -277,12 +277,12 @@
       "hasAudio": true,
       "audioDecodedBytes": null,
       "videoDecodedBytes": null,
-      "mozDecodedFrames": 6,
+      "mozDecodedFrames": 7,
       "mozPresentedFrames": 0
      },
      "play_promise": "resolved",
      "after_play": {
-      "currentTime": 2.973004,
+      "currentTime": 2.987971,
       "duration": 304.3,
       "paused": false,
       "readyState": 4,
@@ -298,7 +298,7 @@
       "mozDecodedFrames": 101,
       "mozPresentedFrames": 90
      },
-     "playback_advanced_s": 2.973,
+     "playback_advanced_s": 2.988,
      "seek_target_s": 119.4,
      "seeked": true,
      "after_seek": {

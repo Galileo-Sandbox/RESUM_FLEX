@@ -54,7 +54,7 @@ def main():
     print("streams:", kinds, "| subtitle stream present:", "subtitle" in kinds)
     ep = TL.episode(args.n)
     length = rec["length_s"]
-    times = {"first": 0.5, "middle": length / 2, "last": length - 0.6}
+    times = {"first": 0.0, "middle": length / 2, "last": length - 0.6}
     cover = ep["scenes"][0]
     times["cover-agenda"] = cover["start"] + cover["length"] - 1.2
     longest = max(
