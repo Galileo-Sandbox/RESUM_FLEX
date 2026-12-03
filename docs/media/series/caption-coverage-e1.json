@@ -1,0 +1,1197 @@
+{
+ "episode": 1,
+ "file": "media_root/series/episode-1-surrogate-modelling-and-optimization.mp4",
+ "media_sha256": "14ac3349ff1376826370f813f9e0716931f572e740962493d0a612956613f0fd",
+ "tempo": 1.1,
+ "cards": 47,
+ "visible": 47,
+ "not_visible": [],
+ "band_rows": [
+  900,
+  1080
+ ],
+ "band_tolerance_grey": 6.0,
+ "method": "decoded MP4 frames at each card's first/middle/last frame vs the captured browser frame for that instant (caption band); dark box present; band changes at the card start",
+ "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",
+ "all_visible": true,
+ "card_checks": [
+  {
+   "scene": "e1-cover",
+   "card": 0,
+   "text": "This is RESUM_FLEX: surrogate modelling and optimization.",
+   "start_s": 1.4545,
+   "end_s": 5.4386,
+   "frames": [
+    44,
+    103,
+    163
+   ],
+   "before": 43,
+   "band_diff": [
+    1.35,
+    1.34,
+    1.34
+   ],
+   "box_share": [
+    0.216,
+    0.217,
+    0.217
+   ],
+   "start_change": 38.81,
+   "visible": true
+  },
+  {
+   "scene": "e1-cover",
+   "card": 1,
+   "text": "Rare outcomes need many expensive simulations.",
+   "start_s": 5.9477,
+   "end_s": 9.4023,
+   "frames": [
+    179,
+    230,
+    282
+   ],
+   "before": 178,
+   "band_diff": [
+    1.32,
+    1.32,
+    1.3
+   ],
+   "box_share": [
+    0.184,
+    0.185,
+    0.185
+   ],
+   "start_change": 32.91,
+   "visible": true,
+   "audited_previously_missing": true
+  },
+  {
+   "scene": "e1-cover",
+   "card": 2,
+   "text": "A surrogate learns from simulated outcomes to predict probabilities or rates.",
+   "start_s": 9.8568,
+   "end_s": 14.7659,
+   "frames": [
+    296,
+    369,
+    442
+   ],
+   "before": 295,
+   "band_diff": [
+    1.37,
+    1.36,
+    1.36
+   ],
+   "box_share": [
+    0.277,
+    0.277,
+    0.277
+   ],
+   "start_change": 49.66,
+   "visible": true
+  },
+  {
+   "scene": "e1-cover",
+   "card": 3,
+   "text": "In this first episode, we follow the small example all the way through: event probabilities, a rate curve with uncertainty, and the next simulation to run.",
+   "start_s": 15.2568,
+   "end_s": 25.3477,
+   "frames": [
+    458,
+    609,
+    760
+   ],
+   "before": 457,
+   "band_diff": [
+    1.6,
+    1.56,
+    1.59
+   ],
+   "box_share": [
+    0.439,
+    0.44,
+    0.439
+   ],
+   "start_change": 79.56,
+   "visible": true
+  },
+  {
+   "scene": "e1-cover",
+   "card": 4,
+   "text": "Here, we choose that next simulation to reduce uncertainty.",
+   "start_s": 25.8023,
+   "end_s": 30.0386,
+   "frames": [
+    775,
+    838,
+    901
+   ],
+   "before": 774,
+   "band_diff": [
+    1.33,
+    1.33,
+    1.33
+   ],
+   "box_share": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "start_change": 39.34,
+   "visible": true
+  },
+  {
+   "scene": "e1-events",
+   "card": 0,
+   "text": "Start with a toy where the truth is known.",
+   "start_s": 31.9478,
+   "end_s": 34.3659,
+   "frames": [
+    959,
+    994,
+    1030
+   ],
+   "before": 958,
+   "band_diff": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "box_share": [
+    0.153,
+    0.153,
+    0.153
+   ],
+   "start_change": 28.54,
+   "visible": true
+  },
+  {
+   "scene": "e1-events",
+   "card": 1,
+   "text": "Each simulation trial has a design setting, theta. Each event inside it has its own condition, phi. Both run from minus one to one.",
+   "start_s": 34.8023,
+   "end_s": 45.0023,
+   "frames": [
+    1045,
+    1197,
+    1350
+   ],
+   "before": 1044,
+   "band_diff": [
+    1.49,
+    1.45,
+    1.45
+   ],
+   "box_share": [
+    0.472,
+    0.472,
+    0.472
+   ],
+   "start_change": 88.05,
+   "visible": true
+  },
+  {
+   "scene": "e1-events",
+   "card": 2,
+   "text": "The chance that an event succeeds is a smooth bump. It peaks at forty percent, near theta 0.2 and phi minus 0.2.",
+   "start_s": 45.475,
+   "end_s": 56.0932,
+   "frames": [
+    1365,
+    1523,
+    1682
+   ],
+   "before": 1364,
+   "band_diff": [
+    1.44,
+    1.4,
+    1.4
+   ],
+   "box_share": [
+    0.478,
+    0.478,
+    0.478
+   ],
+   "start_change": 88.69,
+   "visible": true
+  },
+  {
+   "scene": "e1-events",
+   "card": 3,
+   "text": "Each event's outcome is a coin flip with that probability: one or zero.",
+   "start_s": 56.7114,
+   "end_s": 61.8023,
+   "frames": [
+    1702,
+    1778,
+    1854
+   ],
+   "before": 1701,
+   "band_diff": [
+    1.29,
+    1.29,
+    1.29
+   ],
+   "box_share": [
+    0.242,
+    0.242,
+    0.242
+   ],
+   "start_change": 45.3,
+   "visible": true
+  },
+  {
+   "scene": "e1-events",
+   "card": 4,
+   "text": "Two quantities matter here. The event probability depends on theta and phi.",
+   "start_s": 62.3659,
+   "end_s": 67.8387,
+   "frames": [
+    1871,
+    1953,
+    2035
+   ],
+   "before": 1870,
+   "band_diff": [
+    1.31,
+    1.28,
+    1.28
+   ],
+   "box_share": [
+    0.268,
+    0.268,
+    0.268
+   ],
+   "start_change": 50.23,
+   "visible": true
+  },
+  {
+   "scene": "e1-events",
+   "card": 5,
+   "text": "The rate of a design averages over uniformly sampled event conditions, so it depends on theta alone.",
+   "start_s": 68.1296,
+   "end_s": 75.5296,
+   "frames": [
+    2044,
+    2154,
+    2265
+   ],
+   "before": 2043,
+   "band_diff": [
+    1.41,
+    1.4,
+    1.38
+   ],
+   "box_share": [
+    0.464,
+    0.465,
+    0.465
+   ],
+   "start_change": 86.16,
+   "visible": true
+  },
+  {
+   "scene": "e1-events",
+   "card": 6,
+   "text": "That rate is what a design decision needs.",
+   "start_s": 76.0387,
+   "end_s": 79.1296,
+   "frames": [
+    2282,
+    2327,
+    2373
+   ],
+   "before": 2281,
+   "band_diff": [
+    1.19,
+    1.19,
+    1.19
+   ],
+   "box_share": [
+    0.152,
+    0.152,
+    0.152
+   ],
+   "start_change": 28.37,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 0,
+   "text": "The first model is a conditional neural process, or CNP.",
+   "start_s": 81.0932,
+   "end_s": 85.1114,
+   "frames": [
+    2433,
+    2493,
+    2553
+   ],
+   "before": 2432,
+   "band_diff": [
+    1.25,
+    1.24,
+    1.24
+   ],
+   "box_share": [
+    0.195,
+    0.195,
+    0.195
+   ],
+   "start_change": 36.52,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 1,
+   "text": "For one trial, it sees a context set: some events with their theta, phi and outcome.",
+   "start_s": 85.7478,
+   "end_s": 91.6387,
+   "frames": [
+    2573,
+    2661,
+    2749
+   ],
+   "before": 2572,
+   "band_diff": [
+    1.33,
+    1.32,
+    1.3
+   ],
+   "box_share": [
+    0.289,
+    0.289,
+    0.289
+   ],
+   "start_change": 53.9,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 2,
+   "text": "It encodes each one, and averages them into a summary of that trial.",
+   "start_s": 92.0932,
+   "end_s": 96.7659,
+   "frames": [
+    2763,
+    2832,
+    2902
+   ],
+   "before": 2762,
+   "band_diff": [
+    1.27,
+    1.27,
+    1.27
+   ],
+   "box_share": [
+    0.243,
+    0.243,
+    0.243
+   ],
+   "start_change": 45.49,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 3,
+   "text": "Then, for a new target event, it combines that summary with the event's phi and predicts its probability.",
+   "start_s": 96.9841,
+   "end_s": 103.8569,
+   "frames": [
+    2910,
+    3012,
+    3115
+   ],
+   "before": 2909,
+   "band_diff": [
+    1.44,
+    1.42,
+    1.42
+   ],
+   "box_share": [
+    0.489,
+    0.489,
+    0.489
+   ],
+   "start_change": 90.8,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 4,
+   "text": "Theta enters through the context summary; every event in a trial shares that theta.",
+   "start_s": 104.3841,
+   "end_s": 110.075,
+   "frames": [
+    3132,
+    3217,
+    3302
+   ],
+   "before": 3131,
+   "band_diff": [
+    1.39,
+    1.37,
+    1.37
+   ],
+   "box_share": [
+    0.477,
+    0.477,
+    0.477
+   ],
+   "start_change": 88.29,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 5,
+   "text": "Training runs five hundred steps, sixteen trials at a time, a hundred and twenty-eight events each, with thirty-two to ninety-six of them as context.",
+   "start_s": 110.4569,
+   "end_s": 120.7841,
+   "frames": [
+    3314,
+    3468,
+    3623
+   ],
+   "before": 3313,
+   "band_diff": [
+    1.53,
+    1.5,
+    1.5
+   ],
+   "box_share": [
+    0.43,
+    0.432,
+    0.432
+   ],
+   "start_change": 80.94,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 6,
+   "text": "It learns from the zero and one outcomes. Training does not use the true probability.",
+   "start_s": 120.9841,
+   "end_s": 126.6023,
+   "frames": [
+    3630,
+    3714,
+    3798
+   ],
+   "before": 3629,
+   "band_diff": [
+    1.4,
+    1.37,
+    1.37
+   ],
+   "box_share": [
+    0.451,
+    0.452,
+    0.452
+   ],
+   "start_change": 83.3,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 7,
+   "text": "Note one difference from the real liquid-argon network later. Here, context outcomes are inputs.",
+   "start_s": 126.9478,
+   "end_s": 133.2932,
+   "frames": [
+    3809,
+    3903,
+    3998
+   ],
+   "before": 3808,
+   "band_diff": [
+    1.42,
+    1.43,
+    1.4
+   ],
+   "box_share": [
+    0.464,
+    0.464,
+    0.464
+   ],
+   "start_change": 85.78,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 8,
+   "text": "Because the truth is known, we can check the result.",
+   "start_s": 133.4932,
+   "end_s": 136.3841,
+   "frames": [
+    4005,
+    4048,
+    4091
+   ],
+   "before": 4004,
+   "band_diff": [
+    1.26,
+    1.25,
+    1.25
+   ],
+   "box_share": [
+    0.191,
+    0.191,
+    0.191
+   ],
+   "start_change": 35.32,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 9,
+   "text": "The grid error, the average absolute difference between predicted and known event probability, is 0.0105.",
+   "start_s": 136.6387,
+   "end_s": 146.0023,
+   "frames": [
+    4100,
+    4240,
+    4380
+   ],
+   "before": 4099,
+   "band_diff": [
+    1.47,
+    1.44,
+    1.44
+   ],
+   "box_share": [
+    0.473,
+    0.474,
+    0.474
+   ],
+   "start_change": 87.79,
+   "visible": true
+  },
+  {
+   "scene": "e1-cnp",
+   "card": 10,
+   "text": "The residual is prediction minus truth.",
+   "start_s": 146.2205,
+   "end_s": 149.2387,
+   "frames": [
+    4387,
+    4432,
+    4477
+   ],
+   "before": 4386,
+   "band_diff": [
+    1.2,
+    1.18,
+    1.18
+   ],
+   "box_share": [
+    0.142,
+    0.142,
+    0.142
+   ],
+   "start_change": 26.14,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 0,
+   "text": "Next, a multi-fidelity Gaussian process, or M F G P, turns those predictions into a rate curve, with uncertainty.",
+   "start_s": 151.5477,
+   "end_s": 160.7477,
+   "frames": [
+    4547,
+    4684,
+    4822
+   ],
+   "before": 4546,
+   "band_diff": [
+    1.45,
+    1.43,
+    1.4
+   ],
+   "box_share": [
+    0.485,
+    0.486,
+    0.486
+   ],
+   "start_change": 90.24,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 1,
+   "text": "It gets three levels of evidence.",
+   "start_s": 161.1841,
+   "end_s": 163.475,
+   "frames": [
+    4836,
+    4870,
+    4904
+   ],
+   "before": 4835,
+   "band_diff": [
+    1.13,
+    1.13,
+    1.13
+   ],
+   "box_share": [
+    0.118,
+    0.118,
+    0.118
+   ],
+   "start_change": 22.0,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 2,
+   "text": "First, the network's averaged prediction at eighty cheap settings of theta, using sixty-four events each, half of them as context.",
+   "start_s": 163.8023,
+   "end_s": 172.9841,
+   "frames": [
+    4915,
+    5052,
+    5189
+   ],
+   "before": 4914,
+   "band_diff": [
+    1.49,
+    1.44,
+    1.44
+   ],
+   "box_share": [
+    0.473,
+    0.473,
+    0.473
+   ],
+   "start_change": 88.36,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 3,
+   "text": "Second, its averaged prediction at eight richer settings, with a hundred and twenty-eight events each.",
+   "start_s": 173.3841,
+   "end_s": 180.2023,
+   "frames": [
+    5202,
+    5304,
+    5406
+   ],
+   "before": 5201,
+   "band_diff": [
+    1.42,
+    1.39,
+    1.39
+   ],
+   "box_share": [
+    0.456,
+    0.457,
+    0.457
+   ],
+   "start_change": 84.87,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 4,
+   "text": "Third, the raw fraction of target events that succeeded, at those same eight settings.",
+   "start_s": 180.7841,
+   "end_s": 186.7477,
+   "frames": [
+    5424,
+    5513,
+    5602
+   ],
+   "before": 5423,
+   "band_diff": [
+    1.38,
+    1.36,
+    1.35
+   ],
+   "box_share": [
+    0.47,
+    0.47,
+    0.47
+   ],
+   "start_change": 87.05,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 5,
+   "text": "These are three views of one simulator, not three different simulators.",
+   "start_s": 186.9841,
+   "end_s": 191.9114,
+   "frames": [
+    5610,
+    5683,
+    5757
+   ],
+   "before": 5609,
+   "band_diff": [
+    1.27,
+    1.27,
+    1.28
+   ],
+   "box_share": [
+    0.25,
+    0.25,
+    0.25
+   ],
+   "start_change": 46.73,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 6,
+   "text": "The Gaussian process learns how the levels relate, and interpolates the mean rate across theta.",
+   "start_s": 192.2205,
+   "end_s": 198.875,
+   "frames": [
+    5767,
+    5866,
+    5966
+   ],
+   "before": 5766,
+   "band_diff": [
+    1.42,
+    1.38,
+    1.38
+   ],
+   "box_share": [
+    0.503,
+    0.504,
+    0.504
+   ],
+   "start_change": 93.31,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 7,
+   "text": "In the plot, you see the known rate, the model's mean and its band, and the raw fractions.",
+   "start_s": 199.4023,
+   "end_s": 205.5477,
+   "frames": [
+    5983,
+    6074,
+    6166
+   ],
+   "before": 5982,
+   "band_diff": [
+    1.4,
+    1.37,
+    1.37
+   ],
+   "box_share": [
+    0.492,
+    0.493,
+    0.493
+   ],
+   "start_change": 91.2,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 8,
+   "text": "The one-sigma band describes new noisy high-fidelity fractions, including fitted observation noise.",
+   "start_s": 205.9295,
+   "end_s": 213.1841,
+   "frames": [
+    6178,
+    6286,
+    6395
+   ],
+   "before": 6177,
+   "band_diff": [
+    1.42,
+    1.38,
+    1.38
+   ],
+   "box_share": [
+    0.484,
+    0.485,
+    0.485
+   ],
+   "start_change": 89.95,
+   "visible": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "card": 9,
+   "text": "It is not just uncertainty in the mean rate. The network's own uncertainty is not passed in.",
+   "start_s": 213.5659,
+   "end_s": 219.6205,
+   "frames": [
+    6407,
+    6497,
+    6588
+   ],
+   "before": 6406,
+   "band_diff": [
+    1.38,
+    1.37,
+    1.36
+   ],
+   "box_share": [
+    0.49,
+    0.491,
+    0.491
+   ],
+   "start_change": 90.76,
+   "visible": true,
+   "audited_previously_missing": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 0,
+   "text": "Where should the next simulation go?",
+   "start_s": 221.394,
+   "end_s": 223.3235,
+   "frames": [
+    6642,
+    6670,
+    6699
+   ],
+   "before": 6641,
+   "band_diff": [
+    1.17,
+    1.17,
+    1.17
+   ],
+   "box_share": [
+    0.139,
+    0.139,
+    0.139
+   ],
+   "start_change": 25.96,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 1,
+   "text": "This is active learning: the current model chooses what to simulate next.",
+   "start_s": 223.7962,
+   "end_s": 228.4508,
+   "frames": [
+    6714,
+    6783,
+    6853
+   ],
+   "before": 6713,
+   "band_diff": [
+    1.28,
+    1.27,
+    1.27
+   ],
+   "box_share": [
+    0.256,
+    0.256,
+    0.256
+   ],
+   "start_change": 47.84,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 2,
+   "text": "Here the criterion is integrated variance reduction, or IVR.",
+   "start_s": 228.8326,
+   "end_s": 234.1235,
+   "frames": [
+    6865,
+    6944,
+    7023
+   ],
+   "before": 6864,
+   "band_diff": [
+    1.23,
+    1.21,
+    1.21
+   ],
+   "box_share": [
+    0.208,
+    0.208,
+    0.208
+   ],
+   "start_change": 38.86,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 3,
+   "text": "For each candidate theta, it asks: if we simulated here, how much would the uncertainty in the mean rate,",
+   "start_s": 234.4872,
+   "end_s": 241.469,
+   "frames": [
+    7035,
+    7139,
+    7244
+   ],
+   "before": 7034,
+   "band_diff": [
+    1.43,
+    1.39,
+    1.39
+   ],
+   "box_share": [
+    0.459,
+    0.459,
+    0.459
+   ],
+   "start_change": 85.25,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 4,
+   "text": "across all of theta, shrink? It picks the largest expected reduction.",
+   "start_s": 241.5781,
+   "end_s": 246.7781,
+   "frames": [
+    7248,
+    7325,
+    7403
+   ],
+   "before": 7247,
+   "band_diff": [
+    1.25,
+    1.26,
+    1.23
+   ],
+   "box_share": [
+    0.232,
+    0.233,
+    0.233
+   ],
+   "start_change": 43.53,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 5,
+   "text": "Then it simulates a hundred and twenty-eight new events there. It adds the network's prediction and the raw fraction,",
+   "start_s": 247.1053,
+   "end_s": 254.5235,
+   "frames": [
+    7414,
+    7524,
+    7635
+   ],
+   "before": 7413,
+   "band_diff": [
+    1.46,
+    1.45,
+    1.45
+   ],
+   "box_share": [
+    0.449,
+    0.449,
+    0.449
+   ],
+   "start_change": 83.78,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 6,
+   "text": "refits the Gaussian process, and repeats. The network itself is not retrained.",
+   "start_s": 254.669,
+   "end_s": 260.7417,
+   "frames": [
+    7641,
+    7731,
+    7822
+   ],
+   "before": 7640,
+   "band_diff": [
+    1.28,
+    1.28,
+    1.27
+   ],
+   "box_share": [
+    0.267,
+    0.267,
+    0.267
+   ],
+   "start_change": 50.01,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 7,
+   "text": "Three picks: theta minus one, then 0.29, then minus 0.65.",
+   "start_s": 261.3417,
+   "end_s": 268.6872,
+   "frames": [
+    7841,
+    7950,
+    8060
+   ],
+   "before": 7840,
+   "band_diff": [
+    1.2,
+    1.21,
+    1.21
+   ],
+   "box_share": [
+    0.204,
+    0.204,
+    0.204
+   ],
+   "start_change": 38.08,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 8,
+   "text": "The first pick lies at the boundary. It was chosen for its expected uncertainty reduction, not because the true curve was known to be wrong.",
+   "start_s": 269.1962,
+   "end_s": 277.869,
+   "frames": [
+    8076,
+    8206,
+    8336
+   ],
+   "before": 8075,
+   "band_diff": [
+    1.5,
+    1.46,
+    1.46
+   ],
+   "box_share": [
+    0.447,
+    0.447,
+    0.447
+   ],
+   "start_change": 83.74,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 9,
+   "text": "The saved trace tracks a related but different quantity: the predictive variance integrated over theta,",
+   "start_s": 278.3781,
+   "end_s": 285.469,
+   "frames": [
+    8352,
+    8458,
+    8564
+   ],
+   "before": 8351,
+   "band_diff": [
+    1.43,
+    1.41,
+    1.41
+   ],
+   "box_share": [
+    0.477,
+    0.478,
+    0.478
+   ],
+   "start_change": 88.62,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 10,
+   "text": "which also includes fitted observation noise and changes as the model is refit.",
+   "start_s": 285.7962,
+   "end_s": 291.4144,
+   "frames": [
+    8574,
+    8658,
+    8742
+   ],
+   "before": 8573,
+   "band_diff": [
+    1.28,
+    1.28,
+    1.28
+   ],
+   "box_share": [
+    0.273,
+    0.273,
+    0.273
+   ],
+   "start_change": 51.19,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 11,
+   "text": "It fell from 0.0029 to 0.0022, about twenty-four percent. That's less uncertainty, not a proven gain in accuracy.",
+   "start_s": 291.6326,
+   "end_s": 304.0144,
+   "frames": [
+    8749,
+    8934,
+    9120
+   ],
+   "before": 8748,
+   "band_diff": [
+    1.44,
+    1.39,
+    1.39
+   ],
+   "box_share": [
+    0.485,
+    0.485,
+    0.485
+   ],
+   "start_change": 90.09,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 12,
+   "text": "The toolkit is general, and liquid argon is one application. In the real pilot that follows, only the data,",
+   "start_s": 304.3962,
+   "end_s": 312.0599,
+   "frames": [
+    9132,
+    9246,
+    9361
+   ],
+   "before": 9131,
+   "band_diff": [
+    1.43,
+    1.7,
+    1.7
+   ],
+   "box_share": [
+    0.473,
+    0.474,
+    0.474
+   ],
+   "start_change": 87.91,
+   "visible": true
+  },
+  {
+   "scene": "e1-ivr",
+   "card": 13,
+   "text": "event-model and validation parts run. There's no Gaussian process or active learning there yet.",
+   "start_s": 312.0599,
+   "end_s": 318.1235,
+   "frames": [
+    9362,
+    9452,
+    9543
+   ],
+   "before": 9361,
+   "band_diff": [
+    1.7,
+    1.65,
+    1.65
+   ],
+   "box_share": [
+    0.462,
+    0.463,
+    0.463
+   ],
+   "start_change": 13.82,
+   "visible": true,
+   "audited_previously_missing": true
+  }
+ ]
+}

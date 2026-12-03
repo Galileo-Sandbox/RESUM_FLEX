@@ -1,0 +1,188 @@
+{
+ "episode": 4,
+ "file": "media_root/series/episode-4-work-with-the-research-agent.mp4",
+ "preview": false,
+ "status": "all narration clips present",
+ "length_s": 304.3,
+ "chapters": [
+  {
+   "id": "e4-cover",
+   "title": "Episode 4: work with the research agent",
+   "start_s": 0.0,
+   "pending": false
+  },
+  {
+   "id": "e4-ask",
+   "title": "Open the project and ask",
+   "start_s": 14.4,
+   "pending": false
+  },
+  {
+   "id": "e4-inspect",
+   "title": "Inspect only",
+   "start_s": 54.5,
+   "pending": false
+  },
+  {
+   "id": "e4-propose",
+   "title": "Propose, but don't run",
+   "start_s": 83.367,
+   "pending": false
+  },
+  {
+   "id": "e4-authorize",
+   "title": "One request, two steps",
+   "start_s": 107.167,
+   "pending": false
+  },
+  {
+   "id": "e4-capabilities",
+   "title": "What you can ask the agent to do",
+   "start_s": 136.633,
+   "pending": false
+  },
+  {
+   "id": "e4-roles",
+   "title": "Who decides what",
+   "start_s": 229.9,
+   "pending": false
+  },
+  {
+   "id": "e4-start",
+   "title": "Try it yourself",
+   "start_s": 263.4,
+   "pending": false
+  }
+ ],
+ "sha256": "9fdfabdde4bca9a2fceaee0c1f4a830bd0e56427d750a5d4c0caf048bfdafeb7",
+ "probe": {
+  "streams": [
+   "video",
+   "audio",
+   "data"
+  ],
+  "video": "h264 1920x1080",
+  "duration_s": 304.3,
+  "chapters": 8
+ },
+ "captions": "burned into the video frames; no subtitle track",
+ "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+ "producing_source_sha256": {
+  "audio_analysis.py": "cced14e6ac4a4bd76f2d7fc519f1607a0cccbb375e53c7eb46fe82a3adbb5b39",
+  "audio_copy.py": "975c97364fb004ba38f6760b24011c7062a31369c5fe90d003aab80830000391",
+  "audio_master.py": "45079e240d589c5ec5b4895247be26ab417f3747f69949132168bd476cce8065",
+  "audio_plan.py": "89b2c8d32504297e4fa9b49a1fd582a899a4f4658cc6cbb9a2b2a03a926210fc",
+  "budget.py": "5e353867a5bd862ad427ba73b309f45e9baa2e517a20f22023141cd17a80d3c8",
+  "capabilities.py": "5523676647c2549f261330622e6b75219685aab79ce42bba0dc8bd8d6a490ec2",
+  "cover.py": "a9b5af9d582565eb7267ac80dba3c939e28dc067a4681493b48efa764725c814",
+  "covers.py": "13095fa6a725b230a99dbaca154b0f90ccfb8aab0f00abbe816efb63659d2271",
+  "credential.py": "a1370b02f93b73148547011ba8279b597c158ece8e96564fd4499293f970695e",
+  "episode.py": "cc60f802c7d70c6f5e16d4da6e86ae1e87cb5221a4f3743f9d7d462338af4114",
+  "export_svg.py": "7ee7dea7acba1ed4787d66e93ed1ee52dded57caabac036012e1c286500ef823",
+  "first_frame_check.py": "71618b380aad7ef9fad95ecfa960173b2fa4fecc856bf6de3f1035226788fa12",
+  "inspect_final.py": "a378455fd6b72fc37b4fd7895001895da5d430debffb297d54a3c812e38fdf0a",
+  "interaction.py": "ae4c685dedaa90d7ecc04c676a5c41ad1affaed7092dad968d4e0fb220c7a035",
+  "limit_need.py": "485028c9991ecc961f8a7c03a1baf8bf273160891025d9ed5e2cb095a6d85577",
+  "motion.py": "ebef181ca24b759133c294fae484ce533b44213f3850b56e129de4f3bc4cef73",
+  "naming.py": "cbff0d57d047a5656808cc194abb3e8b651b5ee304f66213d7bf8af6feed3290",
+  "narration.py": "fad5178ced4190d0d9532ead482c179fb720f011d18c54853c7feb0a55befac3",
+  "plots.py": "cb22b335b68c73658f0f7a056f656991f674b4e7d54e7a3022cdf9d25a10a878",
+  "render_all.py": "482dc63b644a258ce3155929ea8e1f5aa9939ebb835a563ebc800a8fa24d3a80",
+  "reverify_audio.py": "1fe48decc199c8fed557cf4016079abaeb5a6e8d45b92b0c8dbe963279d6cf79",
+  "scenes_e1.py": "c9b39768d630564a87ea3ae9b91ff7b68c33a143a1e0ccc99aba494cb4e4ca50",
+  "scenes_e2.py": "af4ca72cda5697071e6bb2cb6eef4e901cbd3ed88450f8195f5710d6769a2eda",
+  "scenes_e3.py": "88318c8163faf4e607e1c575dc3fafd3b9b010c80861336bfa41924926321859",
+  "scenes_e4.py": "38c0ce17a8453cef35dda7c3953e9d0a11ef1fe7a9c29e44e05e792152f64fe6",
+  "science.py": "193721116a6e558a26cccda6340d460b72525e71262c2e4b05908d1db939b2ed",
+  "series_voice.py": "dc8c8f44986b4ce88f50740c89c32ec058264c7f49f410877c6d3fed60944a7f",
+  "storage.py": "185efc60c60490b97440450fd8c9ef4fd6ff330c3721890520485a4130245dad",
+  "style.py": "c67cf55fcc6971a30be759234087f45234f5505703cb23ff641bbf7fca96a9da",
+  "synthesize_series.py": "7d7b8cf237381cc2c14bf89fa387d2eb5c0081973c0fb16f57d53d2f8f8c5978",
+  "timeline.py": "48e20f41b86a2a766b2d3a6d160fd68d3e7f43b282fcd2f4e248a46bf72be3f4",
+  "tts_execute.py": "bababd672e5635fb4169b87d991438a7317686e323c7251762c067ea2672f5ac",
+  "validate_clips.py": "39d45ce7eb0f0d073e53a5d3dd39ef59bfd93560cb9278d1189410d0884d033e",
+  "capture.mjs": "a550e79076c4fffb8f9e182cce68f26f124cbecdbd09a9870236f897ded0a1bf",
+  "player_check.mjs": "d1530d41d0eb34a978c0f527eb117a99637a24a96d02ce880df9f11d6379c2dd",
+  "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
+ },
+ "scenes": [
+  {
+   "id": "e4-cover",
+   "html_sha256": "757f2e10e061cf0089b515aff8c13f8e3e37ae2c89cecda132a20ea9bf2c2327",
+   "captured_frames": 4,
+   "output_frames": 432,
+   "camera": false
+  },
+  {
+   "id": "e4-ask",
+   "html_sha256": "6ead0db237b182e1b49ba5116200909d025d38d2ef653addfcd619ae51d9007e",
+   "captured_frames": 287,
+   "output_frames": 1203,
+   "camera": false
+  },
+  {
+   "id": "e4-inspect",
+   "html_sha256": "945bae1545eb918cee683e157a2dbec2c453cc73a70192c65b22dc8826b48551",
+   "captured_frames": 100,
+   "output_frames": 866,
+   "camera": false
+  },
+  {
+   "id": "e4-propose",
+   "html_sha256": "10508daaaef8070ed2cdc6702f0a6603df1ccfcb6fe329807d99bc7d5e7baa82",
+   "captured_frames": 113,
+   "output_frames": 714,
+   "camera": false
+  },
+  {
+   "id": "e4-authorize",
+   "html_sha256": "ba47c02b805e455f91e70e44af685c2471e1926f05c58f90dacccbf73dc663a9",
+   "captured_frames": 114,
+   "output_frames": 884,
+   "camera": false
+  },
+  {
+   "id": "e4-capabilities",
+   "html_sha256": "37421129a16dcde87977b74e6e028f41408d1dad43113dea9af4e93816efd1ca",
+   "captured_frames": 471,
+   "output_frames": 2798,
+   "camera": true
+  },
+  {
+   "id": "e4-roles",
+   "html_sha256": "e54e0dec62ce0a25a0eea569a21304fd548c7d42fc4aec77ca8f39a3cf760cbd",
+   "captured_frames": 176,
+   "output_frames": 1005,
+   "camera": false
+  },
+  {
+   "id": "e4-start",
+   "html_sha256": "9213ed094d3b25f4077782c8ddb9fb8a3a8f33024bd7a6390ff4ac36903abd73",
+   "captured_frames": 102,
+   "output_frames": 1227,
+   "camera": false
+  }
+ ],
+ "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",
+ "audio_receipt": "docs/media/series/episode-4.audio.json",
+ "audio_copy": {
+  "stage": "post-render validation: the same validate_source/verify_copy checks run on the already exported file, without re-encoding; exports after this change run them before using the source and before the atomic replace",
+  "audio_source": {
+   "file": "media_root/series/episode-4.mp4",
+   "sha256": "538ac06efd574069b85dfbffadea9d6c58e75db06b65573998dc00ad9dc5bb80",
+   "render_receipt": "docs/media/series/history/before-titled-covers/episode-4.render.json",
+   "audio_receipt": "docs/media/series/history/before-titled-covers/episode-4.audio.json"
+  },
+  "proof": {
+   "source_sha256": "538ac06efd574069b85dfbffadea9d6c58e75db06b65573998dc00ad9dc5bb80",
+   "render_receipt_sha256": "b9a7e1311a6f105f9e7c0f08c5dd89e95671e3e752ecb1871183b16953ec72e0",
+   "audio_receipt_sha256": "b48aac3dc6b64b74d0825ca259f5e84151130e8078569fa8249b1051ee4f910e",
+   "episode": 4,
+   "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
+   "length_s": 304.3,
+   "audio_packet_sha256": "fc66b16f7c1f4e2045574c8c5b6f4315d9a40e0137a6117a9368fbf1416d270f",
+   "audio_packets_unchanged": true
+  },
+  "helper": "scripts/video_series/audio_copy.py (validate_source, verify_copy)"
+ }
+}

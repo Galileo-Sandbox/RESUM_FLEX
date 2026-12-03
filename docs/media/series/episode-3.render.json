@@ -3,7 +3,7 @@
  "file": "media_root/series/episode-3-read-the-results-decide-what-to-try-next.mp4",
  "preview": false,
  "status": "all narration clips present",
- "length_s": 175.567,
+ "length_s": 159.6,
  "chapters": [
   {
    "id": "e3-cover",
@@ -14,29 +14,29 @@
   {
    "id": "e3-baseline",
    "title": "What the baseline shows",
-   "start_s": 14.267,
+   "start_s": 12.967,
    "pending": false
   },
   {
    "id": "e3-one-change",
    "title": "One question, one change",
-   "start_s": 54.933,
+   "start_s": 49.933,
    "pending": false
   },
   {
    "id": "e3-trial",
    "title": "The follow-up run and a fair comparison",
-   "start_s": 99.733,
+   "start_s": 90.667,
    "pending": false
   },
   {
    "id": "e3-outcome",
    "title": "What changed, and what it means",
-   "start_s": 120.3,
+   "start_s": 109.367,
    "pending": false
   }
  ],
- "sha256": "afdea892dd4911bcd932614ac7a8d939bec39d64c84ac8ccd6b2e13577ddc1fe",
+ "sha256": "f81653d842695ab8666d65d351cf04a874e86f36f2efdb537a5ccfdff3022d3f",
  "probe": {
   "streams": [
    "video",
@@ -44,23 +44,29 @@
    "data"
   ],
   "video": "h264 1920x1080",
-  "duration_s": 175.566667,
+  "duration_s": 159.6,
   "chapters": 5
  },
  "captions": "burned into the video frames; no subtitle track",
  "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
  "producing_source_sha256": {
+  "align_narration.py": "8b9366670d06b86d286203f378d8ed725e8305ffeb465001916459e91034a831",
   "audio_analysis.py": "cced14e6ac4a4bd76f2d7fc519f1607a0cccbb375e53c7eb46fe82a3adbb5b39",
   "audio_copy.py": "975c97364fb004ba38f6760b24011c7062a31369c5fe90d003aab80830000391",
-  "audio_master.py": "45079e240d589c5ec5b4895247be26ab417f3747f69949132168bd476cce8065",
+  "audio_master.py": "2956fb77a150cb74fe4416ea9f993d5273c00728f4c19f84547d3006573b54a5",
   "audio_plan.py": "89b2c8d32504297e4fa9b49a1fd582a899a4f4658cc6cbb9a2b2a03a926210fc",
   "budget.py": "5e353867a5bd862ad427ba73b309f45e9baa2e517a20f22023141cd17a80d3c8",
+  "build_caption_alignment.py": "6bd0b61a53d0c99316581b34c12fb67c59e08f0234ce188ca5a87ebcc4bffc96",
   "capabilities.py": "5523676647c2549f261330622e6b75219685aab79ce42bba0dc8bd8d6a490ec2",
+  "caption_alignment.py": "ed8971789fe8fa0a4b88574ba09bb6a5610e416a59d6a6a144fc99296da93890",
+  "caption_coverage_check.py": "65cd9c087ff534bf9255431c22a5afdbb1ae9962485109d8d4d32aab862445f9",
+  "check_narration_asr.py": "b7c1eda77f7a039ed1fda4d94e4cd3a7d779707b21209172d4b132e35e127186",
   "cover.py": "a9b5af9d582565eb7267ac80dba3c939e28dc067a4681493b48efa764725c814",
   "covers.py": "13095fa6a725b230a99dbaca154b0f90ccfb8aab0f00abbe816efb63659d2271",
   "credential.py": "a1370b02f93b73148547011ba8279b597c158ece8e96564fd4499293f970695e",
-  "episode.py": "cc60f802c7d70c6f5e16d4da6e86ae1e87cb5221a4f3743f9d7d462338af4114",
+  "episode.py": "1007a92000f5c34d3832b6f99e041dc9ec874ee6016388c298eb2d5c35d54793",
   "export_svg.py": "7ee7dea7acba1ed4787d66e93ed1ee52dded57caabac036012e1c286500ef823",
+  "first_frame_check.py": "d11dfa9499a5a251ec92fc4c7faaf7024131c2fb4f343a6812e9d4a5d2e3e982",
   "inspect_final.py": "a378455fd6b72fc37b4fd7895001895da5d430debffb297d54a3c812e38fdf0a",
   "interaction.py": "ae4c685dedaa90d7ecc04c676a5c41ad1affaed7092dad968d4e0fb220c7a035",
   "limit_need.py": "485028c9991ecc961f8a7c03a1baf8bf273160891025d9ed5e2cb095a6d85577",
@@ -79,9 +85,12 @@
   "storage.py": "185efc60c60490b97440450fd8c9ef4fd6ff330c3721890520485a4130245dad",
   "style.py": "c67cf55fcc6971a30be759234087f45234f5505703cb23ff641bbf7fca96a9da",
   "synthesize_series.py": "7d7b8cf237381cc2c14bf89fa387d2eb5c0081973c0fb16f57d53d2f8f8c5978",
-  "timeline.py": "48e20f41b86a2a766b2d3a6d160fd68d3e7f43b282fcd2f4e248a46bf72be3f4",
+  "timeline.py": "61257d6cc55b43bb6e39f780731d96e22f325e435c9a98d80bb45e67388b240c",
   "tts_execute.py": "bababd672e5635fb4169b87d991438a7317686e323c7251762c067ea2672f5ac",
   "validate_clips.py": "39d45ce7eb0f0d073e53a5d3dd39ef59bfd93560cb9278d1189410d0884d033e",
+  "verify_caption_alignment.py": "358220372c1df98b048efd19b1bf7ff9dad1023c577b36210730a638863d59f8",
+  "verify_caption_pixels.py": "6c16ca8b31d84dfdac004a33ac1ce2fc7e56563dc85399129e7983519970d324",
+  "verify_rendered_captions.py": "033e9a7cb930f0dbf94cf80986ef7931251717200fd187cbf2df303925421a56",
   "capture.mjs": "a550e79076c4fffb8f9e182cce68f26f124cbecdbd09a9870236f897ded0a1bf",
   "player_check.mjs": "d1530d41d0eb34a978c0f527eb117a99637a24a96d02ce880df9f11d6379c2dd",
   "storage.mjs": "b558798a6473c734ef5c87242bd3cc3a77d76496112364a9182645642f495707"
@@ -89,60 +98,66 @@
  "scenes": [
   {
    "id": "e3-cover",
-   "html_sha256": "207fab591eeaa409dec868775cf35c1cee75922b167dad6fe1874843d9a3def2",
-   "captured_frames": 4,
-   "output_frames": 428,
-   "camera": false
+   "html_sha256": "d27a315620ce46cc4c62dd15bac36c46e0a165de8df6b2ad357505bf051576bf",
+   "captured_frames": 5,
+   "output_frames": 389,
+   "source_frames": 428,
+   "final_start_frame": 0,
+   "camera": false,
+   "timing_source": "word_alignment",
+   "caption_cards": 2
   },
   {
    "id": "e3-baseline",
-   "html_sha256": "f8b65ca9eee410192d8d9de88894643585ab811fde3e88c06a0622b01616f981",
-   "captured_frames": 147,
-   "output_frames": 1220,
-   "camera": false
+   "html_sha256": "6d2f4f134adbea3d3b4909b888c562a526302ab3e9b13f67a0f26d75c9323c61",
+   "captured_frames": 142,
+   "output_frames": 1109,
+   "source_frames": 1220,
+   "final_start_frame": 389,
+   "camera": false,
+   "timing_source": "word_alignment",
+   "caption_cards": 5
   },
   {
    "id": "e3-one-change",
-   "html_sha256": "4480b3ef85fe1c27daf3c5d55e5a5244e229a031bf4ba691493bb8a5e746c2f7",
-   "captured_frames": 142,
-   "output_frames": 1344,
-   "camera": false
+   "html_sha256": "f71c4a612b781d8896ce41bf69a2c56c13428d717c027af9a6e5ffde1e41f1c0",
+   "captured_frames": 139,
+   "output_frames": 1222,
+   "source_frames": 1344,
+   "final_start_frame": 1498,
+   "camera": false,
+   "timing_source": "word_alignment",
+   "caption_cards": 5
   },
   {
    "id": "e3-trial",
-   "html_sha256": "edcafa0691d196924c077cffd511dc98b33d8353ef6e2d2d700f23a8acd214bf",
-   "captured_frames": 124,
-   "output_frames": 617,
-   "camera": false
+   "html_sha256": "795ea159e93802698a6b231cb4c68f4f17b067fda59f56d080e50c18dae4192f",
+   "captured_frames": 117,
+   "output_frames": 561,
+   "source_frames": 617,
+   "final_start_frame": 2720,
+   "camera": false,
+   "timing_source": "word_alignment",
+   "caption_cards": 2
   },
   {
    "id": "e3-outcome",
-   "html_sha256": "f672a79297212332f8e53d470e71cd6ed6cf0cf404f78edd38d020b4aa05463a",
+   "html_sha256": "9bed70c6e517946a82b8a1e22d1f41ae65cbf92111b0e1e36acb4d09d119be2c",
    "captured_frames": 161,
-   "output_frames": 1658,
-   "camera": false
+   "output_frames": 1507,
+   "source_frames": 1658,
+   "final_start_frame": 3281,
+   "camera": false,
+   "timing_source": "word_alignment",
+   "caption_cards": 8
   }
  ],
  "producer": "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",
- "audio_receipt": "docs/media/series/episode-3.audio.json",
- "audio_copy": {
-  "stage": "post-render validation: the same validate_source/verify_copy checks run on the already exported file, without re-encoding; exports after this change run them before using the source and before the atomic replace",
-  "audio_source": {
-   "file": "media_root/series/episode-3.mp4",
-   "sha256": "b737c9674c045b639c40acb8647a613441632ea2cd9219e7151d93527b2e17bf",
-   "render_receipt": "docs/media/series/history/before-titled-covers/episode-3.render.json",
-   "audio_receipt": "docs/media/series/history/before-titled-covers/episode-3.audio.json"
-  },
-  "proof": {
-   "source_sha256": "b737c9674c045b639c40acb8647a613441632ea2cd9219e7151d93527b2e17bf",
-   "render_receipt_sha256": "ba871d8e2d54f9c7f181cdeb74b310b86e23f463582a776b2d7707cf9295ed63",
-   "audio_receipt_sha256": "e98c508132cbedbe91b5d9a5ab168c6b1da43a49da5ba9b488ffb7224b5d18cd",
-   "episode": 3,
-   "narration_manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d",
-   "length_s": 175.567,
-   "audio_packet_sha256": "d2fe0c9301f12bb73aa7f17453ae11b3da63a036cc221367f7723f055201d364",
-   "audio_packets_unchanged": true
-  },
-  "helper": "scripts/video_series/audio_copy.py (validate_source, verify_copy)"
- }
+ "tempo": 1.1,
+ "video_assembly": "30 fps image sequence, one entry per output frame (-framerate 30)",
+ "caption_timing": [
+  "word_alignment"
+ ],
+ "caption_alignment_sha256": "3e3c7e0f7e3190b120bfefe3c3fc503dc87f63c527b6bcb054f6c4348c592dec",
+ "audio_receipt": "docs/media/series/episode-3.audio.json"
 }

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Reproducible narration mastering for the series (ffmpeg + numpy; no tempo or pause edits).
+"""Reproducible narration mastering for the series (ffmpeg + numpy).
+
+Mastering itself makes no tempo, cut or pause edit. The series' 1.1x playback is a separate,
+earlier step on each whole clip (tempo_clip: pitch-preserving ffmpeg atempo, checked against the
+measured accelerated audio before mastering); mastering then works on those processed clips.
 
 Plan (one episode = one track):
   1. Per clip: measure integrated loudness I (EBU R128 / BS.1770, ffmpeg ebur128) and apply ONE
@@ -7,8 +11,9 @@ Plan (one episode = one track):
      while leaving each clip's own phrasing, emphasis and pauses untouched (no compressor, no
      dynamic loudnorm, no dynaudnorm).
   2. Assemble the episode exactly as the timeline does (lead silence + whole clip + tail silence).
-  3. True-peak safety only: 4x oversample, a fast look-ahead peak limiter at CEILING_DBTP (acts on
-     isolated transients; measured need at -18 LUFS: <1 % of 10 ms speech blocks), back to 24 kHz.
+  3. True-peak safety only: a look-ahead peak limiter detecting on the 8x oversampled signal and
+     applying its gain to the original samples (LIMIT_DBTP, closed-loop re-check of the written
+     WAV, deadband retry; see true_peak_limit and master).
   4. Verify, and refuse the export otherwise: sample-exact duration; true peak <= ceiling;
      episode I within ±0.5 LU of target; every scene's I within ±1 LU of target; the pause
      structure of every clip unchanged (silencedetect at a gain-shifted threshold).
@@ -21,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -67,7 +73,14 @@ SR = 24000
 GATE_MARGIN_DB = 1.0
 CODEC_LEVEL_DB = 1.5  # measured on Episodes 1-3: speech frames change <= 1.26 dB, flips <= 1.32 dB
 SPEECH_DB = 6.0
-SPEECH_FLOOR_DB = 3.0  # measured: speech frames stay >= gate + 5.2 dB after AAC
+SPEECH_FLOOR_DB = 3.0
+# Near-minimum pause contract (final AAC only): a pause may appear or disappear only if it is at
+# the detector's minimum length (MIN_PAUSE_FRAMES, +1 frame), every frame whose quiet/not-quiet
+# call differs lies within GATE_MARGIN_DB of the gate and changed by at most CODEC_LEVEL_DB, and
+# the other signal is still quiet over the interval apart from those frames (a run of at least
+# MIN_PAUSE_FRAMES - 1 frames). Raw counts and intervals are always recorded.
+MIN_PAUSE_FRAMES = 25  # pauses(): >= 0.25 s of 10 ms frames below the gate
+NEAR_MIN_EXTRA_FRAMES = 1  # an unmatched pause may be at most one 10 ms frame above the minimum
 
 
 def run(*args, capture=True):
@@ -146,6 +159,44 @@ def write_wav(x, path):
     )
 
 
+def tempo_clip(path, tempo):
+    """Pitch-preserving tempo change of one whole clip (ffmpeg atempo, WSOLA), cached by content.
+
+    Returns the source path unchanged for tempo 1.0. Otherwise the clip is decoded at SR and
+    written once to cache_root/series-tempo/<source sha256[:16]>-x<tempo>.wav (pcm_s24le); the
+    result is reused while the source bytes are the same. No gain, filter or cut is applied: the
+    voice, wording and pauses stay, only played faster (duration / tempo).
+    """
+    import hashlib
+
+    if tempo == 1.0:
+        return Path(path)
+    src = Path(path)
+    sha = hashlib.sha256(src.read_bytes()).hexdigest()
+    out = project_dir("cache_root", "series-tempo") / f"{sha[:16]}-x{tempo:g}.wav"
+    if not out.is_file():
+        tmp = out.with_suffix(".part.wav")
+        run(
+            ffbin("ffmpeg"),
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            str(src),
+            "-af",
+            f"aresample={SR},atempo={tempo:g}",
+            "-ac",
+            "1",
+            "-ar",
+            str(SR),
+            "-c:a",
+            "pcm_s24le",
+            str(tmp),
+        )
+        tmp.replace(out)
+    return out
+
+
 def pauses(x, thr_db):
     """Pause intervals (>= 0.25 s below thr_db, 10 ms frames) inside the clip, in seconds."""
     f = SR // 100
@@ -157,7 +208,7 @@ def pauses(x, thr_db):
         if q and start is None:
             start = i
         elif not q and start is not None:
-            if i - start >= 25 and start > 0 and i < n:
+            if i - start >= MIN_PAUSE_FRAMES and start > 0 and i < n:
                 out.append((start / 100, i / 100))
             start = None
     return out
@@ -355,7 +406,7 @@ def verify_segments(
             if len(before) == len(out_p)
             else None
         )
-        tmp = tmp_dir / "segment.wav"
+        tmp = tmp_dir / f"segment-{os.getpid()}.wav"  # per process: parallel exports
         write_wav(seg, tmp)
         seg_i = measure(tmp)["I"]
         tmp.unlink()
@@ -402,6 +453,78 @@ def frame_levels(x):
     return 20 * np.log10(np.sqrt((x[: n * f].reshape(n, f) ** 2).mean(1) + 1e-20))
 
 
+def match_pauses(ref_pauses, test_pauses):
+    """Pair pauses that overlap in time, in order: (pairs, unmatched_ref, unmatched_test)."""
+    pairs, used, un_ref = [], set(), []
+    j0 = 0
+    for r_ in ref_pauses:
+        hit = None
+        for j in range(j0, len(test_pauses)):
+            t = test_pauses[j]
+            if t[0] < r_[1] and r_[0] < t[1]:
+                hit = j
+                break
+            if t[0] >= r_[1]:
+                break
+        if hit is None:
+            un_ref.append(r_)
+        else:
+            pairs.append((r_, test_pauses[hit]))
+            used.add(hit)
+            j0 = hit + 1
+    un_test = [t for j, t in enumerate(test_pauses) if j not in used]
+    return pairs, un_ref, un_test
+
+
+def near_min_pause_change(interval, lr, lt, thr_db, side):
+    """Is one unmatched pause a near-minimum gate-threshold change? interval in seconds;
+    side "reference" (pause vanished in the AAC) or "aac" (pause appeared in the AAC)."""
+    a, b = int(round(interval[0] * 100)), int(round(interval[1] * 100))
+    m = min(len(lr), len(lt))
+    a, b = max(0, a), min(b, m)
+    length = b - a
+    quiet_r, quiet_t = lr[a:b] < thr_db, lt[a:b] < thr_db
+    flips = [a + i for i in range(length) if quiet_r[i] != quiet_t[i]]
+    other_quiet = quiet_t if side == "reference" else quiet_r
+    run = best = 0
+    best_end = a
+    for i, q in enumerate(other_quiet):
+        run = run + 1 if q else 0
+        if run > best:
+            best, best_end = run, a + i + 1
+    # the same quiet run in the other, unfiltered signal, extended beyond the interval
+    other_full = (lt if side == "reference" else lr)[:m] < thr_db
+    run_s, run_e = best_end - best, best_end
+    if best:
+        while run_s > 0 and other_full[run_s - 1]:
+            run_s -= 1
+        while run_e < m and other_full[run_e]:
+            run_e += 1
+    ok = (
+        MIN_PAUSE_FRAMES <= length <= MIN_PAUSE_FRAMES + NEAR_MIN_EXTRA_FRAMES
+        and bool(flips)
+        and all(abs(lr[i] - thr_db) <= GATE_MARGIN_DB for i in flips)
+        and all(abs(lt[i] - lr[i]) <= CODEC_LEVEL_DB for i in flips)
+        and best >= MIN_PAUSE_FRAMES - 1
+    )
+    return {
+        "interval_s": [interval[0], interval[1]],
+        "present_in": side,
+        "length_frames": length,
+        "flipped_frames": [
+            {
+                "t_s": i / 100,
+                "wav_minus_gate_dB": round(float(lr[i] - thr_db), 2),
+                "aac_minus_gate_dB": round(float(lt[i] - thr_db), 2),
+            }
+            for i in flips
+        ],
+        "longest_quiet_run_other_frames": best,
+        "other_quiet_run_s": [run_s / 100, run_e / 100] if best else None,
+        "near_minimum_gate_marginal": ok,
+    }
+
+
 def explain_pause_moves(ref_seg, test_seg, thr_db, ref_pauses, tol=AAC_PAUSE_TOL_S):
     """Classify pause boundaries that moved by more than tol (see the contract above SR).
 
@@ -437,51 +560,58 @@ def explain_pause_moves(ref_seg, test_seg, thr_db, ref_pauses, tol=AAC_PAUSE_TOL
 
     moved = []
     count_equal = len(ref_pauses) == len(test_pauses)
-    if count_equal:
-        for k, (r, t) in enumerate(zip(ref_pauses, test_pauses, strict=True)):
-            for j, kind in enumerate(("start", "end")):
-                rb, tb = float(r[j]), float(t[j])
-                if abs(rb - tb) <= tol + 1e-9:
-                    continue
-                lo, hi = int(round(min(rb, tb) * 100)), int(round(max(rb, tb) * 100))
-                flips = [i for i in range(lo, min(hi, m)) if quiet_r[i] != quiet_t[i]]
-                er, et = speech_edge(lr, kind, lo, hi), speech_edge(lt, kind, lo, hi)
-                ok = (
-                    bool(flips)
-                    and all(abs(lr[i] - thr_db) <= GATE_MARGIN_DB for i in flips)
-                    and all(abs(lt[i] - lr[i]) <= CODEC_LEVEL_DB for i in flips)
-                    and er is not None
-                    and et is not None
-                    and abs(er - et) <= edge_tol
-                )
-                moved.append(
-                    {
-                        "pause_index": k,
-                        "boundary": kind,
-                        "reference_s": rb,
-                        "aac_s": tb,
-                        "shift_s": round(tb - rb, 3),
-                        "flipped_frames": [
-                            {
-                                "t_s": i / 100,
-                                "wav_minus_gate_dB": round(float(lr[i] - thr_db), 2),
-                                "aac_minus_gate_dB": round(float(lt[i] - thr_db), 2),
-                            }
-                            for i in flips
-                        ],
-                        "speech_edge_wav_s": None if er is None else er / 100,
-                        "speech_edge_aac_s": None if et is None else et / 100,
-                        "gate_marginal": ok,
-                    }
-                )
+    pairs, un_ref, un_test = match_pauses([tuple(v) for v in ref_pauses], test_pauses)
+    count_changes = [near_min_pause_change(v, lr, lt, thr_db, "reference") for v in un_ref] + [
+        near_min_pause_change(v, lr, lt, thr_db, "aac") for v in un_test
+    ]
+    # every matched pair is checked the same way as before
+    for k, (r, t) in enumerate(pairs):
+        for j, kind in enumerate(("start", "end")):
+            rb, tb = float(r[j]), float(t[j])
+            if abs(rb - tb) <= tol + 1e-9:
+                continue
+            lo, hi = int(round(min(rb, tb) * 100)), int(round(max(rb, tb) * 100))
+            flips = [i for i in range(lo, min(hi, m)) if quiet_r[i] != quiet_t[i]]
+            er, et = speech_edge(lr, kind, lo, hi), speech_edge(lt, kind, lo, hi)
+            ok = (
+                bool(flips)
+                and all(abs(lr[i] - thr_db) <= GATE_MARGIN_DB for i in flips)
+                and all(abs(lt[i] - lr[i]) <= CODEC_LEVEL_DB for i in flips)
+                and er is not None
+                and et is not None
+                and abs(er - et) <= edge_tol
+            )
+            moved.append(
+                {
+                    "pause_index": k,
+                    "boundary": kind,
+                    "reference_s": rb,
+                    "aac_s": tb,
+                    "shift_s": round(tb - rb, 3),
+                    "flipped_frames": [
+                        {
+                            "t_s": i / 100,
+                            "wav_minus_gate_dB": round(float(lr[i] - thr_db), 2),
+                            "aac_minus_gate_dB": round(float(lt[i] - thr_db), 2),
+                        }
+                        for i in flips
+                    ],
+                    "speech_edge_wav_s": None if er is None else er / 100,
+                    "speech_edge_aac_s": None if et is None else et / 100,
+                    "gate_marginal": ok,
+                }
+            )
     return {
         "gate_dBFS": round(thr_db, 2),
         "pauses_reference_s": [list(v) for v in ref_pauses],
         "pauses_aac_s": [list(v) for v in test_pauses],
         "pause_count_equal": count_equal,
+        "pause_count_changes": count_changes,
         "moved_boundaries": moved,
         "speech_completeness": complete,
-        "accepted": count_equal and complete["ok"] and all(v["gate_marginal"] for v in moved),
+        "accepted": complete["ok"]
+        and all(v["gate_marginal"] for v in moved)
+        and all(c["near_minimum_gate_marginal"] for c in count_changes),
     }
 
 
@@ -520,8 +650,16 @@ def verify_final_media(path, rep, target, reference_wav):
     out["checks"]["pauses_within_tolerance_or_gate_marginal"] = all(
         oc["pauses_within_tolerance"] or oc["pause_contract"]["accepted"] for oc in out["clips"]
     )
-    out["checks"]["pause_counts_equal"] = all(
+    out["raw_pause_counts_equal"] = all(
         oc["pause_contract"]["pause_count_equal"] for oc in out["clips"]
+    )  # reported, not gating
+    out["accepted_near_minimum_pause_changes"] = sum(
+        len(oc["pause_contract"]["pause_count_changes"]) for oc in out["clips"]
+    )
+    out["checks"]["pause_counts_equal_or_near_minimum"] = all(
+        oc["pause_contract"]["pause_count_equal"]
+        or all(c["near_minimum_gate_marginal"] for c in oc["pause_contract"]["pause_count_changes"])
+        for oc in out["clips"]
     )
     out["checks"]["speech_frames_complete"] = all(
         oc["pause_contract"]["speech_completeness"]["ok"] for oc in out["clips"]

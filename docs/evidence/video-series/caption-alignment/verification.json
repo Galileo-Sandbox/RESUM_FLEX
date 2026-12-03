@@ -1,0 +1,229 @@
+{
+ "passed": true,
+ "scenes": [
+  {
+   "scene": "e1-cover",
+   "words": 60,
+   "captions": 5,
+   "accelerated_audio_sha256": "48c2fcaa3ab967de405071983891bbc8c531e4b242b95c8868353b1e5ea4971c",
+   "maximum_word_boundary_shift_s": 0.09795454545454163,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e1-events",
+   "words": 109,
+   "captions": 7,
+   "accelerated_audio_sha256": "f0cf8ad42be5388af4afab424fee9905ea13ee88d36f1a0b34d3c0c60418821e",
+   "maximum_word_boundary_shift_s": 0.025681818181819693,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e1-cnp",
+   "words": 166,
+   "captions": 11,
+   "accelerated_audio_sha256": "399f18a4ce719bb2cad499d467ede802b1a84c0b773b4fac8a92ffaf87b31bef",
+   "maximum_word_boundary_shift_s": 0.02750000000000341,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e1-mfgp",
+   "words": 152,
+   "captions": 10,
+   "accelerated_audio_sha256": "d18bbb359ba5ca6daa9609aefdcc510794bf0fe1cec753b86735abc08bbedbf4",
+   "maximum_word_boundary_shift_s": 0.07113636363636999,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e1-ivr",
+   "words": 223,
+   "captions": 14,
+   "accelerated_audio_sha256": "d71d1a9e650f9dccd635b24c3c039fc2b8f96e8121d3f2990920fbb5e54f37e4",
+   "maximum_word_boundary_shift_s": 0.056590909090928676,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e2-cover",
+   "words": 30,
+   "captions": 2,
+   "accelerated_audio_sha256": "06916c1b9aa10360ac763e679d8ddfcb5eb7286323d14c2265b613aee8a2206f",
+   "maximum_word_boundary_shift_s": 0.02386363636363642,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e2-question",
+   "words": 98,
+   "captions": 6,
+   "accelerated_audio_sha256": "1d99e6bc1feb8661875f84e8bb88aeedc11b146e6c7becf1a146d15255f5f390",
+   "maximum_word_boundary_shift_s": 0.025681818181817917,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e2-count",
+   "words": 109,
+   "captions": 8,
+   "accelerated_audio_sha256": "291daa216474e335ddd185f0e6d1d4fb3e647a10abd27238e4e463ae06cc2b45",
+   "maximum_word_boundary_shift_s": 0.023863636363635976,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e2-model",
+   "words": 129,
+   "captions": 7,
+   "accelerated_audio_sha256": "3c8fab845dbdbc0547328182486ce94e52449f45d95a2057afafe7b6ab6c9a3b",
+   "maximum_word_boundary_shift_s": 0.03659090909091134,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e2-data",
+   "words": 145,
+   "captions": 9,
+   "accelerated_audio_sha256": "ee5a07ad2e07ffe3c43a0b8a2a6e9f8bb9e0a7a3e148c0f96ecd8255d6a94ffb",
+   "maximum_word_boundary_shift_s": 0.02750000000000341,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e2-checks",
+   "words": 162,
+   "captions": 11,
+   "accelerated_audio_sha256": "797343b29338cb5ac334d2792671d829c7f22b73db0df1dd28fa5ecae4327035",
+   "maximum_word_boundary_shift_s": 0.02750000000000341,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e2-result",
+   "words": 185,
+   "captions": 8,
+   "accelerated_audio_sha256": "744704545ef7f58c1fa77be3fe48d435dbaafe7649e9f1c217586814b4d669a8",
+   "maximum_word_boundary_shift_s": 0.02568181818181614,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e2-uncertainty",
+   "words": 137,
+   "captions": 9,
+   "accelerated_audio_sha256": "c27a7dd9d8103fd7eb6097c0468aa895d851b001bc0326f373507c514496e6d1",
+   "maximum_word_boundary_shift_s": 0.029318181818183575,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e2-close",
+   "words": 115,
+   "captions": 8,
+   "accelerated_audio_sha256": "5d228628969757fea5fa6e6973685f63131b0a6c28e4eb75f5cb6208d812c749",
+   "maximum_word_boundary_shift_s": 0.03295454545454746,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e3-cover",
+   "words": 22,
+   "captions": 2,
+   "accelerated_audio_sha256": "de8fe92beee07a5df13d001af08c40c8e1ec8eab64653ddfc563759bc52354e1",
+   "maximum_word_boundary_shift_s": 0.02204545454545581,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e3-baseline",
+   "words": 83,
+   "captions": 5,
+   "accelerated_audio_sha256": "58170fd8bd919deb5056697b3c6f961e3dae8ab72a941c4d5ae735f6fa82ce2b",
+   "maximum_word_boundary_shift_s": 0.029318181818183575,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e3-one-change",
+   "words": 91,
+   "captions": 5,
+   "accelerated_audio_sha256": "b89088e430616549f25aff6e96aae256cd60752972bb8c584c6d6afb519231e1",
+   "maximum_word_boundary_shift_s": 0.02750000000000341,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e3-trial",
+   "words": 37,
+   "captions": 2,
+   "accelerated_audio_sha256": "47af93227ffa045ae435bb14f389eb17ea8573b5cd71e774d6e20a5e4f80d1f1",
+   "maximum_word_boundary_shift_s": 0.02204545454545581,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e3-outcome",
+   "words": 117,
+   "captions": 8,
+   "accelerated_audio_sha256": "fc8b577fb1409633d2e7149ac82e11d6ba8158f92488e7cdd7829a5f35d0bd5d",
+   "maximum_word_boundary_shift_s": 0.0293181818181818,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e4-cover",
+   "words": 23,
+   "captions": 2,
+   "accelerated_audio_sha256": "2aeb9a462ce7aa981c4a52c76b4cb822870af9dc456e3e943045127802ec0b1e",
+   "maximum_word_boundary_shift_s": 0.023863636363636864,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e4-ask",
+   "words": 82,
+   "captions": 5,
+   "accelerated_audio_sha256": "47b8ed04c08a915fa2d8a87ece673b25569db0d798d45e1a2b1d64d4c08ff0af",
+   "maximum_word_boundary_shift_s": 0.02886363636363143,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e4-inspect",
+   "words": 50,
+   "captions": 4,
+   "accelerated_audio_sha256": "738076deaf81aa87e4e622a16d131310021c713ddc16ade1fd6a645896842e9e",
+   "maximum_word_boundary_shift_s": 0.07659090909091404,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e4-propose",
+   "words": 48,
+   "captions": 4,
+   "accelerated_audio_sha256": "91cebdb2030640446bba249cc1fb56976d8af28a03590d6a947c4cfa560bd66d",
+   "maximum_word_boundary_shift_s": 0.022045454545454923,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e4-authorize",
+   "words": 60,
+   "captions": 3,
+   "accelerated_audio_sha256": "dfc957f651e8553e8f427a5b49c9c82b5620093452ccae85ce148f89ff6f12bc",
+   "maximum_word_boundary_shift_s": 0.05295454545454703,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e4-capabilities",
+   "words": 184,
+   "captions": 13,
+   "accelerated_audio_sha256": "44c46ea77bc39c42b6dab2950c24d3ee80dd66679b432e5ea816c1d1f2a0665e",
+   "maximum_word_boundary_shift_s": 0.025681818181823246,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e4-roles",
+   "words": 69,
+   "captions": 4,
+   "accelerated_audio_sha256": "cce2f817dd607731280fc2f48c3c87a12447affea02773fde3acf0fe91e75c3d",
+   "maximum_word_boundary_shift_s": 0.05068181818181827,
+   "all_spoken_words_covered": true
+  },
+  {
+   "scene": "e4-start",
+   "words": 92,
+   "captions": 6,
+   "accelerated_audio_sha256": "fdd0067014f2f14ff3c7fe11a77b6f95a925b640795425478d3a60b65bc54fa5",
+   "maximum_word_boundary_shift_s": 0.027499999999999858,
+   "all_spoken_words_covered": true
+  }
+ ],
+ "words": 2778,
+ "captions": 178,
+ "p95_word_boundary_shift_s": 0.02204545454545581,
+ "maximum_word_boundary_shift_s": 0.09795454545454163,
+ "scope": "Machine acoustic alignment and card coverage; not a claim of human listening",
+ "alignment_sha256": "3e3c7e0f7e3190b120bfefe3c3fc503dc87f63c527b6bcb054f6c4348c592dec",
+ "accelerated_alignment_sha256": "5c6c5beb7a61670cb0ec41661625531e9b26b73b3490c1e33a5f03d1e203d0f3",
+ "manifest_sha256": "785f0cd63158bea1c094814bc71e3d53b7ae126ef048fc85b9a1dd55d3b2f49d"
+}

@@ -53,23 +53,28 @@ and canonical execution ledger, not inferred from these local tests.
 
 ## Four-episode video series (current)
 
-[media/series/README.md](media/series/README.md) is the entry point. It lists the four canonical files,
-their lengths (351.200, 534.233, 175.567 and 304.300 s; 22:45 in total), chapters and hashes, and how to
-retrieve the files through the machine-local storage config. Each delivery filename includes its
-episode number and title; each video starts on the complete first slide.
+[media/series/README.md](media/series/README.md) lists the current four titled MP4s,
+lengths, hashes, chapters and download instructions. Each starts on the complete
+first slide. The current revision uses pitch-preserving **1.1× playback** and
+speech-aligned captions.
 
-**Receipts:** each episode has a render receipt and an audio receipt (`episode-N.{render,audio}.json`).
-The audio receipts record:
-- the frozen approved narration manifest (`785f0cd6…`) and the separate clip-cache manifest (27/27 valid);
-- the $19.00 reservation (28 attempts, 27 completed);
-- the −20 LUFS fallback target;
-- the raw and accepted pause evidence.
+The 27 existing recordings contain 2,778 normalized spoken words in 178 caption
+cards. Word locations were measured in the original recordings and checked again
+in the actual processed 1.1× waveforms. The encoded-video check combines
+every-frame replay of the capture plan with one decoded MP4 frame for each card;
+it does not claim OCR of every video frame. Four formerly omitted cards are
+explicit regression cases.
 
-**Review:** an independent Claude Opus 5.5 session passed the audio gates against commit `7f9642a`
-(PRODUCTION.md Milestone 9). Firefox 161 plays all four files in a local HTML5 player
-([browser-playback.json](media/series/browser-playback.json), muted; Milestone 10). These are automated
-level, timing and playback checks; no listening judgement is
-claimed. The single combined overview below is historical.
+The [alignment evidence](evidence/video-series/caption-alignment/README.md) records
+the acoustic method, limited independent-recognition coverage, final media checks
+and preserved failed intermediate diagnostics. No new TTS call or scientific run
+was needed. The original request manifest remains frozen, and the TTS reservation
+remains $19.00.
+
+Current `episode-N.{render,audio}.json` receipts bind final files, source recordings,
+processed audio, subtitle alignment and tempo. Older identical-AAC statements and
+1.0× durations apply only to the archived cover correction. Earlier audio or
+browser checks do not establish current caption timing by themselves.
 
 ## Phase 04a integration evidence
 

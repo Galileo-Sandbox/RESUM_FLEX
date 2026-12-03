@@ -1,0 +1,12 @@
+{
+ "schema_version": 1,
+ "corrections": [
+  {
+   "scene_id": "e4-capabilities",
+   "beat_index": 4,
+   "original": "takes a saved",
+   "spoken": "takes the saved",
+   "reason": "Both unconstrained Wav2Vec2 decoding and independent audio-only Whisper recognize THE at source clip 32.7 seconds. The original forced A has acoustic score 0.00156. This changes the caption transcription only, not the narration request, audio or scientific meaning."
+  }
+ ]
+}

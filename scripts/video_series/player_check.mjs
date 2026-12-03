@@ -27,7 +27,7 @@ const SERIES = join(resolve(HERE, "..", ".."), "docs", "media", "series");
 const CHROME = process.env.CHROME || `${homedir()}/.cache/ms-playwright/chromium-1140/chrome-linux/chrome`;
 const FIREFOX = process.env.FIREFOX || "firefox";
 // seek targets: a plot or diagram with a burned-in caption on screen (from the inspected frames)
-const SEEK = { 1: 322.0, 2: 373.6, 3: 152.0, 4: 119.4 };
+const SOURCE_SEEK = { 1: 322.0, 2: 373.6, 3: 152.0, 4: 119.4 };
 const PLAY_S = 3.0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sha256 = (f) => new Promise((res, rej) => {
@@ -85,6 +85,8 @@ const STATE = J(`const v = document.querySelector("video");
     mozDecodedFrames: v.mozDecodedFrames ?? null, mozPresentedFrames: v.mozPresentedFrames ?? null };`);
 
 async function checkEpisode(engine, n, rec, hash) {
+  const seek = SOURCE_SEEK[n] / (rec.tempo ?? 1);
+  if (!(seek >= 0 && seek < rec.length_s)) throw new Error(`Episode ${n}: seek is outside the receipt duration`);
   await engine.navigate(`${base}/player-e${n}.html`);
   const r = { episode: n };
   r.canPlayType_h264_aac = JSON.parse(await engine.evaluate(J(
@@ -100,16 +102,16 @@ async function checkEpisode(engine, n, rec, hash) {
   r.after_play = JSON.parse(await engine.evaluate(STATE));
   r.playback_advanced_s = +(r.after_play.currentTime - r.after_load.currentTime).toFixed(3);
   await engine.evaluate(J(`document.querySelector("video").pause(); return 0;`));
-  r.seek_target_s = SEEK[n];
+  r.seek_target_s = seek;
   r.seeked = JSON.parse(await engine.evaluate(J(`const p = ${waitEvent("seeked", 20000)};
-    document.querySelector("video").currentTime = ${SEEK[n]}; return await p;`))).ok;
+    document.querySelector("video").currentTime = ${seek}; return await p;`))).ok;
   await sleep(800);                                   // let the compositor present the seeked frame
   r.after_seek = JSON.parse(await engine.evaluate(STATE));
   writeFileSync(join(out, `e${n}-${engine.name}.png`), Buffer.from(await engine.screenshot(), "base64"));
   r.screenshot = `proofs_root/series-final/browser/e${n}-${engine.name}.png`;
   const a = r.after_play, s = r.after_seek;
   r.pass = hash === rec.sha256 && r.loadedmetadata && r.canplay && r.play_promise === "resolved" &&
-    r.playback_advanced_s > 1.0 && r.seeked && Math.abs(s.currentTime - SEEK[n]) < 0.1 &&
+    r.playback_advanced_s > 1.0 && r.seeked && Math.abs(s.currentTime - seek) < 0.1 &&
     Math.abs(r.after_load.duration - rec.length_s) < 0.1 && !a.error && !s.error &&
     s.videoWidth === 1920 && s.videoHeight === 1080 && s.textTracks === 0 && a.hasAudio === true &&
     (a.totalVideoFrames ?? 0) > 0;
@@ -235,14 +237,15 @@ const receipt = {
   files: files.map(({ n, rec, hash }) => ({ episode: n, file: rec.file, sha256: hash,
     sha256_matches_render_receipt: hash === rec.sha256, receipt_length_s: rec.length_s })),
   method: {
-    muted: true, sidecar_subtitle_tracks: 0, play_seconds: PLAY_S, seek_targets_s: SEEK,
+    muted: true, sidecar_subtitle_tracks: 0, play_seconds: PLAY_S, seek_targets_s: Object.fromEntries(files.map(({ n, rec }) => [n, SOURCE_SEEK[n] / (rec.tempo ?? 1)])),
+    source_seek_targets_s: SOURCE_SEEK,
     pass_requires: ["sha256 equals the render receipt", "loadedmetadata", "canplay", "play() resolves",
       "currentTime advances by more than 1 s", "seek reaches the target within 0.1 s",
       "duration within 0.1 s of the receipt", "no MediaError", "1920x1080", "no text tracks",
       "an audio track is present", "decoded video frames > 0"],
     counted_browser: "firefox",
     not_established: ["no listening judgement (playback was muted)", "no speech-recognition caption alignment",
-      "not a real-time playback of the full 22 minutes (full-file decoding was checked separately)",
+      "not a real-time playback of the full series (full-file decoding was checked separately)",
       "headless engines only; other players and devices were not tested here"],
   },
   producer: "Claude Opus 5.5 (claude-opus-5-5), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a",

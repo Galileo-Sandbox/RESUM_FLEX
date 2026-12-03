@@ -1,5 +1,10 @@
 # RESUM_FLEX four-episode series: production record
 
+This is a chronological record. Earlier natural-speed, identical-AAC and pause-estimated
+caption descriptions apply to those historical exports. The current revision uses
+speech-aligned captions and pitch-preserving 1.1× playback; see the latest entry below
+and the [current series index](README.md) for current file identities.
+
 Author and producer: Claude Opus 5.5 (`claude-opus-5-5`), session 96fce23f-1de9-44f5-ade9-c40cfeb1428a.
 This session wrote every visual source and ran every render. Text workers supplied facts and audits only.
 
@@ -672,3 +677,43 @@ writing no media and no receipt. The export can then start immediately after the
   are unchanged before and after the check.
 - **Not established:** the playback was muted, so no listening judgement; no speech-recognition caption
   alignment; no real-time playback of all 22 minutes (full-file decoding was checked separately).
+
+
+## Current revision: speech-aligned captions and 1.1× playback
+
+The original caption timing used text proportions and pause estimates. Inspection of
+the published capture schedule also found four entire cards that could be skipped
+when a sample frame preceded its caption boundary. The replacement measures the
+spoken words in all 27 source recordings, maps all 2,778 normalized words into 178
+cards, and verifies the actual pitch-preserving 1.1× waveforms separately.
+
+The actual Opus producer renders the corrected schedule with an explicit 30 fps
+image sequence. Earlier intermediate exports had inherited a 25 Hz concat-image
+time base and could move a change by one output frame. Those media receipts remain
+unchanged in `history/caption-alignment-concat25/`; they are not current passes.
+The complete pre-alignment delivery is in `history/before-caption-alignment/`.
+
+The original calm sage MP3s and approved request manifest are preserved. `atempo=1.1`
+changes the playback duration without shifting pitch. The resulting audio is
+mastered and encoded again, so the cover-only revision's identical-AAC statement
+does not apply here. The current audio receipts identify original and processed
+waveforms separately. No new TTS call was made; the cumulative reservation remains
+$19.00.
+
+The acoustic estimates and independent recognition coverage are documented in
+`../../evidence/video-series/caption-alignment/README.md`. The latter recognition
+covers four full clips and low-confidence windows elsewhere, not an independent
+full transcription. A single supported article correction follows the recording;
+scientific numbers and explanations are unchanged.
+
+Final verification replays the actual capture plan for every output frame, checks
+spoken-word coverage at the actual audio placement offsets, and compares one
+actual decoded MP4 frame for every caption card. This does not claim every-frame
+OCR or a full human listening review. Final hashes and chapter times must come
+from the current producer receipts, not the earlier diagnostic records.
+
+The [independent final source review](../../evidence/video-series/reviews/caption-final-close.md)
+reports PASS with no remaining blocker. Its recorded source hashes match the
+release; it independently reran 28 pause-contract cases and inspected the updated
+Episode 2 receipt. The [release checks](../../evidence/video-series/reviews/caption-release-checks.md)
+record the broader 80-case regression suite and independent caption evidence.

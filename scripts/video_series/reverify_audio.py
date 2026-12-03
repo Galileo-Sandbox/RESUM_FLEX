@@ -47,15 +47,37 @@ def main():
     mp4 = project_dir("media_root", "series") / Path(rec["file"]).name
     if sha(mp4) != rec["sha256"]:
         raise SystemExit(f"episode {n}: MP4 sha256 differs from its render receipt; refusing")
-    ep = TL.episode(n)
+    tempo = rec.get("tempo", 1.0)
     frames = {s["id"]: s["output_frames"] for s in rec["scenes"]}
-    parts = [(sc, frames[sc["id"]] / episode.FPS) for sc in ep["scenes"]]
     spf = AM.SR // episode.FPS
+    proofs = []
+    if tempo == 1.0:
+        ep = TL.episode(n)
+        parts = [(sc, frames[sc["id"]] / episode.FPS) for sc in ep["scenes"]]
+        clips = [sc["audio"] for sc, _ in parts]
+    else:  # the same layout and audio path as the export (episode.main)
+        ep = TL.episode(n, aligned=True)
+        F, G = episode.global_frames([sc["length"] for sc in ep["scenes"]], tempo)
+        if [G[k + 1] - G[k] for k in range(len(ep["scenes"]))] != [
+            frames[sc["id"]] for sc in ep["scenes"]
+        ]:
+            raise SystemExit(f"episode {n}: final frame layout differs from the render receipt")
+        parts = []
+        for k, sc in enumerate(ep["scenes"]):
+            f = episode.retime("", None, sc, tempo, F[k], G[k], G[k + 1])[2]
+            parts.append((f, (G[k + 1] - G[k]) / episode.FPS))
+        clips = [AM.tempo_clip(sc["audio"], tempo) for sc in ep["scenes"]]
+        import caption_alignment as CA
+
+        proofs = [
+            CA.validate_processed_audio(sc["id"], c, TL.MANIFEST)
+            for sc, c in zip(ep["scenes"], clips, strict=True)
+        ]
     scene_samples = [frames[sc["id"]] * spf for sc in ep["scenes"]]
     target = old["mastering"]["target_LUFS"]
     wav = project_dir("cache_root", "series-audio-verify") / f"reverify-e{n}.wav"
     rep = AM.master(
-        [sc["audio"] for sc, _ in parts],
+        clips,
         [sc["lead"] for sc, _ in parts],
         [0.0] * len(parts),
         wav,
@@ -74,12 +96,22 @@ def main():
             "receipt unchanged"
         )
     args = SimpleNamespace(
-        n=n, target=target, target_justification=old["mastering"]["target_justification"]
+        n=n,
+        target=target,
+        target_justification=old["mastering"]["target_justification"],
+        tempo=tempo,
     )
     audio = episode.audio_receipt(args, ep, parts, rep, final, rec)
+    if proofs:
+        audio["processed_audio_proofs"] = proofs
+        audio["processed_audio_proof_stage"] = (
+            "caption_alignment.validate_processed_audio, re-run at this verification"
+        )
     src = {f.name: sha(f) for f in sorted(HERE.glob("*.py")) + sorted(HERE.glob("*.mjs"))}
     audio["verification"] = {
-        "kind": "re-verification of the accepted MP4 under the current checks; no re-export",
+        "kind": "re-verification of the accepted MP4 under the current checks; no re-export "
+        "(the mastering is reproduced in scratch only to rebuild its report and must be "
+        "byte-identical to the WAV the export muxed)",
         "media_sha256_unchanged": True,
         "mastered_wav_bit_identical_to_export": same_wav,
         "mastered_wav_sha256": sha(wav),
